@@ -471,15 +471,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Market order</dt><dd>Buy or sell right now at the best available price. It fills almost always, but the price can differ slightly from the one you clicked.</dd>
   <dt>Limit order</dt><dd>Wait for a <i>better</i> price: a buy limit sits below the current price, a sell limit above it. It fills only if price reaches your level.</dd>
-  <dt>Stop order</dt><dd>Wait for a <i>worse-looking</i> price, which means a move in one direction: a buy stop sits above the current price, a sell stop below it. It triggers when price gets there, then fills at the market.</dd>
+  <dt>Stop order</dt><dd>Wait for price to break through a level: a buy stop sits above the current price, a sell stop below it. It triggers when price gets there, then fills at the market.</dd>
  </dl></div>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>EUR/USD is quoted 1.1600 / 1.1602 (bid / ask), so the spread is 2 pips.</p>
   <ul>
    <li><b>Market buy:</b> you pay the ask, 1.1602, immediately. If a news spike moves it first, you might fill at 1.1605. That 3-pip gap is slippage.</li>
-   <li><b>Buy limit at 1.1570:</b> nothing happens until price falls 30 pips to 1.1570. If it never gets there, you never enter.</li>
-   <li><b>Buy stop at 1.1640:</b> nothing happens until price rises 38 pips to 1.1640, then the order triggers and fills near that level.</li>
+   <li><b>Buy limit at 1.1570:</b> nothing happens until the ask falls 32 pips to 1.1570. If it never gets there, you never enter.</li>
+   <li><b>Buy stop at 1.1640:</b> nothing happens until the ask rises 38 pips to 1.1640, then the order triggers and fills near that level.</li>
   </ul>
   <p>Your protective stop-loss is also a stop order. It closes the trade if price moves against you to the level you set.</p>
  </div>
