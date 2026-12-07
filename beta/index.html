@@ -80,7 +80,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -435,6 +435,29 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .bars i{display:block;height:12px;border-radius:6px}
 @media(max-width:760px){.jtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.jform{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<section class="band" id="orders" style="padding-top:0"><div class="wrap">
+ <h2>7b. Order types: market, limit and stop</h2>
+ <p>An order is your instruction to the broker. The type you pick decides <i>when</i> and <i>at what price</i> you get in. Educational only: this explains how orders work, not which one to use.</p>
+ <div class="panel" style="margin-bottom:18px"><dl class="terms">
+  <dt>Market order</dt><dd>Buy or sell right now at the best available price. It fills almost always, but the price can differ slightly from the one you clicked.</dd>
+  <dt>Limit order</dt><dd>Wait for a <i>better</i> price: a buy limit sits below the current price, a sell limit above it. It fills only if price reaches your level.</dd>
+  <dt>Stop order</dt><dd>Wait for a <i>worse-looking</i> price, which means a move in one direction: a buy stop sits above the current price, a sell stop below it. It triggers when price gets there, then fills at the market.</dd>
+ </dl></div>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>EUR/USD is quoted 1.1600 / 1.1602 (bid / ask), so the spread is 2 pips.</p>
+  <ul>
+   <li><b>Market buy:</b> you pay the ask, 1.1602, immediately. If a news spike moves it first, you might fill at 1.1605. That 3-pip gap is slippage.</li>
+   <li><b>Buy limit at 1.1570:</b> nothing happens until price falls 30 pips to 1.1570. If it never gets there, you never enter.</li>
+   <li><b>Buy stop at 1.1640:</b> nothing happens until price rises 38 pips to 1.1640, then the order triggers and fills near that level.</li>
+  </ul>
+  <p>Your protective stop-loss is also a stop order. It closes the trade if price moves against you to the level you set.</p>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> placing a buy <i>stop</i> below the current price (or a buy <i>limit</i> above it) because the two names get mixed up. Most platforms reject it or, worse, fill it at once. Rule of thumb: a limit waits for a better price, a stop waits for a break. Also, a limit order is never guaranteed to fill, because price can touch near your level and turn away.</p>
+ <p class="tag">Sources: <a href="https://www.investopedia.com/terms/l/limitorder.asp" rel="noopener">Investopedia, limit order</a>; <a href="https://www.investopedia.com/terms/s/stoporder.asp" rel="noopener">Investopedia, stop order</a>; <a href="https://www.investopedia.com/terms/s/slippage.asp" rel="noopener">Investopedia, slippage</a>.</p>
+<div class="quiz" data-q="orders"></div>
+</div></section>
+
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
  <p>Log every demo trade. After 20–30 trades the numbers tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
@@ -504,7 +527,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li><b>Week 1: candles and timeframes.</b> Open a free chart (TradingView works) and, at the end of each day, describe the last 10 daily candles in words.</li>
   <li><b>Week 2: structure.</b> Mark swing highs and lows on one pair, like EUR/USD, and label each HH, HL, LH or LL. Find one BOS and one CHoCH.</li>
   <li><b>Week 3: levels.</b> Draw 2–3 support and resistance lines, then watch how candles behave when they get there.</li>
-  <li><b>Week 4: one setup.</b> Pick one idea, such as "buy a pullback into a bullish FVG in an uptrend", and write down exact rules for entry, stop-loss and take-profit.</li>
+  <li><b>Week 4: one setup.</b> Pick one idea, such as "buy a pullback into a bullish FVG in an uptrend", and write down exact rules for entry (and whether it is a market, limit or stop order, see section 7b), stop-loss and take-profit.</li>
   <li><b>Weeks 5–8: demo only.</b> Take that one setup on a demo account, and log every trade with a screenshot, the reason, and the result.</li>
   <li><b>Then review.</b> After 30+ demo trades, check your win rate and average R:R. Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
  </ol>
@@ -732,6 +755,11 @@ const G=[
 ["Inside bar","Inside bar","A candle whose whole range sits inside the previous one.","An inside bar shows a pause, or compression. Traders watch for a breakout above or below the larger 'mother' bar.","A small daily candle forms within yesterday's big range before CPI.","inside"],
 ["Killzone","Session window","ICT's name for the busiest hours of a session.","The London open (about 2–5 am New York) and New York open (about 7–10 am) have the most volume, so the cleanest moves often happen then.","Many traders only look for entries 8–11 am New York time.",null],
 ["Leverage","Borrowed buying power","It lets you control a large trade with a small deposit.","At 1:30 leverage, $1,000 can control $30,000 of currency. Leverage doesn't change how much you lose per pip. Your lot size does that. What leverage does is let you take sizes that can wipe the account quickly.","With $500, a 1-lot EUR/USD trade (about $10/pip) loses 5% of the account per 2.5 pips.",null],
+["Stop order","Order that triggers on a break","Becomes a market order once price reaches your level.","A buy stop sits above the current price and a sell stop below it. Stop-losses are stop orders too. Fills can be worse than the level in fast markets.","Price is 1.1600. A buy stop at 1.1640 does nothing until price trades up to 1.1640.",null],
+["Pending order","Order waiting for a price","A limit or stop order that is placed but not yet filled.","It stays open until price reaches it, you cancel it, or it expires. Pending orders can fill while you are away, so check them.","You place a buy limit at 1.1570. It is pending until price falls to 1.1570.",null],
+["Fill","Order executed","The moment your order is matched and your trade opens or closes.","The fill price is what you actually get, which may differ from the price you clicked on a market order.","You click buy at 1.1602 and the fill is 1.1605.",null],
+["GTC","Good till cancelled","A pending order that stays active until you cancel it.","The alternative is an expiry such as end of day. Forgotten GTC orders can fill days later at a time you did not plan for.","A GTC sell limit placed on Monday fills on Thursday when price finally reaches it.",null],
+["OCO","One cancels the other","Two linked orders where filling one cancels the other.","Often used for a take-profit and stop-loss pair, so only one can close the trade. Check your platform supports it.","A TP at 1.1700 and an SL at 1.1560 are linked. When price hits 1.1700, the SL is cancelled.",null],
 ["Limit order","Order at your price","Buy below or sell above the current price.","A limit order fills only if price reaches your level. Traders use limits to enter at a zone (FVG, order block) rather than chase.","Price is 1.1650. You place a buy limit at 1.1625, inside the FVG.",null],
 ["Liquidity sweep","Stop hunt","Price spikes past a high or low to trigger stops, then reverses.","The spike grabs the orders sitting there, and once they're used up, price snaps back. A sweep followed by a CHoCH is a classic SMC reversal setup.","Gold wicks above yesterday's high by $4, then closes back below and falls.","liq"],
 ["Long","Buy position","You profit if price rises.","Going long means buying first and selling later. Your stop-loss goes below entry.","Long EUR/USD at 1.1600, stop at 1.1580, take-profit at 1.1640.","long"],
@@ -979,7 +1007,7 @@ function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(un
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
-const QZ={candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
+const QZ={orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
 patterns:[["A hammer matters most when it forms…",["After a fall, at support","In the middle of a range","After a long rise"],"Context is everything: a rejection of lower prices at a key level."],["A bullish engulfing pattern is…",["A green body that fully covers the previous red body","Two green candles in a row","A candle with no wicks"],"The second body swallows the first, showing buyers took over."],["A doji signals…",["Indecision","A guaranteed reversal","Strong buying"],"Open and close are almost equal: neither side won."]],
 trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
 smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
