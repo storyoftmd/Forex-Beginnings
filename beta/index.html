@@ -20,6 +20,7 @@ h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;tex
 h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
 p{margin:0 0 1em;max-width:68ch}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.rcheck{border-left:4px solid var(--dn);background:var(--panel);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}.rcheck b:first-child{color:var(--dn)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .k{color:var(--acc);font-weight:600}.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
 svg text{font-family:"Red Hat Text",system-ui,sans-serif}
@@ -437,6 +438,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="risk" style="padding-top:0"><div class="wrap">
  <h2>7. Risk, pips and lot size</h2>
  <p>This section matters more than any strategy. Most new traders don't fail because they read charts badly. They fail because they risk too much on one trade.</p>
+ <p class="rcheck"><b>Reality check:</b> Most beginners lose money early. That is normal, not a character flaw, and it is why risk comes before strategy. Leverage cuts both ways: it enlarges losses exactly as much as gains, and a loss can be larger than you expected. Regulators require brokers to publish the share of their retail clients who lose money, so read that figure for any broker you are considering.</p>
+ <div class="panel" style="margin-bottom:18px"><h3>Common beginner mistakes</h3><ul>
+  <li><b>Overleveraging.</b> Opening a position far bigger than your account can absorb. A small move against you can trigger a margin call and close trades at a loss. Size from your stop-loss distance, not from what leverage allows.</li>
+  <li><b>Trading the news blindly.</b> Around big releases the spread can widen and price can gap past your stop, so you are filled worse than planned (slippage). Entering seconds before a release is a gamble, not a plan.</li>
+  <li><b>Chasing losses.</b> Doubling size after a loss to "win it back" turns one bad trade into a blown account. After a loss, stop, review the journal, and keep your risk per trade the same or smaller.</li>
+  <li><b>Copying signal sellers.</b> You can't see how their results were measured, whether losing trades were hidden, or how their fills compare with yours. Learning your own rules on a demo account beats paying for someone else's calls.</li>
+ </ul></div>
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Stop-loss (SL)</dt><dd>An order that closes your trade at a set loss. Decide where it goes <i>before</i> you enter, at the price that proves your idea wrong.</dd>
   <dt>Take-profit (TP)</dt><dd>An order that closes your trade at a set profit, often at the next key level.</dd>
@@ -722,6 +730,18 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li><b>Weeks 5–8: demo only.</b> Take that one setup on a demo account, and log every trade with a screenshot, the reason, and the result.</li>
   <li><b>Then review.</b> After 30+ demo trades, check your win rate and average R:R. Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
  </ol>
+ <div class="panel" style="margin-top:18px"><h3>Ready for real money?</h3>
+ <p>There is no deadline. Tick these honestly. If any is a "no", stay on the demo account a while longer.</p>
+ <ul style="list-style:none;padding-left:0">
+  <li>☐ I have a written plan: setup, entry, stop-loss, take-profit, and when I do nothing.</li>
+  <li>☐ I have logged 30+ demo trades, with reasons and screenshots.</li>
+  <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
+  <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures.</li>
+  <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
+  <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings.</li>
+  <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
+ </ul></div>
+
 </div></section>
 </main>
 <footer class="band"><div class="wrap">Educational content only. Not financial advice. Chart lab prices are practice data unless you load your own. Trading forex and stocks, especially with leverage, carries a high risk of losing money.</div></footer>
