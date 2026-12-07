@@ -2,6 +2,8 @@
 
 How to use: in claude.ai/code, open Routines (Scheduled) and click New. For each agent below, paste its prompt, pick the repository `storyoftmd/Forex-Beginnings` with push access, add the **Claude Code Remote** connector, and set the time zone to **America/New_York** with the time shown.
 
+**Start with just three routines:** Dwight (Mon, Thu 1:00 AM), Stanley (daily 2:45 AM) and Michael (daily 3:23 AM). Add the others one at a time later (Angela and Oscar are good next picks) once you see how the first three behave.
+
 Michael runs last (3:23 AM) so every agent's pull request is open when he reviews it. Jim's existing weekday news task (8:47 AM and 4:47 PM) already covers the live `events.json` and is not repeated here.
 
 | Agent | Days | Time (New York) |
