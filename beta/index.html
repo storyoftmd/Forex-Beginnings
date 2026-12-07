@@ -80,7 +80,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -125,6 +125,36 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The pink band is the London–New York overlap, usually the busiest time.</p>
   </div>
  </div>
+</div></section>
+<style>
+.wtt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.wtt ul{margin:.4em 0 0;padding-left:1.1em}.wtt li{margin:.3em 0}
+.wtt .good{border-top:4px solid var(--up)}.wtt .poor{border-top:4px solid var(--dn)}
+#wnow{font-weight:700;border-left:5px solid var(--mute);padding:10px 14px}
+#wnow[data-s=wait]{border-left-color:var(--dn)}#wnow[data-s=ok]{border-left-color:var(--up)}#wnow[data-s=care]{border-left-color:#f5a524}
+@media(max-width:760px){.wtt{grid-template-columns:1fr}}
+</style>
+<section class="band" id="when" style="padding-bottom:0"><div class="wrap">
+ <h2>When to trade</h2>
+ <p>A checklist of conditions to look for, not signals. Good traders often do nothing, and waiting is a valid choice.</p>
+ <div class="panel" id="wnow" data-s="care" role="status" aria-live="polite">Right now: checking conditions...</div>
+ <div class="wtt">
+  <div class="panel good"><h3>Good conditions to look for</h3><ul>
+   <li>London/New York overlap, usually the most liquid time</li>
+   <li>A clear trend, or a clean range with obvious edges</li>
+   <li>Spread looks normal for that market</li>
+   <li>15-30 minutes after a major release, once price settles</li>
+   <li>A defined stop-loss before you enter</li>
+   <li>At least 1:2 reward:risk</li>
+   <li>Risk of 1% of your account or less</li></ul></div>
+  <div class="panel poor"><h3>Poor conditions to look for</h3><ul>
+   <li>The minutes around high-impact news</li>
+   <li>Thin liquidity: late Friday, holidays, and the daily rollover (about 5 pm New York)</li>
+   <li>Wide spreads</li>
+   <li>No clear setup. No setup means no trade</li>
+   <li>After a losing streak, when emotions run high</li></ul></div>
+ </div>
+ <p class="tag" style="margin:8px 0 0">Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
 </div></section>
 <style>
 .lab{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -942,7 +972,25 @@ function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(un
  const sn=$('#snow');if(sn)sn.style.left=((d.getHours()*60+d.getMinutes())/1440*100)+'%';
  $('#slist').innerHTML=SES.map(s=>{const op=sesOpen(s,d)&&!weekendClosed(d),n=nextFlip(s,d);return `<div><b>${s[0]}</b><span class="${op?'open':'shut'}">${op?'Open':'Closed'}</span>${n?` · ${op?'closes':'opens'} in ${dur(n-d)}`:''}</div>`}).join('');
  const nx=allEv().filter(e=>e.t>Date.now()).sort((a,b)=>a.t-b.t)[0],box=$('#nextev');box.textContent='';
- if(nx){const ev=evT(nx.k),b=document.createElement('b');b.textContent='Next big release: ';box.append(b,`${ev.n} · ${fmtT(nx.t)} (${until(nx.t)})`)}else box.textContent='No upcoming releases loaded.'}
+ if(nx){const ev=evT(nx.k),b=document.createElement('b');b.textContent='Next big release: ';box.append(b,`${ev.n} · ${fmtT(nx.t)} (${until(nx.t)})`)}else box.textContent='No upcoming releases loaded.';renderWTT()}
+
+/* ---------- when to trade: right-now status ---------- */
+function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
+ if(weekendClosed(d))return['wait','Forex market is closed for the weekend: nothing to look for until it reopens'];
+ const big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3});
+ const nx=big.filter(e=>e.t>now).sort((a,b)=>a.t-b.t)[0],pv=big.filter(e=>e.t<=now).sort((a,b)=>b.t-a.t)[0];
+ if(nx&&nx.t-now<=60*M){const m=Math.round((nx.t-now)/M);return['wait',`Major news in ${m} minutes (${evT(nx.k).n}): wait`]}
+ if(pv&&now-pv.t<15*M)return['wait',`${evT(pv.k).n} was just released: wait 15-30 minutes for spreads to settle`];
+ if(pv&&now-pv.t<=30*M)return['care',`${evT(pv.k).n} came out ${Math.round((now-pv.t)/M)} minutes ago: conditions are settling, check the spread`];
+ const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+ const hm=+p.hour+ +p.minute/60;
+ if(hm>=16.75&&hm<17.25)return['wait','Daily rollover (about 5 pm New York): liquidity is thin and spreads can widen'];
+ if(p.weekday==='Fri'&&hm>=15)return['care','Late Friday: liquidity thins out, so poor conditions are more likely'];
+ const lon=sesOpen(SES[2],d),ny=sesOpen(SES[3],d);
+ if(lon&&ny)return['ok','London/New York overlap: liquidity is high'+(nx?` (next major news ${until(nx.t)})`:'')];
+ if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
+ return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
+function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
