@@ -184,11 +184,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li>Risk of 1% of your account or less</li></ul></div>
   <div class="panel poor"><h3>Poor conditions to look for</h3><ul>
    <li>The minutes around high-impact news</li>
+   <li>Central bank decision days, when moves can stay jumpy for hours, not just minutes</li>
    <li>Thin liquidity: late Friday, holidays, and the daily rollover (about 5 pm New York)</li>
    <li>Wide spreads</li>
    <li>No clear setup. No setup means no trade</li>
    <li>After a losing streak, when emotions run high</li></ul></div>
  </div>
+ <p id="wweek" class="tag" style="margin:8px 0 0"></p>
  <p class="tag" style="margin:8px 0 0">Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
 </div></section>
 <style>
@@ -1240,7 +1242,8 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(lon&&ny)return['ok','London/New York overlap: liquidity is high'+(nx?` (next major news ${until(nx.t)})`:'')];
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
-function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
+function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'
+ var wk=$('#wweek');if(wk){const n=Date.now(),L=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>n&&e.t-n<7*864e5}).sort((a,b)=>a.t-b.t).slice(0,4);wk.textContent=L.length?'Scheduled high-impact releases in the next 7 days: '+L.map(e=>evT(e.k).n+' ('+fmtT(e.t)+')').join('; ')+'. Expect thinner liquidity and wider spreads around these times. Conditions to plan around, not signals.':''}}
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
