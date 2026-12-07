@@ -80,7 +80,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -555,6 +555,98 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/m/margincall.asp" rel="noopener">Investopedia, margin call</a>; <a href="https://www.investopedia.com/terms/l/leverage.asp" rel="noopener">Investopedia, leverage</a>; <a href="https://www.investopedia.com/terms/r/rollover.asp" rel="noopener">Investopedia, rollover</a>; <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" rel="noopener">ESMA, CFD measures (30:1 limit, 50% close-out)</a>.</p>
 <div class="quiz" data-q="leverage"></div>
 </div></section>
+
+<style>
+.pv-steps{margin:8px 0 0;padding-left:20px;font-size:15px}.pv-steps li{margin:4px 0}
+.pv-f{font:600 15px/1.4 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
+.pv-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.pv-tbl th,.pv-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.pv-tbl th:first-child,.pv-tbl td:first-child{text-align:left}
+.pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pv-seg label{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0;cursor:pointer}
+.pv-seg input{width:22px;min-height:0;height:22px}
+</style>
+<section class="band" id="pipcalc" style="padding-top:0"><div class="wrap">
+ <h2>7d. Pip value and profit/loss calculator</h2>
+ <p>How much is one pip worth, and what would a trade have made or lost? Enter a pair, a size and two prices. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. For how big a trade to take, use the position size calculator in section 7.</p>
+ <div class="panel calc">
+  <div>
+   <label for="pv-pair">Currency pair</label><select id="pv-pair"></select>
+   <div class="pair">
+    <div><label for="pv-lots">Size (lots)</label><input id="pv-lots" type="text" inputmode="decimal" value="0.5" autocomplete="off"></div>
+    <div id="pv-cvw"><label for="pv-cv" id="pv-cvl">Conversion rate</label><input id="pv-cv" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="pv-en">Entry price</label><input id="pv-en" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="pv-ex">Exit price</label><input id="pv-ex" type="text" inputmode="decimal" autocomplete="off"></div>
+   </div>
+   <fieldset class="pv-seg" style="border:0;padding:0;margin:10px 0 0"><legend style="font-weight:600;font-size:14px;padding:0 0 4px">Direction</legend>
+    <label><input type="radio" name="pv-dir" value="1" checked> Buy (long)</label><label><input type="radio" name="pv-dir" value="-1"> Sell (short)</label></fieldset>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices shown are examples; type the live price from your broker.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">One pip is worth (for your size)</div>
+   <div class="big" id="pv-big">—</div>
+   <p class="warn" id="pv-warn"></p>
+   <div class="pv-f" id="pv-form"></div>
+   <table><tbody id="pv-rows"></tbody></table>
+   <ol class="pv-steps" id="pv-steps"></ol>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Pip movement for your size</h3>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
+   <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
+ </div>
+</div></section>
+<script>
+(function(){
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
+ const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses). */
+ function pipCalc(p){const jpy=p.quote==='JPY',pip=jpy?0.01:0.0001,units=p.lots*100000;
+  let toUSD,how;
+  if(p.quote==='USD'){toUSD=1;how='quote is USD, so no conversion'}
+  else if(p.base==='USD'){toUSD=1/p.entry;how='USD is the base, so divide by the price'}
+  else{toUSD=p.conv;how='cross pair, so convert with the rate you entered'}
+  const pvQuote=pip*units,pvUSD=pvQuote*toUSD,out={pip,units,pvQuote,pvUSD,toUSD,how};
+  if(p.exit!=null){out.pips=(p.exit-p.entry)/pip*p.dir;out.pl=out.pips*pvUSD}
+  return out}
+ window.pipCalc=pipCalc;
+ const sel=$('#pv-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+ const P=()=>PAIRS[+sel.value];
+ function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ function load(){const p=P(),c=conv(p);$('#pv-en').value=p[3];$('#pv-ex').value=(p[3]+(p[2]==='JPY'?0.5:0.0050)).toFixed(p[4]);
+  $('#pv-cvw').style.display=c?'':'none';if(c){$('#pv-cvl').textContent=c.lab;$('#pv-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),w=$('#pv-warn'),set=(b)=>{$('#pv-big').textContent=b;};
+  const lots=num($('#pv-lots').value),en=num($('#pv-en').value),exs=$('#pv-ex').value.trim(),ex=exs===''?null:num(exs),cv=c?num($('#pv-cv').value):1,dir=+document.querySelector('input[name=pv-dir]:checked').value;
+  ['#pv-rows','#pv-steps','#pv-tbl'].forEach(s=>$(s).innerHTML='');$('#pv-form').textContent='';w.textContent='';
+  let err='';
+  if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
+  else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
+  else if(!(en>0))err='Enter an entry price above 0, such as '+p[3]+'.';
+  else if(ex!==null&&!(ex>0))err='The exit price must be a number above 0 (or leave it empty to see pip value only).';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0.';
+  if(err){set('—');w.textContent=err;return}
+  const pip=p[2]==='JPY'?0.01:0.0001,conv_=c?(c.inv?1/cv:cv):null;
+  const r=pipCalc({base:p[1],quote:p[2],lots,entry:en,exit:ex,dir,conv:conv_});
+  set('$'+fm(r.pvUSD,2));
+  const q=p[2];
+  $('#pv-form').textContent='Pip value = pip size × units'+(q==='USD'?'':' × '+(p[1]==='USD'?'(1 ÷ price)':'(USD per '+q+')'))+(ex!=null?'   |   P/L = pips × pip value':'');
+  const rows=[['Pip size',String(pip)+(q==='JPY'?' (yen pair)':'')],['Units',fm(r.units,0)],...(q==='USD'?[]:[['Pip value in '+q,fm(r.pvQuote,q==='JPY'?0:2)+' '+q]]),['Pip value in USD','$'+fm(r.pvUSD,2)]];
+  if(ex!=null){rows.push(['Pips moved (your direction)',fm(r.pips,1)]);rows.push([r.pl>=0?'Profit':'Loss','$'+fm(Math.abs(r.pl),2)])}
+  $('#pv-rows').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+  const st=[`Pip size for ${p[0]} is ${pip}${q==='JPY'?' because it is a yen pair':''}.`,`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`,`Pip value in ${q} = ${pip} × ${fm(r.units,0)} = ${fm(r.pvQuote,q==='JPY'?0:2)} ${q}.`];
+  if(q==='USD')st.push('Quote currency is USD, so one pip is $'+fm(r.pvUSD,2)+'.');
+  else if(p[1]==='USD')st.push(`USD is the base, so convert: ${fm(r.pvQuote,q==='JPY'?0:2)} ÷ ${en} = $${fm(r.pvUSD,2)} per pip.`);
+  else st.push(`Cross pair: ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} × ${fm(r.toUSD,6)} USD per ${q} = $${fm(r.pvUSD,2)} per pip.`);
+  if(ex!=null){st.push(`Pips = (${ex} − ${en}) ÷ ${pip} × ${dir>0?'1 (buy)':'−1 (sell)'} = ${fm(r.pips,1)}.`);st.push(`P/L = ${fm(r.pips,1)} × $${fm(r.pvUSD,2)} = ${r.pl<0?'−':''}$${fm(Math.abs(r.pl),2)}.`);
+   if(p[1]==='USD'||c)st.push('Note: the pip value uses today’s rate, so the result is a close estimate. Your broker uses the exact rate when the trade closes.')}
+  $('#pv-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
+  $('#pv-tbl').innerHTML=[5,10,25,50,100].map(n=>`<tr><td>${n} pips</td><td>${fm(n*pip,p[4])}</td><td>+$${fm(n*r.pvUSD,2)}</td><td>−$${fm(n*r.pvUSD,2)}</td></tr>`).join('')}
+ sel.addEventListener('change',load);['#pv-lots','#pv-en','#pv-ex','#pv-cv'].forEach(s=>$(s).addEventListener('input',run));
+ document.querySelectorAll('input[name=pv-dir]').forEach(e=>e.addEventListener('change',run));
+ load();
+})();
+</script>
 
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
