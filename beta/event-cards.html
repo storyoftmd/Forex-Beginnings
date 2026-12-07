@@ -15,7 +15,7 @@ p{margin:0 0 .9em;max-width:68ch}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px;scroll-margin-top:16px}
 .card:target{outline:3px solid var(--acc)}
 dl{margin:0}dt{font-weight:700;margin-top:.8em}dd{margin:0}
-.src{font-size:14px;color:var(--mute)}
+.src{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 a{color:var(--acc)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0 0 20px}
 .toc a{display:block;padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);background:var(--panel)}
@@ -26,7 +26,7 @@ a{color:var(--acc)}
 <div class="wrap">
 <h1>What is this event, and why do traders watch it?</h1>
 <p>Short cards for the events on the news calendar. Each has a fixed link such as <code>event-cards.html#NFP</code>. Wording is cautious on purpose: markets <b>usually</b> or <b>often</b> react in a certain way, <b>not always</b>, and no release makes a price move in a guaranteed direction. Educational only. Not financial advice.</p>
-<ul class="toc"><li><a href="#NFP">NFP</a></li><li><a href="#CPI">CPI</a></li><li><a href="#FOMC">FOMC</a></li><li><a href="#USGDP">US GDP</a></li></ul>
+<ul class="toc"><li><a href="#NFP">NFP</a></li><li><a href="#CPI">CPI</a></li><li><a href="#FOMC">FOMC</a></li><li><a href="#USGDP">US GDP</a></li><li><a href="#ECB">ECB</a></li><li><a href="#EUCPI">EU CPI</a></li><li><a href="#BOE">BOE</a></li><li><a href="#UKCPI">UK CPI</a></li></ul>
 
 <section class="card" id="NFP"><h2>NFP: US jobs report (Non-Farm Payrolls)</h2>
 <dl>
@@ -63,6 +63,42 @@ a{color:var(--acc)}
 <dt>Surprise versus expectation</dt><dd>The advance estimate usually matters most, and the market reaction tends to depend on how it compares with the forecast and on whether earlier quarters are revised.</dd>
 </dl>
 <p class="src">Source to check: US Bureau of Economic Analysis, Gross Domestic Product (bea.gov/data/gdp/gross-domestic-product) and its release schedule.</p></section>
+
+<section class="card" id="ECB"><h2>ECB: European Central Bank rate decision</h2>
+<dl>
+<dt>What it is</dt><dd>A meeting of the ECB's Governing Council, which sets the main interest rates for the euro area (the countries that use the euro). After each monetary policy meeting the ECB publishes a decision, and the ECB President usually holds a press conference.</dd>
+<dt>Who publishes it, and how often</dt><dd>The European Central Bank. It holds monetary policy meetings about eight times a year on a calendar it publishes in advance. The decision usually comes out in the afternoon, European time, with the press conference shortly after.</dd>
+<dt>Why it can move a currency</dt><dd>Interest rates affect what investors can earn by holding euros, so rate decisions and hints about future rates can often move the euro. Traders listen closely to the press conference for clues about what comes next, and that tone can matter as much as the decision itself. A reaction in one direction is not guaranteed.</dd>
+<dt>Surprise versus expectation</dt><dd>The ECB usually signals its plans ahead of time, so a decision everyone expected often causes little reaction, while an unexpected decision or a change in tone can cause a sharper one.</dd>
+</dl>
+<p class="src">Source to check: European Central Bank, monetary policy decisions and meeting calendar (ecb.europa.eu).</p></section>
+
+<section class="card" id="EUCPI"><h2>EUCPI: euro area inflation</h2>
+<dl>
+<dt>What it is</dt><dd>A measure of how fast consumer prices are changing across the euro area, usually called HICP (Harmonised Index of Consumer Prices). It is usually quoted as the change from the same month a year earlier. A "core" version leaves out volatile items such as energy and food.</dd>
+<dt>Who publishes it, and how often</dt><dd>Eurostat, the EU's statistics office, monthly. A quick "flash" estimate usually comes out at the end of the month or the first days of the next, followed by a fuller release later.</dd>
+<dt>Why it can move a currency</dt><dd>The ECB aims to keep inflation near a target, and its rate decisions depend partly on inflation. Inflation that is higher than expected can lead traders to expect higher rates for longer, which often supports the euro, and lower inflation can suggest the opposite. It does not always work out that way.</dd>
+<dt>Surprise versus expectation</dt><dd>The flash estimate is usually the version that moves prices most, and the reaction tends to depend on how far it lands from the forecast, not on whether inflation sounds high or low.</dd>
+</dl>
+<p class="src">Source to check: Eurostat, euro indicators, flash estimate of euro area inflation (ec.europa.eu/eurostat) and its release calendar.</p></section>
+
+<section class="card" id="BOE"><h2>BOE: Bank of England rate decision</h2>
+<dl>
+<dt>What it is</dt><dd>A decision by the Bank of England's Monetary Policy Committee (MPC) on the UK's main interest rate, Bank Rate. The Bank also publishes the vote split (how many members voted for each option) and meeting minutes.</dd>
+<dt>Who publishes it, and how often</dt><dd>The Bank of England. The MPC usually meets eight times a year on dates the Bank publishes in advance, with the decision announced around midday UK time.</dd>
+<dt>Why it can move a currency</dt><dd>Interest rates affect what investors can earn by holding pounds, so decisions and hints about future rates can often move the pound. Traders also study the vote split: a decision with several members voting for a different option can suggest a change may be coming. This is a clue, not a promise.</dd>
+<dt>Surprise versus expectation</dt><dd>Markets usually price in the expected decision beforehand, so the reaction often depends on the vote split and wording compared with what traders expected.</dd>
+</dl>
+<p class="src">Source to check: Bank of England, Monetary Policy Summary and MPC dates (bankofengland.co.uk/monetary-policy).</p></section>
+
+<section class="card" id="UKCPI"><h2>UKCPI: UK consumer price inflation</h2>
+<dl>
+<dt>What it is</dt><dd>The UK's Consumer Price Index tracks how the prices of a typical basket of goods and services change over time. It is usually quoted as the change from the same month a year earlier, with a "core" version that leaves out food, energy, alcohol and tobacco.</dd>
+<dt>Who publishes it, and how often</dt><dd>The Office for National Statistics (ONS), monthly, usually on a weekday around the middle of the month in the early morning UK time.</dd>
+<dt>Why it can move a currency</dt><dd>The Bank of England has an inflation target and uses interest rates to pursue it. Inflation higher than expected can lead traders to expect higher rates for longer, which often supports the pound, while lower inflation can suggest the opposite. Not always.</dd>
+<dt>Surprise versus expectation</dt><dd>A reading that matches the forecast often moves prices very little, even if inflation is high, because it was already expected. Services inflation and core inflation are often watched as closely as the headline number.</dd>
+</dl>
+<p class="src">Source to check: UK Office for National Statistics, Consumer price inflation (ons.gov.uk) and its release calendar.</p></section>
 
 <p class="src">Cards contain no data figures, so nothing here needs a date stamp. Always check the official source for current numbers. Educational only. Not financial advice.</p>
 <p><a href="index.html#news">Back to the News lesson</a></p>
