@@ -80,7 +80,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#office">The Office</a></div></nav>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -477,6 +477,52 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  </ol>
 </div></section>
 </main>
+<style>
+.ofc{background:#c9bfa8;border:3px solid #6b6252;border-radius:12px;padding:10px;color:#2b2618}
+.ofc svg{width:100%;height:auto;display:block}
+.ofc text{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700}
+.ofc .dk{fill:#b88a54;stroke:#6b4a22;stroke-width:2}.ofc .wl{fill:none;stroke:#6b6252;stroke-width:4}
+.ofc .gl{fill:rgba(170,210,225,.35);stroke:#5f8aa0;stroke-width:3}
+.ofc .ag{cursor:pointer}.ofc .ag:hover circle,.ofc .ag:focus circle{stroke:#e0115f;stroke-width:4}.ofc .ag:focus{outline:none}
+.ofc .nm{font-size:13px;fill:#2b2618}.ofc .lb{font-size:11px;fill:#5a5140;font-weight:600}
+.ofg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ofg .panel{margin:0}.ofg h4{margin:0 0 2px}.ofg .rl{font-size:13px;color:var(--mute);margin-bottom:6px}.ofg p{margin:0;font-size:14.5px}
+.ofg .panel.on{outline:3px solid var(--acc)}
+@media(max-width:760px){.ofg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="office" style="padding-top:0"><div class="wrap">
+ <h2>The Office</h2>
+ <p>Meet the team that keeps this site running. Tap a desk to see who does what.</p>
+ <div class="ofc"><svg viewBox="0 0 800 420" role="img" aria-label="Top-down floor plan of a small office with six desks and a glass-walled manager's office">
+  <rect x="4" y="4" width="792" height="412" class="wl" fill="#d8cfba"/>
+  <g stroke="#bdb39a" stroke-width="1"><path d="M4 60H796M4 120H796M4 180H796M4 240H796M4 300H796M4 360H796"/></g>
+  <rect x="560" y="20" width="220" height="150" class="gl"/><text x="670" y="42" text-anchor="middle" class="lb">MANAGER'S OFFICE</text>
+  <rect x="610" y="60" width="120" height="50" class="dk"/>
+  <rect x="20" y="300" width="130" height="90" fill="#8a7b5e" stroke="#6b6252" stroke-width="2"/><text x="85" y="382" text-anchor="middle" class="lb">RECEPTION</text>
+  <rect x="330" y="360" width="140" height="44" fill="#9aa3a8" stroke="#5f6a70" stroke-width="2"/><text x="400" y="387" text-anchor="middle" class="lb">KITCHEN</text>
+  <rect x="640" y="340" width="130" height="60" fill="#9aa3a8" stroke="#5f6a70" stroke-width="2"/><text x="705" y="375" text-anchor="middle" class="lb">ANNEX</text>
+  <g class="ag" tabindex="0" data-a="michael" role="button" aria-label="Michael Scott"><circle cx="670" cy="125" r="22" fill="#e0115f" stroke="#fff" stroke-width="3"/><text x="670" y="130" text-anchor="middle" fill="#fff" font-size="14">M</text><text x="670" y="164" text-anchor="middle" class="nm">Michael</text></g>
+  <rect x="200" y="200" width="110" height="46" class="dk"/><rect x="320" y="200" width="110" height="46" class="dk"/><rect x="200" y="270" width="110" height="46" class="dk"/><rect x="460" y="230" width="110" height="46" class="dk"/>
+  <g class="ag" tabindex="0" data-a="dwight" role="button" aria-label="Dwight Schrute"><circle cx="255" cy="223" r="20" fill="#7a8f3a" stroke="#fff" stroke-width="3"/><text x="255" y="228" text-anchor="middle" fill="#fff" font-size="14">D</text><text x="255" y="196" text-anchor="middle" class="nm">Dwight</text></g>
+  <g class="ag" tabindex="0" data-a="jim" role="button" aria-label="Jim Halpert"><circle cx="375" cy="223" r="20" fill="#2f6fb5" stroke="#fff" stroke-width="3"/><text x="375" y="228" text-anchor="middle" fill="#fff" font-size="14">J</text><text x="375" y="196" text-anchor="middle" class="nm">Jim</text></g>
+  <g class="ag" tabindex="0" data-a="pam" role="button" aria-label="Pam Beesly"><circle cx="85" cy="330" r="20" fill="#d98aa6" stroke="#fff" stroke-width="3"/><text x="85" y="335" text-anchor="middle" fill="#fff" font-size="14">P</text><text x="85" y="294" text-anchor="middle" class="nm">Pam</text></g>
+  <g class="ag" tabindex="0" data-a="andy" role="button" aria-label="Andy Bernard"><circle cx="255" cy="293" r="20" fill="#8a4a9a" stroke="#fff" stroke-width="3"/><text x="255" y="298" text-anchor="middle" fill="#fff" font-size="14">A</text><text x="255" y="336" text-anchor="middle" class="nm">Andy</text></g>
+  <g class="ag" tabindex="0" data-a="stanley" role="button" aria-label="Stanley Hudson"><circle cx="515" cy="253" r="20" fill="#5a5a5a" stroke="#fff" stroke-width="3"/><text x="515" y="258" text-anchor="middle" fill="#fff" font-size="14">S</text><text x="515" y="222" text-anchor="middle" class="nm">Stanley</text></g>
+ </svg></div>
+ <div class="ofg" id="ofg">
+  <div class="panel" data-a="michael"><h4>Michael Scott</h4><div class="rl">Manager</div><p>Plans the work, hands out tasks and checks everything before it goes live.</p></div>
+  <div class="panel" data-a="dwight"><h4>Dwight Schrute</h4><div class="rl">Lessons and glossary</div><p>Researches beginner Forex topics and turns them into clear lessons and quizzes.</p></div>
+  <div class="panel" data-a="pam"><h4>Pam Beesly</h4><div class="rl">Design</div><p>Keeps the site looking clean and easy to read on phones and desktops.</p></div>
+  <div class="panel" data-a="jim"><h4>Jim Halpert</h4><div class="rl">News and forecasts</div><p>Updates events and the daily briefing, and explains how news could move the markets.</p></div>
+  <div class="panel" data-a="andy"><h4>Andy Bernard</h4><div class="rl">When to trade and QA</div><p>Writes the checklist for good and poor trading conditions and tests the site.</p></div>
+  <div class="panel" data-a="stanley"><h4>Stanley Hudson</h4><div class="rl">Proofreading</div><p>Fact-checks the text and keeps the risk warnings in place.</p></div>
+ </div>
+</div></section>
+<script>
+(function(){var g=document.querySelectorAll('.ofc .ag'),c=document.querySelectorAll('#ofg .panel');
+function on(a){c.forEach(function(x){x.classList.toggle('on',x.dataset.a===a)});var t=document.querySelector('#ofg .panel[data-a='+a+']');if(t)t.scrollIntoView({block:'nearest',behavior:'smooth'})}
+g.forEach(function(n){n.addEventListener('click',function(){on(n.dataset.a)});n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();on(n.dataset.a)}})})})();
+</script>
 <footer class="band"><div class="wrap">Educational content only. Not financial advice. Chart lab prices are practice data unless you load your own. Trading forex and stocks, especially with leverage, carries a high risk of losing money.</div></footer>
 
 <script>
