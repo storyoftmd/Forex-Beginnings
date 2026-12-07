@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex for Beginners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient friend who trades, explaining every word the first time it appears.
+   IDEA: a field guide you keep beside your chart — one term per entry, a drawing for each.
+   PICTURE: a live candle you build yourself with sliders; it explains itself as you move it.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the key idea; candles in market green/red. Red Hat Display + Text.
+   LAYOUT: hero band with the candle builder, sticky section links, then one reading column with wide figures. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0e1a3d);--ink:light-dark(#0b1630,#e8ecf7);--mute:light-dark(#4a5675,#a3aecb);--line:light-dark(#dde2ee,#22305a);--band:#0b1f4b;--acc:#e0115f;--up:#11a36b;--dn:#e5484d;--zone:light-dark(rgba(224,17,95,.14),rgba(224,17,95,.28))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.k{color:var(--acc);font-weight:600}.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
+svg text{font-family:"Red Hat Text",system-ui,sans-serif}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+.hero p{color:#cfd8f0}.hero .note{font-size:13.5px;color:#9fb0dc}
+.builder{background:#fff;color:#0b1630;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+:root[data-theme=dark] .builder{background:#0e1a3d;color:#e8ecf7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .builder{background:#0e1a3d;color:#e8ecf7}}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.bsvg{width:100%;height:auto;display:block}
+.sl label{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:6px}
+.sl input{width:100%;accent-color:var(--acc);height:32px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.presets button,.btn{font:600 14px "Red Hat Text",sans-serif;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--acc);color:var(--acc)}
+.explain{font-size:15px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px;min-height:5.5em}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.bgrid{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>Forex for beginners</h1>
+   <p>Every term the YouTube videos skip, explained the first time it shows up. Start with a single candle (build one on the right), then work down the page: patterns, trend, the "smart money" jargon like <b>fair value gaps</b>, indicators, how news moves markets, and the risk maths that keeps you in the game.</p>
+   <p class="note">Educational only, not financial advice. No pattern or indicator works every time, so practise on a demo account first.</p>
+  </div>
+  <div class="builder" aria-label="Candle builder">
+   <div class="bgrid">
+    <svg id="bsvg" class="bsvg" viewBox="0 0 300 300" role="img" aria-label="A candle drawn from the sliders"></svg>
+    <div class="sl">
+     <label for="o">Open <span id="ov"></span></label><input id="o" type="range" min="5" max="95" value="40">
+     <label for="c">Close <span id="cv"></span></label><input id="c" type="range" min="5" max="95" value="70">
+     <label for="h">High <span id="hv"></span></label><input id="h" type="range" min="5" max="95" value="82">
+     <label for="l">Low <span id="lv"></span></label><input id="l" type="range" min="5" max="95" value="30">
+     <div class="presets"><button data-p="40,70,82,30">Buyers win</button><button data-p="70,40,80,25">Sellers win</button><button data-p="50,51,75,25">Doji</button><button data-p="70,76,78,20">Hammer</button><button data-p="30,24,85,22">Shooting star</button></div>
+    </div>
+   </div>
+   <div class="explain" id="explain" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--zone);color:var(--acc)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#office">The Office</a></div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.card h3{margin-bottom:.2em}.card p{font-size:15px;margin:0 0 .5em}.tag{font-size:13px;color:var(--mute)}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+dl.terms{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 18px;margin:0}
+dl.terms dt{font-weight:700}dl.terms dd{margin:0}
+@media(max-width:700px){.two{grid-template-columns:1fr}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:8px}}
+</style>
+<main>
+<style>
+.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.brief ul{margin:8px 0 0;padding-left:20px}.brief li{margin-bottom:6px;font-size:15.5px}
+.upd{font-size:13px;color:var(--mute)}
+.clk{font:800 clamp(30px,4.5vw,44px)/1 "Red Hat Display",sans-serif;margin:4px 0 2px}
+.sbar{position:relative;height:118px;margin:12px 0 4px}
+.srow{position:absolute;left:0;right:0;height:20px}
+.srow span{position:absolute;top:0;height:20px;border-radius:5px;opacity:.85}
+.slab{position:absolute;left:4px;font-size:11.5px;font-weight:700;color:#fff;line-height:20px;pointer-events:none;white-space:nowrap}
+.snow{position:absolute;top:-4px;bottom:14px;width:2px;background:var(--acc)}
+.sticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:11px;color:var(--mute)}
+.sticks i{position:absolute;font-style:normal;transform:translateX(-50%)}
+.slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.slist div{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.slist b{display:block}.open{color:var(--up);font-weight:700}.shut{color:var(--mute)}
+.nextev{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--zone)}
+@media(max-width:760px){.today{grid-template-columns:1fr}}
+</style>
+<section class="band" id="today" style="padding-bottom:0"><div class="wrap">
+ <h2>Today</h2>
+ <div class="today">
+  <div class="panel brief"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd"></div><ul id="blist"></ul></div>
+  <div class="panel">
+   <div class="tag">Your time</div><div class="clk" id="clk">--:--</div><div class="upd" id="clkd"></div>
+   <div class="sbar" id="sbar"></div>
+   <div class="slist" id="slist"></div>
+   <div class="nextev" id="nextev"></div>
+   <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The pink band is the London–New York overlap, usually the busiest time.</p>
+  </div>
+ </div>
+</div></section>
+<style>
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.tools select,.f input,.f select,.f textarea{font:16px "Red Hat Text",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:42px}
+.tb{font:600 14px "Red Hat Text",sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 11px;min-height:42px;cursor:pointer}
+.tb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tb:hover{border-color:var(--acc)}
+.sep{width:1px;height:28px;background:var(--line);margin:0 2px}
+.tvlink{margin-left:auto;font-weight:600;color:var(--acc);text-decoration:none;padding:8px 4px}
+.chartbox{position:relative;height:clamp(320px,52vh,520px)}
+.chartbox svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none}
+#readout{position:absolute;left:10px;top:8px;font-size:13px;font-weight:600;background:var(--panel);padding:2px 6px;border-radius:6px;opacity:.92;pointer-events:none;white-space:nowrap}
+.labnote{font-size:13px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line);margin:0;max-width:none}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.evl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.evl button{width:100%;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;min-height:44px}
+.evl button:hover{border-color:var(--acc)}
+.dot{width:12px;height:12px;border-radius:50%}
+.when{font-size:13px;color:var(--mute);white-space:nowrap}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.f .full{grid-column:1/-1}
+.f label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.f input,.f select,.f textarea{width:100%}
+.ai{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:3em;margin-top:10px}
+.evd{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.evd p{font-size:15px;margin:0 0 .6em}
+.exb{font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 5px;margin-left:6px}
+@media(max-width:760px){.labgrid{grid-template-columns:1fr}.tvlink{margin-left:0}}
+</style>
+<section class="band" id="chart"><div class="wrap">
+ <h2>Chart lab</h2>
+ <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The pink line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
+ <div class="lab">
+  <div class="tools">
+   <select id="sym" aria-label="Market"></select>
+   <select id="tf" aria-label="Timeframe"><option value="1">1 hour</option><option value="4" selected>4 hours</option><option value="24">Daily</option></select>
+   <span class="sep"></span>
+   <button class="tb" data-tool="move" aria-pressed="true">Move</button>
+   <button class="tb" data-tool="h" aria-pressed="false">Level</button>
+   <button class="tb" data-tool="t" aria-pressed="false">Trend line</button>
+   <button class="tb" data-tool="z" aria-pressed="false">Zone</button>
+   <button class="tb" data-tool="x" aria-pressed="false">Erase</button>
+   <button class="tb" id="undo">Undo</button>
+   <button class="tb" id="clr">Clear</button>
+   <span class="sep"></span>
+   <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
+   <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
+   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
+  </div>
+  <div class="chartbox"><svg id="chartsvg" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
+  <div class="rp" id="rp">
+   <div class="rprow">
+    <button class="tb" id="rpgo">Replay mode</button>
+    <span id="rpctl" style="display:none">
+     <button class="tb" id="rpnext">Next candle ▶</button><button class="tb" id="rpplay">Play</button>
+     <select id="rpspd" aria-label="Replay speed" class="tb"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select>
+     <span class="sep"></span>
+     <button class="tb rbuy" id="rpbuy">Buy</button><button class="tb rsell" id="rpsell">Sell</button><button class="tb" id="rpclose">Close trade</button>
+     <label class="rpin">Stop <input id="rpatr" type="number" step="0.1" min="0.2" value="1.5"> × ATR</label>
+     <label class="rpin">Target <input id="rprr" type="number" step="0.1" min="0.5" value="2"> R</label>
+     <button class="tb" id="rpexit">Exit replay</button>
+    </span>
+   </div>
+   <div class="rpstat" id="rpstat">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
+  </div>
+  <p class="labnote" id="dnote">Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.</p>
+ </div>
+ <div class="labgrid">
+  <div class="panel">
+   <h3>News for <span id="evsym">EUR/USD</span></h3>
+   <div style="display:flex;gap:6px;margin:6px 0 10px"><button class="tb" data-tab="up" aria-pressed="true">Coming up</button><button class="tb" data-tab="past" aria-pressed="false">Past events</button></div>
+   <ul class="evl" id="evl"></ul>
+   <div id="evd"></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Add an event from a calendar</summary>
+    <form class="f" id="evf" style="margin-top:10px">
+     <div class="full"><label for="evt">Event</label><select id="evt"></select></div>
+     <div><label for="evdt">Date and time</label><input id="evdt" type="datetime-local" required></div>
+     <div><label for="evn">Forecast / previous (optional)</label><input id="evn" placeholder="e.g. f 180K, p 150K"></div>
+     <div class="full"><button class="tb" type="submit" style="width:100%">Add flag</button></div>
+    </form>
+    <p class="tag" style="margin-top:8px">Get real dates from Forex Factory or Investing.com, or ask Claude in chat: "what's on the calendar this week for the dollar?"</p>
+   </details>
+  </div>
+  <div class="panel">
+   <h3>Ask Claude about this chart</h3>
+   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would confirm a buy or sell idea. It's for learning, not a signal to trade.</p>
+   <button class="tb" id="ask" style="width:100%">Read this chart</button>
+   <div class="ai" id="aiout" aria-live="polite">Your read will appear here.</div>
+  </div>
+ </div>
+</div></section>
+<section class="band" id="candles"><div class="wrap">
+ <h2>1. Reading one candle</h2>
+ <p>A chart is just price over time. Each <span class="k">candle</span> shows what price did during one chunk of time, called the <b>timeframe</b>. On a 1-hour chart, each candle is one hour; on a daily chart, one day. The same market looks different on each, so always check which timeframe a video is using.</p>
+ <div class="two">
+  <div class="panel"><h3>The four prices (OHLC)</h3>
+   <dl class="terms">
+    <dt>Open</dt><dd>Price when the candle started.</dd>
+    <dt>Close</dt><dd>Price when it finished.</dd>
+    <dt>High</dt><dd>Highest price reached. It's the top of the upper wick.</dd>
+    <dt>Low</dt><dd>Lowest price reached. It's the bottom of the lower wick.</dd>
+   </dl></div>
+  <div class="panel"><h3>Colour, body and wicks</h3>
+   <p><span class="up">Green</span>: closed <i>higher</i> than it opened, so buyers won that period. <span class="dn">Red</span>: closed <i>lower</i>, so sellers won.</p>
+   <p>The <b>body</b> (thick part) runs from open to close. A big body means one side was in control.</p>
+   <p style="margin:0">The <b>wicks</b> (also called shadows or tails) show where price went but couldn't stay. A long upper wick means buyers pushed up and got rejected. A long lower wick means sellers pushed down and got rejected.</p></div>
+ </div>
+<div class="quiz" data-q="candles"></div>
+</div></section>
+
+<section class="band" id="patterns" style="padding-top:0"><div class="wrap">
+ <h2>2. Common candle patterns</h2>
+ <p>Patterns are hints, not signals. They matter most at a key level (section 3) and after a clear move. A hammer in the middle of nowhere means very little.</p>
+ <div class="cards" id="pcards"></div>
+<div class="quiz" data-q="patterns"></div>
+</div></section>
+
+<section class="band" id="trend" style="padding-top:0"><div class="wrap">
+ <h2>3. Trend and market structure</h2>
+ <p>Price moves in zigzags. The turning points are called <b>swing highs</b> and <b>swing lows</b>. An <span class="up">uptrend</span> makes <b>higher highs (HH)</b> and <b>higher lows (HL)</b>. A <span class="dn">downtrend</span> makes <b>lower highs (LH)</b> and <b>lower lows (LL)</b>.</p>
+ <div class="fig"><svg id="trendsvg" viewBox="0 0 600 260" role="img" aria-label="Uptrend with a break of structure, then a change of character"></svg>
+  <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, so the trend continues. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
+ <div class="fig"><svg id="srsvg" viewBox="0 0 600 220" role="img" aria-label="Price bouncing between support and resistance"></svg>
+  <p class="cap"><b>Support</b> is a price where buying keeps showing up, so falls tend to stop there. <b>Resistance</b> is where selling keeps showing up. When price moves sideways between them, that's a <b>range</b> or consolidation. A clean break with a close beyond the level is a <b>breakout</b>. If old resistance then holds as support, that's called a <b>retest</b>, or a "flip".</p></div>
+<div class="quiz" data-q="trend"></div>
+</div></section>
+
+<section class="band" id="smc" style="padding-top:0"><div class="wrap">
+ <h2>4. The "smart money" jargon (SMC / ICT)</h2>
+ <p>Many YouTube traders use terms from <b>SMC (Smart Money Concepts)</b> and <b>ICT</b> (the "Inner Circle Trader" teaching style). The idea is that big banks and funds leave footprints in price. These are popular ideas, not proven laws, but you need to know them to follow the videos.</p>
+ <div class="fig"><svg id="fvgsvg" viewBox="0 0 520 280" role="img" aria-label="Three candles with a fair value gap shaded between candle 1 high and candle 3 low"></svg>
+  <p class="cap"><span class="k">Fair value gap (FVG)</span> is a three-candle pattern. Candle 2 moves so fast that the wicks of candle 1 and candle 3 don't overlap. The shaded space between candle 1's high and candle 3's low is the gap: price passed through it with almost no trading in both directions, so it was "unfair" or imbalanced. Traders who use FVGs expect price may come back to <b>fill</b> or "rebalance" the gap before continuing. This one is <span class="up">bullish</span>, made by a move up. A <span class="dn">bearish</span> FVG is the mirror image: candle 1's low sits above candle 3's high.</p></div>
+ <div class="fig"><svg id="liqsvg" viewBox="0 0 600 230" role="img" aria-label="Equal highs swept by a wick then price reverses"></svg>
+  <p class="cap"><b>Liquidity</b> is where lots of orders sit, usually stop-losses just above obvious highs (<b>buy-side liquidity, BSL</b>) or just below obvious lows (<b>sell-side liquidity, SSL</b>). Equal highs like these are a magnet. A <b>liquidity sweep</b>, or stop hunt, is when price spikes past the level and triggers those stops, then snaps back the other way.</p></div>
+ <div class="panel"><dl class="terms">
+  <dt>Order block (OB)</dt><dd>The last opposite-coloured candle before a strong move that breaks structure. For example, the last red candle before a big push up. Traders watch for price to return to it.</dd>
+  <dt>Breaker block</dt><dd>An order block that failed (price broke through it). It's then expected to act from the other side.</dd>
+  <dt>Inverse FVG (IFVG)</dt><dd>An FVG that price closed straight through. It's then treated as working in the opposite direction.</dd>
+  <dt>Premium / discount</dt><dd>Split a move from its low to its high in half. Above 50% is "premium", where sellers look. Below 50% is "discount", where buyers look.</dd>
+  <dt>OTE</dt><dd>"Optimal trade entry": the zone about 62–79% of the way back into a move, measured with the Fibonacci tool.</dd>
+  <dt>Displacement</dt><dd>A strong, fast move with big bodies, usually leaving FVGs behind it.</dd>
+  <dt>Killzone</dt><dd>ICT's name for the busiest hours of a trading session, like the London and New York opens.</dd>
+ </dl></div>
+<div class="quiz" data-q="smc"></div>
+</div></section>
+
+<section class="band" id="indicators" style="padding-top:0"><div class="wrap">
+ <h2>5. Indicators, in one line each</h2>
+ <p>Indicators are maths drawn on the chart from past prices. They lag, meaning they confirm what already happened. Use one or two, not ten.</p>
+ <div class="cards">
+  <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA usually means an uptrend.</p></div>
+  <div class="panel"><h3>RSI</h3><p>"Relative Strength Index", scored 0–100, usually over 14 candles. Above 70 is called <i>overbought</i> and below 30 <i>oversold</i>. In a strong trend it can stay there a long time, so it isn't a sell or buy button by itself.</p></div>
+  <div class="panel"><h3>MACD</h3><p>The gap between a 12- and 26-period EMA, plus a 9-period "signal" line. When the MACD line crosses above the signal line, momentum is turning up. A cross below means it's turning down.</p></div>
+  <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. A breakout on high volume is more convincing than one on low volume. Note that forex has no central volume, so charts show "tick volume" instead.</p></div>
+  <div class="panel"><h3>ATR</h3><p>"Average True Range": how far price typically moves per candle. Handy for setting a stop that's outside normal noise.</p></div>
+  <div class="panel"><h3>Fibonacci</h3><p>A tool you drag from a swing low to a high (or the reverse). It marks the 38.2%, 50%, 61.8% and 78.6% pullback levels that many traders watch.</p></div>
+ </div>
+<div class="quiz" data-q="indicators"></div>
+</div></section>
+
+<style>
+.ev{width:100%;border-collapse:collapse;font-size:15px}
+.ev th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px 8px 0;border-bottom:2px solid var(--line)}
+.ev td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ev td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:600px){.ev td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;font-size:13px;color:var(--mute)}}
+.imp{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+</style>
+<section class="band" id="news" style="padding-top:0"><div class="wrap">
+ <h2>6. News and economic events</h2>
+ <p>Scheduled reports and central bank meetings are the biggest movers in forex, and they hit stocks and crypto too. Many charting sites can show them as small flags along the bottom of the chart. In TradingView, turn on "Economic events" in chart settings. Free calendars like Forex Factory or Investing.com list them with an impact colour.</p>
+ <div class="fig"><svg id="newssvg" viewBox="0 0 600 240" role="img" aria-label="Price chart with event flags along the bottom and sharp moves at each event"></svg>
+  <p class="cap">How a chart looks with event flags turned on. Price often goes quiet before a big release, then jumps in seconds. <span class="imp" style="background:var(--dn)"></span>High impact <span class="imp" style="background:#f5a524;margin-left:10px"></span>Medium impact. (Sample drawing, not real data.)</p></div>
+ <div class="panel" style="margin-bottom:18px">
+  <h3>The one rule: surprise moves price, not "good" or "bad"</h3>
+  <p>Every release has a <b>forecast</b> (what economists expect), an <b>actual</b> number, and the <b>previous</b> one. Markets price in the forecast ahead of time, so they move on the <i>gap</i> between actual and forecast. Strong jobs numbers that were already expected may barely move anything. Weaker-than-forecast numbers can sink a currency even if they're "good" in plain terms.</p>
+  <p style="margin:0">The usual chain: <b>stronger data → the central bank more likely to keep rates high or raise them → that currency tends to rise.</b> Higher rates often weigh on stocks, so the two can move in opposite directions.</p>
+ </div>
+ <div class="panel scroll">
+ <table class="ev stack"><thead><tr><th>Event</th><th>What it is</th><th>When (New York time)</th><th>Moves</th><th>If it beats the forecast, usually…</th></tr></thead><tbody>
+  <tr><td><span class="imp" style="background:var(--dn)"></span>Fed rate decision (FOMC)</td><td>The US central bank sets interest rates, followed by the chair's press conference.</td><td>8 times a year, 2:00 pm</td><td>USD, stocks, gold, crypto</td><td>A hike or a tougher ("hawkish") tone: USD up, stocks and gold often down.</td></tr>
+  <tr><td><span class="imp" style="background:var(--dn)"></span>NFP (jobs report)</td><td>US jobs added last month, plus the unemployment rate and wage growth.</td><td>Usually first Friday, 8:30 am</td><td>USD, stocks, gold</td><td>More jobs than forecast: USD up. A higher unemployment rate points the other way.</td></tr>
+  <tr><td><span class="imp" style="background:var(--dn)"></span>CPI (inflation)</td><td>How fast US prices are rising.</td><td>Monthly, mid-month, 8:30 am</td><td>USD, stocks, crypto</td><td>Hotter inflation: rates likely stay high, so USD up and stocks often down.</td></tr>
+  <tr><td><span class="imp" style="background:var(--dn)"></span>ECB / BoE / BoJ decisions</td><td>Rate decisions for the euro, pound and yen.</td><td>About every 6–8 weeks; ECB and BoE early morning, BoJ overnight</td><td>EUR, GBP, JPY</td><td>A hike or tougher tone: that currency rises.</td></tr>
+  <tr><td><span class="imp" style="background:#f5a524"></span>GDP</td><td>How fast the economy grew.</td><td>Quarterly, 8:30 am (US)</td><td>That country's currency</td><td>Faster growth: currency up.</td></tr>
+  <tr><td><span class="imp" style="background:#f5a524"></span>Retail sales, PMI</td><td>Consumer spending; business surveys (above 50 = expanding).</td><td>Monthly</td><td>That country's currency</td><td>Stronger: currency up.</td></tr>
+  <tr><td><span class="imp" style="background:#f5a524"></span>Company earnings</td><td>A company's quarterly results and its forecast ("guidance").</td><td>Before the open or after the close</td><td>That stock</td><td>A beat with strong guidance: stock up. A beat with weak guidance can still fall.</td></tr>
+ </tbody></table></div>
+ <div class="two" style="margin-top:18px">
+  <div class="panel"><h3>Surprise news (not on any calendar)</h3><p style="margin:0">Things like tariff announcements, White House statements, wars and elections. When fear rises, money tends to rush into <b>safe havens</b> such as the US dollar, Japanese yen, Swiss franc and gold. <b>Risk assets</b> like stocks, crypto and the Australian and New Zealand dollars tend to fall. When fear fades, that reverses. It's a tendency, not a rule.</p></div>
+  <div class="panel"><h3>Staying safe around news</h3><p style="margin:0">In the seconds after a release, spreads widen and stops can fill worse than set (<b>slippage</b>). Many beginners simply <b>don't hold trades</b> into high-impact events. Check the calendar every morning, and step aside about 15 minutes before and after red-flag releases.</p></div>
+ </div>
+<div class="quiz" data-q="news"></div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.calc label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.calc input,.calc select{width:100%;font:16px "Red Hat Text",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.res .big{font:800 clamp(40px,7vw,64px)/1 "Red Hat Display",sans-serif;color:var(--acc);margin:6px 0}
+.res table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.res td{padding:7px 0;border-bottom:1px solid var(--line)}.res td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+.warn{color:var(--dn);font-weight:600;font-size:14px;min-height:1.2em;margin:6px 0 0}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="risk" style="padding-top:0"><div class="wrap">
+ <h2>7. Risk, pips and lot size</h2>
+ <p>This section matters more than any strategy. Most new traders don't fail because they read charts badly. They fail because they risk too much on one trade.</p>
+ <div class="panel" style="margin-bottom:18px"><dl class="terms">
+  <dt>Stop-loss (SL)</dt><dd>An order that closes your trade at a set loss. Decide where it goes <i>before</i> you enter, at the price that proves your idea wrong.</dd>
+  <dt>Take-profit (TP)</dt><dd>An order that closes your trade at a set profit, often at the next key level.</dd>
+  <dt>Risk:reward (R:R)</dt><dd>What you risk compared with what you aim to make. At 1:2 you risk 1 to make 2, so you'd break even winning just one trade in three.</dd>
+  <dt>Pip / point</dt><dd>The standard unit of price movement: 0.0001 for most forex pairs, 0.01 for yen pairs. Gold, indices and crypto are usually counted in points instead.</dd>
+  <dt>Lot</dt><dd>Trade size. In forex a standard lot is 100,000 units, a mini 10,000 and a micro 1,000. Gold, silver, indices and crypto use different contract sizes, which you'll find in your broker's spec sheet.</dd>
+  <dt>Leverage / margin</dt><dd>Leverage lets you control a big position with a small deposit, called margin. It multiplies losses as much as wins.</dd>
+  <dt>Spread</dt><dd>The gap between the buy price (ask) and the sell price (bid). It's a cost you pay on every trade.</dd>
+ </dl></div>
+ <div class="panel calc">
+  <div>
+   <h3>Position size calculator</h3>
+   <p style="font-size:15px">Pick a market and enter your entry and stop-loss prices. It works out the lot size that keeps you at your chosen risk, plus your take-profit and how much margin the trade ties up.</p>
+   <label for="cin">Market</label><select id="cin"></select>
+   <div class="pair">
+    <div><label for="bal">Account balance (USD)</label><input id="bal" type="number" min="0" step="any" value="1000"></div>
+    <div><label for="rp">Risk per trade (%)</label><input id="rp" type="number" min="0" step="0.1" value="1"></div>
+    <div><label for="en">Entry price</label><input id="en" type="number" step="any"></div>
+    <div><label for="sl">Stop-loss price</label><input id="sl" type="number" step="any"></div>
+    <div><label for="rr">Target reward:risk</label><input id="rr" type="number" min="0" step="0.1" value="2"></div>
+    <div><label for="tpp">Take-profit price (optional)</label><input id="tpp" type="number" step="any" placeholder="auto from R:R"></div>
+    <div><label for="lev">Leverage (1:x)</label><input id="lev" type="number" min="1" step="1" value="30"></div>
+    <div id="cvw"><label for="cvr" id="cvl">Conversion rate</label><input id="cvr" type="number" step="any"></div>
+    <div><label for="ctr">Contract size per lot</label><input id="ctr" type="number" min="0" step="any"></div>
+   </div>
+   <p class="tag" id="cnote" style="margin-top:8px"></p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag" id="dir">Trade size</div>
+   <div class="big" id="lots">0.00 lots</div>
+   <p class="warn" id="cwarn"></p>
+   <table><tbody id="rtab"></tbody></table>
+   <p class="tag" style="margin-top:10px">Prices loaded with each market are examples. Type the live price from your broker. Contract sizes and pip/point sizes differ between brokers, so check theirs and edit the contract size if needed.</p>
+  </div>
+ </div>
+<div class="quiz" data-q="risk"></div>
+</div></section>
+
+<style>
+.rp{border-top:1px solid var(--line);padding:10px}
+.rprow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rpin{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.rpin input{width:64px;font:15px "Red Hat Text",sans-serif;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px}
+.rbuy{border-color:var(--up)!important;color:var(--up)!important}.rsell{border-color:var(--dn)!important;color:var(--dn)!important}
+.rpstat{font-size:14px;margin-top:8px;color:var(--mute)}
+.quiz{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.quiz h3{font-size:18px}.qq{margin:12px 0 0}.qq p{margin:0 0 6px;font-weight:600}
+.qo{display:flex;flex-wrap:wrap;gap:6px}
+.qo button{font:15px "Red Hat Text",sans-serif;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer}
+.qo button.ok{border-color:var(--up);background:color-mix(in srgb,var(--up) 15%,transparent)}
+.qo button.no{border-color:var(--dn);background:color-mix(in srgb,var(--dn) 12%,transparent)}
+.qx{font-size:14px;margin-top:6px;color:var(--mute)}
+.jtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.jtiles div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.jtiles b{display:block;font:800 clamp(24px,3.4vw,32px)/1.1 "Red Hat Display",sans-serif}
+.jform{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.jform label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.jform input,.jform select{width:100%;font:16px "Red Hat Text",sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:42px}
+.jform .w2{grid-column:span 2}
+.jt{width:100%;border-collapse:collapse;font-size:14.5px}
+.jt th{text-align:left;font-size:12.5px;color:var(--mute);padding:8px 8px 8px 0;border-bottom:2px solid var(--line);white-space:nowrap}
+.jt td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+.jt td.n{text-align:right;white-space:nowrap}
+.bars div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:12px;border-radius:6px}
+@media(max-width:760px){.jtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.jform{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="journal" style="padding-top:0"><div class="wrap">
+ <h2>8. Trade journal</h2>
+ <p>Log every demo trade. After 20–30 trades the numbers tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
+ <div class="jtiles" id="jtiles"></div>
+ <div class="two">
+  <div class="panel">
+   <h3>Log a trade</h3>
+   <form class="jform" id="jf">
+    <div><label for="jd">Date</label><input id="jd" type="date" required></div>
+    <div><label for="jsym">Market</label><select id="jsym"></select></div>
+    <div><label for="jdir">Direction</label><select id="jdir"><option value="1">Buy</option><option value="-1">Sell</option></select></div>
+    <div><label for="jset">Setup</label><input id="jset" list="jsets" placeholder="e.g. FVG pullback"><datalist id="jsets"><option>FVG pullback</option><option>Order block</option><option>Breakout retest</option><option>Liquidity sweep</option><option>Trend pullback</option><option>Support bounce</option><option>News</option></datalist></div>
+    <div><label for="jen">Entry</label><input id="jen" type="number" step="any" required></div>
+    <div><label for="jsl">Stop-loss</label><input id="jsl" type="number" step="any" required></div>
+    <div><label for="jtp">Take-profit</label><input id="jtp" type="number" step="any"></div>
+    <div><label for="jex">Exit price</label><input id="jex" type="number" step="any" required></div>
+    <div class="w2" style="grid-column:1/-1"><label for="jnote">Why I took it / what I learned</label><input id="jnote"></div>
+    <div style="grid-column:1/-1"><button class="tb" type="submit" style="width:100%">Add to journal</button></div>
+   </form>
+  </div>
+  <div class="panel"><h3>Results by setup</h3><div class="bars" id="jbars"></div><p class="tag" id="jhint"></p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tb" id="jcopy">Copy as CSV</button><button class="tb" id="jclear">Clear journal</button></div><p class="tag" id="jmsg"></p></div>
+ </div>
+ <div class="panel scroll" style="margin-top:16px"><table class="jt"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Result</th><th>Notes</th><th></th></tr></thead><tbody id="jrows"></tbody></table></div>
+</div></section>
+
+<style>
+#q{width:100%;max-width:520px;font:16px "Red Hat Text",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);min-height:44px;margin-bottom:14px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gl button{text-align:left;font:15px/1.5 "Red Hat Text",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.gl button:hover{border-color:var(--acc)}
+.gl b{font-family:"Red Hat Display",sans-serif;font-size:17px}.gl i{color:var(--mute);font-style:normal;font-size:13.5px;display:block}
+.gl .more{display:block;color:var(--acc);font-weight:600;font-size:13px;margin-top:4px}
+#gm{position:fixed;inset:0;z-index:20;background:rgba(5,10,30,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#gm.on{display:flex}
+.gmp{background:var(--panel);color:var(--ink);border-radius:16px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative}
+.gmp h3{font-size:28px;margin:0}.gmp .full{color:var(--mute);margin:2px 0 14px}
+.gmp svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;margin:10px 0}
+.exbox{background:var(--bg);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;font-size:15px;margin-top:8px}
+.gmx{position:absolute;right:12px;top:12px}
+.gnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+</style>
+<section class="band" id="glossary" style="padding-top:0"><div class="wrap">
+ <h2>9. Glossary: decode any abbreviation</h2>
+ <p>Heard a term in a video? Type it here, then tap a card for a fuller explanation, an example and a drawing on a chart.</p>
+ <input id="q" type="search" placeholder="Try FVG, CHoCH, NFP, pip…" aria-label="Search the glossary">
+ <div class="gl" id="gl"></div>
+ <p class="tag" id="glempty" hidden>No match yet. Try a shorter word.</p>
+</div></section>
+<div id="gm" role="dialog" aria-modal="true" aria-labelledby="gmt"><div class="gmp">
+ <button class="tb gmx" id="gmc" aria-label="Close">Close</button>
+ <h3 id="gmt"></h3><div class="full" id="gmf"></div>
+ <p id="gml"></p><div id="gmfig"></div>
+ <div class="exbox"><b>Example: </b><span id="gme"></span></div>
+ <div class="gnav"><button class="tb" id="gmp">← Previous</button><button class="tb" id="gmn">Next →</button></div>
+</div></div>
+
+<style>
+.path{counter-reset:s;display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.path li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 60px;position:relative}
+.path li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:700 15px "Red Hat Display",sans-serif}
+footer{background:var(--band);color:#cfd8f0;font-size:14px}
+</style>
+<section class="band" id="path" style="padding-top:0"><div class="wrap">
+ <h2>10. A learning path that doesn't overwhelm</h2>
+ <ol class="path">
+  <li><b>Week 1: candles and timeframes.</b> Open a free chart (TradingView works) and, at the end of each day, describe the last 10 daily candles in words.</li>
+  <li><b>Week 2: structure.</b> Mark swing highs and lows on one pair, like EUR/USD, and label each HH, HL, LH or LL. Find one BOS and one CHoCH.</li>
+  <li><b>Week 3: levels.</b> Draw 2–3 support and resistance lines, then watch how candles behave when they get there.</li>
+  <li><b>Week 4: one setup.</b> Pick one idea, such as "buy a pullback into a bullish FVG in an uptrend", and write down exact rules for entry, stop-loss and take-profit.</li>
+  <li><b>Weeks 5–8: demo only.</b> Take that one setup on a demo account, and log every trade with a screenshot, the reason, and the result.</li>
+  <li><b>Then review.</b> After 30+ demo trades, check your win rate and average R:R. Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
+ </ol>
+</div></section>
+</main>
+<style>
+.ofc{background:#4d5a68;border:3px solid #2f3a47;border-radius:12px;padding:10px;color:#fff}
+.ofc svg{width:100%;height:auto;display:block}
+.ofc text{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700}
+.ofc .wl{stroke:#d9d2bd;stroke-width:6}.ofc .dk{fill:#c79a5e;stroke:#7a5428;stroke-width:2}
+.ofc .cb{fill:#aab2ba;stroke:#6e7780;stroke-width:1.5}
+.ofc .gl{fill:rgba(170,210,225,.30);stroke:#e4eef3;stroke-width:3}
+.ofc .ring{fill:rgba(0,0,0,.22);stroke:transparent;stroke-width:3}
+.ofc .ag{cursor:pointer}.ofc .ag:hover .ring,.ofc .ag:focus .ring{stroke:#e0115f}.ofc .ag:focus{outline:none}
+.ofc .nm{font-size:13px;fill:#fff;stroke:#1b2a41;stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+.ofc .lb{font-size:11px;fill:#fff;stroke:#1b2a41;stroke-width:3px;paint-order:stroke;letter-spacing:.5px}
+.ofc .sg{font-size:17px;fill:#fff;letter-spacing:1.5px}.ofc .sg2{font-size:8.5px;fill:#e8e2cf;letter-spacing:.5px}
+.ofg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ofg .panel{margin:0}.ofg h4{margin:0 0 2px}.ofg .rl{font-size:13px;color:var(--mute);margin-bottom:6px}.ofg p{margin:0;font-size:14.5px}
+.ofg .panel.on{outline:3px solid var(--acc)}
+@media(max-width:760px){.ofg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="office" style="padding-top:0"><div class="wrap">
+ <h2>The Office</h2>
+ <p>Meet the team that keeps this site running. Tap a desk to see who does what.</p>
+ <div class="ofc"><svg viewBox="0 0 800 440" role="img" aria-label="Top-down floor plan of a paper-company branch office with a conference room, a glass manager's office, reception, desks, a kitchen and a warehouse">
+  <defs><symbol id="s-michael" viewBox="0 0 40 54"><rect x="9" y="27" width="22" height="22" rx="5" fill="#1f2f55"/><path d="M15.5 27l4.5 10 4.5-10z" fill="#fff"/><path d="M19 29h2l1.2 11-2.2 2.5-2.2-2.5z" fill="#c0392b"/><rect x="12" y="48" width="7" height="4" rx="1.5" fill="#222"/><rect x="21" y="48" width="7" height="4" rx="1.5" fill="#222"/><circle cx="20" cy="17" r="9.5" fill="#f1c9a5"/><circle cx="16.5" cy="17" r="1.2" fill="#222"/><circle cx="23.5" cy="17" r="1.2" fill="#222"/><path d="M15.5 21.5q4.5 4 9 0" stroke="#7a2b2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="11" cy="18" r="1.8" fill="#f1c9a5"/><circle cx="29" cy="18" r="1.8" fill="#f1c9a5"/><path d="M10.5 16c-1-9 5-12 10-12s10 3 9.500 12c-1.500-4-4-6-9.500-6-4.500 0-7.500 2-10 6z" fill="#5a3b22"/></symbol><symbol id="s-dwight" viewBox="0 0 40 54"><rect x="9" y="27" width="22" height="22" rx="5" fill="#c9a227"/><path d="M15.5 27l4.5 8 4.500-8z" fill="#e8d9a0"/><path d="M19 29h2l1 10-2 2-2-2z" fill="#5b3a1e"/><rect x="12" y="48" width="7" height="4" rx="1.5" fill="#222"/><rect x="21" y="48" width="7" height="4" rx="1.5" fill="#222"/><circle cx="20" cy="17" r="9.5" fill="#f1c9a5"/><circle cx="16.5" cy="17" r="1.2" fill="#222"/><circle cx="23.5" cy="17" r="1.2" fill="#222"/><path d="M16.5 22.5h7" stroke="#7a2b2b" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="18" r="1.8" fill="#f1c9a5"/><circle cx="29" cy="18" r="1.8" fill="#f1c9a5"/><path d="M10.500 17c-1-10 5-13 9.500-13s10 3 9.500 13c-1-5-4-7-8-7-4 0-7 2-11 7z" fill="#6b4a2a"/><circle cx="16.500" cy="17" r="3.600" fill="none" stroke="#2b2b2b" stroke-width="1.200"/><circle cx="23.500" cy="17" r="3.600" fill="none" stroke="#2b2b2b" stroke-width="1.200"/><path d="M20.100 17h-.200" stroke="#2b2b2b" stroke-width="1.200"/></symbol><symbol id="s-jim" viewBox="0 0 40 54"><rect x="9" y="27" width="22" height="22" rx="5" fill="#8ea3b8"/><path d="M15.5 27l4.5 8 4.500-8z" fill="#fff"/><path d="M19 29.500h2l.800 8-1.800 1.500-1.800-1.500z" fill="#2c3e50"/><rect x="12" y="48" width="7" height="4" rx="1.5" fill="#222"/><rect x="21" y="48" width="7" height="4" rx="1.5" fill="#222"/><circle cx="20" cy="17" r="9.5" fill="#f1c9a5"/><circle cx="16.5" cy="17" r="1.2" fill="#222"/><circle cx="23.5" cy="17" r="1.2" fill="#222"/><path d="M16 22q4 2.5 8-1" stroke="#7a2b2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="11" cy="18" r="1.8" fill="#f1c9a5"/><circle cx="29" cy="18" r="1.8" fill="#f1c9a5"/><path d="M10 17l-.500-6 3-1.500 1-4 4 2 3-2.500 3.500 2.500 3 .500 1 4-1 6c-1-4-3-6-9-6-4 0-6.500 2-9.500 5z" fill="#6a4a30"/></symbol><symbol id="s-pam" viewBox="0 0 40 54"><path d="M8.500 18c0-10 4-14 11.500-14s11.500 4 11.500 14v14h-5V22H13.500v10h-5z" fill="#a0522d"/><rect x="9" y="27" width="22" height="22" rx="5" fill="#5fa8a0"/><path d="M15 27h10v9H15z" fill="#f3e9dc"/><rect x="12" y="48" width="7" height="4" rx="1.5" fill="#222"/><rect x="21" y="48" width="7" height="4" rx="1.5" fill="#222"/><circle cx="20" cy="17" r="9.5" fill="#f5d3b8"/><circle cx="16.5" cy="17" r="1.2" fill="#222"/><circle cx="23.5" cy="17" r="1.2" fill="#222"/><path d="M15.5 21.5q4.5 4 9 0" stroke="#7a2b2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="11" cy="18" r="1.8" fill="#f5d3b8"/><circle cx="29" cy="18" r="1.8" fill="#f5d3b8"/><path d="M10.500 15c2-6 6-7.500 9.500-7.500s7.500 1.500 9.500 7.500c-3-2.500-6-3.500-9.500-3.500s-6.500 1-9.500 3.500z" fill="#a0522d"/></symbol><symbol id="s-andy" viewBox="0 0 40 54"><rect x="9" y="27" width="22" height="22" rx="5" fill="#fff"/><path d="M9 27h22v22H9z" fill="none"/><path d="M12 27l8 13 8-13 3 2v18q0 2-2 2H11q-2 0-2-2V29z" fill="#c8453d"/><path d="M16 27l4 5 4-5z" fill="#fff"/><rect x="12" y="48" width="7" height="4" rx="1.5" fill="#222"/><rect x="21" y="48" width="7" height="4" rx="1.5" fill="#222"/><circle cx="20" cy="17" r="9.5" fill="#f1c9a5"/><circle cx="16.5" cy="17" r="1.2" fill="#222"/><circle cx="23.5" cy="17" r="1.2" fill="#222"/><path d="M14.500 21q5.500 6 11 0z" fill="#fff" stroke="#7a2b2b" stroke-width="1.200"/><circle cx="11" cy="18" r="1.8" fill="#f1c9a5"/><circle cx="29" cy="18" r="1.8" fill="#f1c9a5"/><path d="M10.500 15c0-8 5-11 9.500-11s9.500 3 9.500 11c-1.500-4-4.500-5.500-9.500-5.500s-8 1.500-9.500 5.500z" fill="#8a3d2e"/></symbol><symbol id="s-stanley" viewBox="0 0 40 54"><rect x="9" y="27" width="22" height="22" rx="5" fill="#5c5f66"/><path d="M15.500 27l4.500 10 4.500-10z" fill="#e9e9e9"/><path d="M19 29h2l1.200 10-2.200 2-2.200-2z" fill="#8e1b1b"/><rect x="12" y="48" width="7" height="4" rx="1.5" fill="#222"/><rect x="21" y="48" width="7" height="4" rx="1.5" fill="#222"/><circle cx="20" cy="17" r="9.5" fill="#a8744f"/><circle cx="16.5" cy="17" r="1.2" fill="#222"/><circle cx="23.5" cy="17" r="1.2" fill="#222"/><path d="M15 21.500q5 -1.500 10 0q-1 2.500-5 2t-5-2z" fill="#2b2b2b"/><circle cx="11" cy="18" r="1.8" fill="#a8744f"/><circle cx="29" cy="18" r="1.8" fill="#a8744f"/><path d="M10.500 16c-.500-4 1-6 2.500-6.500-1 2-1 4-.500 6.500zM29.500 16c.500-4-1-6-2.500-6.500 1 2 1 4 .500 6.500z" fill="#8f8f8f"/><rect x="12.500" y="14" width="6.500" height="5" rx="1.500" fill="none" stroke="#222" stroke-width="1.200"/><rect x="21" y="14" width="6.500" height="5" rx="1.500" fill="none" stroke="#222" stroke-width="1.200"/></symbol><pattern id="crp" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#7d8c9b"/><path d="M0 0h20v20" fill="none" stroke="#72808f" stroke-width="1"/></pattern></defs>
+  <rect x="4" y="4" width="792" height="432" class="wl" fill="url(#crp)"/>
+  <rect x="290" y="12" width="220" height="40" rx="3" fill="#1c3a6b" stroke="#e8e2cf" stroke-width="2"/><text x="400" y="30" text-anchor="middle" class="sg">DUNDER MIFFLIN</text><text x="400" y="45" text-anchor="middle" class="sg2">PAPER COMPANY, INC. · SCRANTON</text>
+  <rect x="20" y="20" width="200" height="140" class="gl"/><text x="120" y="38" text-anchor="middle" class="lb">CONFERENCE ROOM</text><ellipse cx="120" cy="100" rx="70" ry="28" class="dk"/>
+  <g fill="#c8b48a"><circle cx="75" cy="68" r="7"/><circle cx="120" cy="62" r="7"/><circle cx="165" cy="68" r="7"/><circle cx="75" cy="132" r="7"/><circle cx="120" cy="138" r="7"/><circle cx="165" cy="132" r="7"/></g>
+  <rect x="560" y="20" width="220" height="170" class="gl"/><g stroke="#a9c7d9" stroke-width="3"><path d="M570 26h200M570 34h200M570 42h200"/></g><text x="670" y="58" text-anchor="middle" class="lb">MANAGER'S OFFICE</text>
+  <rect x="615" y="66" width="110" height="40" rx="3" class="dk"/><rect x="656.0" y="72" width="28" height="18" rx="2" fill="#2b3340"/><rect x="659.0" y="74" width="22" height="12" fill="#6fa8c9"/><rect x="625" y="96" width="18" height="9" fill="#e9e6dc"/>
+  <rect x="660" y="145" width="20" height="14" rx="3" fill="#fff" stroke="#8a8a8a"/><text x="670" y="156" text-anchor="middle" font-size="8" fill="#444">☕</text>
+  <rect x="200" y="170" width="260" height="6" class="cb"/><rect x="200" y="170" width="6" height="100" class="cb"/><rect x="454" y="170" width="6" height="100" class="cb"/>
+  <rect x="230" y="190" width="110" height="46" rx="3" class="dk"/><rect x="271.0" y="196" width="28" height="18" rx="2" fill="#2b3340"/><rect x="274.0" y="198" width="22" height="12" fill="#6fa8c9"/><rect x="240" y="220" width="18" height="9" fill="#e9e6dc"/><rect x="350" y="190" width="110" height="46" rx="3" class="dk"/><rect x="391.0" y="196" width="28" height="18" rx="2" fill="#2b3340"/><rect x="394.0" y="198" width="22" height="12" fill="#6fa8c9"/><rect x="360" y="220" width="18" height="9" fill="#e9e6dc"/>
+  <rect x="20" y="290" width="170" height="6" class="cb"/><rect x="40" y="300" width="120" height="46" rx="3" class="dk"/><rect x="86.0" y="306" width="28" height="18" rx="2" fill="#2b3340"/><rect x="89.0" y="308" width="22" height="12" fill="#6fa8c9"/><rect x="50" y="330" width="18" height="9" fill="#e9e6dc"/><text x="100" y="334" text-anchor="middle" class="lb">RECEPTION</text>
+  <rect x="200" y="290" width="150" height="6" class="cb"/><rect x="230" y="320" width="110" height="46" rx="3" class="dk"/><rect x="271.0" y="326" width="28" height="18" rx="2" fill="#2b3340"/><rect x="274.0" y="328" width="22" height="12" fill="#6fa8c9"/><rect x="240" y="350" width="18" height="9" fill="#e9e6dc"/>
+  <rect x="450" y="250" width="150" height="6" class="cb"/><rect x="594" y="250" width="6" height="90" class="cb"/><rect x="470" y="270" width="110" height="46" rx="3" class="dk"/><rect x="511.0" y="276" width="28" height="18" rx="2" fill="#2b3340"/><rect x="514.0" y="278" width="22" height="12" fill="#6fa8c9"/><rect x="480" y="300" width="18" height="9" fill="#e9e6dc"/>
+  <rect x="410" y="378" width="160" height="50" rx="3" fill="#a4aeb5" stroke="#5f6a70" stroke-width="2"/><text x="490" y="408" text-anchor="middle" class="lb">KITCHEN</text>
+  <rect x="640" y="320" width="140" height="100" rx="3" fill="#8f8a7a" stroke="#5a5546" stroke-width="2"/><g fill="#c4a574" stroke="#8a6b3a"><rect x="652" y="334" width="40" height="26"/><rect x="700" y="334" width="40" height="26"/><rect x="652" y="368" width="40" height="26"/></g><text x="710" y="412" text-anchor="middle" class="lb">WAREHOUSE</text>
+  <circle cx="25" cy="225" r="13" fill="#4a8a4a" stroke="#2f5f2f" stroke-width="2"/><circle cx="780" cy="215" r="13" fill="#4a8a4a" stroke="#2f5f2f" stroke-width="2"/>
+  <g class="ag" tabindex="0" data-a="michael" role="button" aria-label="Michael Scott"><ellipse class="ring" cx="670" cy="160" rx="26" ry="6"/><use href="#s-michael" x="644" y="100" width="52" height="70"/><text x="670" y="190" text-anchor="middle" class="nm">Michael</text></g>
+  <g class="ag" tabindex="0" data-a="dwight" role="button" aria-label="Dwight Schrute"><ellipse class="ring" cx="285" cy="198" rx="26" ry="6"/><use href="#s-dwight" x="259" y="138" width="52" height="70"/><text x="285" y="252" text-anchor="middle" class="nm">Dwight</text></g>
+  <g class="ag" tabindex="0" data-a="jim" role="button" aria-label="Jim Halpert"><ellipse class="ring" cx="405" cy="198" rx="26" ry="6"/><use href="#s-jim" x="379" y="138" width="52" height="70"/><text x="405" y="252" text-anchor="middle" class="nm">Jim</text></g>
+  <g class="ag" tabindex="0" data-a="pam" role="button" aria-label="Pam Beesly"><ellipse class="ring" cx="100" cy="308" rx="26" ry="6"/><use href="#s-pam" x="74" y="248" width="52" height="70"/><text x="100" y="362" text-anchor="middle" class="nm">Pam</text></g>
+  <g class="ag" tabindex="0" data-a="andy" role="button" aria-label="Andy Bernard"><ellipse class="ring" cx="285" cy="328" rx="26" ry="6"/><use href="#s-andy" x="259" y="268" width="52" height="70"/><text x="285" y="382" text-anchor="middle" class="nm">Andy</text></g>
+  <g class="ag" tabindex="0" data-a="stanley" role="button" aria-label="Stanley Hudson"><ellipse class="ring" cx="525" cy="278" rx="26" ry="6"/><use href="#s-stanley" x="499" y="218" width="52" height="70"/><text x="525" y="332" text-anchor="middle" class="nm">Stanley</text></g>
+ </svg></div>
+ <div class="ofg" id="ofg">
+  <div class="panel" data-a="michael"><h4>Michael Scott</h4><div class="rl">Manager</div><p>Plans the work, hands out tasks and checks everything before it goes live.</p></div>
+  <div class="panel" data-a="dwight"><h4>Dwight Schrute</h4><div class="rl">Lessons and glossary</div><p>Researches beginner Forex topics and turns them into clear lessons and quizzes.</p></div>
+  <div class="panel" data-a="pam"><h4>Pam Beesly</h4><div class="rl">Design</div><p>Keeps the site looking clean and easy to read on phones and desktops.</p></div>
+  <div class="panel" data-a="jim"><h4>Jim Halpert</h4><div class="rl">News and forecasts</div><p>Updates events and the daily briefing, and explains how news could move the markets.</p></div>
+  <div class="panel" data-a="andy"><h4>Andy Bernard</h4><div class="rl">When to trade and QA</div><p>Writes the checklist for good and poor trading conditions and tests the site.</p></div>
+  <div class="panel" data-a="stanley"><h4>Stanley Hudson</h4><div class="rl">Proofreading</div><p>Fact-checks the text and keeps the risk warnings in place.</p></div>
+ </div>
+</div></section>
+<script>
+(function(){var g=document.querySelectorAll('.ofc .ag'),c=document.querySelectorAll('#ofg .panel');
+function on(a){c.forEach(function(x){x.classList.toggle('on',x.dataset.a===a)});var t=document.querySelector('#ofg .panel[data-a='+a+']');if(t)t.scrollIntoView({block:'nearest',behavior:'smooth'})}
+g.forEach(function(n){n.addEventListener('click',function(){on(n.dataset.a)});n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();on(n.dataset.a)}})})})();
+</script>
+<footer class="band"><div class="wrap">Educational content only. Not financial advice. Chart lab prices are practice data unless you load your own. Trading forex and stocks, especially with leverage, carries a high risk of losing money.</div></footer>
+
+<script>
+{
+for(const c of document.querySelectorAll(".stack td")){let i=0,q=c;while(q=q.previousElementSibling)i++;c.dataset.l=c.closest("table").rows[0].cells[i].textContent}
+const $=s=>document.querySelector(s);
+const UP='var(--up)',DN='var(--dn)',INK='currentColor';
+/* ---------- candle builder ---------- */
+const ids=['o','c','h','l'],el={};ids.forEach(k=>el[k]=$('#'+k));
+const Y=v=>275-v*2.6;
+function fix(moved){let o=+el.o.value,c=+el.c.value,h=+el.h.value,l=+el.l.value;
+ if(moved==='h'&&h<Math.max(o,c))h=Math.max(o,c);if(moved==='l'&&l>Math.min(o,c))l=Math.min(o,c);
+ h=Math.max(h,o,c);l=Math.min(l,o,c);el.h.value=h;el.l.value=l;return{o,c,h,l}}
+function build(moved){const{o,c,h,l}=fix(moved);
+ ['o','c','h','l'].forEach(k=>$('#'+k+'v').textContent=el[k].value);
+ const up=c>=o,col=up?UP:DN,top=Math.max(o,c),bot=Math.min(o,c),x=110;
+ let labs=[{t:'High',v:h},{t:up?'Close':'Open',v:top},{t:up?'Open':'Close',v:bot},{t:'Low',v:l}].map(a=>({...a,y:Y(a.v)}));
+ for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<17)labs[i].y=labs[i-1].y+17;
+ let s=`<line x1="${x}" y1="${Y(h)}" x2="${x}" y2="${Y(l)}" stroke="${col}" stroke-width="4"/>`+
+ `<rect x="${x-32}" y="${Y(top)}" width="64" height="${Math.max(3,Y(bot)-Y(top))}" rx="4" fill="${col}"/>`;
+ labs.forEach(a=>{s+=`<line x1="${x+38}" y1="${Y(a.v)}" x2="${x+70}" y2="${a.y}" stroke="${INK}" opacity=".35"/><text x="${x+76}" y="${a.y+5}" font-size="15" font-weight="600" fill="${INK}">${a.t} ${a.v}</text>`});
+ const ub=h-top,lb=bot-l,body=top-bot,rng=Math.max(1,h-l);
+ s+=`<text x="${x}" y="296" text-anchor="middle" font-size="13" fill="${INK}" opacity=".6">${Y(h)-Y(top)>14?'':''}${up?'green candle':'red candle'}</text>`;
+ $('#bsvg').innerHTML=s;
+ let t=`<b class="${up?'up':'dn'}">${up?'Green':'Red'}:</b> price opened at ${o} and closed at ${c}, so ${up?'buyers':'sellers'} won this period. `;
+ if(body/rng<0.1)t='<b>Doji:</b> open and close are almost the same. Neither side won, which signals indecision. ';
+ if(lb>=2*Math.max(body,1)&&ub<=body+2&&body/rng<0.4)t+='The long lower wick shows sellers pushed down to '+l+' but buyers drove it back up. After a fall, that shape is a <b>hammer</b>, a possible bounce sign.';
+ else if(ub>=2*Math.max(body,1)&&lb<=body+2&&body/rng<0.4)t+='The long upper wick shows buyers reached '+h+' but got rejected. After a rise, that is a <b>shooting star</b>, a possible top sign.';
+ else if(body/rng>0.8)t+='Hardly any wick, meaning one side was in control the whole time. This is called a <b>marubozu</b>.';
+ else t+=`The body is ${body} points. The wicks show price also reached ${h} and ${l} but couldn't stay there.`;
+ $('#explain').innerHTML=t}
+ids.forEach(k=>el[k].addEventListener('input',()=>build(k)));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{const[o,c,h,l]=b.dataset.p.split(',');el.o.value=o;el.c.value=c;el.h.value=h;el.l.value=l;build()}));
+build();
+
+/* ---------- mini candle drawer ---------- */
+function mini(cs,H=150){const w=34,gap=18,W=cs.length*(w+gap)+gap,y=v=>H-10-v*(H-20)/100;
+ return `<svg viewBox="0 0 ${Math.max(W,160)} ${H}" aria-hidden="true">`+cs.map((k,i)=>{const x=gap+i*(w+gap)+w/2+(Math.max(W,160)-W)/2,col=k.c>=k.o?UP:DN,t=Math.max(k.o,k.c),b=Math.min(k.o,k.c);
+ return `<line x1="${x}" y1="${y(k.h)}" x2="${x}" y2="${y(k.l)}" stroke="${k.g?'#8a93a8':col}" stroke-width="3"/><rect x="${x-w/2}" y="${y(t)}" width="${w}" height="${Math.max(3,y(b)-y(t))}" rx="3" fill="${k.g?'#8a93a8':col}"/>`}).join('')+'</svg>'}
+const P=[
+ {n:'Doji',t:'Indecision',d:'Open ≈ close, with wicks both ways. Buyers and sellers are tied. After a long move it can mean that move is running out of steam.',c:[{o:50,c:51,h:80,l:20}]},
+ {n:'Hammer',t:'Possible bounce',d:'Small body at the top and a long lower wick (2× the body or more), appearing after a fall. Sellers pushed down hard and buyers took it all back.',c:[{o:80,c:62,h:84,l:58,g:1},{o:62,c:44,h:64,l:40,g:1},{o:38,c:44,h:46,l:6}]},
+ {n:'Shooting star',t:'Possible top',d:'Small body at the bottom and a long upper wick, appearing after a rise. Buyers reached for higher prices and got rejected.',c:[{o:20,c:38,h:42,l:16,g:1},{o:38,c:56,h:60,l:36,g:1},{o:60,c:55,h:94,l:53}]},
+ {n:'Bullish engulfing',t:'Buyers take over',d:'A red candle, then a bigger green one whose body completely covers the red body. It shows a shift to buyers.',c:[{o:60,c:40,h:64,l:36},{o:36,c:72,h:76,l:32}]},
+ {n:'Bearish engulfing',t:'Sellers take over',d:'A green candle, then a bigger red one whose body covers it completely. It shows a shift to sellers.',c:[{o:40,c:60,h:64,l:36},{o:64,c:28,h:68,l:24}]},
+ {n:'Marubozu',t:'Strong conviction',d:'A big body with little or no wick. One side controlled the whole period from open to close.',c:[{o:12,c:88,h:89,l:11}]},
+ {n:'Inside bar',t:'Pause / squeeze',d:'A candle whose whole range sits inside the one before it. The market is coiling, and a breakout of the mother bar is often watched.',c:[{o:20,c:80,h:88,l:12},{o:62,c:44,h:68,l:38}]},
+ {n:'Morning star',t:'Three-candle bounce',d:'A big red candle, a small indecisive one, then a big green one closing well into the first. It\'s a reversal hint after a fall.',c:[{o:85,c:45,h:88,l:42},{o:38,c:36,h:42,l:30},{o:40,c:76,h:79,l:38}]}];
+$('#pcards').innerHTML=P.map(p=>`<div class="panel card">${mini(p.c)}<h3>${p.n}</h3><div class="tag">${p.t} · grey candles are context</div><p>${p.d}</p></div>`).join('').replace(/ · grey candles are context(?=[^]*?<\/div><p>[^<]*<\/p><\/div>)/g,(m,o,s)=>m);
+document.querySelectorAll('#pcards .card').forEach((c,i)=>{if(!P[i].c.some(k=>k.g))c.querySelector('.tag').textContent=P[i].t});
+
+/* ---------- trend diagram ---------- */
+const pts=[[20,220],[110,110],[170,170],[270,70],[330,140],[420,95],[500,200],[580,180]];
+const lbl=[[110,98,'H','m'],[170,192,'HL','u'],[270,58,'HH','u'],[330,162,'HL','u'],[420,83,'LH','d'],[500,222,'LL','d']];
+$('#trendsvg').innerHTML=`<line x1="110" y1="110" x2="232" y2="110" stroke="${UP}" stroke-dasharray="6 5" stroke-width="2"/><text x="171" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="${UP}">BOS</text>`+
+`<line x1="330" y1="140" x2="456" y2="140" stroke="${DN}" stroke-dasharray="6 5" stroke-width="2"/><text x="370" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="${DN}">CHoCH</text>`+
+`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`+
+lbl.map(([x,y,t,c])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="16" font-weight="700" fill="${c==='u'?UP:c==='d'?DN:'currentColor'}">${t}</text>`).join('')+
+`<text x="20" y="250" font-size="14" fill="currentColor" opacity=".6">uptrend →</text><text x="580" y="250" text-anchor="end" font-size="14" fill="currentColor" opacity=".6">→ turning down</text>`;
+
+/* ---------- support / resistance ---------- */
+$('#srsvg').innerHTML=`<rect x="0" y="46" width="600" height="18" fill="${DN}" opacity=".13"/><rect x="0" y="166" width="600" height="18" fill="${UP}" opacity=".13"/>`+
+`<text x="590" y="40" text-anchor="end" font-size="15" font-weight="700" fill="${DN}">Resistance</text><text x="590" y="204" text-anchor="end" font-size="15" font-weight="700" fill="${UP}">Support</text>`+
+`<polyline points="10,150 70,62 130,172 200,58 260,168 330,64 390,170 450,120 500,60 540,20 580,8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`+
+`<text x="500" y="110" text-anchor="middle" font-size="14" fill="currentColor">breakout</text>`;
+
+/* ---------- FVG ---------- */
+{const y=v=>250-v*2.3,cs=[{o:30,c:40,h:42,l:25,x:110},{o:40,c:76,h:78,l:38,x:200},{o:75,c:84,h:88,l:55,x:290},{o:82,c:70,h:85,l:52,x:380,g:1}];
+ let s=`<rect x="60" y="${y(55)}" width="440" height="${y(42)-y(55)}" fill="var(--zone)"/><line x1="60" y1="${y(55)}" x2="500" y2="${y(55)}" stroke="var(--acc)" stroke-dasharray="5 4"/><line x1="60" y1="${y(42)}" x2="500" y2="${y(42)}" stroke="var(--acc)" stroke-dasharray="5 4"/>`;
+ s+=cs.map((k,i)=>{const col=k.g?'#8a93a8':k.c>=k.o?UP:DN,t=Math.max(k.o,k.c),b=Math.min(k.o,k.c);return `<line x1="${k.x}" y1="${y(k.h)}" x2="${k.x}" y2="${y(k.l)}" stroke="${col}" stroke-width="3"/><rect x="${k.x-20}" y="${y(t)}" width="40" height="${y(b)-y(t)}" rx="3" fill="${col}"/>`+(k.g?`<text x="${k.x}" y="${y(k.l)+20}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7">later: price returns</text>`:`<text x="${k.x}" y="272" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${i+1}</text>`)}).join('');
+ s+=`<text x="10" y="${y(42)+16}" font-size="13" fill="currentColor">C1 high</text><text x="10" y="${y(55)-6}" font-size="13" fill="currentColor">C3 low</text><text x="470" y="${y(48.5)+5}" text-anchor="end" font-size="15" font-weight="700" fill="var(--acc)">FVG</text>`;
+ $('#fvgsvg').innerHTML=s}
+
+/* ---------- liquidity sweep ---------- */
+$('#liqsvg').innerHTML=`<line x1="40" y1="70" x2="560" y2="70" stroke="var(--acc)" stroke-dasharray="6 5" stroke-width="2"/><text x="560" y="62" text-anchor="end" font-size="14" font-weight="700" fill="var(--acc)">equal highs: stops sit just above (BSL)</text>`+
+`<polyline points="20,190 110,72 170,150 250,71 310,140 380,28 410,110 470,170 560,205" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`+
+`<circle cx="380" cy="28" r="7" fill="none" stroke="var(--acc)" stroke-width="2.5"/><text x="395" y="24" font-size="14" font-weight="700" fill="currentColor">sweep</text><text x="490" y="150" font-size="14" fill="${DN}" font-weight="600">reversal</text>`;
+
+/* ---------- news chart ---------- */
+{const ev=[[150,'NFP','var(--dn)'],[330,'PMI','#f5a524'],[470,'FOMC','var(--dn)']];
+ const line='20,110 60,104 100,112 140,108 150,106 156,60 170,74 200,70 240,78 280,72 320,76 330,80 338,98 360,92 400,96 440,90 465,92 470,94 476,160 490,140 520,150 560,146 590,150';
+ $('#newssvg').innerHTML=`<line x1="10" y1="196" x2="590" y2="196" stroke="currentColor" opacity=".25"/>`+ev.map(([x,t,c])=>`<line x1="${x}" y1="40" x2="${x}" y2="186" stroke="${c}" stroke-dasharray="3 5" opacity=".7"/><circle cx="${x}" cy="212" r="12" fill="${c}"/><text x="${x}" y="217" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">!</text><text x="${x}" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${t}</text>`).join('')+
+ `<polyline points="${line}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`}
+
+/* ---------- shared helpers ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- instruments ---------- */
+const INS=[
+ {s:'EUR/USD',g:'Forex',b:'EUR',q:'USD',cs:1e5,pip:1e-4,p:1.16,d:5,tv:'FX:EURUSD',v:.006},
+ {s:'GBP/USD',g:'Forex',b:'GBP',q:'USD',cs:1e5,pip:1e-4,p:1.33,d:5,tv:'FX:GBPUSD',v:.007},
+ {s:'AUD/USD',g:'Forex',b:'AUD',q:'USD',cs:1e5,pip:1e-4,p:0.66,d:5,tv:'FX:AUDUSD',v:.007},
+ {s:'NZD/USD',g:'Forex',b:'NZD',q:'USD',cs:1e5,pip:1e-4,p:0.58,d:5,tv:'FX:NZDUSD',v:.007},
+ {s:'USD/JPY',g:'Forex',b:'USD',q:'JPY',cs:1e5,pip:.01,p:150,d:3,tv:'FX:USDJPY',v:.007},
+ {s:'USD/CAD',g:'Forex',b:'USD',q:'CAD',cs:1e5,pip:1e-4,p:1.38,d:5,tv:'FX:USDCAD',v:.005},
+ {s:'USD/CHF',g:'Forex',b:'USD',q:'CHF',cs:1e5,pip:1e-4,p:0.80,d:5,tv:'FX:USDCHF',v:.006},
+ {s:'EUR/GBP',g:'Forex',b:'EUR',q:'GBP',cs:1e5,pip:1e-4,p:0.87,d:5,tv:'FX:EURGBP',v:.004},
+ {s:'GBP/JPY',g:'Forex',b:'GBP',q:'JPY',cs:1e5,pip:.01,p:200,d:3,tv:'FX:GBPJPY',v:.009},
+ {s:'EUR/JPY',g:'Forex',b:'EUR',q:'JPY',cs:1e5,pip:.01,p:175,d:3,tv:'FX:EURJPY',v:.008},
+ {s:'XAU/USD',n:'Gold',g:'Metals',b:'XAU',q:'USD',cs:100,pip:.1,p:4000,d:2,tv:'OANDA:XAUUSD',v:.012,unit:'point ($0.10)'},
+ {s:'XAG/USD',n:'Silver',g:'Metals',b:'XAG',q:'USD',cs:5000,pip:.01,p:50,d:3,tv:'OANDA:XAGUSD',v:.02,unit:'point ($0.01)'},
+ {s:'US500',n:'S&P 500',g:'Indices',b:'US500',q:'USD',cs:1,pip:1,p:6800,d:1,tv:'OANDA:SPX500USD',v:.01,unit:'index point'},
+ {s:'US30',n:'Dow Jones',g:'Indices',b:'US30',q:'USD',cs:1,pip:1,p:47000,d:1,tv:'OANDA:US30USD',v:.01,unit:'index point'},
+ {s:'NAS100',n:'Nasdaq 100',g:'Indices',b:'NAS100',q:'USD',cs:1,pip:1,p:25000,d:1,tv:'OANDA:NAS100USD',v:.013,unit:'index point'},
+ {s:'BTC/USD',n:'Bitcoin',g:'Crypto',b:'BTC',q:'USD',cs:1,pip:1,p:90000,d:0,tv:'BITSTAMP:BTCUSD',v:.03,unit:'$1 move',c24:1},
+ {s:'ETH/USD',n:'Ethereum',g:'Crypto',b:'ETH',q:'USD',cs:1,pip:.1,p:3000,d:2,tv:'BITSTAMP:ETHUSD',v:.04,unit:'$0.10 move',c24:1}];
+const insOpts=()=>['Forex','Metals','Indices','Crypto'].map(g=>`<optgroup label="${g}">`+INS.filter(i=>i.g===g).map(i=>`<option value="${i.s}">${i.s}${i.n?' · '+i.n:''}</option>`).join('')+'</optgroup>').join('');
+const ins=s=>INS.find(i=>i.s===s)||INS[0];
+const ex=s=>ins(s).p;
+
+/* ---------- calculator ---------- */
+const cin=$('#cin');cin.innerHTML=insOpts();
+const CK=['bal','rp','en','sl','rr','tpp','lev','cvr','ctr'];
+function convInfo(I){if(I.q==='USD')return null;if(I.b==='USD')return{auto:1};
+ const up=['GBP','EUR','AUD','NZD'].includes(I.q);return{lab:up?`${I.q}/USD rate`:`USD/${I.q} rate`,mul:up,def:up?ex(I.q+'/USD'):ex('USD/'+I.q)}}
+function loadIns(keep){const I=ins(cin.value),cv=convInfo(I);
+ if(!keep){$('#en').value=I.p;const st=I.pip*(I.g==='Forex'?20:I.g==='Metals'?100:I.g==='Indices'?30:I.p*0.01/I.pip);$('#sl').value=+(I.p-st).toFixed(I.d);$('#tpp').value='';$('#ctr').value=I.cs;if(cv&&cv.def)$('#cvr').value=cv.def}
+ $('#cvw').style.display=cv&&!cv.auto?'':'none';if(cv&&cv.lab)$('#cvl').textContent=cv.lab;
+ $('#cnote').textContent=`${I.s}: 1 lot = ${fm(+$('#ctr').value||I.cs,0)} ${I.g==='Forex'?'units of '+I.b:I.g==='Metals'?'oz':I.g==='Indices'?'× index (USD per point)':I.b}. 1 ${I.unit||'pip'} = ${I.pip} in price.`;calc()}
+function calc(){const I=ins(cin.value),v=k=>parseFloat($('#'+k).value);
+ const bal=v('bal')||0,rp=v('rp')||0,en=v('en'),sl=v('sl'),rr=v('rr')||0,lev=v('lev')||1,cs=v('ctr')||I.cs;let tp=v('tpp');
+ const cv=convInfo(I);let f=1;if(cv){if(cv.auto)f=1/en;else{const r=v('cvr');f=r>0?(cv.mul?r:1/r):NaN}}
+ const w=$('#cwarn');w.textContent='';
+ if(!(en>0)||!(sl>0)||en===sl){w.textContent='Enter an entry and a stop-loss price that differ.';$('#lots').textContent='—';$('#rtab').innerHTML='';return}
+ const long=sl<en,dist=Math.abs(en-sl);if(!(tp>0))tp=long?en+dist*rr:en-dist*rr;
+ if(long?tp<=en:tp>=en)w.textContent='Take-profit is on the wrong side of entry for this direction.';
+ const risk=bal*rp/100,perLot=dist*cs*f,lots=risk/perLot,rlots=Math.floor(lots*100)/100,rew=Math.abs(tp-en)*cs*f;
+ $('#dir').textContent=(long?'Buy (long)':'Sell (short)')+' — stop is '+(long?'below':'above')+' entry';
+ $('#lots').textContent=isFinite(lots)?fm(lots,2)+' lots':'—';
+ const unit=I.unit||'pips',rows=[
+  ['Money at risk',`$${fm(risk)}`],
+  ['Stop distance',`${fm(dist/I.pip,1)} ${I.unit?'points':'pips'}`],
+  ['Value of 1 '+(I.unit?'point':'pip')+' per lot',`$${fm(I.pip*cs*f)}`],
+  ['Rounded to broker steps (0.01)',`${fm(rlots,2)} lots → risk $${fm(rlots*perLot)}`],
+  ['Take-profit price',fm(tp,I.d)],
+  ['Profit if TP hits',`$${fm(rew*lots)}`],
+  ['Risk:reward',`1 : ${fm(Math.abs(tp-en)/dist,1)}`],
+  ['Margin to open (cost tied up)',`$${fm(lots*cs*en*f/lev)}`]];
+ $('#rtab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('');
+ store.set('fx-calc',{s:cin.value,...Object.fromEntries(CK.map(k=>[k,$('#'+k).value]))})}
+{const sv=store.get('fx-calc',null);if(sv&&sv.s){cin.value=sv.s;CK.forEach(k=>{if(sv[k]!=null)$('#'+k).value=sv[k]});loadIns(true)}else loadIns(false)}
+cin.addEventListener('change',()=>loadIns(false));CK.forEach(k=>$('#'+k).addEventListener('input',()=>k==='ctr'?loadIns(true):calc()));
+
+/* ---------- glossary figures ---------- */
+const C={up:'var(--up)',dn:'var(--dn)',acc:'var(--acc)',ink:'currentColor'};
+const ser=cl=>cl.map((c,i)=>{const o=i?cl[i-1]:cl[0]-3,w=2+((i*37)%5)*.6;return{o,c,h:Math.max(o,c)+w,l:Math.min(o,c)-w}});
+function rsiOf(cl,p=4){return cl.map((_,i)=>{if(i<p)return null;let g=0,l=0;for(let j=i-p+1;j<=i;j++){const d=cl[j]-cl[j-1];d>0?g+=d:l-=d}return l===0?100:100-100/(1+g/l)})}
+function figSVG(sp){const W=600,sub=!!sp.sub,H=sub?310:(sp.mk?270:250),top=22,bot=sub?200:(sp.mk?226:236),y=v=>bot-(v/100)*(bot-top);
+ const cs=sp.c||ser(sp.cl),n=cs.length+(sp.extra||0),cw=(W-60)/n,x=i=>20+cw*(i+.5);let s='';
+ (sp.zone||[]).forEach(([a,b,t,col,i1,i2])=>{const x1=i1!=null?x(i1)-cw/2:10,x2=i2!=null?x(i2)+cw/2:W-10,hi=Math.max(a,b),lo=Math.min(a,b);s+=`<rect x="${x1}" y="${y(hi)}" width="${x2-x1}" height="${y(lo)-y(hi)}" fill="${C[col]}" opacity=".16"/>`;if(t)s+=`<text x="${x2-6}" y="${y(hi)+16}" text-anchor="end" font-size="14" font-weight="700" fill="${C[col]}">${t}</text>`});
+ (sp.hl||[]).forEach(([v,t,col,i1,i2])=>{const x1=i1!=null?x(i1)-cw/2:10,x2=i2!=null?x(i2)+cw/2:W-10;s+=`<line x1="${x1}" y1="${y(v)}" x2="${x2}" y2="${y(v)}" stroke="${C[col]}" stroke-width="2" stroke-dasharray="6 5"/>`;if(t)s+=`<text x="${x2-4}" y="${y(v)-6}" text-anchor="end" font-size="14" font-weight="700" fill="${C[col]}">${t}</text>`});
+ (sp.mk||[]).forEach(([i,t])=>{s+=`<line x1="${x(i)}" y1="${top}" x2="${x(i)}" y2="${bot}" stroke="var(--dn)" stroke-dasharray="3 5"/><circle cx="${x(i)}" cy="${bot+22}" r="11" fill="var(--dn)"/><text x="${x(i)}" y="${bot+27}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">!</text><text x="${x(i)}" y="${top-6}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${t}</text>`});
+ const bw=Math.min(36,cw*.62);
+ cs.forEach((k,i)=>{const col=k.g?'#8a93a8':k.c>=k.o?C.up:C.dn,t=Math.max(k.o,k.c),b=Math.min(k.o,k.c);s+=`<line x1="${x(i)}" y1="${y(k.h)}" x2="${x(i)}" y2="${y(k.l)}" stroke="${col}" stroke-width="3"/><rect x="${x(i)-bw/2}" y="${y(t)}" width="${bw}" height="${Math.max(3,y(b)-y(t))}" rx="3" fill="${col}"/>`});
+ if(sp.ma){const p=sp.ma,cl=sp.cl,pts=cl.map((_,i)=>i<p-1?null:[x(i),y(cl.slice(i-p+1,i+1).reduce((a,b)=>a+b,0)/p)]).filter(Boolean);s+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3"/><text x="${pts[pts.length-1][0]}" y="${pts[pts.length-1][1]+22}" text-anchor="end" font-size="14" font-weight="700" fill="var(--acc)">moving average</text>`}
+ if(sub){const r=rsiOf(sp.cl),yy=v=>300-v*.8;s+=`<line x1="10" y1="${yy(70)}" x2="${W-10}" y2="${yy(70)}" stroke="var(--dn)" stroke-dasharray="4 4"/><line x1="10" y1="${yy(30)}" x2="${W-10}" y2="${yy(30)}" stroke="var(--up)" stroke-dasharray="4 4"/><text x="${W-12}" y="${yy(70)-4}" text-anchor="end" font-size="12" fill="var(--dn)">70 overbought</text><text x="${W-12}" y="${yy(30)+14}" text-anchor="end" font-size="12" fill="var(--up)">30 oversold</text><text x="12" y="${yy(100)+12}" font-size="12" font-weight="700" fill="currentColor">RSI</text><polyline points="${r.map((v,i)=>v==null?'':x(i)+','+yy(v)).join(' ').trim()}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`}
+ (sp.lab||[]).forEach(([i,v,t,col,a])=>{s+=`<text x="${x(i)}" y="${y(v)}" text-anchor="${a||'middle'}" font-size="14" font-weight="700" fill="${C[col||'ink']}">${t}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart example">${s}</svg>`}
+const pat=n=>({c:P.find(p=>p.n===n).c,extra:1});
+const F={
+ candle:{c:[{o:40,c:70,h:85,l:25}],extra:2,lab:[[.45,85,'High','ink','start'],[.45,70,'Close','ink','start'],[.45,40,'Open','ink','start'],[.45,25,'Low','ink','start']]},
+ wick:{c:[{o:40,c:60,h:88,l:15}],extra:2,lab:[[.45,78,'Upper wick: higher prices rejected','ink','start'],[.45,50,'Body: open → close','ink','start'],[.45,24,'Lower wick: lower prices rejected','ink','start']]},
+ doji:pat('Doji'),hammer:pat('Hammer'),shoot:pat('Shooting star'),beng:pat('Bullish engulfing'),seng:pat('Bearish engulfing'),maru:pat('Marubozu'),inside:pat('Inside bar'),morning:pat('Morning star'),
+ trend:{cl:[20,32,26,44,36,56,48,68,60,80],lab:[[3,54,'HH','up'],[5,66,'HH','up'],[7,78,'HH','up'],[2,13,'HL','up'],[4,23,'HL','up'],[6,35,'HL','up'],[8,47,'HL','up']]},
+ down:{cl:[80,68,74,56,64,44,52,32,40,20],lab:[[2,85,'LH','dn'],[4,75,'LH','dn'],[6,63,'LH','dn'],[3,43,'LL','dn'],[5,31,'LL','dn'],[7,19,'LL','dn']]},
+ bos:{cl:[20,36,28,46,38,58,52,66],hl:[[49,'BOS','up',3,5]],lab:[[5,68,'HH','up']]},
+ choch:{cl:[20,42,32,58,46,54,36,28],hl:[[44,'CHoCH','dn',4,6]],lab:[[3,68,'HH','up'],[4,32,'HL','up'],[5,64,'LH','dn']]},
+ sr:{cl:[50,66,40,64,38,66,42,64,76,88],hl:[[69,'Resistance','dn'],[35,'Support','up']],lab:[[8,92,'breakout','ink']]},
+ retest:{cl:[30,46,40,52,64,72,64,61,72,84],hl:[[58,'old resistance → support','acc']],lab:[[7,48,'retest','ink']]},
+ fvg:{c:[{o:30,c:40,h:42,l:25},{o:40,c:76,h:78,l:38},{o:75,c:84,h:88,l:55},{o:84,c:72,h:86,l:60,g:1},{o:72,c:60,h:73,l:52,g:1},{o:60,c:74,h:76,l:57,g:1}],zone:[[42,55,'FVG','acc',0]],lab:[[0,16,'1'],[1,30,'2'],[2,47,'3']]},
+ ifvg:{c:[{o:30,c:40,h:42,l:28},{o:40,c:70,h:72,l:38},{o:70,c:74,h:78,l:55},{o:74,c:50,h:76,l:46},{o:50,c:38,h:52,l:34},{o:38,c:50,h:53,l:36},{o:50,c:32,h:52,l:28}],zone:[[42,55,'FVG → IFVG','acc',0]],lab:[[5,62,'retest from below','ink']]},
+ ob:{c:[{o:40,c:50,h:52,l:38,g:1},{o:50,c:55,h:57,l:48,g:1},{o:55,c:45,h:57,l:43},{o:45,c:70,h:72,l:44},{o:70,c:82,h:84,l:68},{o:82,c:74,h:84,l:72,g:1},{o:74,c:62,h:75,l:60,g:1},{o:62,c:52,h:63,l:48,g:1},{o:52,c:68,h:70,l:50,g:1}],zone:[[43,57,'Order block','acc',2]],lab:[[2,36,'last red candle','ink']]},
+ liq:{c:[{o:40,c:58,h:64,l:38},{o:58,c:50,h:60,l:48},{o:50,c:60,h:64,l:49},{o:60,c:52,h:61,l:50},{o:52,c:61,h:64,l:51},{o:61,c:58,h:78,l:57},{o:58,c:45,h:60,l:42},{o:45,c:35,h:47,l:30}],hl:[[64,'equal highs: stops above (BSL)','acc']],lab:[[5,84,'sweep','acc']]},
+ ssl:{c:[{o:60,c:42,h:62,l:36},{o:42,c:50,h:52,l:40},{o:50,c:40,h:51,l:36},{o:40,c:48,h:50,l:39},{o:48,c:39,h:49,l:36},{o:39,c:42,h:43,l:22},{o:42,c:55,h:58,l:40},{o:55,c:65,h:70,l:53}],hl:[[36,'equal lows: stops below (SSL)','acc']],lab:[[5,14,'sweep','acc']]},
+ pd:{cl:[20,34,28,52,44,72,80,70,62,55],zone:[[50,84,'Premium: sellers look here','dn'],[16,50,'Discount: buyers look here','up']],hl:[[50,'','ink']]},
+ fib:{cl:[20,34,48,62,80,72,64,58,66,78],hl:[[65.8,'23.6%','ink',4],[57.1,'38.2%','ink',4],[50,'50%','ink',4],[42.9,'61.8%','acc',4],[32.8,'78.6%','ink',4]],lab:[[0,10,'swing low'],[4,92,'swing high']]},
+ ma:{cl:[30,36,32,40,37,44,41,48,45,52,49,56,53,60],ma:4},
+ rsi:{cl:[30,36,42,50,58,66,72,70,74,71,66,60],sub:1},
+ long:{cl:[50,47,52,49,53,58,63,68,72,74],zone:[[40,50,'Stop-loss: risk 10','dn',1],[50,70,'Take-profit: reward 20','up',1]],hl:[[50,'','ink',1]],lab:[[1,53,'entry','ink']]},
+ short:{cl:[50,53,48,51,47,42,37,32,28,26],zone:[[50,60,'Stop-loss: risk 10','dn',1],[30,50,'Take-profit: reward 20','up',1]],hl:[[50,'','ink',1]],lab:[[1,44,'entry','ink']]},
+ spread:{cl:[50,51,50,49,50,51,50,50],hl:[[56,'Ask: you buy here','dn'],[44,'Bid: you sell here','up']],zone:[[44,56,'','acc']],lab:[[3.5,62,'gap between = spread','acc']]},
+ news:{cl:[50,51,50,49,50,50,72,66,70,64],mk:[[6,'NFP']]},
+ pullback:{cl:[20,32,44,56,50,45,52,64,76],lab:[[5,34,'pullback','acc']]},
+ disp:{c:[{o:40,c:41,h:43,l:38},{o:41,c:39,h:42,l:37},{o:39,c:40,h:42,l:37},{o:40,c:60,h:61,l:39},{o:60,c:80,h:82,l:59},{o:80,c:82,h:85,l:78}],zone:[[42,59,'FVG left behind','acc',2]],lab:[[3.5,92,'displacement','ink']]},
+ slip:{c:[{o:60,c:58,h:62,l:57},{o:58,c:56,h:59,l:55},{o:56,c:55,h:57,l:54},{o:44,c:40,h:45,l:36}],extra:2,hl:[[52,'your stop-loss','dn']],lab:[[3,28,'filled here, below your stop','dn']]}};
+
+/* ---------- glossary data ---------- */
+const G=[
+["ATH","All-time high","The highest price ever traded.","An all-time high has no old sellers above it, so there's no resistance from history. Some traders treat that as strength. Others wait for a pullback rather than buy at the very top.","Bitcoin breaks its previous record. Anyone who bought at any point is now in profit.",null],
+["ATR","Average True Range","How far price typically moves per candle.","ATR averages the size of the last 14 candles, including gaps. It doesn't show direction, only how lively the market is. Many traders set stops at 1–2 × ATR away from entry, so normal noise doesn't knock them out.","EUR/USD's daily ATR is 70 pips. A 10-pip stop on a daily setup will probably get hit by random wiggles.",null],
+["Ask / Bid","Buy and sell prices","You buy at the ask and sell at the bid.","There are always two prices. The ask is slightly higher, and it's what you pay to buy. The bid is slightly lower, and it's what you get when you sell. Because of that gap, every trade starts a little negative.","EUR/USD bid 1.1600 / ask 1.1601. Buy, and you're instantly 1 pip down.","spread"],
+["Bearish","Expecting price to fall","A view that price will go down. A 'bear' is a seller.","Bearish can describe a trader's view, a candle (a red one), or a setup. Bearish signs include lower highs, rejection wicks at resistance and breaks below support.","A big red engulfing candle at resistance is a bearish signal.","seng"],
+["Bullish","Expecting price to rise","A view that price will go up. A 'bull' is a buyer.","Bullish signs include higher highs and higher lows, strong green candles and bounces off support.","A hammer that forms right on support is a bullish signal.","beng"],
+["BOS","Break of structure","Price breaks the last swing high (uptrend) or swing low (downtrend), so the trend continues.","In an uptrend, each new higher high that closes above the previous high is a BOS. It confirms buyers are still in control. Many traders want a candle body to close beyond the level, not just a wick.","Price makes a high at 1.1650, pulls back, then closes at 1.1665. That's a bullish BOS.","bos"],
+["BSL","Buy-side liquidity","Buy stop orders resting above highs.","Traders who are short put their stop-losses (buy orders) above obvious highs, and breakout traders put buy stops there too. That pool of orders is buy-side liquidity. Big players can use it to fill large sell orders.","Three equal highs at 1.1700 means lots of stops sit around 1.1705.","liq"],
+["SSL","Sell-side liquidity","Sell stop orders resting below lows.","The mirror of BSL. Stop-losses from buyers sit below obvious lows and equal lows. A sweep below them, followed by a sharp reversal up, is a setup ICT traders watch for.","Gold forms equal lows at 3980. Price dips to 3972, triggering stops, then rallies.","ssl"],
+["Breaker block","Failed order block","An order block that price broke through, now expected to act from the other side.","When price smashes through a bullish order block, that zone can flip and act as resistance on the way back up. It's the same idea as old support becoming new resistance.","A bullish OB at 1.1600 gets broken. Later price rallies back to 1.1600 and is rejected.","retest"],
+["Candle","Candlestick","One bar showing open, high, low and close for one timeframe.","Candles came from Japanese rice traders. The colour tells you direction, the body shows how far price travelled, and the wicks show where price was rejected.","On a 4-hour chart, each candle is 4 hours of trading squeezed into one bar.","candle"],
+["CHoCH","Change of character","The first break of structure against the trend.","In an uptrend, the first time price breaks below the last higher low is a CHoCH. It doesn't guarantee a reversal, but it's an early warning that sellers are stepping in. Some call it an MSS.","EUR/USD has made higher lows all week. It then closes below the last one at 1.1580.","choch"],
+["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges often end in a strong breakout, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
+["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD jumps and the S&P 500 drops.","news"],
+["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
+["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Displacement is read as a sign that big players have committed. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
+["Doji","Indecision candle","Open and close are almost equal.","A doji means neither side won the period. After a long trend it can be an early sign the move is tiring, but it needs a follow-up candle to confirm.","After five red days, a doji prints on support. Watch the next candle.","doji"],
+["DXY","US Dollar Index","The US dollar measured against a basket of major currencies.","The euro makes up over half of the DXY basket, so DXY and EUR/USD usually move opposite. Traders check DXY to confirm the dollar's overall direction.","DXY rising usually means EUR/USD and gold are falling.",null],
+["Economic calendar","Event schedule","A list of upcoming reports and central bank meetings.","Calendars show the time, the expected impact (colour), the forecast, the previous figure and then the actual number. Check one every morning before trading.","Forex Factory shows a red folder for NFP on Friday at 8:30 am New York time.","news"],
+["ECB / BoE / BoJ","Central banks","European Central Bank (euro), Bank of England (pound), Bank of Japan (yen).","Central banks set interest rates. Higher rates attract money into a currency, so rate decisions, and especially surprises, are among the biggest movers in forex.","The BoE raises rates unexpectedly and GBP/USD jumps 100 pips.",null],
+["EMA","Exponential moving average","A moving average that weights recent prices more.","The EMA reacts faster than a simple MA. The 20 EMA is common for short-term trend, and the 50 and 200 for bigger picture.","Price pulls back to the rising 20 EMA and bounces.","ma"],
+["Engulfing","Engulfing pattern","A candle whose body fully covers the previous candle's body, in the opposite colour.","A bullish engulfing after a drop shows buyers overpowering sellers in one period. It's stronger at a key level and on higher timeframes.","At daily support, a green candle swallows the prior red one.","beng"],
+["FOMC","Federal Open Market Committee","The US Federal Reserve meeting that sets interest rates.","It meets 8 times a year. The decision comes out at 2:00 pm New York time with a press conference after. The tone ('hawkish' or 'dovish') can matter more than the decision itself.","Rates are unchanged as expected, but the chair hints at more hikes. USD rises.","news"],
+["FVG","Fair value gap","A three-candle gap where candle 1 and candle 3 wicks don't overlap.","The middle candle moved so fast that one side barely traded. The gap between candle 1's high and candle 3's low (for a bullish FVG) is the imbalance. Traders who use FVGs watch for price to return to it, often as an entry zone, but plenty never get filled.","Candle 1 high 1.1620, candle 3 low 1.1645: the FVG is 1.1620–1.1645.","fvg"],
+["Fib","Fibonacci retracement","A tool marking 23.6%, 38.2%, 50%, 61.8% and 78.6% pullback levels.","Drag it from a swing low to a swing high (for an uptrend). Pullbacks often pause around 38.2–61.8%. It works best when a level lines up with support, an FVG or an order block.","EUR/USD rallies 100 pips, then pulls back exactly 61.8 pips before continuing.","fib"],
+["Hawkish / dovish","Central bank tone","Hawkish leans toward higher rates. Dovish leans toward lower rates.","Hawkish surprises usually lift a currency and dovish ones weaken it. Markets react to the words in statements and press conferences, not just the rate.","'Inflation remains too high' is hawkish. 'We are watching for weakness' is dovish.",null],
+["HH / HL","Higher high / higher low","The building blocks of an uptrend.","An uptrend is a staircase: each peak higher than the last (HH) and each dip shallower (HL). As long as higher lows hold, the uptrend is intact.","Lows at 1.1500, 1.1540 and 1.1580 are higher lows.","trend"],
+["LH / LL","Lower high / lower low","The building blocks of a downtrend.","A downtrend is a staircase going down. Each bounce fails lower (LH) and each drop goes deeper (LL).","Highs at 1.1700, 1.1660 and 1.1620 are lower highs.","down"],
+["ICT","Inner Circle Trader","A popular teaching style behind FVG, order blocks, killzones and more.","ICT concepts read price as the footprints of big institutions. They're widely taught on YouTube, but they're not scientifically proven, so test any idea on demo.","An ICT setup: sweep of a low, then displacement up, then entry at the FVG it left.",null],
+["IFVG","Inverse fair value gap","An FVG that price closed through, now treated as working the opposite way.","If a bullish FVG fails and price closes below it, traders flip it. On the way back up, that zone is now expected to act as resistance.","A bullish FVG at 1.1620–1.1645 breaks. Price rallies back to 1.1635 and drops.","ifvg"],
+["Inside bar","Inside bar","A candle whose whole range sits inside the previous one.","An inside bar shows a pause, or compression. Traders watch for a breakout above or below the larger 'mother' bar.","A small daily candle forms within yesterday's big range before CPI.","inside"],
+["Killzone","Session window","ICT's name for the busiest hours of a session.","The London open (about 2–5 am New York) and New York open (about 7–10 am) have the most volume, so the cleanest moves often happen then.","Many traders only look for entries 8–11 am New York time.",null],
+["Leverage","Borrowed buying power","It lets you control a large trade with a small deposit.","At 1:30 leverage, $1,000 can control $30,000 of currency. Leverage doesn't change how much you lose per pip. Your lot size does that. What leverage does is let you take sizes that can wipe the account quickly.","With $500, a 1-lot EUR/USD trade (about $10/pip) loses 5% of the account per 2.5 pips.",null],
+["Limit order","Order at your price","Buy below or sell above the current price.","A limit order fills only if price reaches your level. Traders use limits to enter at a zone (FVG, order block) rather than chase.","Price is 1.1650. You place a buy limit at 1.1625, inside the FVG.",null],
+["Liquidity sweep","Stop hunt","Price spikes past a high or low to trigger stops, then reverses.","The spike grabs the orders sitting there, and once they're used up, price snaps back. A sweep followed by a CHoCH is a classic SMC reversal setup.","Gold wicks above yesterday's high by $4, then closes back below and falls.","liq"],
+["Long","Buy position","You profit if price rises.","Going long means buying first and selling later. Your stop-loss goes below entry.","Long EUR/USD at 1.1600, stop at 1.1580, take-profit at 1.1640.","long"],
+["Short","Sell position","You profit if price falls.","Going short means selling first and buying back later. Your stop-loss goes above entry.","Short US500 at 6800, stop 6830, take-profit 6740.","short"],
+["Lot","Trade size","Forex: standard 100,000 units, mini 10,000, micro 1,000.","On pairs ending in USD, 1 standard lot is about $10 per pip, a mini about $1 and a micro about $0.10. Gold, indices and crypto use other contract sizes, so check your broker's specs.","0.05 lots on EUR/USD = $0.50 per pip.",null],
+["MA / SMA","Moving average","The average closing price over N candles, drawn as a line.","A simple moving average (SMA) treats every candle equally. Price above a rising MA suggests an uptrend. MAs are slow, though, so they confirm trends rather than predict them.","Price stays above the 50-day SMA for months during a bull run.","ma"],
+["MACD","Moving Average Convergence Divergence","Momentum: 12 EMA minus 26 EMA, with a 9-period signal line.","When the MACD line crosses above its signal line, momentum is turning up. The histogram shows the gap between them. It lags, like all indicators.","MACD crosses up just as price breaks resistance, which is extra confirmation.",null],
+["Margin","Deposit for a leveraged trade","Money set aside to keep a trade open.","Margin isn't a fee. It's locked while the trade is open. If losses eat into it too far, the broker issues a margin call or closes trades automatically.","1 lot of EUR/USD at 1:30 needs about $3,870 in margin.",null],
+["Market order","Instant order","Buy or sell immediately at the current price.","A market order fills fast at the best available price, which can be worse than you see during news (slippage).","You click Buy at 1.1600 and get filled at 1.1601.",null],
+["Marubozu","Full-body candle","A big candle with little or no wick.","A marubozu shows one side controlled the whole period. A green one closing at its high is strong buying.","After a break of resistance, a daily marubozu closes at the top.","maru"],
+["Morning star","Three-candle reversal","Big red, small indecisive, then big green.","The small middle candle shows sellers running out of steam, and the green candle shows buyers taking over. The bearish version is an evening star.","Three daily candles at support form a morning star.","morning"],
+["MSS","Market structure shift","Another name for CHoCH.","The first break against the trend. Many ICT traders want it to come with displacement and an FVG.","After a sweep of the high, price drops through the last higher low with big candles.","choch"],
+["NFP","Non-Farm Payrolls","The monthly US jobs report.","Usually out on the first Friday of the month at 8:30 am New York time. It's one of the most volatile releases for USD, gold and indices. Spreads widen and price can whip both ways.","Forecast 150K jobs, actual 250K. The dollar spikes up.","news"],
+["OB","Order block","The last opposite-coloured candle before a strong move that breaks structure.","The idea is that big orders were placed there and some are still waiting. Traders watch for price to come back to the zone for an entry. It works best with displacement and an FVG right after.","The last red 4H candle before a 120-pip rally becomes a bullish OB.","ob"],
+["OHLC","Open, high, low, close","The four prices every candle shows.","Data downloads and chart readouts use this order. TradingView's top-left readout shows O, H, L and C for the candle under your cursor.","O 1.1600 H 1.1640 L 1.1590 C 1.1630 is a green candle.","candle"],
+["OTE","Optimal trade entry","The ICT zone about 62–79% back into a move.","Measured with the Fibonacci tool. The idea is to enter on a deep pullback for a better R:R. It's strongest when an FVG or OB sits in the zone.","A rally from 1.1500 to 1.1600 has its OTE at about 1.1521–1.1538.","fib"],
+["Pip","Percentage in point","0.0001 for most forex pairs, 0.01 for yen pairs.","Pips are how forex traders measure moves. A pip's money value depends on your lot size.","EUR/USD going from 1.1600 to 1.1625 is 25 pips.",null],
+["Premium / discount","Above / below 50%","The top half of a range is premium and the bottom half is discount.","SMC traders prefer buying in discount and selling in premium, measured from the latest swing low to high.","In a 1.1500–1.1600 range, buying at 1.1520 is buying in discount.","pd"],
+["Pullback","Retracement","A temporary move against the trend before it continues.","Entering on a pullback rather than chasing gives a closer stop and better R:R. The risk is that a pullback turns into a reversal.","In an uptrend, price dips 40 pips, then resumes upward.","pullback"],
+["R:R","Risk to reward","What you risk compared with what you aim to make.","With 1:2, you only need to win about 1 in 3 trades to break even, before costs. A good R:R lets you be wrong often and still grow.","Risk 20 pips to make 40 pips is 1:2.","long"],
+["Retest","Retest","Price returns to a broken level to test it from the other side.","Old resistance becoming support (or the reverse) is one of the most watched setups. Waiting for the retest helps avoid false breakouts.","Price breaks 1.1650, dips back to 1.1652, then rallies.","retest"],
+["RSI","Relative Strength Index","Momentum from 0 to 100. Over 70 is overbought and under 30 is oversold.","RSI compares recent gains to losses, usually over 14 candles. In strong trends it can stay overbought for ages, so it isn't a sell signal on its own. Divergence (price makes a new high and RSI doesn't) is a common warning sign.","Price makes a higher high while RSI makes a lower high: bearish divergence.","rsi"],
+["Safe haven","Where money hides","Assets bought when markets are scared: USD, JPY, CHF and gold.","On bad global news, money tends to flow out of stocks and riskier currencies (AUD, NZD) into safe havens. It's a tendency, not a guarantee.","A sudden geopolitical headline: gold and JPY up, stocks down.",null],
+["Sessions","Market hours","Forex runs 24 hours, 5 days a week, through Sydney, Tokyo, London and New York.","Liquidity and moves are biggest when London and New York overlap (about 8 am–noon New York time). The Asian session is often quieter and range-bound.","EUR/USD often sits in a tight range overnight, then moves at the London open.",null],
+["Shooting star","Rejection at the top","Small body at the bottom, long upper wick, after a rise.","Buyers pushed higher but got rejected hard, a possible top. It's stronger at resistance, and confirmation comes when the next candle closes lower.","At a daily high, a shooting star prints, and the next day is red.","shoot"],
+["Hammer","Rejection at the bottom","Small body at the top, long lower wick, after a fall.","Sellers pushed down but buyers took it all back, a possible bounce. Confirmation comes when the next candle closes higher.","After a sell-off, a hammer forms right on weekly support.","hammer"],
+["SL","Stop-loss","An order that closes your trade at a set loss.","Place it where your idea is proven wrong, beyond a swing low/high or zone, not at a random distance. Then size the trade so that distance equals your 1% risk.","Long at 1.1600, with the stop just below the last higher low at 1.1578.","long"],
+["Slippage","Worse fill","Your order fills at a worse price than you set.","It's common during news and gaps, when there's no one to trade with at your price. Stops are not guaranteed unless your broker offers 'guaranteed stops'.","Your stop is at 1.1580, but NFP gaps price and you're filled at 1.1565.","slip"],
+["SMC","Smart Money Concepts","Reading price as the footprints of banks and funds.","SMC covers order blocks, FVGs, liquidity, BOS and CHoCH. It's popular and gives you a vocabulary, but like any method it needs testing with strict risk rules.","A typical SMC idea: sweep, then CHoCH, then entry at the FVG.",null],
+["Spread","Bid–ask gap","The built-in cost of every trade.","Spreads are tight on major pairs in busy hours and wider on exotic pairs, at night and around news. Wide spreads can trigger stops even when the chart didn't seem to reach them.","Normal EUR/USD spread 0.5 pip, during NFP 3 pips.","spread"],
+["Support / resistance","Key levels","Support is a floor where buying shows up. Resistance is a ceiling where selling shows up.","The more times a level holds, the more traders watch it. Once broken, levels often flip roles.","EUR/USD bounces off 1.1500 three times. That's strong support.","sr"],
+["Swing high / low","Turning points","Peaks and valleys in price.","A simple definition is a candle with a lower high on each side (swing high), or a higher low on each side (swing low). Structure, stops and Fibonacci are all measured from them.","The peak at 1.1650 with lower candles either side is a swing high.","trend"],
+["Ticker","Symbol","The short code for a market.","Forex uses six letters (EURUSD), metals XAUUSD and XAGUSD, and indices names like US500 or SPX. Brokers sometimes add suffixes.","AAPL is Apple, US500 is the S&P 500.",null],
+["Timeframe","Candle duration","1m, 5m, 15m, 1H, 4H, D (daily), W (weekly).","Higher timeframes show the main trend, and lower ones show entries. A common habit is to set direction on the daily or 4H, then enter on the 15m or 1H.","Daily uptrend, 1H pullback into an FVG, then the entry.",null],
+["TP","Take-profit","An order that closes your trade at a set profit.","Common targets are the next resistance or support, the opposing liquidity, or a fixed R:R like 1:2. Some traders take partial profit and move the stop to breakeven.","Long at 1.1600, TP at the previous high 1.1650.","long"],
+["Wick","Shadow / tail","The thin line showing where price went but didn't close.","Long wicks are rejection. A long upper wick means sellers pushed price back down, and a long lower wick means buyers pushed it back up.","A daily candle wicks to 1.1700 but closes at 1.1640, so 1.1700 was rejected.","wick"]];
+const gq=$('#q');let gList=[],gIdx=0;
+function gl(){const q=gq.value.trim().toLowerCase();gList=G.filter(g=>!q||(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q));if(q){const sc=g=>g[0].toLowerCase()===q?0:g[0].toLowerCase().includes(q)?1:g[1].toLowerCase().includes(q)?2:3;gList.sort((a,b)=>sc(a)-sc(b))}
+ $('#gl').innerHTML=gList.map((g,i)=>`<button data-i="${i}"><b>${esc(g[0])}</b><i>${esc(g[1])}</i>${esc(g[2])}<span class="more">Explain + example${g[5]?' + chart':''} →</span></button>`).join('');$('#glempty').hidden=gList.length>0}
+function gopen(i){gIdx=(i+gList.length)%gList.length;const g=gList[gIdx];$('#gmt').textContent=g[0];$('#gmf').textContent=g[1];$('#gml').textContent=g[3];$('#gme').textContent=g[4];$('#gmfig').innerHTML=g[5]&&F[g[5]]?figSVG(F[g[5]]):'';$('#gm').classList.add('on');$('#gmc').focus()}
+const gclose=()=>$('#gm').classList.remove('on');
+$('#gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gopen(+b.dataset.i)});
+$('#gmc').addEventListener('click',gclose);$('#gm').addEventListener('click',e=>{if(e.target.id==='gm')gclose()});
+$('#gmp').addEventListener('click',()=>gopen(gIdx-1));$('#gmn').addEventListener('click',()=>gopen(gIdx+1));
+document.addEventListener('keydown',e=>{if(!$('#gm').classList.contains('on'))return;if(e.key==='Escape')gclose();if(e.key==='ArrowRight')gopen(gIdx+1);if(e.key==='ArrowLeft')gopen(gIdx-1)});
+gq.addEventListener('input',gl);gl();
+
+/* ---------- events library ---------- */
+const E=[
+ {k:'NFP',n:'US jobs report (NFP)',c:'USD',i:3,w:'Usually first Friday, 8:30 am New York',beat:'more jobs than forecast',ix:'Mixed: a strong economy helps, but it can push rate cuts further away.'},
+ {k:'CPI',n:'US inflation (CPI)',c:'USD',i:3,w:'Monthly, around mid-month, 8:30 am',beat:'hotter inflation than forecast',ix:'Often falls, since hot inflation means rates stay high for longer.'},
+ {k:'FOMC',n:'Fed rate decision (FOMC)',c:'USD',i:3,w:'8 times a year, 2:00 pm, press conference 2:30 pm',beat:'a hike, or a more hawkish tone than expected',ix:'Often falls on a hawkish surprise and rallies on a dovish one.'},
+ {k:'FEDS',n:'Fed chair speech',c:'USD',i:2,w:'Varies',beat:'hawkish comments',ix:'Hawkish comments often weigh on stocks.'},
+ {k:'USGDP',n:'US GDP',c:'USD',i:2,w:'Quarterly, 8:30 am',beat:'faster growth than forecast',ix:'Usually supportive, unless it raises rate fears.'},
+ {k:'USRS',n:'US retail sales',c:'USD',i:2,w:'Monthly, 8:30 am',beat:'stronger spending than forecast',ix:'Usually mildly supportive.'},
+ {k:'ISM',n:'US ISM PMI',c:'USD',i:2,w:'First business days of the month, 10:00 am',beat:'a reading above forecast (above 50 = growing)',ix:'Usually supportive.'},
+ {k:'ECB',n:'ECB rate decision',c:'EUR',i:3,w:'About every 6 weeks, around 8:15 am New York',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'EUCPI',n:'Eurozone inflation (CPI)',c:'EUR',i:2,w:'Start of the month, about 5:00 am',beat:'hotter inflation than forecast'},
+ {k:'BOE',n:'Bank of England decision',c:'GBP',i:3,w:'About 8 times a year, 7:00 am New York',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'UKCPI',n:'UK inflation (CPI)',c:'GBP',i:2,w:'Monthly, 2:00 am New York',beat:'hotter inflation than forecast'},
+ {k:'BOJ',n:'Bank of Japan decision',c:'JPY',i:3,w:'About 8 times a year, overnight New York time',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'BOC',n:'Bank of Canada decision',c:'CAD',i:3,w:'8 times a year, 9:45 am',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'CAJOB',n:'Canada jobs report',c:'CAD',i:2,w:'Usually same Friday as NFP, 8:30 am',beat:'more jobs than forecast'},
+ {k:'RBA',n:'Reserve Bank of Australia decision',c:'AUD',i:3,w:'8 times a year, overnight New York time',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'RBNZ',n:'Reserve Bank of New Zealand decision',c:'NZD',i:3,w:'7 times a year, overnight New York time',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'SNB',n:'Swiss National Bank decision',c:'CHF',i:3,w:'Quarterly, about 3:30 am New York',beat:'a hike, or a more hawkish tone than expected'},
+ {k:'HEAD',n:'Surprise headline (White House, tariffs, conflict)',c:'ALL',i:3,w:'Unscheduled'}];
+const ccys=I=>I.g==='Forex'?[I.b,I.q]:['USD'];
+const relevant=(ev,I)=>ev.c==='ALL'||ccys(I).includes(ev.c);
+function effect(ev,I){
+ if(ev.c==='ALL')return 'Scary headlines usually push money into safe havens (USD, JPY, CHF, gold), and out of stocks, crypto, AUD and NZD. Calming news does the reverse. '+(I.g==='Indices'||I.g==='Crypto'?`${I.s} would tend to fall on fear.`:I.b==='XAU'?'Gold would tend to rise on fear.':`For ${I.s}, watch which side is the safer currency.`);
+ if(I.g==='Indices')return `If ${ev.beat}: ${ev.ix||'it depends on what it means for rates.'} If the opposite, expect roughly the reverse.`;
+ if(I.g==='Metals')return `If ${ev.beat}: the dollar usually strengthens and rate expectations rise, so ${I.n} tends to fall. If the opposite: ${I.n} tends to rise.`;
+ if(I.g==='Crypto')return `If ${ev.beat}: a stronger dollar and higher rate expectations usually weigh on ${I.n}. If the opposite, it often gets a lift. Crypto reacts less reliably than forex.`;
+ const up=ev.c===I.b;return `If ${ev.beat}: ${ev.c} usually strengthens, so ${I.s} tends to ${up?'rise':'fall'}. If it comes in weaker: ${I.s} tends to ${up?'fall':'rise'}.`}
+const ICOL=['','#8a93a8','#f5a524','var(--dn)'];
+const CODE={FOMC:'FED',NFP:'NFP',CPI:'CPI',ECB:'ECB',BOE:'BOE',BOJ:'BOJ',FEDS:'FED',USGDP:'GDP',USRS:'RS',ISM:'PMI',EUCPI:'CPI',UKCPI:'CPI',BOC:'BOC',CAJOB:'JOB',RBA:'RBA',AUJOB:'JOB',RBNZ:'RBNZ',SNB:'SNB',HEAD:'NEWS'};
+/* Real events, researched Dec 3, 2026. Times are New York time. */
+let BUILT=[
+ {id:'b1',k:'ECB',t:'2026-09-10T08:15:00-04:00',approx:1,res:'Hiked 0.25%, deposit rate to 2.50% (second hike of 2026)',sum:'The ECB raised all three key rates by a quarter point. Lagarde called it an easy decision and signalled that 2.50% is not necessarily where hikes stop, so markets priced more for October and December.',react:'Despite the hawkish signal, the euro stayed soft against most major currencies as energy prices and French debt worries weighed on it.',src:'BabyPips ECB event guide, Oct 28, 2026'},
+ {id:'b2',k:'FOMC',t:'2026-09-16T14:00:00-04:00',res:'Hiked 0.25% to 3.75%–4.00%, vote 12–0',sum:'The Fed raised rates for the first time since July 2023. The hike was expected, but the new projections leaned hawkish: almost all officials pencilled in another hike before year-end, and inflation forecasts were revised up.',react:'The dollar surged while gold and the S&P 500 gave back gains. The dollar index reached about 100.4 by Sept 18, up roughly 1.3% on the week.',src:'Federal Reserve; XTB; Trading Economics'},
+ {id:'b3',k:'BOJ',t:'2026-09-17T23:00:00-04:00',approx:1,res:'Raised the policy rate to about 1.25%',sum:'The Bank of Japan kept up its slow exit from ultra-low rates with another quarter-point hike, taking its rate to the highest level in about 30 years.',react:'The yen actually weakened after the hike. Traders read the guidance as cautious, and the dollar was already strong after the Fed.',src:'XTB market news, Sept 18, 2026; Bank of Japan'},
+ {id:'b4',k:'FOMC',t:'2026-10-28T14:00:00-04:00',res:'Held at 3.75%–4.00%, vote 10–2 (two wanted a hike)',sum:'After September\'s hike the Fed paused. The statement upgraded growth to a "strong" pace and said inflation remains elevated. Governor Cook and Cleveland Fed President Hammack dissented in favour of another hike.',react:'Moves at the release were small. During Chair Warsh\'s press conference the dollar slipped against the euro because he did not give the hawkish signal traders wanted, and the 2-year yield eased to about 4.71%.',src:'Federal Reserve; investingLive; BabyPips'},
+ {id:'b5',k:'ECB',t:'2026-10-29T09:15:00-04:00',res:'Held, deposit rate 2.50% (as expected)',sum:'The ECB paused after two hikes this year. Lagarde announced she will step down early, on Feb 7, 2027, and said the ECB has tools to calm markets as worries about France\'s debt grew. It was read as a hawkish hold, with a December hike seen as likely.',react:'Little knee-jerk reaction. EUR/USD hovered near its lows of the year around 1.1135.',src:'ECB; investingLive; FXStreet'},
+ {id:'b6',k:'BOE',t:'2026-11-05T07:00:00-05:00',res:'Hiked 0.25% to 4.00%, vote 8–1',sum:'The Bank of England raised rates as expected, calling it a precaution so an energy-price shock linked to the Middle East conflict does not get built into wages and prices. UK inflation was 3.5% in September and is projected to approach 5% by mid-2027. One member wanted a bigger hike.',react:'The hike was fully expected, so attention went to guidance: the Bank said further hikes are not predetermined.',src:'Bank of England, via CME/Econoday'},
+ {id:'b7',k:'NFP',t:'2026-11-06T08:30:00-05:00',res:'+165,000 jobs · unemployment 4.1% · wages +0.4% m/m',sum:'A strong report. Hiring was far above the 48,000 monthly average of the prior year, August and September were revised up by a combined 84,000, and wages rose 0.4% in the month (3.1% over the year).',react:'What it meant: strong hiring and firm wages strengthen the case for another Fed hike, which tends to support the dollar.',src:'US Bureau of Labor Statistics'},
+ {id:'b8',k:'CPI',t:'2026-11-10T08:30:00-05:00',res:'+0.4% m/m vs 0.3% expected · core +0.3% vs 0.2%',sum:'Inflation ran hotter than forecast, with core at 0.3% for a third straight month. There was no annual figure because October 2025 prices were never collected during last year\'s shutdown; the last annual rate (September) was 3.7%.',react:'The 2-year Treasury yield jumped to about 4.69% from 4.55%, S&P 500 futures fell 0.6% and Nasdaq futures 1.1%. Even before the report, markets saw an 80%+ chance of a December Fed hike.',src:'BLS; StockAnalysis / CNBC'},
+ {id:'f1',k:'NFP',t:'2026-12-04T08:30:00-05:00',up:'November jobs report. Last time: +165K jobs and 4.1% unemployment. Another strong number would add to bets on a December Fed hike.',src:'BLS release schedule'},
+ {id:'f2',k:'FOMC',t:'2026-12-09T14:00:00-05:00',up:'Last Fed decision of 2026, with new projections and a press conference. In mid-November, futures priced better than 80% odds of a quarter-point hike to 4.00%–4.25%.',src:'Federal Reserve calendar; CME FedWatch via StockAnalysis'},
+ {id:'f3',k:'CPI',t:'2026-12-10T08:30:00-05:00',approx:1,up:'November inflation, out the day after the Fed decision. October was +0.4% m/m, hotter than expected.',src:'BLS schedule via StockAnalysis'},
+ {id:'f4',k:'BOE',t:'2026-12-17T07:00:00-05:00',up:'Last Bank of England decision of 2026 (noon London). Bank Rate is 4.00% after November\'s hike.',src:'Bank of England MPC dates'},
+ {id:'f5',k:'ECB',t:'2026-12-17T08:15:00-05:00',approx:1,up:'Last ECB decision of 2026, with new projections. Deposit rate 2.50%; after October, markets saw a strong chance of a hike here.',src:'ECB meeting calendar'},
+ {id:'f6',k:'BOJ',t:'2026-12-17T22:30:00-05:00',approx:1,up:'Bank of Japan decision (Dec 18 in Tokyo; no fixed announcement time). Rate around 1.25%, with markets pricing a possible hike.',src:'Bank of Japan schedule; Reuters via Herald'}
+].map(e=>({...e,t:Date.parse(e.t),real:1}));
+
+/* ---------- chart lab ---------- */
+const symSel=$('#sym'),tfSel=$('#tf'),cv=$('#chartsvg'),rd=$('#readout');symSel.innerHTML=insOpts();
+const st={sym:store.get('lab-sym','EUR/USD'),tf:+store.get('lab-tf',24),tab:'up',data:[],custom:false,zoom:90,end:0,tool:'move',tmp:null,hover:null,sel:null};
+let draws=store.get('lab-draw',{});let mine=(store.get('lab-ev',[])||[]).filter(e=>e&&!e.ex).map((e,i)=>({...e,id:e.id||'u'+e.t+i}));
+const allEv=()=>BUILT.concat(mine);const evT=k=>E.find(x=>x.k===k);const fut=()=>Math.ceil(16*24/st.tf);
+symSel.value=st.sym;tfSel.value=st.tf;
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gen(I,tf){const r=rng(hash(I.s+tf)),N=tf>=24?320:tf>=4?520:360,sig=I.v*Math.sqrt(tf/24),out=[];let p=100,dr=0;
+ const step=tf*3600e3;let t=Math.floor(Date.now()/step)*step;const ts=[];
+ while(ts.length<N){const d=new Date(t).getDay();if(I.c24||(d!==0&&d!==6))ts.unshift(t);t-=step}
+ for(let i=0;i<N;i++){if(i%40===0)dr=(r()-.5)*sig*.5;const g=()=>{let u=0;for(let k=0;k<6;k++)u+=r();return(u-3)/1.2};
+  const o=p,c=o*(1+dr+g()*sig),h=Math.max(o,c)*(1+Math.abs(g())*sig*.45),l=Math.min(o,c)*(1-Math.abs(g())*sig*.45);out.push({t:ts[i],o,h,l,c});p=c}
+ const k=I.p/p;return out.map(x=>({t:x.t,o:x.o*k,h:x.h*k,l:x.l*k,c:x.c*k}))}
+const dkey=()=>st.custom?'custom':st.sym;
+function load(){repReset();const I=ins(st.sym);if(!st.custom)st.data=gen(I,st.tf);st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));$('#evsym').textContent=st.custom?'your data':st.sym;
+ $('#tvl').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(I.tv);$('#tvl').textContent=`Open ${I.s} live in TradingView ↗`;
+ $('#dnote').innerHTML=st.custom?'Showing the CSV you loaded. Pick a market from the list to go back to practice data.':'Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.';
+ st.sel=null;renderEv();draw()}
+const tfms=()=>st.tf*3600e3;
+function idxOf(t){const d=st.data,n=d.length;if(!n)return 0;if(t>=d[n-1].t)return n-1+(t-d[n-1].t)/(st.custom?(d[n-1].t-d[n-2].t||tfms()):tfms());if(t<=d[0].t)return 0;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;d[m].t<=t?lo=m:hi=m}return lo+(t-d[lo].t)/((d[hi].t-d[lo].t)||1)}
+let geo=null;
+function draw(){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const I=ins(st.sym),dec=st.custom?(st.data[0]&&st.data[0].c<20?5:2):I.d;
+ const pr=W<520?56:72,pb=78,pt=14,pw=W-pr,ph=H-pb-pt,n=Math.max(20,Math.min(st.zoom,st.data.length+fut()));st.zoom=n;
+ st.end=Math.max(n-1,Math.min(st.end,st.data.length-1+fut()));const s0=st.end-n+1,cw=pw/n,vis=st.data.slice(Math.max(0,s0),Math.min(st.data.length,st.end+1));
+ if(!vis.length){cv.innerHTML='';return}
+ let lo=Math.min(...vis.map(k=>k.l)),hi=Math.max(...vis.map(k=>k.h));const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+ const X=i=>(i-s0+.5)*cw,Y=v=>pt+(hi-v)/(hi-lo)*ph,P=y=>hi-(y-pt)/ph*(hi-lo),IX=x=>x/cw-.5+s0;geo={X,Y,P,IX,pw,ph,pt,cw,dec};
+ let s='';const tick=(hi-lo)/5;
+ for(let j=0;j<=5;j++){const v=lo+tick*j,y=Y(v);s+=`<line x1="0" y1="${y}" x2="${pw}" y2="${y}" stroke="var(--line)"/><text x="${pw+6}" y="${y+4}" font-size="12" fill="var(--mute)">${fm(v,dec)}</text>`}
+ const lab=n/(W<520?3:6);for(let i=Math.ceil(s0/lab)*lab;i<=Math.min(st.end,st.data.length-1);i+=Math.round(lab)){const k=st.data[Math.round(i)];if(!k)continue;const d=new Date(k.t);s+=`<text x="${X(i)}" y="${pt+ph+16}" text-anchor="middle" font-size="12" fill="var(--mute)">${st.tf>=24?d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.getHours()+':00'}</text>`}
+ s+=`<line x1="${X(st.data.length-1)+cw/2}" y1="${pt}" x2="${X(st.data.length-1)+cw/2}" y2="${pt+ph}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+ const bw=Math.max(1,cw*.68);
+ vis.forEach((k,j)=>{const i=Math.max(0,s0)+j,col=k.c>=k.o?'var(--up)':'var(--dn)';s+=`<line x1="${X(i)}" y1="${Y(k.h)}" x2="${X(i)}" y2="${Y(k.l)}" stroke="${col}" stroke-width="${cw>6?1.5:1}"/><rect x="${X(i)-bw/2}" y="${Y(Math.max(k.o,k.c))}" width="${bw}" height="${Math.max(1,Math.abs(Y(k.o)-Y(k.c)))}" fill="${col}"/>`});
+ const last=st.data[st.data.length-1];s+=`<line x1="0" y1="${Y(last.c)}" x2="${pw}" y2="${Y(last.c)}" stroke="var(--acc)" stroke-dasharray="2 3" opacity=".7"/><rect x="${pw}" y="${Y(last.c)-10}" width="${pr}" height="20" fill="var(--acc)"/><text x="${pw+6}" y="${Y(last.c)+4}" font-size="12" font-weight="700" fill="#fff">${fm(last.c,dec)}</text>`;
+ const dl=(draws[dkey()]||[]).concat(st.tmp?[st.tmp]:[]);
+ dl.forEach(d=>{if(d.k==='h')s+=`<line x1="0" y1="${Y(d.p)}" x2="${pw}" y2="${Y(d.p)}" stroke="var(--acc)" stroke-width="2"/><text x="6" y="${Y(d.p)-5}" font-size="12" font-weight="700" fill="var(--acc)">${fm(d.p,dec)}</text>`;
+  if(d.k==='t')s+=`<line x1="${X(d.i1)}" y1="${Y(d.p1)}" x2="${X(d.i2)}" y2="${Y(d.p2)}" stroke="#3b82f6" stroke-width="2.5"/>`;
+  if(d.k==='z'){const x1=Math.min(X(d.i1),X(d.i2)),y1=Math.min(Y(d.p1),Y(d.p2));s+=`<rect x="${x1}" y="${y1}" width="${Math.abs(X(d.i2)-X(d.i1))}" height="${Math.abs(Y(d.p2)-Y(d.p1))}" fill="var(--zone)" stroke="var(--acc)"/>`}});
+ const now=Date.now(),nowI=idxOf(now);if(nowI>=s0&&nowI<=st.end)s+=`<line x1="${X(nowI)}" y1="${pt}" x2="${X(nowI)}" y2="${pt+ph+22}" stroke="var(--acc)" stroke-width="1.5"/><text x="${X(nowI)+4}" y="${pt+12}" font-size="11" font-weight="700" fill="var(--acc)">now</text>`;
+ const rows=[],evs=allEv().filter(relevantE).sort((a,b)=>a.t-b.t);let off=0;
+ evs.forEach(e=>{const i=idxOf(e.t);if(i>st.end+.5){off++;return}if(i<s0-.5)return;const ev=evT(e.k),x=X(i),past=e.t<now,sel=st.sel===e.id,code=CODE[e.k]||e.k,w=code.length*8+14,col=ICOL[ev.i];
+  let r=0;while(rows[r]!=null&&x-rows[r]<w+4)r++;rows[r]=x;const y=H-24-r*24;
+  s+=`<line x1="${x}" y1="${pt}" x2="${x}" y2="${y-10}" stroke="${col}" stroke-dasharray="3 5" opacity="${sel?1:.45}"/><g class="flag" data-id="${esc(e.id)}" style="cursor:pointer"><title>${esc(ev.n)} · ${esc(fmtT(e.t))}</title><rect x="${x-w/2}" y="${y-10}" width="${w}" height="20" rx="10" fill="${past?col:'var(--panel)'}" stroke="${col}" stroke-width="${sel?3:2}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="${past?'#fff':col}" pointer-events="none">${code}</text></g>`});
+ if(off)s+=`<g class="more" style="cursor:pointer"><rect x="${pw-118}" y="${H-34}" width="114" height="22" rx="11" fill="var(--acc)"/><text x="${pw-61}" y="${H-19}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${off} more ahead →</text></g>`;
+ s+=repSVG(X,Y,pw);
+ if(st.hover&&st.hover.x<pw){s+=`<line x1="${st.hover.x}" y1="${pt}" x2="${st.hover.x}" y2="${pt+ph}" stroke="var(--mute)" stroke-dasharray="3 3"/><line x1="0" y1="${st.hover.y}" x2="${pw}" y2="${st.hover.y}" stroke="var(--mute)" stroke-dasharray="3 3"/>`}
+ cv.innerHTML=s}
+const ro=new ResizeObserver(draw);ro.observe(cv);
+function pt2(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{if(!geo)return;const f=e.target.closest('.flag');if(f){selEv(f.dataset.id);return}if(e.target.closest('.more')){st.end=st.data.length-1+fut();draw();return}
+ if(rep&&rep.pick){repStart(geo.IX(pt2(e).x));return}
+ const p=pt2(e);if(p.x>geo.pw)return;const i=geo.IX(p.x),pr=geo.P(p.y),L=draws[dkey()]||(draws[dkey()]=[]);
+ if(st.tool==='move'){drag={x:p.x,end:st.end};cv.setPointerCapture(e.pointerId);return}
+ if(st.tool==='h'){L.push({k:'h',p:pr});save();draw();return}
+ if(st.tool==='x'){const hit=L.findIndex(d=>d.k==='h'?Math.abs(geo.Y(d.p)-p.y)<8:d.k==='z'?(i>=Math.min(d.i1,d.i2)&&i<=Math.max(d.i1,d.i2)&&pr>=Math.min(d.p1,d.p2)&&pr<=Math.max(d.p1,d.p2)):segD(p,d)<8);if(hit>-1){L.splice(hit,1);save();draw()}return}
+ if(!st.tmp){st.tmp={k:st.tool,i1:i,p1:pr,i2:i,p2:pr}}else{st.tmp.i2=i;st.tmp.p2=pr;L.push(st.tmp);st.tmp=null;save()}draw()});
+function segD(p,d){const x1=geo.X(d.i1),y1=geo.Y(d.p1),x2=geo.X(d.i2),y2=geo.Y(d.p2),dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((p.x-x1)*dx+(p.y-y1)*dy)/((dx*dx+dy*dy)||1)));return Math.hypot(p.x-x1-t*dx,p.y-y1-t*dy)}
+cv.addEventListener('pointermove',e=>{if(!geo)return;const p=pt2(e);
+ if(drag){st.end=drag.end-Math.round((p.x-drag.x)/geo.cw);draw();return}
+ st.hover=p;if(st.tmp){st.tmp.i2=geo.IX(p.x);st.tmp.p2=geo.P(p.y)}
+ const k=st.data[Math.round(geo.IX(p.x))];rd.textContent=k?`O ${fm(k.o,geo.dec)}  H ${fm(k.h,geo.dec)}  L ${fm(k.l,geo.dec)}  C ${fm(k.c,geo.dec)}  ·  ${fm(geo.P(p.y),geo.dec)}`:`${fm(geo.P(p.y),geo.dec)}`;draw()});
+cv.addEventListener('pointerup',()=>{drag=null});cv.addEventListener('pointerleave',()=>{st.hover=null;rd.textContent='';draw()});
+const save=()=>store.set('lab-draw',draws);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{st.tool=b.dataset.tool;st.tmp=null;document.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+$('#undo').addEventListener('click',()=>{(draws[dkey()]||[]).pop();save();draw()});
+$('#clr').addEventListener('click',()=>{draws[dkey()]=[];save();draw()});
+$('#zi').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*.75);draw()});$('#zo').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*1.33);draw()});
+symSel.addEventListener('change',()=>{st.sym=symSel.value;st.custom=false;store.set('lab-sym',st.sym);load()});
+tfSel.addEventListener('change',()=>{st.tf=+tfSel.value;store.set('lab-tf',st.tf);load()});
+$('#csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text(),rows=txt.trim().split(/\r?\n/),hd=rows[0].toLowerCase().split(',').map(s=>s.trim().replace(/"/g,''));
+ const ix=n=>hd.findIndex(h=>h===n||h.startsWith(n));const ti=ix('time')>-1?ix('time'):ix('date'),oi=ix('open'),hi=ix('high'),li=ix('low'),ci=ix('close');
+ if([ti,oi,hi,li,ci].some(v=>v<0)){$('#dnote').textContent='That CSV needs time, open, high, low and close columns (TradingView: chart menu → Export chart data).';return}
+ const data=rows.slice(1).map(r=>{const c=r.split(','),tv=c[ti].replace(/"/g,''),t=/^\d+(\.\d+)?$/.test(tv)?(+tv<1e12?+tv*1000:+tv):Date.parse(tv);return{t,o:+c[oi],h:+c[hi],l:+c[li],c:+c[ci]}}).filter(k=>isFinite(k.t)&&k.o>0&&k.h>0);
+ if(data.length<10){$('#dnote').textContent='Could not read enough rows from that file.';return}
+ data.sort((a,b)=>a.t-b.t);st.data=data;st.custom=true;if(data.length>2)st.tf=Math.max(1/60,(data[data.length-1].t-data[data.length-2].t)/3600e3);load();e.target.value=''});
+
+/* ---------- events panel ---------- */
+$('#evt').innerHTML=E.map(e=>`<option value="${e.k}">${esc(e.n)} (${e.c==='ALL'?'all markets':e.c})</option>`).join('');
+const fmtT=t=>new Date(t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function until(t){const d=t-Date.now(),a=Math.abs(d),h=Math.floor(a/36e5),dd=Math.floor(h/24);const s=dd?`${dd}d ${h%24}h`:h?`${h}h ${Math.floor(a%36e5/6e4)}m`:`${Math.floor(a/6e4)}m`;return d>0?'in '+s:s+' ago'}
+function renderEv(){const now=Date.now(),L=allEv().filter(relevantE).filter(e=>st.tab==='up'?e.t>=now:e.t<now).sort((a,b)=>st.tab==='up'?a.t-b.t:b.t-a.t);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
+ $('#evl').innerHTML=L.length?L.map(e=>{const ev=evT(e.k);return `<li><button data-id="${esc(e.id)}"><span class="dot" style="background:${ICOL[ev.i]}"></span><span><b>${esc(CODE[e.k]||e.k)}</b> · ${esc(ev.n)}${e.real?'':'<span class="exb">added by you</span>'}${e.res?`<br><span class="when" style="white-space:normal">${esc(e.res)}</span>`:''}</span><span class="when">${until(e.t)}</span></button></li>`}).join(''):`<li class="tag">${st.tab==='up'?'No upcoming events for this market.':'No past events for this market.'}</li>`;
+ showEv()}
+const relevantE=e=>{const ev=evT(e.k);return ev&&(st.custom||relevant(ev,ins(st.sym)))};
+function selEv(id){st.sel=id;const e=allEv().find(x=>x.id===id);if(e){const tab=e.t<Date.now()?'past':'up';if(tab!==st.tab){st.tab=tab}const i=idxOf(e.t);if(i>st.end||i<st.end-st.zoom+1)st.end=Math.round(i+st.zoom*.3)}renderEv();draw();$('#evd').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){box.innerHTML='';return}const ev=evT(e.k),I=ins(st.sym),past=e.t<Date.now();
+ box.innerHTML=`<div class="evd"><div class="tag" id="evst"></div><h3 style="margin:2px 0"></h3><div class="tag" id="evw"></div><div id="evbody"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="tb" id="evask"></button>${e.real?'':'<button class="tb" id="evdel">Remove flag</button>'}</div><div class="ai" id="evai" hidden></div></div>`;
+ $('#evst').textContent=past?'Happened':'Coming up';box.querySelector('h3').textContent=ev.n;
+ $('#evw').textContent=`${fmtT(e.t)} New York time${e.approx?' (approx.)':''} · ${until(e.t)}${e.note?' · '+e.note:''}`;
+ const body=$('#evbody'),add=(lab,txt)=>{if(!txt)return;const p=document.createElement('p');const b=document.createElement('b');b.textContent=lab+' ';p.append(b,txt);body.append(p)};
+ add('Result:',e.res);add('What happened:',e.sum);add(e.react&&e.react.startsWith('What it meant')?'':'Market reaction:',e.react);add('What to watch:',e.up);
+ add(past?'How it usually moves '+(st.custom?'markets':I.s)+':':'How it could move '+(st.custom?'markets':I.s)+':',st.custom?effect(ev,INS[0]):effect(ev,I));
+ if(st.custom===false&&past)add('Note:','The chart here is practice data, so the candles won\'t show the real reaction. Load a real CSV to see it.');
+ add('Source:',e.src?e.src:'Added by you. Typical timing: '+ev.w+'.');
+ $('#evask').textContent=past?'Ask Claude to explain what happened':'Ask Claude what to watch for';
+ if($('#evdel'))$('#evdel').addEventListener('click',()=>{mine=mine.filter(x=>x!==e);store.set('lab-ev',mine);st.sel=null;renderEv();draw()});
+ $('#evask').addEventListener('click',()=>askEvent(e,ev,I,past))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{st.tab=b.dataset.tab;renderEv()}));
+$('#evl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selEv(b.dataset.id)});
+$('#evf').addEventListener('submit',e=>{e.preventDefault();const t=Date.parse($('#evdt').value);if(!isFinite(t))return;const ne={id:'u'+Date.now(),k:$('#evt').value,t,note:$('#evn').value.trim()};mine.push(ne);store.set('lab-ev',mine);renderEv();selEv(ne.id);$('#evn').value=''});
+setInterval(()=>renderEv(),60000);
+
+/* ---------- Ask Claude ---------- */
+let samp=null;(async()=>{try{samp=await claude.use('sample')}catch(e){samp=null}if(!samp){$('#ask').disabled=true;$('#aiout').textContent='Claude is not available in this view. Open the page in Claude to use this.'}})();
+const SYS='You are a patient trading teacher for a beginner. Plain English, no hype, define any jargon in brackets the first time. This is education, never financial advice: give possible scenarios with what would confirm or cancel each, never certainties or instructions to trade. Keep it under 230 words, short paragraphs or simple bullets, no markdown headings, no tables.';
+async function runAsk(out,prompt,btn){if(!samp)return;out.hidden=false;out.textContent='Thinking…';btn.disabled=true;
+ try{const r=await samp(prompt,{modelTier:'default',onText:({text})=>{out.textContent=text}});out.textContent=r.text+'\n\nEducational only, not financial advice.'}
+ catch(err){out.textContent=err&&err.code==='rate_limited'?'Too many requests just now. Try again in a minute.':err&&err.code==='not_granted'?'Permission to ask Claude was not granted.':'Something went wrong asking Claude. Try again.'}
+ btn.disabled=false}
+$('#ask').addEventListener('click',()=>{const I=ins(st.sym),d=st.data.slice(-80),dec=geo?geo.dec:I.d;
+ const rows=d.map(k=>`${new Date(k.t).toISOString().slice(0,16)},${k.o.toFixed(dec)},${k.h.toFixed(dec)},${k.l.toFixed(dec)},${k.c.toFixed(dec)}`).join('\n');
+ const dr=(draws[dkey()]||[]).map(x=>x.k==='h'?`level at ${x.p.toFixed(dec)}`:x.k==='z'?`zone ${Math.min(x.p1,x.p2).toFixed(dec)}-${Math.max(x.p1,x.p2).toFixed(dec)}`:`trend line from ${x.p1.toFixed(dec)} to ${x.p2.toFixed(dec)}`).join('; ')||'none';
+ const evs=allEv().filter(e=>e.t>Date.now()&&relevantE(e)).map(e=>`${evT(e.k).n} at ${new Date(e.t).toString().slice(0,21)}`).join('; ')||'none';
+ const pst=allEv().filter(e=>e.t<=Date.now()&&e.real&&relevantE(e)).map(e=>`${new Date(e.t).toDateString()}: ${evT(e.k).n}: ${e.res}`).join('; ')||'none';
+ runAsk($('#aiout'),`${SYS}\n\nRead this ${st.custom?'uploaded':'practice (synthetic)'} chart of ${st.custom?'an unknown market':I.s} on the ${st.tf>=24?'daily':st.tf+'-hour'} timeframe. Cover: 1) trend and structure (HH/HL or LH/LL, any BOS or CHoCH), 2) two or three key levels with prices, 3) any obvious fair value gap or order block, 4) the learner's drawn marks: ${dr}, 5) upcoming events: ${evs}; recent real events: ${pst}, 6) a bullish and a bearish scenario: what would confirm each, and where a stop-loss and take-profit would logically go and why. End with one thing to practise.\n\nLast 80 candles (time,open,high,low,close):\n${rows}`,$('#ask'))});
+function askEvent(e,ev,I,past){const facts=[e.res&&'Result: '+e.res,e.sum&&'Summary: '+e.sum,e.react&&'Reaction: '+e.react,e.up&&'Context: '+e.up,e.note&&'Notes: '+e.note].filter(Boolean).join('\n')||'No details recorded.';
+ const task=past?`Explain to a beginner what happened at this event and why markets reacted the way they did, then what it teaches about trading news. Use only the facts below for what happened; do not invent numbers.`:`Explain to a beginner what this upcoming event is, why it matters now, how a stronger or weaker outcome would likely move ${I.s} and why, what usually happens to spreads and price around the release, and a sensible beginner plan. Use only the facts below; you have no live data, so do not invent forecasts.`;
+ runAsk($('#evai'),`${SYS}\n\n${task}\n\nEvent: ${ev.n} (${ev.c==='ALL'?'headline risk':ev.c}), ${new Date(e.t).toString().slice(0,21)}. Trader is looking at ${st.custom?'an uploaded chart':I.s}.\n${facts}`,$('#evask'))}
+/* ---------- events data file (auto-updated) ---------- */
+let BRIEF=null,UPDATED=null;
+fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.events))return;
+ BUILT=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));BRIEF=j.brief||null;UPDATED=j.updated||null;renderEv();draw();renderBrief();tick()}).catch(()=>{});
+function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title:'Daily briefing';
+ $('#bupd').textContent=UPDATED?'Updated '+new Date(UPDATED).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ const ul=$('#blist');ul.textContent='';const pts=b&&Array.isArray(b.points)?b.points:[];
+ if(!pts.length){const li=document.createElement('li');li.textContent='The next briefing appears here after the morning update.';ul.append(li)}
+ pts.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.append(li)})}
+renderBrief();
+
+/* ---------- session clock ---------- */
+const SES=[['Sydney',22,7,'#6b7bd6'],['Tokyo',0,9,'#9b6bd6'],['London',8,17,'#2f8f6b'],['New York',13,22,'#d6812f']];
+function weekendClosed(d){const day=d.getUTCDay(),h=d.getUTCHours();return day===6||(day===5&&h>=22)||(day===0&&h<22)}
+function sesOpen(s,d){const h=d.getUTCHours()+d.getUTCMinutes()/60;return s[1]<s[2]?h>=s[1]&&h<s[2]:h>=s[1]||h<s[2]}
+function nextFlip(s,d){for(let m=1;m<=60*24*3;m++){const x=new Date(d.getTime()+m*6e4);if((sesOpen(s,x)&&!weekendClosed(x))!==(sesOpen(s,d)&&!weekendClosed(d)))return x}return null}
+const dur=ms=>{const m=Math.round(ms/6e4),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`};
+function buildBar(){const bar=$('#sbar'),d=new Date(),mid=new Date(d);mid.setHours(0,0,0,0);let h='';
+ const pos=u=>{const x=new Date(mid);x.setUTCHours(u,0,0,0);let l=(x-mid)/864e5;l=((l%1)+1)%1;return l*100};
+ const ov=[pos(13),pos(17)];h+=ov[0]<ov[1]?`<div class="srow" style="top:0;bottom:14px;height:auto"><span style="left:${ov[0]}%;width:${ov[1]-ov[0]}%;height:100%;background:var(--zone);opacity:1"></span></div>`:'';
+ SES.forEach((s,i)=>{const a=pos(s[1]),b=pos(s[2]),segs=a<b?[[a,b]]:[[a,100],[0,b]];h+=`<div class="srow" style="top:${i*24}px">`+segs.map(([x,y])=>`<span style="left:${x}%;width:${y-x}%;background:${s[3]}"></span>`).join('')+`<b class="slab" style="left:calc(${segs[0][0]}% + 4px)">${s[0]}</b></div>`});
+ h+=`<div class="snow" id="snow"></div><div class="sticks">`+[0,6,12,18].map(x=>`<i style="left:${x/24*100}%">${new Date(2026,0,1,x).toLocaleTimeString(undefined,{hour:'numeric'})}</i>`).join('')+`</div>`;bar.innerHTML=h}
+function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+ $('#clkd').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+(weekendClosed(d)?' · forex market closed for the weekend':'');
+ const sn=$('#snow');if(sn)sn.style.left=((d.getHours()*60+d.getMinutes())/1440*100)+'%';
+ $('#slist').innerHTML=SES.map(s=>{const op=sesOpen(s,d)&&!weekendClosed(d),n=nextFlip(s,d);return `<div><b>${s[0]}</b><span class="${op?'open':'shut'}">${op?'Open':'Closed'}</span>${n?` · ${op?'closes':'opens'} in ${dur(n-d)}`:''}</div>`}).join('');
+ const nx=allEv().filter(e=>e.t>Date.now()).sort((a,b)=>a.t-b.t)[0],box=$('#nextev');box.textContent='';
+ if(nx){const ev=evT(nx.k),b=document.createElement('b');b.textContent='Next big release: ';box.append(b,`${ev.n} · ${fmtT(nx.t)} (${until(nx.t)})`)}else box.textContent='No upcoming releases loaded.'}
+buildBar();tick();setInterval(tick,30000);
+
+/* ---------- quizzes ---------- */
+const QZ={candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
+patterns:[["A hammer matters most when it forms…",["After a fall, at support","In the middle of a range","After a long rise"],"Context is everything: a rejection of lower prices at a key level."],["A bullish engulfing pattern is…",["A green body that fully covers the previous red body","Two green candles in a row","A candle with no wicks"],"The second body swallows the first, showing buyers took over."],["A doji signals…",["Indecision","A guaranteed reversal","Strong buying"],"Open and close are almost equal: neither side won."]],
+trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
+smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
+indicators:[["RSI above 70 is traditionally called…",["Overbought","Oversold","Neutral"],"But in strong trends it can stay there a long time."],["Compared with an SMA, an EMA…",["Reacts faster to recent prices","Ignores recent prices","Only works on daily charts"],"It weights recent candles more heavily."],["Indicators are 'lagging' because…",["They're calculated from past prices","They update once a week","They predict the news"],"They confirm what already happened."]],
+news:[["Markets mostly move on…",["The surprise versus the forecast","Whether the number sounds good","Last month's number"],"The forecast is already priced in."],["Hotter-than-forecast US inflation usually makes the dollar…",["Rise, as rate hikes get more likely","Fall, because prices are higher","Stay flat"],"Higher rate expectations attract money to the dollar."],["A sensible beginner habit around red-flag news is…",["Not holding trades into it","Doubling position size","Moving the stop further away"],"Spreads widen and slippage is common in those minutes."]],
+risk:[["With $1,000 and 1% risk, the most you should lose on one trade is…",["$10","$100","$1"],"1% of $1,000 is $10. Size the trade so the stop costs that."],["At 1:2 reward:risk, roughly what win rate breaks even before costs?",["About 33%","50%","67%"],"One win (+2) covers two losses (−2)."],["On EUR/USD, 1 standard lot is worth about how much per pip?",["$10","$1","$100"],"A mini lot is about $1 and a micro about $0.10."]]};
+document.querySelectorAll('.quiz[data-q]').forEach(box=>{const qs=QZ[box.dataset.q];if(!qs)return;let score=0,done=0;
+ box.innerHTML=`<h3>Check yourself</h3><div class="tag qs">0 of ${qs.length} answered</div>`+qs.map((q,i)=>{const ord=[0,1,2].sort((a,b)=>((hash(q[0]+a)%7)-(hash(q[0]+b)%7)));return `<div class="qq" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div class="qo">${ord.map(o=>`<button data-o="${o}">${esc(q[1][o])}</button>`).join('')}</div><div class="qx" hidden></div></div>`}).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('.qo button');if(!b)return;const qq=b.closest('.qq');if(qq.dataset.done)return;qq.dataset.done=1;done++;const ok=b.dataset.o==='0';if(ok)score++;
+  b.classList.add(ok?'ok':'no');if(!ok)qq.querySelector('[data-o="0"]').classList.add('ok');const x=qq.querySelector('.qx');x.hidden=false;x.textContent=(ok?'Correct. ':'Not quite. ')+qs[+qq.dataset.i][2];
+  box.querySelector('.qs').textContent=done<qs.length?`${done} of ${qs.length} answered`:`Score: ${score} / ${qs.length}${score===qs.length?' — nailed it':' — reread the section and try the glossary'}`})});
+
+/* ---------- trade journal ---------- */
+let J=store.get('fx-journal',[]);$('#jsym').innerHTML=insOpts();
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};$('#jd').value=today();
+const rOf=t=>{const r=Math.abs(t.en-t.sl);return r?t.dir*(t.ex-t.en)/r:0};
+function renderJ(){const n=J.length,rs=J.map(rOf),w=rs.filter(r=>r>0).length,tot=rs.reduce((a,b)=>a+b,0);
+ const tiles=[['Trades',n],['Win rate',n?Math.round(w/n*100)+'%':'—'],['Average',n?(tot/n>=0?'+':'')+fm(tot/n,2)+'R':'—'],['Total',n?(tot>=0?'+':'')+fm(tot,1)+'R':'—']];
+ $('#jtiles').innerHTML=tiles.map(t=>`<div><span class="tag">${t[0]}</span><b>${t[1]}</b></div>`).join('');
+ $('#jrows').innerHTML=n?J.slice().reverse().map(t=>{const r=rOf(t),I=ins(t.sym);return `<tr><td>${esc(t.d)}</td><td>${esc(t.sym)}</td><td>${t.dir>0?'Buy':'Sell'}</td><td>${esc(t.set||'—')}${t.src==='replay'?' <span class="exb">replay</span>':''}</td><td class="n">${fm(t.en,I.d)}</td><td class="n">${fm(t.sl,I.d)}</td><td class="n">${fm(t.ex,I.d)}</td><td class="n" style="color:${r>0?'var(--up)':r<0?'var(--dn)':'inherit'};font-weight:700">${r>=0?'+':''}${fm(r,2)}R</td><td>${esc(t.note||'')}</td><td><button class="tb" data-del="${esc(t.id)}" aria-label="Delete">×</button></td></tr>`}).join(''):'<tr><td colspan="10" class="tag">No trades yet. Log one above or use replay mode in the chart lab.</td></tr>';
+ const by={};J.forEach(t=>{const k=t.set||'Unlabelled';(by[k]=by[k]||[]).push(rOf(t))});const ks=Object.keys(by),mx=Math.max(1,...ks.map(k=>Math.abs(by[k].reduce((a,b)=>a+b,0))));
+ $('#jbars').innerHTML=ks.length?ks.map(k=>{const s=by[k].reduce((a,b)=>a+b,0);return `<div><span>${esc(k)} (${by[k].length})</span><i style="width:${Math.max(3,Math.abs(s)/mx*100)}%;background:${s>=0?'var(--up)':'var(--dn)'}"></i><span style="text-align:right;font-weight:700">${s>=0?'+':''}${fm(s,1)}R</span></div>`}).join(''):'<p class="tag">Tag each trade with a setup to see which ones make money.</p>';
+ $('#jhint').textContent=n&&n<20?`${20-n} more trades before these numbers start to mean much.`:'';store.set('fx-journal',J)}
+function addJ(t){J.push({id:'j'+Date.now()+Math.random().toString(36).slice(2,6),...t});renderJ()}
+$('#jf').addEventListener('submit',e=>{e.preventDefault();const v=k=>parseFloat($('#'+k).value);const t={d:$('#jd').value,sym:$('#jsym').value,dir:+$('#jdir').value,set:$('#jset').value.trim(),en:v('jen'),sl:v('jsl'),tp:v('jtp')||null,ex:v('jex'),note:$('#jnote').value.trim()};
+ if(!(t.en>0&&t.sl>0&&t.ex>0)||t.en===t.sl){$('#jmsg').textContent='Entry, stop and exit are needed, and the stop must differ from entry.';return}$('#jmsg').textContent='';addJ(t);['jen','jsl','jtp','jex','jnote'].forEach(k=>$('#'+k).value='')});
+$('#jrows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){J=J.filter(t=>t.id!==b.dataset.del);renderJ()}});
+let clrArm=0;$('#jclear').addEventListener('click',()=>{if(!clrArm){clrArm=1;$('#jclear').textContent='Tap again to delete all';setTimeout(()=>{clrArm=0;$('#jclear').textContent='Clear journal'},4000);return}J=[];clrArm=0;$('#jclear').textContent='Clear journal';renderJ()});
+$('#jcopy').addEventListener('click',async()=>{const csv='date,market,side,setup,entry,stop,take_profit,exit,R,notes\n'+J.map(t=>[t.d,t.sym,t.dir>0?'buy':'sell',t.set,t.en,t.sl,t.tp??'',t.ex,rOf(t).toFixed(2),t.note].map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+ try{await navigator.clipboard.writeText(csv);$('#jmsg').textContent='Copied. Paste into a spreadsheet.'}catch(e){$('#jmsg').textContent='Copy was blocked here. Select the table and copy it instead.'}});
+renderJ();
+
+/* ---------- replay mode ---------- */
+let rep=null,rpTimer=null;
+function repReset(){if(rpTimer){clearInterval(rpTimer);rpTimer=null}if(rep&&rep.full)st.data=rep.full;rep=null;const c=$('#rpctl');if(c)c.style.display='none';const g=$('#rpgo');if(g){g.style.display='';g.textContent='Replay mode'}repStat()}
+function repStat(msg){const el=$('#rpstat');if(!el)return;if(msg){el.textContent=msg;return}if(!rep){el.textContent='Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.';return}
+ const ts=rep.trades||[],w=ts.filter(r=>r>0).length,tot=ts.reduce((a,b)=>a+b,0);el.textContent=`${rep.pick?'Tap the candle to start from.':`Candle ${rep.k+1} of ${rep.full.length}.`} Trades ${ts.length} · wins ${w} · total ${tot>=0?'+':''}${fm(tot,2)}R${rep.open?` · open ${rep.open.dir>0?'buy':'sell'} from ${fm(rep.open.en,geo?geo.dec:4)}`:''}`}
+function atr(){const d=st.data,n=Math.min(14,d.length-1);let s=0;for(let i=d.length-n;i<d.length;i++)s+=Math.max(d[i].h-d[i].l,Math.abs(d[i].h-d[i-1].c),Math.abs(d[i].l-d[i-1].c));return s/n}
+function repSVG(X,Y,pw){if(!rep||!rep.open)return '';const o=rep.open,x=X(o.i)-4;return `<rect x="${x}" y="${Math.min(Y(o.en),Y(o.tp))}" width="${pw-x}" height="${Math.abs(Y(o.tp)-Y(o.en))}" fill="var(--up)" opacity=".12"/><rect x="${x}" y="${Math.min(Y(o.en),Y(o.sl))}" width="${pw-x}" height="${Math.abs(Y(o.sl)-Y(o.en))}" fill="var(--dn)" opacity=".12"/><line x1="${x}" y1="${Y(o.en)}" x2="${pw}" y2="${Y(o.en)}" stroke="currentColor" stroke-width="1.5"/>`}
+function repStart(k){k=Math.max(30,Math.min(st.data.length-2,Math.round(k)));rep={full:st.data,k,trades:[],open:null};st.data=rep.full.slice(0,k+1);st.end=k+12;$('#rpctl').style.display='contents';$('#rpgo').style.display='none';repStat();draw()}
+function closeTrade(px,why){const o=rep.open,r=o.dir*(px-o.en)/Math.abs(o.en-o.sl);rep.trades.push(r);const I=ins(st.sym),d=new Date(st.data[st.data.length-1].t);
+ addJ({d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,sym:st.custom?'EUR/USD':st.sym,dir:o.dir,set:'Replay',en:o.en,sl:o.sl,tp:o.tp,ex:px,note:why+(st.custom?' (uploaded data)':` (${st.tf>=24?'daily':st.tf+'h'} practice chart)`),src:'replay'});rep.open=null;repStat()}
+function repNext(){if(!rep||rep.pick)return;if(rep.k>=rep.full.length-1){repStat('End of data. Exit replay or start again.');if(rpTimer){clearInterval(rpTimer);rpTimer=null;$('#rpplay').textContent='Play'}return}
+ rep.k++;const c=rep.full[rep.k];st.data.push(c);if(rep.k>st.end-4)st.end=rep.k+12;
+ const o=rep.open;if(o){if(o.dir>0?c.l<=o.sl:c.h>=o.sl)closeTrade(o.sl,'Stopped out');else if(o.dir>0?c.h>=o.tp:c.l<=o.tp)closeTrade(o.tp,'Take-profit hit')}repStat();draw()}
+function repOpen(dir){if(!rep||rep.pick||rep.open)return;const c=st.data[st.data.length-1],dist=atr()*(parseFloat($('#rpatr').value)||1.5),rr=parseFloat($('#rprr').value)||2;rep.open={dir,en:c.c,sl:c.c-dir*dist,tp:c.c+dir*dist*rr,i:st.data.length-1};repStat();draw()}
+$('#rpgo').addEventListener('click',()=>{if(st.data.length<60)return;rep={pick:1};$('#rpgo').textContent='Tap a candle on the chart…';repStat()});
+$('#rpnext').addEventListener('click',repNext);
+$('#rpplay').addEventListener('click',()=>{if(rpTimer){clearInterval(rpTimer);rpTimer=null;$('#rpplay').textContent='Play'}else{rpTimer=setInterval(repNext,+$('#rpspd').value);$('#rpplay').textContent='Pause'}});
+$('#rpspd').addEventListener('change',()=>{if(rpTimer){clearInterval(rpTimer);rpTimer=setInterval(repNext,+$('#rpspd').value)}});
+$('#rpbuy').addEventListener('click',()=>repOpen(1));$('#rpsell').addEventListener('click',()=>repOpen(-1));
+$('#rpclose').addEventListener('click',()=>{if(rep&&rep.open)closeTrade(st.data[st.data.length-1].c,'Closed manually')});
+$('#rpexit').addEventListener('click',()=>{repReset();st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));draw()});
+document.addEventListener('keydown',e=>{if(rep&&!rep.pick&&e.key==='ArrowRight'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();repNext()}});
+
+load();
+}
+</script>
+</body>
+</html>

@@ -10,4 +10,6 @@ Plain-English trading lessons for beginners, in one page:
 
 `events.json` holds the news events and the briefing. A scheduled task refreshes it on weekdays.
 
+Beta preview of upcoming changes lives in `beta/`; see `.claude/BETA.md`.
+
 Educational only. Not financial advice. The chart lab uses generated practice prices unless you load your own CSV.
