@@ -394,6 +394,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .res td{padding:7px 0;border-bottom:1px solid var(--line)}.res td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
 .warn{color:var(--dn);font-weight:600;font-size:14px;min-height:1.2em;margin:6px 0 0}
 @media(max-width:700px){.calc{grid-template-columns:1fr}}
+.think{background:var(--bg);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:15.5px}
+.think h4{margin:0 0 6px;font-size:16px}.think p{margin:6px 0}
+.think .stops{color:var(--mute);font-size:14.5px}.think .caution{color:var(--dn);font-size:14.5px;font-weight:600}
+.ill{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+.myths .panel{padding:14px 16px;font-size:15px}.myths h4{margin:0 0 6px;font-size:15.5px}.myths p{margin:5px 0}
+.myths .m{color:var(--dn);font-weight:700}.myths .r{color:var(--up);font-weight:700}
 </style>
 <section class="band" id="pairs" style="padding-top:0"><div class="wrap">
  <h2>6b. Currency pairs and how to read a quote</h2>
@@ -410,6 +417,9 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p>You always trade both sides at once. <b>Buying EUR/USD</b> means you buy euros and sell dollars, because you expect the euro to rise against the dollar. <b>Selling EUR/USD</b> means the reverse. You do not pick one currency to hold. You are betting on the <i>gap</i> between them.</p>
  <h3>3. Two prices: bid and ask</h3>
  <p>Every pair shows two prices. The <a href="#glossary" class="gterm" data-g="Ask / Bid">ask</a> is what you pay to buy. The bid is what you get when you sell. The ask is always a little higher. The difference is the <a href="#glossary" class="gterm" data-g="Spread">Spread</a>, and you pay it on every trade. A quote of 1.1600 / 1.1602 has a spread of 2 pips. A <a href="#glossary" class="gterm" data-g="Pip">Pip</a> is the standard small step in price: 0.0001 for most pairs, so 1.1600 to 1.1602 is 2 pips. Yen pairs use 0.01 instead.</p>
+ <div class="think"><h4>Think of it like... an airport currency booth</h4>
+  <p>The booth shows two prices: a higher one when it sells you euros and a lower one when it buys them back. If you swap money and change your mind a minute later, you get back less than you started with. That gap is how the booth earns its fee. The spread works the same way: you start every trade a little behind, and price has to move far enough to cover the gap.</p>
+  <p class="stops"><b>Where it stops working:</b> a booth's gap stays about the same all day. A forex spread can be tiny at busy times and jump wider around news or when markets are quiet.</p></div>
  <h3>4. Majors, minors and exotics</h3>
  <p>Majors all include the US dollar. <b>Minors</b>, or cross pairs, are big currencies without the dollar, like EUR/GBP. <b>Exotics</b> pair a major with a smaller economy's currency, like USD/TRY. Exotics usually have wider spreads and jumpier prices, so beginners often stick to majors first.</p>
  <div class="panel">
@@ -445,6 +455,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <dt>Leverage / margin</dt><dd>Leverage lets you control a big position with a small deposit, called margin. It multiplies losses as much as wins.</dd>
   <dt>Spread</dt><dd>The gap between the buy price (ask) and the sell price (bid). It's a cost you pay on every trade.</dd>
  </dl></div>
+ <div class="think"><h4>Think of it like... a taxi meter</h4>
+  <p>A <b>pip</b> is one tick of the meter. The <b>lot size</b> sets how many dollars each tick is worth. A small lot is a cheap meter, so each tick adds or removes a little money. A big lot is an expensive meter, so the same tick moves your account much more. That is why choosing your lot size is really choosing how much each pip can cost you.</p>
+  <p class="stops"><b>Where it stops working:</b> a taxi meter only goes up. In a trade, the meter can run for you or against you.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Account: $1,000. You decide to risk 1%, which is $1,000 x 0.01 = <b>$10</b>. Your stop-loss is 20 pips away.<br>
+  $10 / 20 pips = <b>$0.50 per pip</b>. A micro lot (1,000 units) is worth about $0.10 per pip, so you would use $0.50 / $0.10 = <b>5 micro lots</b>.<br>
+  If the stop is hit, you lose about 20 x $0.50 = $10. If you had used 1 standard lot ($10 per pip), the same 20 pips would cost $200, which is 20% of the account.</p></div>
  <div class="panel calc">
   <div>
    <h3>Position size calculator</h3>
@@ -470,6 +487,12 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <table><tbody id="rtab"></tbody></table>
    <p class="tag" style="margin-top:10px">Prices loaded with each market are examples. Type the live price from your broker. Contract sizes and pip/point sizes differ between brokers, so check theirs and edit the contract size if needed.</p>
   </div>
+ </div>
+<h3>Myth vs reality</h3>
+ <div class="myths">
+  <div class="panel"><h4>Myth: Forex is a quick way to get rich</h4><p class="m">Myth</p><p>"A small account can turn into a fortune in weeks."</p><p class="r">Reality</p><p>Most retail traders lose money, and brokers in many countries must publish that figure. Skill takes months or years to build, and losing small while you learn is a normal goal.</p></div>
+  <div class="panel"><h4>Myth: More trades means more profit</h4><p class="m">Myth</p><p>"If I trade all day, I will find more winners."</p><p class="r">Reality</p><p>Every trade pays the spread, and more trades also means more chances to make mistakes. More trades often means more costs, not more profit. Fewer, planned trades are easier to review and learn from.</p></div>
+  <div class="panel"><h4>Myth: A stop-loss caps my loss at exactly my number</h4><p class="m">Myth</p><p>"If my stop is 20 pips, I can never lose more than 20 pips."</p><p class="r">Reality</p><p>A stop is an order, not a wall. In fast markets or over a weekend gap, it can fill at a worse price (slippage). It still helps, but plan for losses a bit bigger than your number.</p></div>
  </div>
 <div class="quiz" data-q="risk"></div>
 </div></section>
@@ -536,6 +559,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <dt>Margin level</dt><dd>Equity divided by used margin, as a percentage. When it falls too low, the broker acts.</dd>
   <dt>Margin call</dt><dd>A warning, or a forced action, when your margin level drops below the broker's limit. If it keeps falling, the broker closes your trades automatically (a stop-out), often around 50% for retail accounts. Exact levels vary by broker.</dd>
  </dl></div>
+ <div class="think"><h4>Think of it like... a down payment on a house</h4>
+  <p>You put down a small part of the price and the lender covers the rest. You control the whole house, and if its value changes, you gain or lose on the <i>whole</i> house, not just your deposit. Leverage and margin work the same way: your margin is the down payment, and the broker's money covers the rest.</p>
+  <p class="stops"><b>Where it stops working:</b> house prices move slowly, and nobody sells your house the moment its value dips. Currency prices can move in minutes, and a broker can close your trade automatically if your account gets too low.</p>
+  <p class="caution">Careful: "it only takes a small deposit" can make big trades feel cheap. A small deposit does not mean a small risk. Your possible loss is set by the size of the whole position.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>At 1:30, a $1,000 deposit controls a $30,000 position.<br>
+  Price moves 1% your way: $30,000 x 0.01 = <b>+$300</b>, which is 30% of your $1,000.<br>
+  Price moves 1% against you: $30,000 x 0.01 = <b>-$300</b>, which is 30% of your $1,000.<br>
+  Same move, same size, in both directions.</p></div>
+ <div class="myths">
+  <div class="panel"><h4>Myth: Leverage is free money</h4><p class="m">Myth</p><p>"The broker gives me extra buying power, so I can only gain."</p><p class="r">Reality</p><p>Leverage makes wins and losses bigger by the same amount. You can lose your whole deposit, and the broker can close your trades when your margin runs low.</p></div>
+  <div class="panel"><h4>Myth: Higher leverage is better</h4><p class="m">Myth</p><p>"1:500 beats 1:30 because I can do more."</p><p class="r">Reality</p><p>Leverage only sets the most you are <i>allowed</i> to open. Your risk is set by your lot size and stop-loss. Many beginners do better using only a small part of what is on offer.</p></div>
+ </div>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>You have a $5,000 account at 1:30 leverage and buy 1 standard lot (100,000 units) of EUR/USD at 1.1600. The position is worth $116,000 and each pip is worth about $10.</p>
@@ -545,7 +581,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Price falls 115 pips (under 1%):</b> loss = $1,150. Equity is $3,850, margin level about 99.6%. Many brokers would send a margin call here.</li>
    <li><b>Price falls about 307 pips:</b> loss near $3,070, equity near $1,930, margin level 50%. At a 50% stop-out the broker closes the trade for you, locking in the loss.</li>
   </ul>
-  <p>Notice the account lost over 60% on a move of roughly 2.6% in price. Leverage did not change the price. It made your position big compared with your deposit.</p>
+  <p>Look at the size of the gap: the price moved only about 2.6%, but the account lost over 60%. Leverage did not change the price. It made your position very large next to your deposit.</p>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Rollover (swap)</h3>
