@@ -28,6 +28,15 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+.rw{border:2px solid var(--dn);border-radius:12px;padding:12px 16px;margin:0 0 18px;background:color-mix(in srgb,var(--dn) 8%,var(--panel));font-size:15px}
+.rw b:first-child{color:var(--dn)}
+.dd{width:100%;border-collapse:collapse;font-size:15px}.dd th,.dd td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}.dd th:first-child,.dd td:first-child{text-align:left}
+.steps{font-size:15px;padding-left:1.2em}.steps li{margin:4px 0}
+.ck{list-style:none;padding:0}.ck li{padding:6px 0;border-bottom:1px solid var(--line)}.ck li:before{content:"\2610  "}
+.jtpl{width:100%;border-collapse:collapse;font-size:13px}.jtpl td,.jtpl th{border:1px solid var(--ink);padding:10px 4px;text-align:left}
+@media print{body *{visibility:hidden}body.print-ck #ckprint,body.print-ck #ckprint *,body.print-jt #jtprint,body.print-jt #jtprint *{visibility:visible}body.print-ck #ckprint,body.print-jt #jtprint{position:absolute;left:0;top:0;width:100%;background:#fff;color:#000}}
+</style>
 </head>
 <body>
 
@@ -80,7 +89,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#sizing">Size by pips</a><a href="#journal">Journal</a><a href="#mind">Psychology</a><a href="#safety">Scams &amp; safety</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -445,6 +454,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <dt>Leverage / margin</dt><dd>Leverage lets you control a big position with a small deposit, called margin. It multiplies losses as much as wins.</dd>
   <dt>Spread</dt><dd>The gap between the buy price (ask) and the sell price (bid). It's a cost you pay on every trade.</dd>
  </dl></div>
+ <div class="rw" role="note"><b>Risk warning:</b> Trading forex and CFDs, especially with leverage, carries a high risk of losing money, and you can lose more than you expect, quickly. Most retail accounts lose money. Never risk money you cannot afford to lose. This site is educational only, not financial advice.</div>
  <div class="panel calc">
   <div>
    <h3>Position size calculator</h3>
@@ -471,6 +481,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p class="tag" style="margin-top:10px">Prices loaded with each market are examples. Type the live price from your broker. Contract sizes and pip/point sizes differ between brokers, so check theirs and edit the contract size if needed.</p>
   </div>
  </div>
+<div class="panel" style="margin-top:18px">
+  <h3>The 1-2% idea, drawdowns and why losses hurt more than they look</h3>
+  <p>A common educational rule of thumb is to risk only about 1-2% of your account on any one trade. It is a teaching idea, not advice: nobody can tell you the right number for you. The point is that small risk keeps one bad trade from ending your account.</p>
+  <p><b>Drawdown</b> is the fall from your account's peak. Losses need a bigger gain to undo, because the gain is measured from a smaller balance: recovery needed = loss / (1 - loss).</p>
+  <table class="dd"><thead><tr><th>Drawdown</th><th>Gain needed to recover</th></tr></thead><tbody><tr><td>5%</td><td>5.3%</td></tr><tr><td>10%</td><td>11.1%</td></tr><tr><td>20%</td><td>25%</td></tr><tr><td>50%</td><td>100%</td></tr></tbody></table>
+  <p style="margin-top:12px"><b>Risk:reward and break-even win rate.</b> With reward:risk of R, you break even when your win rate is 1 / (1 + R), before spreads and fees. At 1:1 that is 50%, at 1:2 it is 33.3%, at 1:3 it is 25%. A high R:R only helps if the target is realistic.</p>
+  <p><b>Stop-loss and position size work together.</b> Pick the stop where your idea is proven wrong, then shrink the lot size until that stop costs only your chosen risk. Never widen a stop to fit a bigger lot. Stops can slip in fast markets, so a real loss can exceed the planned one.</p>
+  <p><b>Leverage</b> does not change your risk per trade if you size from the stop. It raises how large a position you are allowed to open, which is how accounts get wiped out when people use all of it.</p>
+ </div>
+ <p class="tag" style="margin-top:12px">Jump to the step-by-step <a href="#sizing">position size by pips</a> tool below.</p>
 <div class="quiz" data-q="risk"></div>
 </div></section>
 
@@ -528,6 +548,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="leverage" style="padding-top:0"><div class="wrap">
  <h2>7c. Leverage, margin and margin calls</h2>
+ <div class="rw" role="note"><b>Risk warning:</b> Trading forex and CFDs, especially with leverage, carries a high risk of losing money, and you can lose more than you expect, quickly. Most retail accounts lose money. Never risk money you cannot afford to lose. This site is educational only, not financial advice.</div>
  <p>Leverage lets a small deposit control a much bigger trade. It sounds generous, but it magnifies losses exactly as much as gains. Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Leverage</dt><dd>Borrowed buying power, shown as a ratio. At 1:30, every $1 you put up controls $30 of currency.</dd>
@@ -554,6 +575,31 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> using the maximum leverage and a big lot size because the broker allows it. Leverage sets how <i>much</i> you could open, not how much you <i>should</i>. Size the trade from your stop-loss and a small risk per trade (see section 7), and keep plenty of free margin so a normal wiggle never triggers a margin call.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/m/margincall.asp" rel="noopener">Investopedia, margin call</a>; <a href="https://www.investopedia.com/terms/l/leverage.asp" rel="noopener">Investopedia, leverage</a>; <a href="https://www.investopedia.com/terms/r/rollover.asp" rel="noopener">Investopedia, rollover</a>; <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" rel="noopener">ESMA, CFD measures (30:1 limit, 50% close-out)</a>.</p>
 <div class="quiz" data-q="leverage"></div>
+</div></section>
+
+<section class="band" id="sizing" style="padding-top:0"><div class="wrap">
+ <h2>7d. Position size by pips, step by step</h2>
+ <p>A learning tool, not a recommendation. It shows the arithmetic so you can check any calculator you use. Prices and pip values here are examples; confirm yours with your broker.</p>
+ <div class="rw" role="note"><b>Risk warning:</b> Trading forex and CFDs, especially with leverage, carries a high risk of losing money, and you can lose more than you expect, quickly. Most retail accounts lose money. Never risk money you cannot afford to lose. This site is educational only, not financial advice.</div>
+ <div class="panel calc">
+  <div>
+   <h3>Inputs</h3>
+   <label for="ps-bal">Account size (USD)</label><input id="ps-bal" type="number" min="0" step="any" value="1000">
+   <label for="ps-rp">Risk per trade (%)</label><input id="ps-rp" type="number" min="0" step="any" value="1">
+   <label for="ps-sl">Stop distance (pips)</label><input id="ps-sl" type="number" min="0" step="any" value="20">
+   <label for="ps-t">Pair type</label><select id="ps-t"><option value="usd">USD is the second currency (EUR/USD, GBP/USD): pip value about $10</option><option value="jpy">JPY pair (USD/JPY, EUR/JPY): pip = 0.01</option><option value="oth">Other: I enter the pip value</option></select>
+   <div id="ps-jw" hidden><label for="ps-j">USD/JPY rate</label><input id="ps-j" type="number" min="0" step="any" value="150"></div>
+   <div id="ps-ow" hidden><label for="ps-o">Pip value per 1 standard lot (USD)</label><input id="ps-o" type="number" min="0" step="any" value="10"></div>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Lot size</div><div class="big" id="ps-out">—</div>
+   <p class="warn" id="ps-w"></p>
+   <p class="tag" style="margin:0">Formula: lots = (account × risk%) / (stop pips × pip value per lot)</p>
+   <ol class="steps" id="ps-steps"></ol>
+  </div>
+ </div>
+ <p class="tag" style="margin-top:12px">JPY pairs: 1 pip = 0.01, and 1 standard lot (100,000 units) moves 1,000 yen per pip, so pip value in USD = 1,000 / USD/JPY rate. At 150 that is about $6.67.</p>
+<div class="quiz" data-q="sizing"></div>
 </div></section>
 
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
@@ -598,6 +644,45 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .gmx{position:absolute;right:12px;top:12px}
 .gnav{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 </style>
+<section class="band" id="mind" style="padding-top:0"><div class="wrap">
+ <h2>8b. Trading psychology and discipline</h2>
+ <p>Strategy is the easy part. Most mistakes come from emotion. Educational only. Not financial advice.</p>
+ <div class="panel"><dl class="terms">
+  <dt>Fear</dt><dd>Closing winners too early, skipping valid setups after a loss, or freezing. Fix: a written plan, small size, and a rule you follow even when it feels uncomfortable.</dd>
+  <dt>Greed</dt><dd>Moving the target further, adding size after a win, or chasing a trade that already ran. Fix: set the target before entry and leave it.</dd>
+  <dt>Revenge trading</dt><dd>Taking an angry, oversized trade to win back a loss. It turns one loss into several. Fix: after a loss, stop for a set time, or after 2-3 losses in a day, stop for the day.</dd>
+  <dt>Overtrading</dt><dd>Taking trades out of boredom or the urge to be in the market. More trades mean more spread paid and more errors. Fix: set a daily trade limit and trade only your written setup.</dd>
+  <dt>Trade journal</dt><dd>The cure for most of the above. Write what you saw, why you entered, how you felt, and what happened. Review it weekly. The journal in section 8 above saves in your browser.</dd>
+ </dl></div>
+ <div class="pair" style="margin-top:18px;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+  <div class="panel" id="ckprint"><h3>Pre-trade checklist</h3>
+   <ul class="ck"><li>Is this my written setup, and not a hunch or a reaction?</li><li>Stop-loss placed where the idea is wrong?</li><li>Lot size worked out from the stop, risk within my limit?</li><li>Reward:risk acceptable and target realistic?</li><li>Red-flag news in the next 30 minutes?</li><li>Am I calm, rested, and not trying to win back a loss?</li><li>Under my daily trade and loss limit?</li></ul>
+   <button class="tb" id="ckbtn" type="button">Print checklist</button></div>
+  <div class="panel" id="jtprint"><h3>Simple journal template (print)</h3>
+   <table class="jtpl"><thead><tr><th>Date</th><th>Pair / side</th><th>Why I entered</th><th>Entry / stop / target</th><th>Risk %</th><th>Result (R)</th><th>Feeling + lesson</th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+   <button class="tb" id="jtbtn" type="button" style="margin-top:10px">Print template</button></div>
+ </div>
+<div class="quiz" data-q="mind"></div>
+</div></section>
+
+<section class="band" id="safety" style="padding-top:0"><div class="wrap">
+ <h2>8c. Scam and safety awareness</h2>
+ <p>Forex is legal and real, but it attracts scammers because beginners want answers. Stay alert, not afraid. Educational only. Not financial advice.</p>
+ <div class="panel"><dl class="terms">
+  <dt>Guaranteed returns</dt><dd>No one can guarantee profit in trading. "Risk-free", "100% win rate", "double your money" or fixed monthly returns are red flags.</dd>
+  <dt>Signal sellers and "gurus"</dt><dd>Paid signals, copy groups and screenshots of wins prove little, since losses are easy to hide. Be wary of pressure ("only 3 spots left") and of anyone who profits whether you win or lose.</dd>
+  <dt>Unregulated brokers</dt><dd>An unlicensed firm may be able to freeze withdrawals or vanish with your deposit, with no regulator to complain to. Offshore brokers with huge leverage and big bonuses deserve extra care.</dd>
+  <dt>Account managers and "send us your login"</dt><dd>Never share your password or hand your account to a stranger, and never pay a fee to "unlock" withdrawals.</dd>
+  <dt>Romance and social-media approaches</dt><dd>Someone you only met online who steers you to a trading platform is a classic scam pattern.</dd>
+ </dl></div>
+ <div class="panel" style="margin-top:18px">
+  <h3>How to check that a broker is regulated</h3>
+  <ol class="steps"><li>Find the firm's full legal name and licence number, usually in the website footer.</li><li>Look it up on the <b>regulator's own official register</b> (for example the FCA Register in the UK, ASIC in Australia, NFA BasicNET or CFTC in the US, CySEC in Cyprus). Type the register's address yourself; do not use a link from the broker or an ad.</li><li>Check that the name, website and licence status match exactly, and that the firm is allowed to serve your country.</li><li>Search the regulator's warning lists and the firm's name plus "scam" or "withdrawal".</li><li>Check how client money is held and whether a compensation scheme applies where you live.</li><li>Start with a small deposit and test a withdrawal early.</li></ol>
+  <p class="tag">This site does not recommend any broker. Regulation lowers some risks but does not protect you from trading losses.</p>
+ </div>
+<div class="quiz" data-q="safety"></div>
+</div></section>
+
 <section class="band" id="glossary" style="padding-top:0"><div class="wrap">
  <h2>9. Glossary: decode any abbreviation</h2>
  <p>Heard a term in a video? Type it here, then tap a card for a fuller explanation, an example and a drawing on a chart.</p>
@@ -621,6 +706,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
 </style>
 <section class="band" id="path" style="padding-top:0"><div class="wrap">
  <h2>10. A learning path that doesn't overwhelm</h2>
+ <div class="rw" role="note"><b>Risk warning:</b> Trading forex and CFDs, especially with leverage, carries a high risk of losing money, and you can lose more than you expect, quickly. Most retail accounts lose money. Never risk money you cannot afford to lose. This site is educational only, not financial advice.</div>
  <ol class="path">
   <li><b>Week 1: candles and timeframes.</b> Open a free chart (TradingView works) and, at the end of each day, describe the last 10 daily candles in words.</li>
   <li><b>Week 2: structure.</b> Mark swing highs and lows on one pair, like EUR/USD, and label each HH, HL, LH or LL. Find one BOS and one CHoCH.</li>
@@ -775,6 +861,19 @@ function calc(){const I=ins(cin.value),v=k=>parseFloat($('#'+k).value);
  store.set('fx-calc',{s:cin.value,...Object.fromEntries(CK.map(k=>[k,$('#'+k).value]))})}
 {const sv=store.get('fx-calc',null);if(sv&&sv.s){cin.value=sv.s;CK.forEach(k=>{if(sv[k]!=null)$('#'+k).value=sv[k]});loadIns(true)}else loadIns(false)}
 cin.addEventListener('change',()=>loadIns(false));CK.forEach(k=>$('#'+k).addEventListener('input',()=>k==='ctr'?loadIns(true):calc()));
+
+/* ---------- position size by pips ---------- */
+function sizeByPips(bal,rp,sl,pv){if(!(bal>0)||!(rp>0)||!(sl>0)||!(pv>0)||rp>100)return null;const risk=bal*rp/100,lots=risk/(sl*pv);return{risk,lots,floor:Math.floor(lots*100+1e-9)/100,actual:Math.floor(lots*100+1e-9)/100*sl*pv}}
+function psCalc(){const g=k=>parseFloat($('#'+k).value),t=$('#ps-t').value;$('#ps-jw').hidden=t!=='jpy';$('#ps-ow').hidden=t!=='oth';
+ const pv=t==='usd'?10:t==='jpy'?1000/g('ps-j'):g('ps-o'),r=sizeByPips(g('ps-bal'),g('ps-rp'),g('ps-sl'),pv),w=$('#ps-w');w.textContent='';
+ if(!r||!isFinite(pv)){$('#ps-out').textContent='—';$('#ps-steps').innerHTML='';w.textContent='Enter positive numbers (risk must be 100% or less).';return}
+ if(g('ps-rp')>5)w.textContent='Risk above 5% per trade is very high. The common teaching range is 1-2%.';
+ else if(r.floor<0.01)w.textContent='At this stop and risk the size is under 0.01 lots (a micro lot is the usual minimum). The trade would risk more than you chose, so skip it or use a smaller stop.';
+ $('#ps-out').textContent=fm(r.lots,3)+' lots';
+ $('#ps-steps').innerHTML=[`Money at risk = ${fm(g('ps-bal'))} × ${g('ps-rp')}% = $${fm(r.risk)}`,`Pip value per standard lot = $${fm(pv)}`,`Risk per lot = ${g('ps-sl')} pips × $${fm(pv)} = $${fm(g('ps-sl')*pv)}`,`Lots = $${fm(r.risk)} / $${fm(g('ps-sl')*pv)} = ${fm(r.lots,3)}`,`Rounded down to 0.01 steps: ${fm(r.floor,2)} lots, real risk about $${fm(r.actual)}`].map(x=>`<li>${esc(x)}</li>`).join('')}
+['ps-bal','ps-rp','ps-sl','ps-t','ps-j','ps-o'].forEach(k=>$('#'+k).addEventListener('input',psCalc));psCalc();
+const prn=c=>{document.body.classList.add(c);window.print();setTimeout(()=>document.body.classList.remove(c),500)};
+$('#ckbtn').addEventListener('click',()=>prn('print-ck'));$('#jtbtn').addEventListener('click',()=>prn('print-jt'));
 
 /* ---------- glossary figures ---------- */
 const C={up:'var(--up)',dn:'var(--dn)',acc:'var(--acc)',ink:'currentColor'};
@@ -1131,7 +1230,7 @@ function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.da
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
-const QZ={pairs:[["In EUR/USD, which currency is the base?",["The euro (EUR)","The US dollar (USD)","Both of them"],"The base is the first currency listed, and the price is shown in the second (quote) currency."],["EUR/USD is quoted 1.1600 / 1.1602. You open a market buy. At what price do you buy?",["1.1602, the ask","1.1600, the bid","1.1601, the middle"],"You buy at the higher ask price and sell at the lower bid price."],["When you buy USD/JPY, you are…",["Buying dollars and selling yen","Buying yen and selling dollars","Buying both"],"Buying a pair means buying the base (first) currency and selling the quote (second)."],["Which pair is a major?",["GBP/USD","EUR/GBP","USD/TRY"],"Majors include the US dollar and another big currency. EUR/GBP is a minor and USD/TRY is an exotic."]],leverage:[["You have $5,000 at 1:30 and open a position worth $116,000. Used margin is about…",["$3,867","$116,000","$30"],"Used margin = position value / leverage = $116,000 / 30."],["Leverage mainly does what to your results?",["Magnifies both gains and losses","Lowers risk","Guarantees profit"],"The same price move is a bigger percentage of your account."],["Your margin level falls toward the broker's limit. This is a…",["Margin call","Slippage","Rollover"],"Equity is too low compared with the margin your trades need."]],orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
+const QZ={sizing:[["With $2,000, 1% risk, a 40-pip stop and $10 per pip per lot, the size is…",["0.05 lots","0.5 lots","0.005 lots"],"Risk $20; 20 / (40 × 10) = 0.05 lots."],["A 50% drawdown needs what gain to recover?",["100%","50%","25%"],"Gains are measured from a smaller balance."]],mind:[["After two losses you feel the urge to double size and win it back. That is…",["Revenge trading","A good plan","Risk management"],"Step away and follow the plan."],["The best use of a trade journal is…",["Reviewing it to find patterns","Hiding losing trades","Only logging winners"],"Honest records show what actually works."]],safety:[["A firm promises guaranteed 10% a month. You should…",["Treat it as a red flag","Deposit quickly","Trust it if reviews look good"],"No one can guarantee trading returns."],["To check a broker is regulated, you should…",["Type the official register address yourself","Click the link in its ad","Trust a badge on its site"],"Always verify on the official register."]],pairs:[["In EUR/USD, which currency is the base?",["The euro (EUR)","The US dollar (USD)","Both of them"],"The base is the first currency listed, and the price is shown in the second (quote) currency."],["EUR/USD is quoted 1.1600 / 1.1602. You open a market buy. At what price do you buy?",["1.1602, the ask","1.1600, the bid","1.1601, the middle"],"You buy at the higher ask price and sell at the lower bid price."],["When you buy USD/JPY, you are…",["Buying dollars and selling yen","Buying yen and selling dollars","Buying both"],"Buying a pair means buying the base (first) currency and selling the quote (second)."],["Which pair is a major?",["GBP/USD","EUR/GBP","USD/TRY"],"Majors include the US dollar and another big currency. EUR/GBP is a minor and USD/TRY is an exotic."]],leverage:[["You have $5,000 at 1:30 and open a position worth $116,000. Used margin is about…",["$3,867","$116,000","$30"],"Used margin = position value / leverage = $116,000 / 30."],["Leverage mainly does what to your results?",["Magnifies both gains and losses","Lowers risk","Guarantees profit"],"The same price move is a bigger percentage of your account."],["Your margin level falls toward the broker's limit. This is a…",["Margin call","Slippage","Rollover"],"Equity is too low compared with the margin your trades need."]],orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
 patterns:[["A hammer matters most when it forms…",["After a fall, at support","In the middle of a range","After a long rise"],"Context is everything: a rejection of lower prices at a key level."],["A bullish engulfing pattern is…",["A green body that fully covers the previous red body","Two green candles in a row","A candle with no wicks"],"The second body swallows the first, showing buyers took over."],["A doji signals…",["Indecision","A guaranteed reversal","Strong buying"],"Open and close are almost equal: neither side won."]],
 trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
 smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
