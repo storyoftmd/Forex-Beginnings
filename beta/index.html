@@ -81,6 +81,39 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(max-width:900px){.nav{position:static}}
 </style>
 <nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<style>
+/* Polish pass (Pam): rhythm, nav, tap targets, contrast */
+html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
+html body h2{margin-bottom:.5em;letter-spacing:-.01em}
+html body h3{font-size:clamp(18px,2.2vw,21px)}
+html body .panel,html body .fig,html body .lab{border-radius:14px}
+html body .panel{padding:clamp(16px,2.5vw,24px)}
+html body .nav{position:sticky;top:0;box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(0,0,0,.35)}
+html body .nav .scroll{scrollbar-width:none}
+html body .nav .scroll::-webkit-scrollbar{display:none}
+html body .nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--mute);border-bottom:3px solid transparent;border-radius:8px 8px 0 0}
+html body .nav a:hover{color:var(--acc)}
+html body .nav a.on{color:var(--ink);border-bottom-color:var(--acc);background:var(--zone)}
+html body .tb,html body .presets button,html body .btn,html body .tvlink{min-height:44px}
+html body .tvlink{display:inline-flex;align-items:center}
+html body .builder .bsvg text{fill:#4a5675}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .builder .bsvg text{fill:#a3aecb}}
+:root[data-theme=dark] .builder .bsvg text{fill:#a3aecb}
+.hero .note{color:#b5c2e6}
+@media(max-width:480px){
+ html body .hero h1{font-size:34px}
+ html body .builder{padding:14px}
+ html body .bsvg{max-width:240px;margin:0 auto}
+ html body .tools{gap:8px}
+}
+</style>
+<script>
+(function(){var L=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));if(!L.length)return;
+function sp(){var y=innerHeight*.3,cur=null;L.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<=y)cur=a});
+L.forEach(function(a){var on=a===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+if(cur&&cur!==sp.l){sp.l=cur;var c=cur.parentNode;c.scrollTo({left:cur.offsetLeft-c.clientWidth/2+cur.offsetWidth/2,behavior:'auto'})}}
+addEventListener('scroll',sp,{passive:true});addEventListener('load',sp);sp()})();
+</script>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
