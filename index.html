@@ -20,6 +20,7 @@ h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;tex
 h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
 p{margin:0 0 1em;max-width:68ch}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.rcheck{border-left:4px solid var(--dn);background:var(--panel);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}.rcheck b:first-child{color:var(--dn)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
 .k{color:var(--acc);font-weight:600}.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
 svg text{font-family:"Red Hat Text",system-ui,sans-serif}
@@ -80,7 +81,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -95,6 +96,7 @@ html body .nav a{min-height:44px;display:inline-flex;align-items:center;color:va
 html body .nav a:hover{color:var(--acc)}
 html body .nav a.on{color:var(--ink);border-bottom-color:var(--acc);background:var(--zone)}
 html body .tb,html body .presets button,html body .btn,html body .tvlink{min-height:44px}
+html body .tb{min-width:44px}
 html body .tvlink{display:inline-flex;align-items:center}
 html body .builder .bsvg text{fill:#4a5675}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .builder .bsvg text{fill:#a3aecb}}
@@ -395,9 +397,54 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .warn{color:var(--dn);font-weight:600;font-size:14px;min-height:1.2em;margin:6px 0 0}
 @media(max-width:700px){.calc{grid-template-columns:1fr}}
 </style>
+<section class="band" id="pairs" style="padding-top:0"><div class="wrap">
+ <h2>6b. Currency pairs and how to read a quote</h2>
+ <p>Forex always trades one currency <i>against</i> another, so prices come in pairs, like EUR/USD. Before you place a trade, you need to know what that name means and what the two prices next to it are. Educational only. Not financial advice.</p>
+ <div class="panel" style="margin-bottom:18px"><dl class="terms">
+  <dt><a href="#glossary" class="gterm" data-g="Currency pair">Currency pair</a></dt><dd>Two currencies quoted together, such as EUR/USD. The price tells you how much of the second currency one unit of the first currency costs.</dd>
+  <dt><a href="#glossary" class="gterm" data-g="Base currency">Base currency</a></dt><dd>The first currency in the pair. It is the one you are buying or selling. In EUR/USD, the euro is the base.</dd>
+  <dt><a href="#glossary" class="gterm" data-g="Quote currency">Quote currency</a></dt><dd>The second currency. It is the one the price is shown in. In EUR/USD, the US dollar is the quote.</dd>
+  <dt><a href="#glossary" class="gterm" data-g="Major pair">Major pairs</a></dt><dd>Pairs that include the US dollar and another big currency, like EUR/USD, USD/JPY and GBP/USD. They are traded the most, so they usually have the lowest <b>spread</b> (the built-in cost of a trade, explained below).</dd>
+ </dl></div>
+ <h3>1. Reading the name</h3>
+ <p>EUR/USD at 1.1600 means 1 euro costs 1.1600 US dollars. If the price rises to 1.1650, the euro got stronger against the dollar. If it falls to 1.1550, the euro got weaker. The base currency is always worth exactly 1, and the number is the price in the quote currency.</p>
+ <h3>2. Buying and selling a pair</h3>
+ <p>You always trade both sides at once. <b>Buying EUR/USD</b> means you buy euros and sell dollars, because you expect the euro to rise against the dollar. <b>Selling EUR/USD</b> means the reverse. You do not pick one currency to hold. You are betting on the <i>gap</i> between them.</p>
+ <h3>3. Two prices: bid and ask</h3>
+ <p>Every pair shows two prices. The <a href="#glossary" class="gterm" data-g="Ask / Bid">ask</a> is what you pay to buy. The bid is what you get when you sell. The ask is always a little higher. The difference is the <a href="#glossary" class="gterm" data-g="Spread">Spread</a>, and you pay it on every trade. A quote of 1.1600 / 1.1602 has a spread of 2 pips. A <a href="#glossary" class="gterm" data-g="Pip">Pip</a> is the standard small step in price: 0.0001 for most pairs, so 1.1600 to 1.1602 is 2 pips. Yen pairs use 0.01 instead.</p>
+ <h3>4. Majors, minors and exotics</h3>
+ <p>Majors all include the US dollar. <b>Minors</b>, or cross pairs, are big currencies without the dollar, like EUR/GBP. <b>Exotics</b> pair a major with a smaller economy's currency, like USD/TRY. Exotics usually have wider spreads and jumpier prices, so beginners often stick to majors first.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>EUR/USD is quoted 1.1600 / 1.1602 (bid / ask). You buy 1 mini <a href="#glossary" class="gterm" data-g="Lot">Lot</a> (10,000 euros). On this pair, 1 pip is worth about $1 for a mini lot.</p>
+  <ul>
+   <li><b>You buy at the ask:</b> 1.1602. You are now long euros and short dollars. Your trade starts about 2 pips down, because you could only sell back at the bid, 1.1600.</li>
+   <li><b>Price rises:</b> the quote moves to 1.1650 / 1.1652. You close by selling at the bid, 1.1650.</li>
+   <li><b>Result:</b> 1.1650 - 1.1602 = 0.0048, which is 48 pips. 48 pips x $1 = <b>$48 profit</b>. If the price had fallen 48 pips instead, you would have lost about $48. The spread was already paid inside those numbers.</li>
+  </ul>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> mixing up which currency is which. If you buy USD/JPY, you are buying dollars, not yen. A rising USD/JPY means the dollar is getting stronger against the yen. Always say the pair out loud: "I am buying the first one and selling the second one."</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>A pair like EUR/USD shows how much of the second (quote) currency one unit of the first (base) currency costs.</li>
+  <li>Buying a pair means buying the base and selling the quote. Selling is the reverse.</li>
+  <li>You buy at the higher ask and sell at the lower bid. The gap is the spread, a cost on every trade.</li>
+  <li>Majors usually have lower spreads than minors and exotics.</li>
+  <li>A pip is 0.0001 for most pairs and 0.01 for yen pairs.</li>
+ </ul>
+<div class="quiz" data-q="pairs"></div>
+</div></section>
+
 <section class="band" id="risk" style="padding-top:0"><div class="wrap">
  <h2>7. Risk, pips and lot size</h2>
  <p>This section matters more than any strategy. Most new traders don't fail because they read charts badly. They fail because they risk too much on one trade.</p>
+ <p class="rcheck"><b>Reality check:</b> Most beginners lose money early. That is normal, not a character flaw, and it is why risk comes before strategy. Leverage cuts both ways: it enlarges losses exactly as much as gains, and a loss can be larger than you expected. In many countries, regulators require brokers to publish the share of their retail clients who lose money, so look for that figure for any broker you are considering.</p>
+ <div class="panel" style="margin-bottom:18px"><h3>Common beginner mistakes</h3><ul>
+  <li><b>Overleveraging.</b> Opening a position far bigger than your account can absorb. A small move against you can trigger a margin call and close trades at a loss. Size from your stop-loss distance, not from what leverage allows.</li>
+  <li><b>Trading the news blindly.</b> Around big releases the spread can widen and price can gap past your stop, so you are filled worse than planned (slippage). Entering seconds before a release is a gamble, not a plan.</li>
+  <li><b>Chasing losses.</b> Doubling size after a loss to "win it back" turns one bad trade into a blown account. After a loss, stop, review the journal, and keep your risk per trade the same or smaller.</li>
+  <li><b>Copying signal sellers.</b> You can't see how their results were measured, whether losing trades were hidden, or how their fills compare with yours. Learning your own rules on a demo account beats paying for someone else's calls.</li>
+ </ul></div>
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Stop-loss (SL)</dt><dd>An order that closes your trade at a set loss. Decide where it goes <i>before</i> you enter, at the price that proves your idea wrong.</dd>
   <dt>Take-profit (TP)</dt><dd>An order that closes your trade at a set profit, often at the next key level.</dd>
@@ -471,15 +518,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Market order</dt><dd>Buy or sell right now at the best available price. It fills almost always, but the price can differ slightly from the one you clicked.</dd>
   <dt>Limit order</dt><dd>Wait for a <i>better</i> price: a buy limit sits below the current price, a sell limit above it. It fills only if price reaches your level.</dd>
-  <dt>Stop order</dt><dd>Wait for a <i>worse-looking</i> price, which means a move in one direction: a buy stop sits above the current price, a sell stop below it. It triggers when price gets there, then fills at the market.</dd>
+  <dt>Stop order</dt><dd>Wait for price to break through a level: a buy stop sits above the current price, a sell stop below it. It triggers when price gets there, then fills at the market.</dd>
  </dl></div>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>EUR/USD is quoted 1.1600 / 1.1602 (bid / ask), so the spread is 2 pips.</p>
   <ul>
    <li><b>Market buy:</b> you pay the ask, 1.1602, immediately. If a news spike moves it first, you might fill at 1.1605. That 3-pip gap is slippage.</li>
-   <li><b>Buy limit at 1.1570:</b> nothing happens until price falls 30 pips to 1.1570. If it never gets there, you never enter.</li>
-   <li><b>Buy stop at 1.1640:</b> nothing happens until price rises 38 pips to 1.1640, then the order triggers and fills near that level.</li>
+   <li><b>Buy limit at 1.1570:</b> nothing happens until the ask falls 32 pips to 1.1570. If it never gets there, you never enter.</li>
+   <li><b>Buy stop at 1.1640:</b> nothing happens until the ask rises 38 pips to 1.1640, then the order triggers and fills near that level.</li>
   </ul>
   <p>Your protective stop-loss is also a stop order. It closes the trade if price moves against you to the level you set.</p>
  </div>
@@ -487,6 +534,128 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/l/limitorder.asp" rel="noopener">Investopedia, limit order</a>; <a href="https://www.investopedia.com/terms/s/stoporder.asp" rel="noopener">Investopedia, stop order</a>; <a href="https://www.investopedia.com/terms/s/slippage.asp" rel="noopener">Investopedia, slippage</a>.</p>
 <div class="quiz" data-q="orders"></div>
 </div></section>
+
+<section class="band" id="leverage" style="padding-top:0"><div class="wrap">
+ <h2>7c. Leverage, margin and margin calls</h2>
+ <p>Leverage lets a small deposit control a much bigger trade. It sounds generous, but it magnifies losses exactly as much as gains. Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
+ <div class="panel" style="margin-bottom:18px"><dl class="terms">
+  <dt>Leverage</dt><dd>Borrowed buying power, shown as a ratio. At 1:30, every $1 you put up controls $30 of currency.</dd>
+  <dt>Used margin</dt><dd>The deposit the broker locks away to keep your trade open: position value divided by leverage. It is not a fee, and you get it back when the trade closes.</dd>
+  <dt>Free margin</dt><dd>What is left to open new trades or absorb losses: equity minus used margin. Equity is your balance plus or minus your open profit or loss.</dd>
+  <dt>Margin level</dt><dd>Equity divided by used margin, as a percentage. When it falls too low, the broker acts.</dd>
+  <dt>Margin call</dt><dd>A warning, or a forced action, when your margin level drops below the broker's limit. If it keeps falling, the broker closes your trades automatically (a stop-out), often around 50% for retail accounts. Exact levels vary by broker.</dd>
+ </dl></div>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>You have a $5,000 account at 1:30 leverage and buy 1 standard lot (100,000 units) of EUR/USD at 1.1600. The position is worth $116,000 and each pip is worth about $10.</p>
+  <ul>
+   <li><b>Used margin:</b> $116,000 / 30 = about $3,867. <b>Free margin:</b> $5,000 - $3,867 = $1,133.</li>
+   <li><b>Price falls 60 pips:</b> loss = 60 x $10 = $600. Equity is $4,400, free margin about $533, margin level about 114%.</li>
+   <li><b>Price falls 115 pips (under 1%):</b> loss = $1,150. Equity is $3,850, margin level about 99.6%. Many brokers would send a margin call here.</li>
+   <li><b>Price falls about 307 pips:</b> loss near $3,070, equity near $1,930, margin level 50%. At a 50% stop-out the broker closes the trade for you, locking in the loss.</li>
+  </ul>
+  <p>Notice the account lost over 60% on a move of roughly 2.6% in price. Leverage did not change the price. It made your position big compared with your deposit.</p>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Rollover (swap)</h3>
+  <p style="margin:0">If you hold a trade past the daily cut-off (about 5 pm New York), the broker adds or subtracts a small <b>swap</b> fee based on the interest-rate gap between the two currencies. It can be a credit or a charge. Example: a swap of -$6 per lot per night costs $6 on a normal night, but about $18 on Wednesday, which usually counts triple to cover the weekend. Check your broker's swap table.</p>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> using the maximum leverage and a big lot size because the broker allows it. Leverage sets how <i>much</i> you could open, not how much you <i>should</i>. Size the trade from your stop-loss and a small risk per trade (see section 7), and keep plenty of free margin so a normal wiggle never triggers a margin call.</p>
+ <p class="tag">Sources: <a href="https://www.investopedia.com/terms/m/margincall.asp" rel="noopener">Investopedia, margin call</a>; <a href="https://www.investopedia.com/terms/l/leverage.asp" rel="noopener">Investopedia, leverage</a>; <a href="https://www.investopedia.com/terms/r/rollover.asp" rel="noopener">Investopedia, rollover</a>; <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" rel="noopener">ESMA, CFD measures (30:1 limit, 50% close-out)</a>.</p>
+<div class="quiz" data-q="leverage"></div>
+</div></section>
+
+<style>
+.pv-steps{margin:8px 0 0;padding-left:20px;font-size:15px}.pv-steps li{margin:4px 0}
+.pv-f{font:600 15px/1.4 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
+.pv-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.pv-tbl th,.pv-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.pv-tbl th:first-child,.pv-tbl td:first-child{text-align:left}
+.pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pv-seg label{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0;cursor:pointer}
+.pv-seg input{width:22px;min-height:0;height:22px}
+</style>
+<section class="band" id="pipcalc" style="padding-top:0"><div class="wrap">
+ <h2>7d. Pip value and profit/loss calculator</h2>
+ <p>How much is one pip worth, and what would a trade have made or lost? Enter a pair, a size and two prices. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. For how big a trade to take, use the position size calculator in section 7.</p>
+ <div class="panel calc">
+  <div>
+   <label for="pv-pair">Currency pair</label><select id="pv-pair"></select>
+   <div class="pair">
+    <div><label for="pv-lots">Size (lots)</label><input id="pv-lots" type="text" inputmode="decimal" value="0.5" autocomplete="off"></div>
+    <div id="pv-cvw"><label for="pv-cv" id="pv-cvl">Conversion rate</label><input id="pv-cv" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="pv-en">Entry price</label><input id="pv-en" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="pv-ex">Exit price</label><input id="pv-ex" type="text" inputmode="decimal" autocomplete="off"></div>
+   </div>
+   <fieldset class="pv-seg" style="border:0;padding:0;margin:10px 0 0"><legend style="font-weight:600;font-size:14px;padding:0 0 4px">Direction</legend>
+    <label><input type="radio" name="pv-dir" value="1" checked> Buy (long)</label><label><input type="radio" name="pv-dir" value="-1"> Sell (short)</label></fieldset>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices shown are examples; type the live price from your broker.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">One pip is worth (for your size)</div>
+   <div class="big" id="pv-big">—</div>
+   <p class="warn" id="pv-warn"></p>
+   <div class="pv-f" id="pv-form"></div>
+   <table><tbody id="pv-rows"></tbody></table>
+   <ol class="pv-steps" id="pv-steps"></ol>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Pip movement for your size</h3>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
+   <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
+ </div>
+</div></section>
+<script>
+(function(){
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
+ const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses). */
+ function pipCalc(p){const jpy=p.quote==='JPY',pip=jpy?0.01:0.0001,units=p.lots*100000;
+  let toUSD,how;
+  if(p.quote==='USD'){toUSD=1;how='quote is USD, so no conversion'}
+  else if(p.base==='USD'){toUSD=1/p.entry;how='USD is the base, so divide by the price'}
+  else{toUSD=p.conv;how='cross pair, so convert with the rate you entered'}
+  const pvQuote=pip*units,pvUSD=pvQuote*toUSD,out={pip,units,pvQuote,pvUSD,toUSD,how};
+  if(p.exit!=null){out.pips=(p.exit-p.entry)/pip*p.dir;out.pl=out.pips*pvUSD}
+  return out}
+ window.pipCalc=pipCalc;
+ const sel=$('#pv-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+ const P=()=>PAIRS[+sel.value];
+ function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ function load(){const p=P(),c=conv(p);$('#pv-en').value=p[3];$('#pv-ex').value=(p[3]+(p[2]==='JPY'?0.5:0.0050)).toFixed(p[4]);
+  $('#pv-cvw').style.display=c?'':'none';if(c){$('#pv-cvl').textContent=c.lab;$('#pv-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),w=$('#pv-warn'),set=(b)=>{$('#pv-big').textContent=b;};
+  const lots=num($('#pv-lots').value),en=num($('#pv-en').value),exs=$('#pv-ex').value.trim(),ex=exs===''?null:num(exs),cv=c?num($('#pv-cv').value):1,dir=+document.querySelector('input[name=pv-dir]:checked').value;
+  ['#pv-rows','#pv-steps','#pv-tbl'].forEach(s=>$(s).innerHTML='');$('#pv-form').textContent='';w.textContent='';
+  let err='';
+  if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
+  else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
+  else if(!(en>0))err='Enter an entry price above 0, such as '+p[3]+'.';
+  else if(ex!==null&&!(ex>0))err='The exit price must be a number above 0 (or leave it empty to see pip value only).';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0.';
+  if(err){set('—');w.textContent=err;return}
+  const pip=p[2]==='JPY'?0.01:0.0001,conv_=c?(c.inv?1/cv:cv):null;
+  const r=pipCalc({base:p[1],quote:p[2],lots,entry:en,exit:ex,dir,conv:conv_});
+  set('$'+fm(r.pvUSD,2));
+  const q=p[2];
+  $('#pv-form').textContent='Pip value = pip size × units'+(q==='USD'?'':' × '+(p[1]==='USD'?'(1 ÷ price)':'(USD per '+q+')'))+(ex!=null?'   |   P/L = pips × pip value':'');
+  const rows=[['Pip size',String(pip)+(q==='JPY'?' (yen pair)':'')],['Units',fm(r.units,0)],...(q==='USD'?[]:[['Pip value in '+q,fm(r.pvQuote,q==='JPY'?0:2)+' '+q]]),['Pip value in USD','$'+fm(r.pvUSD,2)]];
+  if(ex!=null){rows.push(['Pips moved (your direction)',fm(r.pips,1)]);rows.push([r.pl>=0?'Profit':'Loss','$'+fm(Math.abs(r.pl),2)])}
+  $('#pv-rows').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+  const st=[`Pip size for ${p[0]} is ${pip}${q==='JPY'?' because it is a yen pair':''}.`,`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`,`Pip value in ${q} = ${pip} × ${fm(r.units,0)} = ${fm(r.pvQuote,q==='JPY'?0:2)} ${q}.`];
+  if(q==='USD')st.push('Quote currency is USD, so one pip is $'+fm(r.pvUSD,2)+'.');
+  else if(p[1]==='USD')st.push(`USD is the base, so convert: ${fm(r.pvQuote,q==='JPY'?0:2)} ÷ ${en} = $${fm(r.pvUSD,2)} per pip.`);
+  else st.push(`Cross pair: ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} × ${fm(r.toUSD,6)} USD per ${q} = $${fm(r.pvUSD,2)} per pip.`);
+  if(ex!=null){st.push(`Pips = (${ex} − ${en}) ÷ ${pip} × ${dir>0?'1 (buy)':'−1 (sell)'} = ${fm(r.pips,1)}.`);st.push(`P/L = ${fm(r.pips,1)} × $${fm(r.pvUSD,2)} = ${r.pl<0?'−':''}$${fm(Math.abs(r.pl),2)}.`);
+   if(p[1]==='USD'||c)st.push('Note: the pip value uses today’s rate, so the result is a close estimate. Your broker uses the exact rate when the trade closes.')}
+  $('#pv-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
+  $('#pv-tbl').innerHTML=[5,10,25,50,100].map(n=>`<tr><td>${n} pips</td><td>${fm(n*pip,p[4])}</td><td>+$${fm(n*r.pvUSD,2)}</td><td>−$${fm(n*r.pvUSD,2)}</td></tr>`).join('')}
+ sel.addEventListener('change',load);['#pv-lots','#pv-en','#pv-ex','#pv-cv'].forEach(s=>$(s).addEventListener('input',run));
+ document.querySelectorAll('input[name=pv-dir]').forEach(e=>e.addEventListener('change',run));
+ load();
+})();
+</script>
 
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
@@ -561,6 +730,18 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li><b>Weeks 5–8: demo only.</b> Take that one setup on a demo account, and log every trade with a screenshot, the reason, and the result.</li>
   <li><b>Then review.</b> After 30+ demo trades, check your win rate and average R:R. Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
  </ol>
+ <div class="panel" style="margin-top:18px"><h3>Ready for real money?</h3>
+ <p>There is no deadline. Tick these honestly. If any is a "no", stay on the demo account a while longer.</p>
+ <ul style="list-style:none;padding-left:0">
+  <li>☐ I have a written plan: setup, entry, stop-loss, take-profit, and when I do nothing.</li>
+  <li>☐ I have logged 30+ demo trades, with reasons and screenshots.</li>
+  <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
+  <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures.</li>
+  <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
+  <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings.</li>
+  <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
+ </ul></div>
+
 </div></section>
 </main>
 <footer class="band"><div class="wrap">Educational content only. Not financial advice. Chart lab prices are practice data unless you load your own. Trading forex and stocks, especially with leverage, carries a high risk of losing money.</div></footer>
@@ -755,6 +936,8 @@ const F={
 const G=[
 ["ATH","All-time high","The highest price ever traded.","An all-time high has no old sellers above it, so there's no resistance from history. Some traders treat that as strength. Others wait for a pullback rather than buy at the very top.","Bitcoin breaks its previous record. Anyone who bought at any point is now in profit.",null],
 ["ATR","Average True Range","How far price typically moves per candle.","ATR averages the size of the last 14 candles, including gaps. It doesn't show direction, only how lively the market is. Many traders set stops at 1–2 × ATR away from entry, so normal noise doesn't knock them out.","EUR/USD's daily ATR is 70 pips. A 10-pip stop on a daily setup will probably get hit by random wiggles.",null],
+["Base currency","First currency in a pair","The currency you are buying or selling, listed first.","In EUR/USD, EUR is the base. The price shows how much of the quote currency one unit of the base costs. Buying the pair means buying the base and selling the quote.","In EUR/USD at 1.1600, 1 euro (the base) costs 1.1600 US dollars.",null],
+["Quote currency","Second currency in a pair","The currency the price is shown in, listed second.","In EUR/USD, USD is the quote. Profit and loss on the trade are counted in the quote currency before your broker converts them to your account currency.","In EUR/USD at 1.1600, the quote currency is the US dollar, so the price is 1.1600 dollars per euro.",null],
 ["Ask / Bid","Buy and sell prices","You buy at the ask and sell at the bid.","There are always two prices. The ask is slightly higher, and it's what you pay to buy. The bid is slightly lower, and it's what you get when you sell. Because of that gap, every trade starts a little negative.","EUR/USD bid 1.1600 / ask 1.1601. Buy, and you're instantly 1 pip down.","spread"],
 ["Bearish","Expecting price to fall","A view that price will go down. A 'bear' is a seller.","Bearish can describe a trader's view, a candle (a red one), or a setup. Bearish signs include lower highs, rejection wicks at resistance and breaks below support.","A big red engulfing candle at resistance is a bearish signal.","seng"],
 ["Bullish","Expecting price to rise","A view that price will go up. A 'bull' is a buyer.","Bullish signs include higher highs and higher lows, strong green candles and bounces off support.","A hammer that forms right on support is a bullish signal.","beng"],
@@ -766,6 +949,7 @@ const G=[
 ["CHoCH","Change of character","The first break of structure against the trend.","In an uptrend, the first time price breaks below the last higher low is a CHoCH. It doesn't guarantee a reversal, but it's an early warning that sellers are stepping in. Some call it an MSS.","EUR/USD has made higher lows all week. It then closes below the last one at 1.1580.","choch"],
 ["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges often end in a strong breakout, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
 ["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD jumps and the S&P 500 drops.","news"],
+["Currency pair","Two currencies, one price","Two currencies quoted together, like EUR/USD.","The first is the base and the second is the quote. The price tells you how much quote currency one unit of base currency costs. Buying a pair means buying the base and selling the quote.","GBP/USD at 1.3000 means 1 pound costs 1.3000 dollars.",null],
 ["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
 ["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Displacement is read as a sign that big players have committed. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
 ["Doji","Indecision candle","Open and close are almost equal.","A doji means neither side won the period. After a long trend it can be an early sign the move is tiring, but it needs a follow-up candle to confirm.","After five red days, a doji prints on support. Watch the next candle.","doji"],
@@ -777,6 +961,7 @@ const G=[
 ["FOMC","Federal Open Market Committee","The US Federal Reserve meeting that sets interest rates.","It meets 8 times a year. The decision comes out at 2:00 pm New York time with a press conference after. The tone ('hawkish' or 'dovish') can matter more than the decision itself.","Rates are unchanged as expected, but the chair hints at more hikes. USD rises.","news"],
 ["FVG","Fair value gap","A three-candle gap where candle 1 and candle 3 wicks don't overlap.","The middle candle moved so fast that one side barely traded. The gap between candle 1's high and candle 3's low (for a bullish FVG) is the imbalance. Traders who use FVGs watch for price to return to it, often as an entry zone, but plenty never get filled.","Candle 1 high 1.1620, candle 3 low 1.1645: the FVG is 1.1620–1.1645.","fvg"],
 ["Fib","Fibonacci retracement","A tool marking 23.6%, 38.2%, 50%, 61.8% and 78.6% pullback levels.","Drag it from a swing low to a swing high (for an uptrend). Pullbacks often pause around 38.2–61.8%. It works best when a level lines up with support, an FVG or an order block.","EUR/USD rallies 100 pips, then pulls back exactly 61.8 pips before continuing.","fib"],
+["Free margin","Money still available","Equity minus used margin: what you can still use to open trades or absorb losses.","Equity is your balance plus or minus open profit or loss. Free margin shrinks as a trade moves against you, and at zero you cannot open anything new.","$5,000 equity with $3,867 used margin leaves $1,133 free. A $600 floating loss cuts equity to $4,400 and free margin to about $533.",null],
 ["Hawkish / dovish","Central bank tone","Hawkish leans toward higher rates. Dovish leans toward lower rates.","Hawkish surprises usually lift a currency and dovish ones weaken it. Markets react to the words in statements and press conferences, not just the rate.","'Inflation remains too high' is hawkish. 'We are watching for weakness' is dovish.",null],
 ["HH / HL","Higher high / higher low","The building blocks of an uptrend.","An uptrend is a staircase: each peak higher than the last (HH) and each dip shallower (HL). As long as higher lows hold, the uptrend is intact.","Lows at 1.1500, 1.1540 and 1.1580 are higher lows.","trend"],
 ["LH / LL","Lower high / lower low","The building blocks of a downtrend.","A downtrend is a staircase going down. Each bounce fails lower (LH) and each drop goes deeper (LL).","Highs at 1.1700, 1.1660 and 1.1620 are lower highs.","down"],
@@ -798,7 +983,9 @@ const G=[
 ["MA / SMA","Moving average","The average closing price over N candles, drawn as a line.","A simple moving average (SMA) treats every candle equally. Price above a rising MA suggests an uptrend. MAs are slow, though, so they confirm trends rather than predict them.","Price stays above the 50-day SMA for months during a bull run.","ma"],
 ["MACD","Moving Average Convergence Divergence","Momentum: 12 EMA minus 26 EMA, with a 9-period signal line.","When the MACD line crosses above its signal line, momentum is turning up. The histogram shows the gap between them. It lags, like all indicators.","MACD crosses up just as price breaks resistance, which is extra confirmation.",null],
 ["Margin","Deposit for a leveraged trade","Money set aside to keep a trade open.","Margin isn't a fee. It's locked while the trade is open. If losses eat into it too far, the broker issues a margin call or closes trades automatically.","1 lot of EUR/USD at 1:30 needs about $3,870 in margin.",null],
+["Margin call","Broker warning on low margin","A warning or forced closing when your equity falls too low compared with the margin your trades need.","It is triggered by margin level (equity / used margin). Below the broker's limit you may be told to add funds, and further down the broker closes trades (stop-out), often near 50%. Levels vary by broker. Losing trades, high leverage and oversized lots make it likely.","Used margin $3,867 and equity $3,850 gives a margin level of 99.6%, which can trigger a call.",null],
 ["Market order","Instant order","Buy or sell immediately at the current price.","A market order fills fast at the best available price, which can be worse than you see during news (slippage).","You click Buy at 1.1600 and get filled at 1.1601.",null],
+["Major pair","Most-traded pairs","A pair that includes the US dollar and another large currency.","Majors such as EUR/USD, GBP/USD, USD/JPY and USD/CHF are traded the most, so spreads are usually the lowest. Minors (crosses) skip the dollar, like EUR/GBP. Exotics pair a major with a smaller economy's currency and usually have wider spreads.","EUR/USD is a major. EUR/GBP is a minor. USD/TRY is an exotic.",null],
 ["Marubozu","Full-body candle","A big candle with little or no wick.","A marubozu shows one side controlled the whole period. A green one closing at its high is strong buying.","After a break of resistance, a daily marubozu closes at the top.","maru"],
 ["Morning star","Three-candle reversal","Big red, small indecisive, then big green.","The small middle candle shows sellers running out of steam, and the green candle shows buyers taking over. The bearish version is an evening star.","Three daily candles at support form a morning star.","morning"],
 ["MSS","Market structure shift","Another name for CHoCH.","The first break against the trend. Many ICT traders want it to come with displacement and an FVG.","After a sweep of the high, price drops through the last higher low with big candles.","choch"],
@@ -811,6 +998,7 @@ const G=[
 ["Pullback","Retracement","A temporary move against the trend before it continues.","Entering on a pullback rather than chasing gives a closer stop and better R:R. The risk is that a pullback turns into a reversal.","In an uptrend, price dips 40 pips, then resumes upward.","pullback"],
 ["R:R","Risk to reward","What you risk compared with what you aim to make.","With 1:2, you only need to win about 1 in 3 trades to break even, before costs. A good R:R lets you be wrong often and still grow.","Risk 20 pips to make 40 pips is 1:2.","long"],
 ["Retest","Retest","Price returns to a broken level to test it from the other side.","Old resistance becoming support (or the reverse) is one of the most watched setups. Waiting for the retest helps avoid false breakouts.","Price breaks 1.1650, dips back to 1.1652, then rallies.","retest"],
+["Rollover / swap","Overnight holding fee","A small credit or charge for holding a trade past the daily cut-off, about 5 pm New York.","It reflects the interest-rate gap between the two currencies. Buying the higher-rate currency often earns a credit and selling it often costs a charge, but brokers add their own markup. Wednesday usually counts triple for the weekend.","A swap of -$6 per lot per night costs $6 for a lot held overnight on a Tuesday.",null],
 ["RSI","Relative Strength Index","Momentum from 0 to 100. Over 70 is overbought and under 30 is oversold.","RSI compares recent gains to losses, usually over 14 candles. In strong trends it can stay overbought for ages, so it isn't a sell signal on its own. Divergence (price makes a new high and RSI doesn't) is a common warning sign.","Price makes a higher high while RSI makes a lower high: bearish divergence.","rsi"],
 ["Safe haven","Where money hides","Assets bought when markets are scared: USD, JPY, CHF and gold.","On bad global news, money tends to flow out of stocks and riskier currencies (AUD, NZD) into safe havens. It's a tendency, not a guarantee.","A sudden geopolitical headline: gold and JPY up, stocks down.",null],
 ["Sessions","Market hours","Forex runs 24 hours, 5 days a week, through Sydney, Tokyo, London and New York.","Liquidity and moves are biggest when London and New York overlap (about 8 am–noon New York time). The Asian session is often quieter and range-bound.","EUR/USD often sits in a tight range overnight, then moves at the London open.",null],
@@ -831,6 +1019,7 @@ function gl(){const q=gq.value.trim().toLowerCase();gList=G.filter(g=>!q||(g[0]+
  $('#gl').innerHTML=gList.map((g,i)=>`<button data-i="${i}"><b>${esc(g[0])}</b><i>${esc(g[1])}</i>${esc(g[2])}<span class="more">Explain + example${g[5]?' + chart':''} →</span></button>`).join('');$('#glempty').hidden=gList.length>0}
 function gopen(i){gIdx=(i+gList.length)%gList.length;const g=gList[gIdx];$('#gmt').textContent=g[0];$('#gmf').textContent=g[1];$('#gml').textContent=g[3];$('#gme').textContent=g[4];$('#gmfig').innerHTML=g[5]&&F[g[5]]?figSVG(F[g[5]]):'';$('#gm').classList.add('on');$('#gmc').focus()}
 const gclose=()=>$('#gm').classList.remove('on');
+document.addEventListener('click',e=>{const a=e.target.closest('a.gterm');if(!a)return;e.preventDefault();gq.value=a.dataset.g;gl();if(gList.length)gopen(0)});
 $('#gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gopen(+b.dataset.i)});
 $('#gmc').addEventListener('click',gclose);$('#gm').addEventListener('click',e=>{if(e.target.id==='gm')gclose()});
 $('#gmp').addEventListener('click',()=>gopen(gIdx-1));$('#gmn').addEventListener('click',()=>gopen(gIdx+1));
@@ -1055,7 +1244,7 @@ function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.da
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
-const QZ={orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
+const QZ={pairs:[["In EUR/USD, which currency is the base?",["The euro (EUR)","The US dollar (USD)","Both of them"],"The base is the first currency listed, and the price is shown in the second (quote) currency."],["EUR/USD is quoted 1.1600 / 1.1602. You open a market buy. At what price do you buy?",["1.1602, the ask","1.1600, the bid","1.1601, the middle"],"You buy at the higher ask price and sell at the lower bid price."],["When you buy USD/JPY, you are…",["Buying dollars and selling yen","Buying yen and selling dollars","Buying both"],"Buying a pair means buying the base (first) currency and selling the quote (second)."],["Which pair is a major?",["GBP/USD","EUR/GBP","USD/TRY"],"Majors include the US dollar and another big currency. EUR/GBP is a minor and USD/TRY is an exotic."]],leverage:[["You have $5,000 at 1:30 and open a position worth $116,000. Used margin is about…",["$3,867","$116,000","$30"],"Used margin = position value / leverage = $116,000 / 30."],["Leverage mainly does what to your results?",["Magnifies both gains and losses","Lowers risk","Guarantees profit"],"The same price move is a bigger percentage of your account."],["Your margin level falls toward the broker's limit. This is a…",["Margin call","Slippage","Rollover"],"Equity is too low compared with the margin your trades need."]],orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
 patterns:[["A hammer matters most when it forms…",["After a fall, at support","In the middle of a range","After a long rise"],"Context is everything: a rejection of lower prices at a key level."],["A bullish engulfing pattern is…",["A green body that fully covers the previous red body","Two green candles in a row","A candle with no wicks"],"The second body swallows the first, showing buyers took over."],["A doji signals…",["Indecision","A guaranteed reversal","Strong buying"],"Open and close are almost equal: neither side won."]],
 trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
 smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
