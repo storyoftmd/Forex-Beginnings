@@ -321,6 +321,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="smc" style="padding-top:0"><div class="wrap">
  <h2>4. The "smart money" jargon (SMC / ICT)</h2>
  <p>Many YouTube traders use terms from <b>SMC (Smart Money Concepts)</b> and <b>ICT</b> (the "Inner Circle Trader" teaching style). The idea is that big banks and funds leave footprints in price. These are popular ideas, not proven laws, but you need to know them to follow the videos.</p>
+ <p class="rcheck"><b>Reality check:</b> A tidy pattern on a past chart is easy to find after the fact. No setup wins every time, and a video that shows only the winners is not evidence. Test an idea on a demo account before you trust it.</p>
  <div class="fig"><svg id="fvgsvg" viewBox="0 0 520 280" role="img" aria-label="Three candles with a fair value gap shaded between candle 1 high and candle 3 low"></svg>
   <p class="cap"><span class="k">Fair value gap (FVG)</span> is a three-candle pattern. Candle 2 moves so fast that the wicks of candle 1 and candle 3 don't overlap. The shaded space between candle 1's high and candle 3's low is the gap: price passed through it with almost no trading in both directions, so it was "unfair" or imbalanced. Traders who use FVGs expect price may come back to <b>fill</b> or "rebalance" the gap before continuing. This one is <span class="up">bullish</span>, made by a move up. A <span class="dn">bearish</span> FVG is the mirror image: candle 1's low sits above candle 3's high.</p></div>
  <div class="fig"><svg id="liqsvg" viewBox="0 0 600 230" role="img" aria-label="Equal highs swept by a wick then price reverses"></svg>
@@ -364,6 +365,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p>Scheduled reports and central bank meetings are the biggest movers in forex, and they hit stocks and crypto too. Many charting sites can show them as small flags along the bottom of the chart. In TradingView, turn on "Economic events" in chart settings. Free calendars like Forex Factory or Investing.com list them with an impact colour.</p>
  <div class="fig"><svg id="newssvg" viewBox="0 0 600 240" role="img" aria-label="Price chart with event flags along the bottom and sharp moves at each event"></svg>
   <p class="cap">How a chart looks with event flags turned on. Price often goes quiet before a big release, then jumps in seconds. <span class="imp" style="background:var(--dn)"></span>High impact <span class="imp" style="background:#f5a524;margin-left:10px"></span>Medium impact. (Sample drawing, not real data.)</p></div>
+ <p class="rcheck"><b>Reality check:</b> Knowing a report is coming does not tell you which way price will go. Spreads can widen and price can jump past your stop in seconds, so many beginners simply watch the release rather than trade it.</p>
  <div class="panel" style="margin-bottom:18px">
   <h3>The one rule: surprise moves price, not "good" or "bad"</h3>
   <p>Every release has a <b>forecast</b> (what economists expect), an <b>actual</b> number, and the <b>previous</b> one. Markets price in the forecast ahead of time, so they move on the <i>gap</i> between actual and forecast. Strong jobs numbers that were already expected may barely move anything. Weaker-than-forecast numbers can sink a currency even if they're "good" in plain terms.</p>
@@ -743,7 +745,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
- <p>Log every demo trade. After 20–30 trades the numbers tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
+ <p>Log every demo trade. After 30 or more trades the numbers start to tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
+ <p class="rcheck"><b>Reality check:</b> A demo account has no real money at stake, so it does not test your nerves. Expect to feel more fear and greed with real money, even if your demo results look good.</p>
  <div class="jtiles" id="jtiles"></div>
  <div class="two">
   <div class="panel">
@@ -1039,7 +1042,7 @@ const G=[
 ["Overexposure","Too much risk on one idea","Having more total risk than you planned, often by taking several trades that behave like one.","It often happens when you open correlated trades or add size after a win. Count correlated trades as one position and keep total risk within your plan.","Buying EUR/USD and GBP/USD at +0.9 correlation, risking 1% each, can be about 2% on one idea.",null],
 ["Currency pair","Two currencies, one price","Two currencies quoted together, like EUR/USD.","The first is the base and the second is the quote. The price tells you how much quote currency one unit of base currency costs. Buying a pair means buying the base and selling the quote.","GBP/USD at 1.3000 means 1 pound costs 1.3000 dollars.",null],
 ["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
-["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Displacement is read as a sign that big players have committed. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
+["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Some traders read displacement as a sign that big players have committed, but that is an interpretation, not proof. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
 ["Doji","Indecision candle","Open and close are almost equal.","A doji means neither side won the period. After a long trend it can be an early sign the move is tiring, but it needs a follow-up candle to confirm.","After five red days, a doji prints on support. Watch the next candle.","doji"],
 ["DXY","US Dollar Index","The US dollar measured against a basket of major currencies.","The euro makes up over half of the DXY basket, so DXY and EUR/USD usually move opposite. Traders check DXY to confirm the dollar's overall direction.","DXY rising usually means EUR/USD and gold are falling.",null],
 ["Economic calendar","Event schedule","A list of upcoming reports and central bank meetings.","Calendars show the time, the expected impact (colour), the forecast, the previous figure and then the actual number. Check one every morning before trading.","Forex Factory shows a red folder for NFP on Friday at 8:30 am New York time.","news"],
