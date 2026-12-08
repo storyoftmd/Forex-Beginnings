@@ -81,7 +81,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#broker">Choosing a broker</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -702,6 +702,45 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <div class="quiz" data-q="broker"></div>
 </div></section>
 
+<section class="band" id="correlation" style="padding-top:0"><div class="wrap">
+ <h2>7f. Correlation: when two trades are really one</h2>
+ <p>Many beginners open two or three trades on different pairs and think the risk is spread out. Often it is not. Some pairs move together almost like twins. This lesson shows how to spot that, so you don't double your risk by accident. Educational only. Not financial advice.</p>
+ <h3>1. What correlation means</h3>
+ <p><a href="#glossary" class="gterm" data-g="Correlation">Correlation</a> describes how closely two prices move together over time. If two pairs usually rise and fall at the same time, they are positively correlated. If one usually rises when the other falls, they are negatively correlated. If there is no link, they are uncorrelated.</p>
+ <h3>2. Reading the number</h3>
+ <p>The <a href="#glossary" class="gterm" data-g="Correlation coefficient">correlation coefficient</a> is a score from -1 to +1. Near +1 means the two move together. Near -1 means they move in opposite directions. Near 0 means there is little or no link. Charting sites and many platforms show these scores in a table.</p>
+ <ul>
+  <li><b>+0.9:</b> very strong. They move together most of the time.</li>
+  <li><b>0:</b> no useful link.</li>
+  <li><b>-0.9:</b> very strong, but opposite. When one rises, the other usually falls.</li>
+ </ul>
+ <h3>3. Why pairs are linked</h3>
+ <p>Look at the currencies inside each pair. EUR/USD and GBP/USD both have the US dollar as the <a href="#glossary" class="gterm" data-g="Quote currency">quote currency</a>. When the dollar gets stronger or weaker, both pairs often move the same way, so they tend to be positively correlated. USD/CHF has the dollar as the <a href="#glossary" class="gterm" data-g="Base currency">base currency</a> instead, so it often moves the opposite way to EUR/USD. These links are common, but they are never fixed.</p>
+ <h3>4. Why it matters for risk</h3>
+ <p>If you buy two positively correlated pairs, you have really made one bigger bet on the same idea. That is called <a href="#glossary" class="gterm" data-g="Overexposure">overexposure</a>. The reverse also happens: buying one pair and selling a pair that moves with it can cancel most of your position, so you pay costs and gain little. Correlation is not a promise. It changes over weeks and months, and it can break down on big news days.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>Your account is $1,000 and your rule is to risk 1% ($10) on each trade. You buy EUR/USD and also buy GBP/USD. You think you took two separate trades. Let's test that.</p>
+  <ul>
+   <li><b>Risk you planned:</b> $10 on each trade.</li>
+   <li><b>Correlation of the two pairs:</b> +0.9 (very strong, in this example).</li>
+   <li><b>What can happen:</b> the dollar rallies, and both pairs fall together. Both stop-losses are hit, and you lose $10 + $10 = <b>$20</b>.</li>
+   <li><b>What that means:</b> $20 is 2% of your account, double the 1% you meant to risk. In practice, the two trades acted like one trade of twice the size.</li>
+   <li><b>A safer habit:</b> count correlated trades as one position. Either risk 0.5% on each, or take just one of them.</li>
+  </ul>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> thinking more pairs means more safety. Spreading trades across pairs only helps if they are not moving together. Before you add a second trade, ask: "Is this the same idea as my first trade?" Check your <a href="#glossary" class="gterm" data-g="Lot">lot</a> sizes too, because a big total size makes the problem worse. Practise on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>Correlation shows how closely two pairs move together.</li>
+  <li>The coefficient runs from -1 (opposite) through 0 (no link) to +1 (together).</li>
+  <li>Two strongly correlated trades in the same direction can double your real risk.</li>
+  <li>Correlations change over time, so treat them as a guide, not a rule.</li>
+  <li>When in doubt, count correlated trades as one position.</li>
+ </ul>
+<div class="quiz" data-q="correlation"></div>
+</div></section>
+
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
  <p>Log every demo trade. After 20–30 trades the numbers tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
@@ -995,6 +1034,9 @@ const G=[
 ["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges often end in a strong breakout, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
 ["Broker","Your gateway to the market","The company that holds your account and carries out your trades.","It earns money from spreads and sometimes commissions. Because it holds your deposit, check that it is regulated before you send any money.","Look up a broker's licence number on the regulator's website before depositing.",null],
 ["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD jumps and the S&P 500 drops.","news"],
+["Correlation","How closely two prices move together","A link between two markets: they tend to rise and fall together (positive) or in opposite directions (negative).","Pairs that share a currency are often correlated. Trading two positively correlated pairs in the same direction can double your real risk. Correlation changes over time and can break down on big news.","EUR/USD and GBP/USD often move together because both are priced in US dollars.",null],
+["Correlation coefficient","Correlation score","A number from -1 to +1 that measures how closely two prices move together.","+1 means they move together, -1 means they move opposite, and 0 means no link. Platforms often show a table of these scores. They shift over time, so check a recent period.","A score of +0.9 between two pairs means they usually move the same way.",null],
+["Overexposure","Too much risk on one idea","Having more total risk than you planned, often by taking several trades that behave like one.","It often happens when you open correlated trades or add size after a win. Count correlated trades as one position and keep total risk within your plan.","Buying EUR/USD and GBP/USD at +0.9 correlation, risking 1% each, can be about 2% on one idea.",null],
 ["Currency pair","Two currencies, one price","Two currencies quoted together, like EUR/USD.","The first is the base and the second is the quote. The price tells you how much quote currency one unit of base currency costs. Buying a pair means buying the base and selling the quote.","GBP/USD at 1.3000 means 1 pound costs 1.3000 dollars.",null],
 ["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
 ["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Displacement is read as a sign that big players have committed. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
@@ -1298,6 +1340,7 @@ patterns:[["A hammer matters most when it forms…",["After a fall, at support",
 trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
 smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
 indicators:[["RSI above 70 is traditionally called…",["Overbought","Oversold","Neutral"],"But in strong trends it can stay there a long time."],["Compared with an SMA, an EMA…",["Reacts faster to recent prices","Ignores recent prices","Only works on daily charts"],"It weights recent candles more heavily."],["Indicators are 'lagging' because…",["They're calculated from past prices","They update once a week","They predict the news"],"They confirm what already happened."]],
+correlation:[["Two pairs have a correlation coefficient of +0.9. This means they…",["Usually move in the same direction","Usually move in opposite directions","Have no link at all"],"Near +1 means strong movement together. Near -1 means opposite, and near 0 means no link."],["You buy two strongly positively correlated pairs and risk 1% on each. Your real risk is closer to…",["About 2% on one idea","1% in total","0% because trades cancel"],"Both trades tend to win or lose together, so the risks add up."],["A correlation coefficient of -1 means two pairs…",["Move in exactly opposite directions","Move together","Never move"],"-1 is the strongest negative link. Real pairs rarely reach it, and it changes over time."],["Which statement about correlation is safest?",["It can change, so treat it as a guide","It stays the same forever","It guarantees profit"],"Correlations shift over weeks and months and can break on big news days."]],
 broker:[["What does a regulator do?",["Sets and enforces rules for brokers","Guarantees you will make a profit","Picks your trades for you"],"Regulators set rules and can punish brokers who break them. They cannot protect you from normal trading losses."],["The best way to check a broker's licence is to…",["Look it up on the regulator's own website","Trust the logo on the broker's page","Ask the broker's chat agent"],"Logos can be copied. The regulator's official register is the reliable check."],["Which is a scam red flag?",["A promise of guaranteed monthly profit","A clear list of fees","Funds kept in segregated accounts"],"No one can guarantee trading profit. The other two are signs of a more careful broker."],["Negative balance protection means…",["You cannot lose more than your deposit","You can never lose money","The broker pays your losses"],"It limits the loss to what is in your account. Trades can still lose all of it."]],
 news:[["Markets mostly move on…",["The surprise versus the forecast","Whether the number sounds good","Last month's number"],"The forecast is already priced in."],["Hotter-than-forecast US inflation usually makes the dollar…",["Rise, as rate hikes get more likely","Fall, because prices are higher","Stay flat"],"Higher rate expectations attract money to the dollar."],["A sensible beginner habit around red-flag news is…",["Not holding trades into it","Doubling position size","Moving the stop further away"],"Spreads widen and slippage is common in those minutes."]],
 risk:[["With $1,000 and 1% risk, the most you should lose on one trade is…",["$10","$100","$1"],"1% of $1,000 is $10. Size the trade so the stop costs that."],["At 1:2 reward:risk, roughly what win rate breaks even before costs?",["About 33%","50%","67%"],"One win (+2) covers two losses (−2)."],["On EUR/USD, 1 standard lot is worth about how much per pip?",["$10","$1","$100"],"A mini lot is about $1 and a micro about $0.10."]]};
