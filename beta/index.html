@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +29,51 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="tv-theme">
+/* TradingView-style dark theme: near-black canvas, flat panels, thin borders, blue accent, tight toolbar nav */
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#0b0e14;--panel:#131722;--ink:#d1d4dc;--mute:#9598a1;--line:#2a2e39;--band:#0b0e14;--acc:#5b8cff;--up:#26a69a;--dn:#f23645;--zone:rgba(41,98,255,.16);--tv-blue:#2962ff;--tv-hover:#1e222d;--tv-panel2:#1e222d}
+html{background:#0b0e14}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;letter-spacing:-.01em;color:#f0f3fa;font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+h3{font-size:17px}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif}
+a{color:#7aa2ff}
+/* hero: flat dark header like a chart page */
+html body .hero{background:linear-gradient(180deg,#131722,#0b0e14);color:#d1d4dc;border-bottom:1px solid var(--line)}
+html body .hero h1{color:#f0f3fa;font-weight:700}
+html body .hero p{color:#b2b5be}html body .hero .note{color:#868993}
+/* toolbar-style sticky nav */
+html body .nav{background:#131722;border-bottom:1px solid var(--line);box-shadow:none}
+html body .nav a{color:#b2b5be;font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;border-bottom:2px solid transparent}
+html body .nav a:hover{background:#2a2e39;color:#fff}
+html body .nav a.on{color:#fff;background:transparent;border-bottom-color:var(--tv-blue);border-radius:6px 6px 0 0}
+/* flat panels */
+.panel,.card,.builder{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+html body .builder,:root[data-theme=dark] body .builder{background:#131722!important;color:var(--ink)!important;border:1px solid var(--line)}
+:root[data-theme=dark] .builder .bsvg text{fill:#9598a1}
+.rcheck{background:#1e222d;border-left:3px solid var(--dn);border-radius:6px}
+/* controls */
+button,.btn,[role=button]{font-family:inherit}
+html body button{background:#1e222d;color:#d1d4dc;border:1px solid #363a45;border-radius:6px}
+html body button:hover{background:#2a2e39;color:#fff;border-color:#434651}
+html body button[aria-pressed=true],html body button.on,html body button.active,html body button[aria-selected=true]{background:var(--tv-blue);border-color:var(--tv-blue);color:#fff}
+input,select,textarea{background:#1e222d;color:#d1d4dc;border:1px solid #363a45;border-radius:6px;font:inherit;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tv-blue);box-shadow:0 0 0 1px var(--tv-blue)}
+input[type=range]{accent-color:var(--tv-blue);background:transparent;border:0}
+:focus-visible{outline:2px solid var(--tv-blue);outline-offset:2px}
+table{border-collapse:collapse}th,td{border-color:var(--line)}
+th{color:#9598a1;font-weight:600}
+hr{border-color:var(--line)}
+code,pre,kbd{background:#1e222d;color:#d1d4dc;border:1px solid var(--line);border-radius:4px}
+details{border-color:var(--line)}
+::selection{background:rgba(41,98,255,.45)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#363a45;border-radius:6px}::-webkit-scrollbar-track{background:#0b0e14}
+/* chart ink on dark */
+svg .grid,svg .gl{stroke:#2a2e39}
+html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(--line)}
+</style>
+<meta name="theme-color" content="#0b0e14">
 </head>
 <body>
 
@@ -160,7 +205,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <div class="sbar" id="sbar"></div>
    <div class="slist" id="slist"></div>
    <div class="nextev" id="nextev"></div>
-   <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The pink band is the London–New York overlap, usually the busiest time.</p>
+   <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The shaded band is the London–New York overlap, usually the busiest time.</p>
   </div>
  </div>
 </div></section>
@@ -230,7 +275,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </style>
 <section class="band" id="chart"><div class="wrap">
  <h2>Chart lab</h2>
- <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The pink line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
+ <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
  <div class="lab">
   <div class="tools">
    <select id="sym" aria-label="Market"></select>
