@@ -81,7 +81,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#broker">Choosing a broker</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#spreadcalc">Spread cost</a><a href="#broker">Choosing a broker</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -653,6 +653,78 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   $('#pv-tbl').innerHTML=[5,10,25,50,100].map(n=>`<tr><td>${n} pips</td><td>${fm(n*pip,p[4])}</td><td>+$${fm(n*r.pvUSD,2)}</td><td>−$${fm(n*r.pvUSD,2)}</td></tr>`).join('')}
  sel.addEventListener('change',load);['#pv-lots','#pv-en','#pv-ex','#pv-cv'].forEach(s=>$(s).addEventListener('input',run));
  document.querySelectorAll('input[name=pv-dir]').forEach(e=>e.addEventListener('change',run));
+ load();
+})();
+</script>
+
+<section class="band" id="spreadcalc" style="padding-top:0"><div class="wrap">
+ <h2>7e. Spread cost calculator</h2>
+ <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices.</p>
+ <div class="panel calc">
+  <div>
+   <label for="sc-pair">Currency pair</label><select id="sc-pair"></select>
+   <div class="pair">
+    <div><label for="sc-lots">Size (lots)</label><input id="sc-lots" type="text" inputmode="decimal" value="0.5" autocomplete="off"></div>
+    <div><label for="sc-sp">Spread (pips)</label><input id="sc-sp" type="text" inputmode="decimal" value="1.2" autocomplete="off"></div>
+    <div><label for="sc-px">Price (for conversion)</label><input id="sc-px" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="sc-co">Commission ($ per lot, round trip)</label><input id="sc-co" type="text" inputmode="decimal" value="0" autocomplete="off"></div>
+    <div id="sc-cvw"><label for="sc-cv" id="sc-cvl">Conversion rate</label><input id="sc-cv" type="text" inputmode="decimal" autocomplete="off"></div>
+   </div>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Many brokers charge no commission and build their fee into the spread, so 0 is a fair start.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Cost of this trade (spread plus commission)</div>
+   <div class="big" id="sc-big">—</div>
+   <p class="warn" id="sc-warn"></p>
+   <div class="pv-f" id="sc-form"></div>
+   <ol class="pv-steps" id="sc-steps"></ol>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Spread comparison for your size</h3>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Cost grows in a straight line with the spread. Wider means more expensive.</caption>
+   <thead><tr><th scope="col">Spread</th><th scope="col">Cost</th><th scope="col">Bar</th></tr></thead><tbody id="sc-tbl"></tbody></table>
+ </div>
+</div></section>
+<script>
+(function(){
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600],['GBP/USD','GBP','USD',1.3300],['AUD/USD','AUD','USD',0.6600],['USD/JPY','USD','JPY',150.00],['USD/CHF','USD','CHF',0.8000],['USD/CAD','USD','CAD',1.3800],['EUR/JPY','EUR','JPY',174.00],['EUR/GBP','EUR','GBP',0.8700]];
+ const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ /* Pure maths, checked by hand. conv = USD value of 1 quote-currency unit (crosses only). */
+ function spreadCost(p){const pip=p.quote==='JPY'?0.01:0.0001,units=p.lots*100000,toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,pipUSD=pip*units*toUSD,spreadUSD=p.spread*pipUSD,comm=p.comm*p.lots;
+  return {pip,units,toUSD,pipUSD,spreadUSD,comm,total:spreadUSD+comm}}
+ window.spreadCost=spreadCost;
+ const sel=$('#sc-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+ const P=()=>PAIRS[+sel.value];
+ function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ function load(){const p=P(),c=conv(p);$('#sc-px').value=p[3];$('#sc-cvw').style.display=c?'':'none';if(c){$('#sc-cvl').textContent=c.lab;$('#sc-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),w=$('#sc-warn'),q=p[2],f=fm;
+  const lots=num($('#sc-lots').value),sp=num($('#sc-sp').value),px=num($('#sc-px').value),co=num($('#sc-co').value),cv=c?num($('#sc-cv').value):1;
+  ['#sc-steps','#sc-tbl'].forEach(s=>$(s).innerHTML='');$('#sc-form').textContent='';w.textContent='';
+  let err='';
+  if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
+  else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
+  else if(!(sp>=0))err='Enter the spread in pips as 0 or more, for example 1.2.';
+  else if(sp>200)err='That spread looks too wide for a normal quote. Spreads are in pips, so 1.2 means 1.2 pips.';
+  else if(!(px>0))err='Enter a price above 0, such as '+p[3]+'.';
+  else if(!(co>=0))err='Commission must be 0 or more. Use 0 if your broker charges none.';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0.';
+  if(err){$('#sc-big').textContent='—';w.textContent=err;return}
+  const r=spreadCost({base:p[1],quote:q,lots,spread:sp,price:px,comm:co,conv:c?(c.inv?1/cv:cv):null}),pq=r.pip*r.units;
+  $('#sc-big').textContent='$'+f(r.total);
+  $('#sc-form').textContent='Spread cost = spread (pips) × pip value. Total = spread cost + commission.';
+  const st=[`Pip size for ${p[0]} is ${r.pip}${q==='JPY'?' because it is a yen pair':''}. Units = ${f(lots)} lots × 100,000 = ${f(r.units,0)}.`];
+  if(q==='USD')st.push(`Quote currency is USD, so one pip = ${r.pip} × ${f(r.units,0)} = $${f(r.pipUSD)}.`);
+  else if(p[1]==='USD')st.push(`USD is the base, so one pip = ${r.pip} × ${f(r.units,0)} ÷ ${px} = $${f(r.pipUSD)}.`);
+  else st.push(`Cross pair: one pip = ${f(pq,q==='JPY'?0:2)} ${q} × ${f(r.toUSD,6)} USD per ${q} = $${f(r.pipUSD)}.`);
+  st.push(`Spread cost = ${f(sp,1)} pips × $${f(r.pipUSD)} = $${f(r.spreadUSD)}.`);
+  st.push(`Commission = $${f(co)} × ${f(lots)} lots = $${f(r.comm)}.`);
+  st.push(`Total = $${f(r.spreadUSD)} + $${f(r.comm)} = $${f(r.total)}. The price has to move about this much your way just to get back to even.`);
+  $('#sc-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
+  $('#sc-tbl').innerHTML=[0.5,1,2,3,5].map(n=>{const len=Math.max(1,n*2);return `<tr><td>${n} pips</td><td>$${f(n*r.pipUSD)}</td><td style="text-align:left;font-family:monospace">${'█'.repeat(len)}</td></tr>`}).join('');
+ }
+ sel.addEventListener('change',load);['#sc-lots','#sc-sp','#sc-px','#sc-co','#sc-cv'].forEach(s=>$(s).addEventListener('input',run));
  load();
 })();
 </script>
