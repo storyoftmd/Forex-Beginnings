@@ -154,7 +154,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="today" style="padding-bottom:0"><div class="wrap">
  <h2>Today</h2>
  <div class="today">
-  <div class="panel brief"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd"></div><ul id="blist"></ul></div>
+  <div class="panel brief"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd" role="status"></div><ul id="blist"></ul></div>
   <div class="panel">
    <div class="tag">Your time</div><div class="clk" id="clk">--:--</div><div class="upd" id="clkd"></div>
    <div class="sbar" id="sbar"></div>
@@ -1293,11 +1293,20 @@ function askEvent(e,ev,I,past){const facts=[e.res&&'Result: '+e.res,e.sum&&'Summ
  const task=past?`Explain to a beginner what happened at this event and why markets reacted the way they did, then what it teaches about trading news. Use only the facts below for what happened; do not invent numbers.`:`Explain to a beginner what this upcoming event is, why it matters now, how a stronger or weaker outcome would likely move ${I.s} and why, what usually happens to spreads and price around the release, and a sensible beginner plan. Use only the facts below; you have no live data, so do not invent forecasts.`;
  runAsk($('#evai'),`${SYS}\n\n${task}\n\nEvent: ${ev.n} (${ev.c==='ALL'?'headline risk':ev.c}), ${new Date(e.t).toString().slice(0,21)}. Trader is looking at ${st.custom?'an uploaded chart':I.s}.\n${facts}`,$('#evask'))}
 /* ---------- events data file (auto-updated) ---------- */
-let BRIEF=null,UPDATED=null;
-fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.events))return;
- BUILT=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));BRIEF=j.brief||null;UPDATED=j.updated||null;renderEv();draw();renderBrief();tick()}).catch(()=>{});
+let BRIEF=null,UPDATED=null,LOADNOTE='';
+/* Resilience: if events.json fails or is empty, reuse the last good copy saved in this browser, else keep the built-in examples. */
+function applyData(j){if(!j||!Array.isArray(j.events)||!j.events.length)return false;
+ const ev=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));if(!ev.length)return false;
+ BUILT=ev;BRIEF=j.brief||null;UPDATED=j.updated||null;return true}
+function refreshData(){renderEv();draw();renderBrief();tick()}
+fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+ if(applyData(j)){store.set('fx_events_cache',j);LOADNOTE=''}
+ else{const c=store.get('fx_events_cache',null);
+  LOADNOTE=applyData(c)?'Live news could not load, so this is the last saved briefing.':'Live news could not load right now. The example events below still work for learning.'}
+ refreshData()});
 function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title:'Daily briefing';
  $('#bupd').textContent=UPDATED?'Updated '+new Date(UPDATED).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ if(LOADNOTE)$('#bupd').textContent=(UPDATED?$('#bupd').textContent+'. ':'')+LOADNOTE;
  const ul=$('#blist');ul.textContent='';const pts=b&&Array.isArray(b.points)?b.points:[];
  if(!pts.length){const li=document.createElement('li');li.textContent='The next briefing appears here after the morning update.';ul.append(li)}
  pts.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.append(li)})}
