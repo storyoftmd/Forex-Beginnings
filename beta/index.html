@@ -181,6 +181,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li>London/New York overlap, usually the most liquid time</li>
    <li>A clear trend, or a clean range with obvious edges</li>
    <li>Spread looks normal for that market</li>
+   <li>Volatility that is moderate: price moves, but not in wild spikes</li>
    <li>15-30 minutes after a major release, once price settles</li>
    <li>A defined stop-loss before you enter</li>
    <li>At least 1:2 reward:risk</li>
@@ -188,11 +189,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel poor"><h3>Poor conditions to look for</h3><ul>
    <li>The minutes around high-impact news</li>
    <li>Thin liquidity: late Friday, holidays, and the daily rollover (about 5 pm New York)</li>
-   <li>Wide spreads</li>
+   <li>Wide spreads, which often appear around rollover and major news</li>
+   <li>Bank holidays in the US, UK or Europe, when volume can be thin</li>
+   <li>Sudden volatility spikes, when fills can slip away from the price you expected</li>
    <li>No clear setup. No setup means no trade</li>
    <li>After a losing streak, when emotions run high</li></ul></div>
  </div>
- <p class="tag" style="margin:8px 0 0">Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
+ <div class="panel" id="wweek" style="margin-top:16px"><h3>This week's calendar</h3><ul id="wweekl"><li>Loading the calendar...</li></ul>
+  <p class="tag" style="margin:6px 0 0">These are times when conditions are often poor for a few minutes. Many beginners wait 15-30 minutes after the release. Times are shown in your local time.</p></div>
+ <p class="tag" style="margin:8px 0 0"><strong>Risk warning:</strong> trading forex can lose you more than you expect, especially with leverage. Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
 </div></section>
 <style>
 .lab{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -1346,7 +1351,10 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(lon&&ny)return['ok','London/New York overlap: liquidity is high'+(nx?` (next major news ${until(nx.t)})`:'')];
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
-function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
+function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
+ if(!big.length){const li=document.createElement('li');li.textContent='No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li);return}
+ big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.`;ul.append(li)})}
+function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
