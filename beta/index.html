@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +29,51 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style id="tv-theme">
+/* TradingView-style dark theme: near-black canvas, flat panels, thin borders, blue accent, tight toolbar nav */
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#0b0e14;--panel:#131722;--ink:#d1d4dc;--mute:#9598a1;--line:#2a2e39;--band:#0b0e14;--acc:#5b8cff;--up:#26a69a;--dn:#f23645;--zone:rgba(41,98,255,.16);--tv-blue:#2962ff;--tv-hover:#1e222d;--tv-panel2:#1e222d}
+html{background:#0b0e14}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;letter-spacing:-.01em;color:#f0f3fa;font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+h3{font-size:17px}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif}
+a{color:#7aa2ff}
+/* hero: flat dark header like a chart page */
+html body .hero{background:linear-gradient(180deg,#131722,#0b0e14);color:#d1d4dc;border-bottom:1px solid var(--line)}
+html body .hero h1{color:#f0f3fa;font-weight:700}
+html body .hero p{color:#b2b5be}html body .hero .note{color:#868993}
+/* toolbar-style sticky nav */
+html body .nav{background:#131722;border-bottom:1px solid var(--line);box-shadow:none}
+html body .nav a{color:#b2b5be;font-size:14px;font-weight:500;padding:8px 14px;border-radius:6px;border-bottom:2px solid transparent}
+html body .nav a:hover{background:#2a2e39;color:#fff}
+html body .nav a.on{color:#fff;background:transparent;border-bottom-color:var(--tv-blue);border-radius:6px 6px 0 0}
+/* flat panels */
+.panel,.card,.builder{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none}
+html body .builder,:root[data-theme=dark] body .builder{background:#131722!important;color:var(--ink)!important;border:1px solid var(--line)}
+:root[data-theme=dark] .builder .bsvg text{fill:#9598a1}
+.rcheck{background:#1e222d;border-left:3px solid var(--dn);border-radius:6px}
+/* controls */
+button,.btn,[role=button]{font-family:inherit}
+html body button{background:#1e222d;color:#d1d4dc;border:1px solid #363a45;border-radius:6px}
+html body button:hover{background:#2a2e39;color:#fff;border-color:#434651}
+html body button[aria-pressed=true],html body button.on,html body button.active,html body button[aria-selected=true]{background:var(--tv-blue);border-color:var(--tv-blue);color:#fff}
+input,select,textarea{background:#1e222d;color:#d1d4dc;border:1px solid #363a45;border-radius:6px;font:inherit;color-scheme:dark}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tv-blue);box-shadow:0 0 0 1px var(--tv-blue)}
+input[type=range]{accent-color:var(--tv-blue);background:transparent;border:0}
+:focus-visible{outline:2px solid var(--tv-blue);outline-offset:2px}
+table{border-collapse:collapse}th,td{border-color:var(--line)}
+th{color:#9598a1;font-weight:600}
+hr{border-color:var(--line)}
+code,pre,kbd{background:#1e222d;color:#d1d4dc;border:1px solid var(--line);border-radius:4px}
+details{border-color:var(--line)}
+::selection{background:rgba(41,98,255,.45)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#363a45;border-radius:6px}::-webkit-scrollbar-track{background:#0b0e14}
+/* chart ink on dark */
+svg .grid,svg .gl{stroke:#2a2e39}
+html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(--line)}
+</style>
+<meta name="theme-color" content="#0b0e14">
 </head>
 <body>
 
@@ -81,7 +126,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -97,6 +142,9 @@ html body .nav a:hover{color:var(--acc)}
 html body .nav a.on{color:var(--ink);border-bottom-color:var(--acc);background:var(--zone)}
 html body .tb,html body .presets button,html body .btn,html body .tvlink{min-height:44px}
 html body .tb{min-width:44px}
+html body .tools select,html body .jform input,html body .jform select,html body .f input,html body .f select,html body .f textarea,html body .lab select{min-height:44px}
+html body .sl input[type=range]{height:44px}
+html body details>summary{min-height:44px;display:flex;align-items:center}
 html body .tvlink{display:inline-flex;align-items:center}
 html body .builder .bsvg text{fill:#4a5675}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .builder .bsvg text{fill:#a3aecb}}
@@ -151,13 +199,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="today" style="padding-bottom:0"><div class="wrap">
  <h2>Today</h2>
  <div class="today">
-  <div class="panel brief"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd"></div><ul id="blist"></ul></div>
+  <div class="panel brief"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd" role="status"></div><ul id="blist"></ul></div>
   <div class="panel">
    <div class="tag">Your time</div><div class="clk" id="clk">--:--</div><div class="upd" id="clkd"></div>
    <div class="sbar" id="sbar"></div>
    <div class="slist" id="slist"></div>
    <div class="nextev" id="nextev"></div>
-   <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The pink band is the London–New York overlap, usually the busiest time.</p>
+   <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The shaded band is the London–New York overlap, usually the busiest time.</p>
   </div>
  </div>
 </div></section>
@@ -178,6 +226,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li>London/New York overlap, usually the most liquid time</li>
    <li>A clear trend, or a clean range with obvious edges</li>
    <li>Spread looks normal for that market</li>
+   <li>Volatility that is moderate: price moves, but not in wild spikes</li>
    <li>15-30 minutes after a major release, once price settles</li>
    <li>A defined stop-loss before you enter</li>
    <li>At least 1:2 reward:risk</li>
@@ -185,11 +234,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel poor"><h3>Poor conditions to look for</h3><ul>
    <li>The minutes around high-impact news</li>
    <li>Thin liquidity: late Friday, holidays, and the daily rollover (about 5 pm New York)</li>
-   <li>Wide spreads</li>
+   <li>Wide spreads, which often appear around rollover and major news</li>
+   <li>Bank holidays in the US, UK or Europe, when volume can be thin</li>
+   <li>Sudden volatility spikes, when fills can slip away from the price you expected</li>
    <li>No clear setup. No setup means no trade</li>
    <li>After a losing streak, when emotions run high</li></ul></div>
  </div>
- <p class="tag" style="margin:8px 0 0">Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
+ <div class="panel" id="wweek" style="margin-top:16px"><h3>This week's calendar</h3><ul id="wweekl"><li>Loading the calendar...</li></ul>
+  <p class="tag" style="margin:6px 0 0">These are times when conditions are often poor for a few minutes. Many beginners wait 15-30 minutes after the release. Times are shown in your local time.</p></div>
+ <p class="tag" style="margin:8px 0 0"><strong>Risk warning:</strong> trading forex can lose you more than you expect, especially with leverage. Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
 </div></section>
 <style>
 .lab{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -222,7 +275,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </style>
 <section class="band" id="chart"><div class="wrap">
  <h2>Chart lab</h2>
- <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The pink line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
+ <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
  <div class="lab">
   <div class="tools">
    <select id="sym" aria-label="Market"></select>
@@ -321,6 +374,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="smc" style="padding-top:0"><div class="wrap">
  <h2>4. The "smart money" jargon (SMC / ICT)</h2>
  <p>Many YouTube traders use terms from <b>SMC (Smart Money Concepts)</b> and <b>ICT</b> (the "Inner Circle Trader" teaching style). The idea is that big banks and funds leave footprints in price. These are popular ideas, not proven laws, but you need to know them to follow the videos.</p>
+ <p class="rcheck"><b>Reality check:</b> A tidy pattern on a past chart is easy to find after the fact. No setup wins every time, and a video that shows only the winners is not evidence. Test an idea on a demo account before you trust it.</p>
  <div class="fig"><svg id="fvgsvg" viewBox="0 0 520 280" role="img" aria-label="Three candles with a fair value gap shaded between candle 1 high and candle 3 low"></svg>
   <p class="cap"><span class="k">Fair value gap (FVG)</span> is a three-candle pattern. Candle 2 moves so fast that the wicks of candle 1 and candle 3 don't overlap. The shaded space between candle 1's high and candle 3's low is the gap: price passed through it with almost no trading in both directions, so it was "unfair" or imbalanced. Traders who use FVGs expect price may come back to <b>fill</b> or "rebalance" the gap before continuing. This one is <span class="up">bullish</span>, made by a move up. A <span class="dn">bearish</span> FVG is the mirror image: candle 1's low sits above candle 3's high.</p></div>
  <div class="fig"><svg id="liqsvg" viewBox="0 0 600 230" role="img" aria-label="Equal highs swept by a wick then price reverses"></svg>
@@ -364,6 +418,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p>Scheduled reports and central bank meetings are the biggest movers in forex, and they hit stocks and crypto too. Many charting sites can show them as small flags along the bottom of the chart. In TradingView, turn on "Economic events" in chart settings. Free calendars like Forex Factory or Investing.com list them with an impact colour.</p>
  <div class="fig"><svg id="newssvg" viewBox="0 0 600 240" role="img" aria-label="Price chart with event flags along the bottom and sharp moves at each event"></svg>
   <p class="cap">How a chart looks with event flags turned on. Price often goes quiet before a big release, then jumps in seconds. <span class="imp" style="background:var(--dn)"></span>High impact <span class="imp" style="background:#f5a524;margin-left:10px"></span>Medium impact. (Sample drawing, not real data.)</p></div>
+ <p class="rcheck"><b>Reality check:</b> Knowing a report is coming does not tell you which way price will go. Spreads can widen and price can jump past your stop in seconds, so many beginners simply watch the release rather than trade it.</p>
  <div class="panel" style="margin-bottom:18px">
   <h3>The one rule: surprise moves price, not "good" or "bad"</h3>
   <p>Every release has a <b>forecast</b> (what economists expect), an <b>actual</b> number, and the <b>previous</b> one. Markets price in the forecast ahead of time, so they move on the <i>gap</i> between actual and forecast. Strong jobs numbers that were already expected may barely move anything. Weaker-than-forecast numbers can sink a currency even if they're "good" in plain terms.</p>
@@ -741,9 +796,49 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <div class="quiz" data-q="broker"></div>
 </div></section>
 
+<section class="band" id="correlation" style="padding-top:0"><div class="wrap">
+ <h2>7f. Correlation: when two trades are really one</h2>
+ <p>Many beginners open two or three trades on different pairs and think the risk is spread out. Often it is not. Some pairs move together almost like twins. This lesson shows how to spot that, so you don't double your risk by accident. Educational only. Not financial advice.</p>
+ <h3>1. What correlation means</h3>
+ <p><a href="#glossary" class="gterm" data-g="Correlation">Correlation</a> describes how closely two prices move together over time. If two pairs usually rise and fall at the same time, they are positively correlated. If one usually rises when the other falls, they are negatively correlated. If there is no link, they are uncorrelated.</p>
+ <h3>2. Reading the number</h3>
+ <p>The <a href="#glossary" class="gterm" data-g="Correlation coefficient">correlation coefficient</a> is a score from -1 to +1. Near +1 means the two move together. Near -1 means they move in opposite directions. Near 0 means there is little or no link. Charting sites and many platforms show these scores in a table.</p>
+ <ul>
+  <li><b>+0.9:</b> very strong. They move together most of the time.</li>
+  <li><b>0:</b> no useful link.</li>
+  <li><b>-0.9:</b> very strong, but opposite. When one rises, the other usually falls.</li>
+ </ul>
+ <h3>3. Why pairs are linked</h3>
+ <p>Look at the currencies inside each pair. EUR/USD and GBP/USD both have the US dollar as the <a href="#glossary" class="gterm" data-g="Quote currency">quote currency</a>. When the dollar gets stronger or weaker, both pairs often move the same way, so they tend to be positively correlated. USD/CHF has the dollar as the <a href="#glossary" class="gterm" data-g="Base currency">base currency</a> instead, so it often moves the opposite way to EUR/USD. These links are common, but they are never fixed.</p>
+ <h3>4. Why it matters for risk</h3>
+ <p>If you buy two positively correlated pairs, you have really made one bigger bet on the same idea. That is called <a href="#glossary" class="gterm" data-g="Overexposure">overexposure</a>. The reverse also happens: buying one pair and selling a pair that moves with it can cancel most of your position, so you pay costs and gain little. Correlation is not a promise. It changes over weeks and months, and it can break down on big news days.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>Your account is $1,000 and your rule is to risk 1% ($10) on each trade. You buy EUR/USD and also buy GBP/USD. You think you took two separate trades. Let's test that.</p>
+  <ul>
+   <li><b>Risk you planned:</b> $10 on each trade.</li>
+   <li><b>Correlation of the two pairs:</b> +0.9 (very strong, in this example).</li>
+   <li><b>What can happen:</b> the dollar rallies, and both pairs fall together. Both stop-losses are hit, and you lose $10 + $10 = <b>$20</b>.</li>
+   <li><b>What that means:</b> $20 is 2% of your account, double the 1% you meant to risk. In practice, the two trades acted like one trade of twice the size.</li>
+   <li><b>A safer habit:</b> count correlated trades as one position. Either risk 0.5% on each, or take just one of them.</li>
+  </ul>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> thinking more pairs means more safety. Spreading trades across pairs only helps if they are not moving together. Before you add a second trade, ask: "Is this the same idea as my first trade?" Check your <a href="#glossary" class="gterm" data-g="Lot">lot</a> sizes too, because a big total size makes the problem worse. Practise on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>Correlation shows how closely two pairs move together.</li>
+  <li>The coefficient runs from -1 (opposite) through 0 (no link) to +1 (together).</li>
+  <li>Two strongly correlated trades in the same direction can double your real risk.</li>
+  <li>Correlations change over time, so treat them as a guide, not a rule.</li>
+  <li>When in doubt, count correlated trades as one position.</li>
+ </ul>
+<div class="quiz" data-q="correlation"></div>
+</div></section>
+
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
- <p>Log every demo trade. After 20–30 trades the numbers tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
+ <p>Log every demo trade. After 30 or more trades the numbers start to tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
+ <p class="rcheck"><b>Reality check:</b> A demo account has no real money at stake, so it does not test your nerves. Expect to feel more fear and greed with real money, even if your demo results look good.</p>
  <div class="jtiles" id="jtiles"></div>
  <div class="two">
   <div class="panel">
@@ -1034,9 +1129,12 @@ const G=[
 ["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges often end in a strong breakout, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
 ["Broker","Your gateway to the market","The company that holds your account and carries out your trades.","It earns money from spreads and sometimes commissions. Because it holds your deposit, check that it is regulated before you send any money.","Look up a broker's licence number on the regulator's website before depositing.",null],
 ["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD jumps and the S&P 500 drops.","news"],
+["Correlation","How closely two prices move together","A link between two markets: they tend to rise and fall together (positive) or in opposite directions (negative).","Pairs that share a currency are often correlated. Trading two positively correlated pairs in the same direction can double your real risk. Correlation changes over time and can break down on big news.","EUR/USD and GBP/USD often move together because both are priced in US dollars.",null],
+["Correlation coefficient","Correlation score","A number from -1 to +1 that measures how closely two prices move together.","+1 means they move together, -1 means they move opposite, and 0 means no link. Platforms often show a table of these scores. They shift over time, so check a recent period.","A score of +0.9 between two pairs means they usually move the same way.",null],
+["Overexposure","Too much risk on one idea","Having more total risk than you planned, often by taking several trades that behave like one.","It often happens when you open correlated trades or add size after a win. Count correlated trades as one position and keep total risk within your plan.","Buying EUR/USD and GBP/USD at +0.9 correlation, risking 1% each, can be about 2% on one idea.",null],
 ["Currency pair","Two currencies, one price","Two currencies quoted together, like EUR/USD.","The first is the base and the second is the quote. The price tells you how much quote currency one unit of base currency costs. Buying a pair means buying the base and selling the quote.","GBP/USD at 1.3000 means 1 pound costs 1.3000 dollars.",null],
 ["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
-["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Displacement is read as a sign that big players have committed. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
+["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Some traders read displacement as a sign that big players have committed, but that is an interpretation, not proof. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
 ["Doji","Indecision candle","Open and close are almost equal.","A doji means neither side won the period. After a long trend it can be an early sign the move is tiring, but it needs a follow-up candle to confirm.","After five red days, a doji prints on support. Watch the next candle.","doji"],
 ["DXY","US Dollar Index","The US dollar measured against a basket of major currencies.","The euro makes up over half of the DXY basket, so DXY and EUR/USD usually move opposite. Traders check DXY to confirm the dollar's overall direction.","DXY rising usually means EUR/USD and gold are falling.",null],
 ["Economic calendar","Event schedule","A list of upcoming reports and central bank meetings.","Calendars show the time, the expected impact (colour), the forecast, the previous figure and then the actual number. Check one every morning before trading.","Forex Factory shows a red folder for NFP on Friday at 8:30 am New York time.","news"],
@@ -1284,11 +1382,20 @@ function askEvent(e,ev,I,past){const facts=[e.res&&'Result: '+e.res,e.sum&&'Summ
  const task=past?`Explain to a beginner what happened at this event and why markets reacted the way they did, then what it teaches about trading news. Use only the facts below for what happened; do not invent numbers.`:`Explain to a beginner what this upcoming event is, why it matters now, how a stronger or weaker outcome would likely move ${I.s} and why, what usually happens to spreads and price around the release, and a sensible beginner plan. Use only the facts below; you have no live data, so do not invent forecasts.`;
  runAsk($('#evai'),`${SYS}\n\n${task}\n\nEvent: ${ev.n} (${ev.c==='ALL'?'headline risk':ev.c}), ${new Date(e.t).toString().slice(0,21)}. Trader is looking at ${st.custom?'an uploaded chart':I.s}.\n${facts}`,$('#evask'))}
 /* ---------- events data file (auto-updated) ---------- */
-let BRIEF=null,UPDATED=null;
-fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.events))return;
- BUILT=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));BRIEF=j.brief||null;UPDATED=j.updated||null;renderEv();draw();renderBrief();tick()}).catch(()=>{});
+let BRIEF=null,UPDATED=null,LOADNOTE='';
+/* Resilience: if events.json fails or is empty, reuse the last good copy saved in this browser, else keep the built-in examples. */
+function applyData(j){if(!j||!Array.isArray(j.events)||!j.events.length)return false;
+ const ev=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));if(!ev.length)return false;
+ BUILT=ev;BRIEF=j.brief||null;UPDATED=j.updated||null;return true}
+function refreshData(){renderEv();draw();renderBrief();tick()}
+fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+ if(applyData(j)){store.set('fx_events_cache',j);LOADNOTE=''}
+ else{const c=store.get('fx_events_cache',null);
+  LOADNOTE=applyData(c)?'Live news could not load, so this is the last saved briefing.':'Live news could not load right now. The example events below still work for learning.'}
+ refreshData()});
 function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title:'Daily briefing';
  $('#bupd').textContent=UPDATED?'Updated '+new Date(UPDATED).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ if(LOADNOTE)$('#bupd').textContent=(UPDATED?$('#bupd').textContent+'. ':'')+LOADNOTE;
  const ul=$('#blist');ul.textContent='';const pts=b&&Array.isArray(b.points)?b.points:[];
  if(!pts.length){const li=document.createElement('li');li.textContent='The next briefing appears here after the morning update.';ul.append(li)}
  pts.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.append(li)})}
@@ -1328,7 +1435,10 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(lon&&ny)return['ok','London/New York overlap: liquidity is high'+(nx?` (next major news ${until(nx.t)})`:'')];
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
-function renderWTT(){const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
+function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
+ if(!big.length){const li=document.createElement('li');li.textContent='No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li);return}
+ big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.`;ul.append(li)})}
+function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
 buildBar();tick();setInterval(tick,30000);
 
 /* ---------- quizzes ---------- */
@@ -1337,6 +1447,7 @@ patterns:[["A hammer matters most when it forms…",["After a fall, at support",
 trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
 smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
 indicators:[["RSI above 70 is traditionally called…",["Overbought","Oversold","Neutral"],"But in strong trends it can stay there a long time."],["Compared with an SMA, an EMA…",["Reacts faster to recent prices","Ignores recent prices","Only works on daily charts"],"It weights recent candles more heavily."],["Indicators are 'lagging' because…",["They're calculated from past prices","They update once a week","They predict the news"],"They confirm what already happened."]],
+correlation:[["Two pairs have a correlation coefficient of +0.9. This means they…",["Usually move in the same direction","Usually move in opposite directions","Have no link at all"],"Near +1 means strong movement together. Near -1 means opposite, and near 0 means no link."],["You buy two strongly positively correlated pairs and risk 1% on each. Your real risk is closer to…",["About 2% on one idea","1% in total","0% because trades cancel"],"Both trades tend to win or lose together, so the risks add up."],["A correlation coefficient of -1 means two pairs…",["Move in exactly opposite directions","Move together","Never move"],"-1 is the strongest negative link. Real pairs rarely reach it, and it changes over time."],["Which statement about correlation is safest?",["It can change, so treat it as a guide","It stays the same forever","It guarantees profit"],"Correlations shift over weeks and months and can break on big news days."]],
 broker:[["What does a regulator do?",["Sets and enforces rules for brokers","Guarantees you will make a profit","Picks your trades for you"],"Regulators set rules and can punish brokers who break them. They cannot protect you from normal trading losses."],["The best way to check a broker's licence is to…",["Look it up on the regulator's own website","Trust the logo on the broker's page","Ask the broker's chat agent"],"Logos can be copied. The regulator's official register is the reliable check."],["Which is a scam red flag?",["A promise of guaranteed monthly profit","A clear list of fees","Funds kept in segregated accounts"],"No one can guarantee trading profit. The other two are signs of a more careful broker."],["Negative balance protection means…",["You cannot lose more than your deposit","You can never lose money","The broker pays your losses"],"It limits the loss to what is in your account. Trades can still lose all of it."]],
 news:[["Markets mostly move on…",["The surprise versus the forecast","Whether the number sounds good","Last month's number"],"The forecast is already priced in."],["Hotter-than-forecast US inflation usually makes the dollar…",["Rise, as rate hikes get more likely","Fall, because prices are higher","Stay flat"],"Higher rate expectations attract money to the dollar."],["A sensible beginner habit around red-flag news is…",["Not holding trades into it","Doubling position size","Moving the stop further away"],"Spreads widen and slippage is common in those minutes."]],
 risk:[["With $1,000 and 1% risk, the most you should lose on one trade is…",["$10","$100","$1"],"1% of $1,000 is $10. Size the trade so the stop costs that."],["At 1:2 reward:risk, roughly what win rate breaks even before costs?",["About 33%","50%","67%"],"One win (+2) covers two losses (−2)."],["On EUR/USD, 1 standard lot is worth about how much per pip?",["$10","$1","$100"],"A mini lot is about $1 and a micro about $0.10."]]};
