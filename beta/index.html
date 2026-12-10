@@ -126,7 +126,7 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -178,6 +178,36 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 @media(max-width:700px){.two{grid-template-columns:1fr}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:8px}}
 </style>
 <main>
+<style>
+.start .two{align-items:stretch}.start ol,.start ul{margin:8px 0 0;padding-left:20px}.start li{margin-bottom:6px}
+.skip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.skip a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink)}.skip a:hover{border-color:var(--acc);color:var(--acc)}
+.wk{list-style:none;padding:0;margin:0;display:grid;gap:10px}.wk li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.wk label{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer;min-height:44px}.wk input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
+.wk p{margin:4px 0 0 32px;font-size:15px}.wk .tag{margin-left:32px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:10px}.faq summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}.faq details p{margin:0 0 12px}
+</style>
+<section class="band start" id="start"><div class="wrap">
+ <h2>Start here</h2>
+ <div class="two">
+  <div class="panel"><h3>What is forex?</h3>
+   <p>Forex is the market where one country's money is swapped for another's, like euros for dollars. Prices move all the time, and people try to guess which way, but nobody can do it every time and most beginners lose money.</p>
+   <p class="tag">Educational only. Not financial advice. Trading carries a high risk of losing money.</p>
+   <h3 style="margin-top:14px">New here? Read this first</h3>
+   <p>Go to <a href="#candles">1. Reading one candle</a>. It is the base of everything else on this page.</p>
+  </div>
+  <div class="panel"><h3>The 5-minute tour</h3>
+   <ol>
+    <li><b>1 min:</b> Play with the candle builder at the top of the page.</li>
+    <li><b>1 min:</b> Read <a href="#candles">Candles</a>, then take its quiz.</li>
+    <li><b>1 min:</b> Look at a <a href="#glossary" class="gterm" data-g="Currency pair">Currency pair</a> in <a href="#pairs">Pairs &amp; quotes</a>.</li>
+    <li><b>1 min:</b> See why risk matters in <a href="#risk">Risk &amp; lots</a>.</li>
+    <li><b>1 min:</b> Skim the <a href="#faq">FAQ</a> and the <a href="#week">7-day plan</a>.</li>
+   </ol>
+  </div>
+ </div>
+ <p style="margin-top:14px"><b>Been here before?</b> Jump back in:</p>
+ <div class="skip"><a href="#week">My 7-day plan</a><a href="#today">Today's news</a><a href="#chart">Chart lab</a><a href="#pipcalc">Pip calculator</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a></div>
+</div></section>
 <style>
 .today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 .brief ul{margin:8px 0 0;padding-left:20px}.brief li{margin-bottom:6px;font-size:15.5px}
@@ -1008,6 +1038,30 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  </ul></div>
 
 </div></section>
+<section class="band" id="week" style="padding-top:0"><div class="wrap">
+ <h2>Your 7-day starter plan</h2>
+ <p>One small step a day. Tick each day when you finish. Your ticks are saved only in this browser.</p>
+ <ul class="wk">
+  <li><label><input type="checkbox" data-day="1"><span>Day 1: Candles and time</span></label><p>Learn what one <a href="#glossary" class="gterm" data-g="Candle">candle</a> shows and what a <a href="#glossary" class="gterm" data-g="Timeframe">timeframe</a> is.</p><p class="tag">Go to: <a href="#candles">Candles</a> · <a href="#patterns">Patterns</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="2"><span>Day 2: Trend and levels</span></label><p>See which way price is moving. Spot <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a>.</p><p class="tag">Go to: <a href="#trend">Trend</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="3"><span>Day 3: Pairs, pips and spread</span></label><p>Learn to read a quote. A <a href="#glossary" class="gterm" data-g="Pip">pip</a> is a tiny price step. The <a href="#glossary" class="gterm" data-g="Spread">spread</a> is the cost of each trade.</p><p class="tag">Go to: <a href="#pairs">Pairs &amp; quotes</a> · <a href="#pipcalc">Pip calculator</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="4"><span>Day 4: Risk and lot size</span></label><p>Work out how much you could lose before you click, using the <a href="#glossary" class="gterm" data-g="Lot">lot</a> size tools.</p><p class="tag">Go to: <a href="#risk">Risk &amp; lots</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="5"><span>Day 5: Orders, leverage and margin</span></label><p>Learn <a href="#glossary" class="gterm" data-g="Market order">order types</a>. See why <a href="#glossary" class="gterm" data-g="Leverage">leverage</a> and a <a href="#glossary" class="gterm" data-g="Margin call">margin call</a> can hurt.</p><p class="tag">Go to: <a href="#orders">Order types</a> · <a href="#leverage">Leverage &amp; margin</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="6"><span>Day 6: News and brokers</span></label><p>See how events like <a href="#glossary" class="gterm" data-g="NFP">NFP</a> move prices. Learn how to check that a <a href="#glossary" class="gterm" data-g="Broker">broker</a> is regulated.</p><p class="tag">Go to: <a href="#news">News &amp; events</a> · <a href="#broker">Choosing a broker</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="7"><span>Day 7: Practise on a demo</span></label><p>Use the Chart lab and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>. Write each practice trade in the journal. Then check the <a href="#path">learning path</a>.</p><p class="tag">Go to: <a href="#chart">Chart lab</a> · <a href="#journal">Journal</a>. Each lesson ends with a short quiz.</p></li>
+ </ul>
+ <p class="tag" id="wkhint" aria-live="polite"></p>
+</div></section>
+<section class="band faq" id="faq" style="padding-top:0"><div class="wrap">
+ <h2>Beginner FAQ</h2>
+ <details><summary>Is forex gambling?</summary><p>It can feel like it if you trade with no plan. Prices are uncertain and nobody wins every time. People who treat it with rules, small risk and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> are more careful. But there are no guarantees, and many beginners lose money.</p></details>
+ <details><summary>How much money do I need?</summary><p>Some brokers let you start with very little. But a small account does not make it safe. Only ever use money you can afford to lose. Start on a free <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, which uses fake money.</p></details>
+ <details><summary>What is a pip?</summary><p>A <a href="#glossary" class="gterm" data-g="Pip">pip</a> is the usual small step in a price. For most pairs it is 0.0001. For yen pairs it is 0.01. Try the <a href="#pipcalc">pip calculator</a>.</p></details>
+ <details><summary>Can I lose more than I put in?</summary><p>Yes, it can happen. With <a href="#glossary" class="gterm" data-g="Leverage">leverage</a>, losses grow fast. Some brokers stop your balance at zero, and some do not. Ask your <a href="#glossary" class="gterm" data-g="Broker">broker</a> before you deposit, and read <a href="#leverage">Leverage &amp; margin</a>.</p></details>
+ <details><summary>Can I make a living from forex?</summary><p>Very few people do. Most beginners lose money. Treat it as a skill to learn, not a way to get rich. No lesson here promises a profit.</p></details>
+ <details><summary>Which lesson should I read first?</summary><p>Start with <a href="#candles">Candles</a>, then follow the <a href="#week">7-day plan</a>.</p></details>
+ <p class="tag">Educational only. Not financial advice.</p>
+</div></section>
 </main>
 <footer class="band"><div class="wrap">Educational content only. Not financial advice. Chart lab prices are practice data unless you load your own. Trading forex and stocks, especially with leverage, carries a high risk of losing money.</div></footer>
 
@@ -1592,6 +1646,10 @@ $('#rpexit').addEventListener('click',()=>{repReset();st.end=st.data.length-1+Ma
 document.addEventListener('keydown',e=>{if(rep&&!rep.pick&&e.key==='ArrowRight'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();repNext()}});
 
 load();
+/* 7-day plan ticks (Erin) */
+(function(){const k='fb-week',d=store.get(k,{}),b=[...document.querySelectorAll('.wk input')],h=document.getElementById('wkhint');
+function u(){const n=b.filter(x=>x.checked).length;h.textContent=n+' of 7 days done'+(n===7?'. Well done! Keep practising on a demo account.':'.')}
+b.forEach(x=>{x.checked=!!d[x.dataset.day];x.addEventListener('change',()=>{d[x.dataset.day]=x.checked;store.set(k,d);u()})});u()})();
 }
 </script>
 </body>
