@@ -27,6 +27,8 @@ svg text{font-family:"Red Hat Text",system-ui,sans-serif}
 .scroll{overflow-x:auto}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* speed: skip layout and paint for sections far below the screen until they are scrolled near */
+.band:not(#today):not(#when):not(#chart){content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style id="tv-theme">
