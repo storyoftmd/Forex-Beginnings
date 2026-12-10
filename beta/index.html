@@ -1527,7 +1527,7 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  if(!big.length){const li=document.createElement('li');li.textContent='No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li);return}
- big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':''}`;ul.append(li)})}
+ big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':(e.k==='CPI'||e.k==='NFP')?' The number is released at one exact moment, so the first few minutes are often fast and two-way. Many beginners wait 15-30 minutes for price to settle.':''}`;ul.append(li)})}
 function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
 buildBar();tick();setInterval(tick,30000);
 
