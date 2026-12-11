@@ -78,6 +78,9 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 <meta name="theme-color" content="#0b0e14">
 </head>
 <body>
+<!-- a11y: lets keyboard users jump past the hero builder and the long section menu; hidden until focused -->
+<style>.skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--tv-blue);color:#fff;font-weight:700;padding:10px 14px;border-radius:8px;text-decoration:none}.skip:focus{top:8px}#main:focus{outline:none}</style>
+<a class="skip" href="#main">Skip to lessons</a>
 
 <style>
 .hero{background:var(--band);color:#fff}
@@ -179,7 +182,7 @@ dl.terms{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px
 dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 @media(max-width:700px){.two{grid-template-columns:1fr}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:8px}}
 </style>
-<main>
+<main id="main" tabindex="-1">
 <style>
 .today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 .brief ul{margin:8px 0 0;padding-left:20px}.brief li{margin-bottom:6px;font-size:15.5px}
