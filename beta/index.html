@@ -436,6 +436,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="indicators" style="padding-top:0"><div class="wrap">
  <h2>5. Indicators, in one line each</h2>
  <p>Indicators are maths drawn on the chart from past prices. They lag, meaning they confirm what already happened. Use one or two, not ten.</p>
+ <p class="rcheck"><b>Reality check:</b> No indicator predicts the future, and adding more of them does not make a signal more reliable. Most are built from the same past prices, so they often agree for the same reason. A chart where every indicator lined up perfectly is usually a hand-picked example, not proof that it works.</p>
  <div class="cards">
   <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA usually means an uptrend.</p></div>
   <div class="panel"><h3>RSI</h3><p>"Relative Strength Index", scored 0–100, usually over 14 candles. Above 70 is called <i>overbought</i> and below 30 <i>oversold</i>. In a strong trend it can stay there a long time, so it isn't a sell or buy button by itself.</p></div>
@@ -784,6 +785,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="pipcalc" style="padding-top:0"><div class="wrap">
  <h2>7d. Pip value and profit/loss calculator</h2>
  <p>How much is one pip worth, and what would a trade have made or lost? Enter a pair, a size and two prices. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. For how big a trade to take, use the position size calculator in section 7.</p>
+ <p class="rcheck"><b>Reality check:</b> This calculator shows what a move would be worth, not how likely it is. It is tempting to type a big size and a far target and picture the gain. Read the loss column first, because price can move against you just as far.</p>
  <div class="panel calc">
   <div>
    <label for="pv-pair">Currency pair</label><select id="pv-pair"></select>
@@ -965,6 +967,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h2>8. Trade journal</h2>
  <p>Log every demo trade. After 30 or more trades the numbers start to tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
  <p class="rcheck"><b>Reality check:</b> A demo account has no real money at stake, so it does not test your nerves. Expect to feel more fear and greed with real money, even if your demo results look good.</p>
+ <div class="panel" style="margin-bottom:18px"><h3>Chasing losses, in numbers (made-up example)</h3>
+  <p>Two traders start with $1,000 and both have the same bad run: five losing trades in a row. Losing streaks happen with any strategy. The only difference is what they do after each loss.</p>
+  <table class="pv-tbl"><thead><tr><th scope="col">After loss</th><th scope="col">Steady: risk $10 each time</th><th scope="col">Chasing: double the risk each time</th></tr></thead><tbody>
+   <tr><td>1</td><td>$990</td><td>$990 (risked $10)</td></tr>
+   <tr><td>2</td><td>$980</td><td>$970 (risked $20)</td></tr>
+   <tr><td>3</td><td>$970</td><td>$930 (risked $40)</td></tr>
+   <tr><td>4</td><td>$960</td><td>$850 (risked $80)</td></tr>
+   <tr><td>5</td><td>$950</td><td>$690 (risked $160)</td></tr>
+  </tbody></table>
+  <p style="margin-top:10px">The steady trader is down 5% and needs about a 5% gain to get back. The trader chasing losses is down 31% and needs about a 45% gain just to return to $1,000. Doubling up only "works" if the next trade wins, and nothing guarantees that. If you notice the urge to win it back, that is the moment to stop for the day.</p>
+ </div>
  <div class="jtiles" id="jtiles"></div>
  <div class="two">
   <div class="panel">
