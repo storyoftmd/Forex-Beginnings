@@ -1488,6 +1488,7 @@ function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){bo
  add(past?'How it usually moves '+(st.custom?'markets':I.s)+':':'How it could move '+(st.custom?'markets':I.s)+':',st.custom?effect(ev,INS[0]):effect(ev,I));
  if(st.custom===false&&past)add('Note:','The chart here is practice data, so the candles won\'t show the real reaction. Load a real CSV to see it.');
  add('Source:',e.src?e.src:'Added by you. Typical timing: '+ev.w+'.');
+ if(CODE[e.k]){const p=document.createElement('p'),a=document.createElement('a');a.href='event-cards.html#'+encodeURIComponent(e.k);a.textContent='What is this event, and why do traders watch it?';p.append(a);body.append(p)}
  $('#evask').textContent=past?'Ask Claude to explain what happened':'Ask Claude what to watch for';
  if($('#evdel'))$('#evdel').addEventListener('click',()=>{mine=mine.filter(x=>x!==e);store.set('lab-ev',mine);st.sel=null;renderEv();draw()});
  $('#evask').addEventListener('click',()=>askEvent(e,ev,I,past))}
