@@ -128,7 +128,7 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -922,6 +922,89 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <div class="quiz" data-q="broker"></div>
 </div></section>
 
+<style>
+.rg-f{font:600 15px/1.5 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
+.rg-steps{font-size:15px;margin:8px 0 0;padding-left:20px}
+.rg-steps li{margin:4px 0}
+.rg-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.rg-tbl th,.rg-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.rg-tbl th:first-child,.rg-tbl td:first-child{text-align:left}
+.rg-chk{list-style:none;padding:0;margin:8px 0}
+.rg-chk li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.rg-chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.rg-jt{width:100%;border-collapse:collapse;font-size:14px}
+.rg-jt th,.rg-jt td{border:1px solid var(--line);padding:8px;text-align:left;height:34px}
+@media print{body *{visibility:hidden}#psy-print,#psy-print *{visibility:visible}#psy-print{position:absolute;left:0;top:0;width:100%;color:#000;background:#fff}.rg-jt th,.rg-jt td{border-color:#000}}
+</style>
+<section class="band" id="sizer" style="padding-top:0"><div class="wrap">
+ <h2>7g. Risk lab: size a trade from pips, and see how drawdowns bite</h2>
+ <p class="rcheck"><b>Risk warning:</b> Leveraged forex trading can lose you more than you expect, and most beginners lose money. Practise on a demo account first. Everything here is a learning tool with made-up examples, not a recommendation to trade, and nothing is a signal or a promise of profit. Educational only. Not financial advice.</p>
+ <p>Many teachers suggest risking only about 1% to 2% of your account on a single trade. That is a common rule of thumb for learning, not advice, and nobody can tell you the right number for your situation. The idea is simple: pick the loss you can accept <i>first</i>, then let your stop distance decide the trade size.</p>
+ <div class="panel calc">
+  <div>
+   <h3>Lot size from pips</h3>
+   <div class="pair">
+    <div><label for="sz-bal">Account size (USD)</label><input id="sz-bal" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
+    <div><label for="sz-rp">Risk per trade (%)</label><input id="sz-rp" type="number" min="0" step="0.1" inputmode="decimal" value="1"></div>
+    <div><label for="sz-sl">Stop distance (pips)</label><input id="sz-sl" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+    <div><label for="sz-pt">Pair type</label><select id="sz-pt"><option value="usd">USD is the second currency (EUR/USD)</option><option value="jpy">JPY pair (USD/JPY)</option><option value="custom">Custom pip value</option></select></div>
+    <div id="sz-rw"><label for="sz-r">USD/JPY price</label><input id="sz-r" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
+    <div><label for="sz-pv">Pip value per 1 standard lot (USD)</label><input id="sz-pv" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+   </div>
+   <p class="tag" style="margin-top:8px">Pip value: for EUR/USD style pairs one pip on 1 lot is $10. For USD/JPY a pip is 0.01, so one pip on 1 lot is 1,000 yen, which is about $1,000 ÷ the USD/JPY price (about $6.67 at 150). Check your broker's own figure.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Lot size (rounded down)</div>
+   <div class="big" id="sz-out">0.00 lots</div>
+   <p class="warn" id="sz-warn"></p>
+   <div class="pv-f" style="background:var(--zone);border-radius:10px;padding:8px 12px">lots = (account × risk%) ÷ (stop pips × pip value per lot)</div>
+   <ol class="rg-steps" id="sz-steps"></ol>
+   <p class="tag" style="margin-top:10px">Learning tool only. It rounds down to 0.01 lots, so the real risk is at or just under your chosen amount. It ignores spread, slippage and fees, so a real loss can be bigger.</p>
+  </div>
+ </div>
+ <div class="two" style="margin-top:18px">
+  <div class="panel"><h3>Risk and reward (R:R)</h3>
+   <p>If you risk 1 unit to aim for 2, that is 1:2. Break-even win rate = risk ÷ (risk + reward), before costs.</p>
+   <table class="rg-tbl"><thead><tr><th>R:R</th><th>Break-even win rate</th></tr></thead><tbody id="rr-rows"></tbody></table>
+   <p class="tag">A better R:R lets you be wrong more often, but it does not make any single trade more likely to win.</p></div>
+  <div class="panel"><h3>Drawdowns: why losses are harder to undo</h3>
+   <p>A drawdown is a fall from your account's high point. The bigger the fall, the bigger the gain needed to get back: recovery = loss ÷ (1 − loss).</p>
+   <table class="rg-tbl"><thead><tr><th>Loss</th><th>Gain needed to recover</th></tr></thead><tbody id="dd-rows"></tbody></table>
+   <p class="tag">Ten losses in a row at 1% risk is about a 9.6% drawdown. At 10% risk it would be about 65%. This is why small risk per trade matters.</p></div>
+ </div>
+ <p class="rcheck"><b>Leverage reminder:</b> leverage lets you open a bigger position than your deposit, so losses grow as fast as gains. Your stop-loss and your lot size, not the leverage your broker allows, set how much you can lose. A stop is not a guarantee: price can gap past it.</p>
+</div></section>
+<script>
+(function(){
+ const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ function run(){
+  const t=$('#sz-pt').value,bal=+$('#sz-bal').value,rp=+$('#sz-rp').value,sl=+$('#sz-sl').value,r=+$('#sz-r').value;
+  $('#sz-rw').style.display=t==='jpy'?'':'none';
+  if(t==='usd')$('#sz-pv').value=10;
+  if(t==='jpy'&&r>0)$('#sz-pv').value=(1000/r).toFixed(4);
+  $('#sz-pv').readOnly=t!=='custom';
+  const pv=t==='jpy'&&r>0?1000/r:+$('#sz-pv').value,w=$('#sz-warn'),o=$('#sz-out'),st=$('#sz-steps');
+  let m='';
+  if(!(bal>0))m='Enter an account size above 0.';
+  else if(!(rp>0))m='Enter a risk percent above 0.';
+  else if(rp>100)m='Risk percent cannot be above 100.';
+  else if(!(sl>0))m='Enter a stop distance above 0 pips.';
+  else if(t==='jpy'&&!(r>0))m='Enter the USD/JPY price above 0.';
+  else if(!(pv>0))m='Enter a pip value above 0.';
+  if(m){w.textContent=m;o.textContent='n/a';st.innerHTML='';return}
+  const risk=bal*rp/100,raw=risk/(sl*pv),lots=Math.floor(raw*100+1e-9)/100,real=lots*sl*pv;
+  o.textContent=fm(lots)+' lots';
+  w.textContent=(rp>2?'Above the common 1% to 2% rule of thumb. Be very careful. ':'')+(lots<0.01?'Too small for 0.01 lots: the smallest trade would risk more than you chose. Skipping the trade is a valid choice.':'');
+  st.innerHTML='<li>Money at risk = '+fm(bal)+' × '+rp+'% = $'+fm(risk)+'</li>'+
+   '<li>Risk per 1 lot = '+sl+' pips × $'+fm(pv,4)+' = $'+fm(sl*pv)+'</li>'+
+   '<li>Lots = $'+fm(risk)+' ÷ $'+fm(sl*pv)+' = '+fm(raw,4)+'</li>'+
+   (lots<0.01?'<li>That is below the smallest size of 0.01 lots, so this stop is too wide for this risk.</li>':'<li>Rounded down to '+fm(lots)+' lots, a stop hit loses about $'+fm(real)+'</li>');
+ }
+ ['sz-bal','sz-rp','sz-sl','sz-r','sz-pv','sz-pt'].forEach(i=>{$('#'+i).addEventListener('input',run);$('#'+i).addEventListener('change',run)});
+ $('#rr-rows').innerHTML=[[1,'1:1'],[1.5,'1:1.5'],[2,'1:2'],[3,'1:3']].map(a=>'<tr><td>'+a[1]+'</td><td>'+fm(100/(1+a[0]),1)+'%</td></tr>').join('');
+ $('#dd-rows').innerHTML=[5,10,20,30,50].map(l=>'<tr><td>'+l+'%</td><td>'+fm(l/(100-l)*100,1)+'%</td></tr>').join('');
+ run();
+})();
+</script>
 <section class="band" id="correlation" style="padding-top:0"><div class="wrap">
  <h2>7f. Correlation: when two trades are really one</h2>
  <p>Many beginners open two or three trades on different pairs and think the risk is spread out. Often it is not. Some pairs move together almost like twins. This lesson shows how to spot that, so you don't double your risk by accident. Educational only. Not financial advice.</p>
@@ -986,6 +1069,38 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tb" id="jcopy">Copy as CSV</button><button class="tb" id="jclear">Clear journal</button></div><p class="tag" id="jmsg"></p></div>
  </div>
  <div class="panel scroll" style="margin-top:16px"><table class="jt"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Result</th><th>Notes</th><th></th></tr></thead><tbody id="jrows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="psych" style="padding-top:0"><div class="wrap">
+ <h2>8b. Trading psychology and a printable checklist</h2>
+ <p>Rules are easy to write and hard to follow when money is moving. Many trading mistakes come from feelings, not from bad charts. Naming the feeling helps you catch it.</p>
+ <div class="two">
+  <div class="panel"><dl class="terms">
+   <dt>Fear</dt><dd>Closing a good trade too early, or skipping a setup that fits your rules, because the last loss still hurts. Fix: keep risk small enough that one loss does not matter.</dd>
+   <dt>Greed</dt><dd>Moving your take-profit further away, adding size "because it is working", or risking more than planned. Fix: write the plan before entry and stick to it.</dd>
+   <dt>Revenge trading</dt><dd>Jumping straight back in to win the loss back, often bigger. Fix: after a loss, step away for a set time and write in your journal first.</dd>
+   <dt>Overtrading</dt><dd>Taking trades out of boredom or the urge to be "in the market". Waiting is a valid choice. Fix: set a daily trade limit and a daily loss limit.</dd>
+  </dl></div>
+  <div class="panel"><h3>Why keep a journal?</h3>
+   <p>Your memory edits itself and remembers the wins. A journal records what you planned, what you did and how you felt, so patterns show up after 20 to 30 trades. Use the trade journal in section 8 above, or print the template below.</p>
+   <p class="tag">Educational only. Not financial advice. Practise on a demo account first.</p></div>
+ </div>
+ <div class="panel" id="psy-print" style="margin-top:18px">
+  <h3>Before-you-trade checklist (demo practice)</h3>
+  <ul class="rg-chk">
+   <li><input type="checkbox" id="pc1"><label for="pc1">I know the most I can lose on this trade, in money, and it is within my chosen risk percent.</label></li>
+   <li><input type="checkbox" id="pc2"><label for="pc2">My stop-loss is placed where my idea is proven wrong, and I will not move it further away.</label></li>
+   <li><input type="checkbox" id="pc3"><label for="pc3">My lot size came from my stop distance, not from the leverage available.</label></li>
+   <li><input type="checkbox" id="pc4"><label for="pc4">I have checked the calendar for big news in the next hour or two.</label></li>
+   <li><input type="checkbox" id="pc5"><label for="pc5">I am not trading to win back a loss, and I am not tired, rushed or upset.</label></li>
+   <li><input type="checkbox" id="pc6"><label for="pc6">I am under my daily trade limit and my daily loss limit.</label></li>
+   <li><input type="checkbox" id="pc7"><label for="pc7">I will write this trade in my journal whatever the result.</label></li>
+  </ul>
+  <h3>Simple trade journal template</h3>
+  <div class="scroll"><table class="rg-jt"><thead><tr><th>Date</th><th>Pair</th><th>Why I took it</th><th>Risk %</th><th>Result (R)</th><th>How I felt</th><th>What I will do differently</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  <p class="tag">Educational only. Not financial advice. Trading carries a high risk of loss.</p>
+ </div>
+ <p style="margin-top:10px"><button class="tb" type="button" onclick="window.print()">Print checklist and journal</button></p>
 </div></section>
 
 <style>
