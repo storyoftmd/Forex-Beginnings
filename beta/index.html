@@ -27,6 +27,8 @@ svg text{font-family:"Red Hat Text",system-ui,sans-serif}
 .scroll{overflow-x:auto}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* speed: skip layout and paint for sections far below the screen until they are scrolled near */
+.band:not(#today):not(#when):not(#chart){content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style id="tv-theme">
@@ -126,7 +128,7 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#pipcalc">Pip calculator</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#journal">Journal</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
@@ -153,7 +155,7 @@ html body .builder .bsvg text{fill:#4a5675}
 @media(max-width:480px){
  html body .hero h1{font-size:34px}
  html body .builder{padding:14px}
- html body .bsvg{max-width:240px;margin:0 auto}
+ html body .bsvg{max-width:240px;margin:-40px auto -20px}
  html body .tools{gap:8px}
 }
 </style>
@@ -534,7 +536,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h3>1. Reading the name</h3>
  <p>EUR/USD at 1.1600 means 1 euro costs 1.1600 US dollars. If the price rises to 1.1650, the euro got stronger against the dollar. If it falls to 1.1550, the euro got weaker. The base currency is always worth exactly 1, and the number is the price in the quote currency.</p>
  <h3>2. Buying and selling a pair</h3>
- <p>You always trade both sides at once. <b>Buying EUR/USD</b> means you buy euros and sell dollars, because you expect the euro to rise against the dollar. <b>Selling EUR/USD</b> means the reverse. You do not pick one currency to hold. You are betting on the <i>gap</i> between them.</p>
+ <p>You always trade both sides at once. <b>Buying EUR/USD</b> means you buy euros and sell dollars, because you expect the euro to rise against the dollar. <b>Selling EUR/USD</b> means the reverse. You do not pick one currency to hold. You are trading the <i>gap</i> between them, and you can lose if it moves the wrong way.</p>
  <h3>3. Two prices: bid and ask</h3>
  <p>Every pair shows two prices. The <a href="#glossary" class="gterm" data-g="Ask / Bid">ask</a> is what you pay to buy. The bid is what you get when you sell. The ask is always a little higher. The difference is the <a href="#glossary" class="gterm" data-g="Spread">Spread</a>, and you pay it on every trade. A quote of 1.1600 / 1.1602 has a spread of 2 pips. A <a href="#glossary" class="gterm" data-g="Pip">Pip</a> is the standard small step in price: 0.0001 for most pairs, so 1.1600 to 1.1602 is 2 pips. Yen pairs use 0.01 instead.</p>
  <h3>4. Majors, minors and exotics</h3>
@@ -549,6 +551,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> mixing up which currency is which. If you buy USD/JPY, you are buying dollars, not yen. A rising USD/JPY means the dollar is getting stronger against the yen. Always say the pair out loud: "I am buying the first one and selling the second one."</p>
+ <div class="panel alg">
+  <h3>Think of it like... an airport currency booth</h3>
+  <p>A booth shows two prices: one for when it buys your cash and a slightly worse one for when it sells cash to you. If you swapped money and swapped straight back, you would get back a bit less. That gap is how the booth earns its pay. The bid/ask spread works the same way: you start every trade a little behind, and the price has to move enough to cover the gap.</p>
+  <p class="stops"><b>Where it stops working:</b> a booth's gap is mostly fixed, but a forex spread changes with the pair and the time of day, and it can widen a lot around big news.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Spread = 1.1602 - 1.1600 = 2 pips. On 1 mini lot, 1 pip is about $1, so 2 pips x $1 = <b>$2</b>. That is the cost of opening the trade, before price moves at all.</p>
+ </div>
  <h3>Key takeaways</h3>
  <ul>
   <li>A pair like EUR/USD shows how much of the second (quote) currency one unit of the first (base) currency costs.</li>
@@ -579,6 +588,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <dt>Leverage / margin</dt><dd>Leverage lets you control a big position with a small deposit, called margin. It multiplies losses as much as wins.</dd>
   <dt>Spread</dt><dd>The gap between the buy price (ask) and the sell price (bid). It's a cost you pay on every trade.</dd>
  </dl></div>
+ <div class="panel alg">
+  <h3>Think of it like... buying apples by the bag or by the truckload</h3>
+  <p>Say the price of apples moves by 1 cent per apple. If you hold one small bag, that move barely shows up. If you hold a truckload, the same 1 cent move changes your total a lot. Lot size is how many "apples" you hold, and a pip is the 1 cent step. The market's move is the same either way. Your size decides how big the gain or loss feels in dollars.</p>
+  <p class="stops"><b>Where it stops working:</b> apples only lose value if the price falls, but in forex you can lose when you are wrong in either direction (buying or selling). Also, a bigger lot is a bigger risk, not a better deal. Size comes from how much you can afford to lose, not from what the broker allows.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Take a 20-pip move on EUR/USD (pip values are about): micro lot 20 x $0.10 = <b>$2</b>; mini lot 20 x $1 = <b>$20</b>; standard lot 20 x $10 = <b>$200</b>. The same 20 pips against you costs the same amounts.</p>
+ </div>
  <div class="panel calc">
   <div>
    <h3>Position size calculator</h3>
@@ -682,6 +698,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
   <p>Notice the account lost over 60% on a move of roughly 2.6% in price. Leverage did not change the price. It made your position big compared with your deposit.</p>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... a refundable deposit on a rented car</h3>
+  <p>You put down a small deposit and drive a car worth far more. The deposit is not the price of the car. It is the shop's safety cushion. Margin is that deposit, and leverage is the ratio between the deposit and the value of what you are controlling.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> this makes leverage sound like a perk, but it is not. With a rental, the damage bill is the same size whatever the deposit. In forex, losses are counted on the whole position, so they can eat your deposit quickly, and the broker can close your trade for you when the cushion runs low. Leverage is a way to take bigger risk, not a free boost.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>At 1:30, a $1,000 deposit controls $1,000 x 30 = $30,000. If price moves 1% against you, the loss is $30,000 x 0.01 = <b>$300</b>, which is 30% of your $1,000. A 1% move in your favour would gain the same $300, but that is never guaranteed.</p>
+ </div>
  <div class="panel" style="margin-top:18px">
   <h3>Rollover (swap)</h3>
   <p style="margin:0">If you hold a trade past the daily cut-off (about 5 pm New York), the broker adds or subtracts a small <b>swap</b> fee based on the interest-rate gap between the two currencies. It can be a credit or a charge. Example: a swap of -$6 per lot per night costs $6 on a normal night, but about $18 on Wednesday, which usually counts triple to cover the weekend. Check your broker's swap table.</p>
@@ -780,6 +803,14 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .pv-seg label{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0;cursor:pointer}
 .pv-seg input{width:22px;min-height:0;height:22px}
 </style>
+<style>
+.alg{border-left:4px solid var(--acc);margin:14px 0 0}
+.alg h3{font-size:18px;margin-bottom:.3em}.alg p{font-size:15px;margin:.4em 0}
+.alg .ill{font-size:13px;font-weight:600;color:var(--mute);margin:.6em 0 .2em}
+.alg .stops{font-size:14px;color:var(--mute)}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.myth p{font-size:15px;margin:.4em 0}.myth .mm{color:var(--dn);font-weight:700}.myth .mr{color:var(--up);font-weight:700}
+</style>
 <section class="band" id="pipcalc" style="padding-top:0"><div class="wrap">
  <h2>7d. Pip value and profit/loss calculator</h2>
  <p>How much is one pip worth, and what would a trade have made or lost? Enter a pair, a size and two prices. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. For how big a trade to take, use the position size calculator in section 7.</p>
@@ -809,6 +840,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <h3>Pip movement for your size</h3>
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
    <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
+ </div>
+</div></section>
+<section class="band" id="myths" style="padding-top:0"><div class="wrap">
+ <h2>7e. Myth vs reality</h2>
+ <p>Some ideas about forex spread fast online and are wrong. Here are four common ones. Educational only. Not financial advice.</p>
+ <div class="myths">
+  <div class="panel myth"><p class="mm">Myth: Forex is a quick way to get rich.</p><p><span class="mr">Reality:</span> Most beginners lose money early, and no one can promise profit. Treat it as a skill to practise on a demo account, with money you can afford to lose.</p></div>
+  <div class="panel myth"><p class="mm">Myth: Leverage is free money.</p><p><span class="mr">Reality:</span> Leverage is borrowed buying power. It multiplies losses as much as gains, and your broker can close your trades if your margin runs low.</p></div>
+  <div class="panel myth"><p class="mm">Myth: More trades means more profit.</p><p><span class="mr">Reality:</span> Every trade pays the spread, so more trades usually means more costs. Trading often can also push you to take poor setups. Fewer, planned trades are easier to review.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A stop-loss guarantees my loss stays small.</p><p><span class="mr">Reality:</span> A stop-loss is an order, not a promise. In fast news moves, price can jump past it and you may be filled worse than planned (slippage).</p></div>
  </div>
 </div></section>
 <script>
@@ -1043,10 +1084,10 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  <p>One small step a day. Tick each day when you finish. Your ticks are saved only in this browser.</p>
  <ul class="wk">
   <li><label><input type="checkbox" data-day="1"><span>Day 1: Candles and time</span></label><p>Learn what one <a href="#glossary" class="gterm" data-g="Candle">candle</a> shows and what a <a href="#glossary" class="gterm" data-g="Timeframe">timeframe</a> is.</p><p class="tag">Go to: <a href="#candles">Candles</a> · <a href="#patterns">Patterns</a>. Each lesson ends with a short quiz.</p></li>
-  <li><label><input type="checkbox" data-day="2"><span>Day 2: Trend and levels</span></label><p>See which way price is moving. Spot <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a>.</p><p class="tag">Go to: <a href="#trend">Trend</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="2"><span>Day 2: Trend and levels</span></label><p>See which way price is moving. Spot <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a>.</p><p class="tag">Go to: <a href="#trend">Trend</a> · <a href="#levels">Support &amp; resistance</a>. Each lesson ends with a short quiz.</p></li>
   <li><label><input type="checkbox" data-day="3"><span>Day 3: Pairs, pips and spread</span></label><p>Learn to read a quote. A <a href="#glossary" class="gterm" data-g="Pip">pip</a> is a tiny price step. The <a href="#glossary" class="gterm" data-g="Spread">spread</a> is the cost of each trade.</p><p class="tag">Go to: <a href="#pairs">Pairs &amp; quotes</a> · <a href="#pipcalc">Pip calculator</a>. Each lesson ends with a short quiz.</p></li>
   <li><label><input type="checkbox" data-day="4"><span>Day 4: Risk and lot size</span></label><p>Work out how much you could lose before you click, using the <a href="#glossary" class="gterm" data-g="Lot">lot</a> size tools.</p><p class="tag">Go to: <a href="#risk">Risk &amp; lots</a>. Each lesson ends with a short quiz.</p></li>
-  <li><label><input type="checkbox" data-day="5"><span>Day 5: Orders, leverage and margin</span></label><p>Learn <a href="#glossary" class="gterm" data-g="Market order">order types</a>. See why <a href="#glossary" class="gterm" data-g="Leverage">leverage</a> and a <a href="#glossary" class="gterm" data-g="Margin call">margin call</a> can hurt.</p><p class="tag">Go to: <a href="#orders">Order types</a> · <a href="#leverage">Leverage &amp; margin</a>. Each lesson ends with a short quiz.</p></li>
+  <li><label><input type="checkbox" data-day="5"><span>Day 5: Orders, leverage and margin</span></label><p>Learn <a href="#glossary" class="gterm" data-g="Market order">order types</a>. See why <a href="#glossary" class="gterm" data-g="Leverage">leverage</a> and a <a href="#glossary" class="gterm" data-g="Margin call">margin call</a> can hurt.</p><p class="tag">Go to: <a href="#orders">Order types</a> · <a href="#leverage">Leverage &amp; margin</a> · <a href="#margincalc">Margin calculator</a>. Each lesson ends with a short quiz.</p></li>
   <li><label><input type="checkbox" data-day="6"><span>Day 6: News and brokers</span></label><p>See how events like <a href="#glossary" class="gterm" data-g="NFP">NFP</a> move prices. Learn how to check that a <a href="#glossary" class="gterm" data-g="Broker">broker</a> is regulated.</p><p class="tag">Go to: <a href="#news">News &amp; events</a> · <a href="#broker">Choosing a broker</a>. Each lesson ends with a short quiz.</p></li>
   <li><label><input type="checkbox" data-day="7"><span>Day 7: Practise on a demo</span></label><p>Use the Chart lab and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>. Write each practice trade in the journal. Then check the <a href="#path">learning path</a>.</p><p class="tag">Go to: <a href="#chart">Chart lab</a> · <a href="#journal">Journal</a>. Each lesson ends with a short quiz.</p></li>
  </ul>
@@ -1581,7 +1622,7 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  if(!big.length){const li=document.createElement('li');li.textContent='No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li);return}
- big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':''}`;ul.append(li)})}
+ big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':(e.k==='CPI'||e.k==='NFP')?' The number is released at one exact moment, so the first few minutes are often fast and two-way. Many beginners wait 15-30 minutes for price to settle.':''}`;ul.append(li)})}
 function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
 buildBar();tick();setInterval(tick,30000);
 
