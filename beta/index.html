@@ -855,6 +855,12 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
    <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
  </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Lot sizes compared</h3>
+  <p class="tag">Same pair and price as above. A standard lot is 10 times a mini lot, and a mini lot is 10 times a micro lot, so the money per pip is 10 times bigger at each step. Not every broker offers every size.</p>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value and a 20-pip move for <span id="pv-lpair">EUR/USD</span></caption>
+   <thead><tr><th scope="col">Size</th><th scope="col">Units</th><th scope="col">1 pip</th><th scope="col">20 pips</th></tr></thead><tbody id="pv-lots-tbl"></tbody></table>
+ </div>
 </div></section>
 <section class="band" id="myths" style="padding-top:0"><div class="wrap">
  <h2>7e. Myth vs reality</h2>
@@ -914,6 +920,14 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    if(p[1]==='USD'||c)st.push('Note: the pip value uses today’s rate, so the result is a close estimate. Your broker uses the exact rate when the trade closes.')}
   $('#pv-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
   $('#pv-tbl').innerHTML=[5,10,25,50,100].map(n=>`<tr><td>${n} pips</td><td>${fm(n*pip,p[4])}</td><td>+$${fm(n*r.pvUSD,2)}</td><td>−$${fm(n*r.pvUSD,2)}</td></tr>`).join('')}
+ function lotTable(){const p=P(),c=conv(p),en=num($('#pv-en').value),cv=c?num($('#pv-cv').value):1,t=$('#pv-lots-tbl'),mine=num($('#pv-lots').value);
+  $('#pv-lpair').textContent=p[0];
+  if(!(en>0)||(c&&!(cv>0))){t.innerHTML='<tr><td colspan="4">Enter a valid price above to fill this table.</td></tr>';return}
+  const cvU=c?(c.inv?1/cv:cv):null,L=[['Standard lot',1],['Mini lot',0.1],['Micro lot',0.01]];
+  if(mine>0&&mine<=1000&&!L.some(x=>Math.abs(x[1]-mine)<1e-9))L.push([fm(mine,2)+' lots',mine]);
+  t.innerHTML=L.map(x=>{const r=pipCalc({base:p[1],quote:p[2],lots:x[1],entry:en,conv:cvU}),you=Math.abs(x[1]-mine)<1e-9;
+   return `<tr${you?' style="font-weight:700"':''}><td>${x[0]}${you?' (your size)':''}</td><td>${fm(r.units,0)}</td><td>$${fm(r.pvUSD,2)}</td><td>$${fm(20*r.pvUSD,2)}</td></tr>`}).join('')}
+ const run0=run;run=function(){run0();lotTable()};
  sel.addEventListener('change',load);['#pv-lots','#pv-en','#pv-ex','#pv-cv'].forEach(s=>$(s).addEventListener('input',run));
  document.querySelectorAll('input[name=pv-dir]').forEach(e=>e.addEventListener('change',run));
  load();
