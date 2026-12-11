@@ -522,6 +522,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> mixing up which currency is which. If you buy USD/JPY, you are buying dollars, not yen. A rising USD/JPY means the dollar is getting stronger against the yen. Always say the pair out loud: "I am buying the first one and selling the second one."</p>
  <div class="panel alg">
+  <h3>Think of it like... a price tag in a shop</h3>
+  <p>A shop tag says one loaf of bread costs $3. A currency pair is a price tag too. In EUR/USD at 1.1600, the "item" is 1 euro (the base), and the tag says it costs $1.16 (the quote). If the tag goes up, a euro costs more dollars. If it goes down, a euro costs fewer dollars.</p>
+  <p class="stops"><b>Where it stops working:</b> a bread price changes because of the bread. A pair's price can change because of <i>either</i> side. Good news for Europe or bad news for the US can both push EUR/USD up. That is why you need to watch news for both currencies.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You buy 1,000 euros (a micro lot) at 1.1600. They cost 1,000 x 1.1600 = <b>$1,160</b>. Later the price is 1.1650, so the same euros are worth 1,000 x 1.1650 = <b>$1,165</b>. That is a $5 gain (50 pips x $0.10). At 1.1550 they would be worth $1,155, a $5 loss. This ignores the spread, which makes both results a little worse.</p>
+ </div>
+ <div class="panel alg">
   <h3>Think of it like... an airport currency booth</h3>
   <p>A booth shows two prices: one for when it buys your cash and a slightly worse one for when it sells cash to you. If you swapped money and swapped straight back, you would get back a bit less. That gap is how the booth earns its pay. The bid/ask spread works the same way: you start every trade a little behind, and the price has to move enough to cover the gap.</p>
   <p class="stops"><b>Where it stops working:</b> a booth's gap is mostly fixed, but a forex spread changes with the pair and the time of day, and it can widen a lot around big news.</p>
@@ -552,7 +559,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Stop-loss (SL)</dt><dd>An order that closes your trade at a set loss. Decide where it goes <i>before</i> you enter, at the price that proves your idea wrong.</dd>
   <dt>Take-profit (TP)</dt><dd>An order that closes your trade at a set profit, often at the next key level.</dd>
-  <dt>Risk:reward (R:R)</dt><dd>What you risk compared with what you aim to make. At 1:2 you risk 1 to make 2, so you'd break even winning just one trade in three.</dd>
+  <dt>Risk:reward (R:R)</dt><dd>What you risk compared with what you aim to make. At 1:2 you risk $1 to aim for $2. Winning one trade in three would roughly break even, before costs like the spread.</dd>
   <dt>Pip / point</dt><dd>The standard unit of price movement: 0.0001 for most forex pairs, 0.01 for yen pairs. Gold, indices and crypto are usually counted in points instead.</dd>
   <dt>Lot</dt><dd>Trade size. In forex a standard lot is 100,000 units, a mini 10,000 and a micro 1,000. Gold, silver, indices and crypto use different contract sizes, which you'll find in your broker's spec sheet.</dd>
   <dt>Leverage / margin</dt><dd>Leverage lets you control a big position with a small deposit, called margin. It multiplies losses as much as wins.</dd>
@@ -640,6 +647,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Buy stop at 1.1640:</b> nothing happens until the ask rises 38 pips to 1.1640, then the order triggers and fills near that level.</li>
   </ul>
   <p>Your protective stop-loss is also a stop order. It closes the trade if price moves against you to the level you set.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... a hiker's turnaround time</h3>
+  <p>Careful hikers pick a turnaround time before they start, such as "if we are not at the top by 1 pm, we head back down." They decide while they are calm, so they don't push on when tired and hopeful. A stop-loss is the same idea. You pick the price that proves your idea wrong <i>before</i> you enter, and the order takes you out there, even if you are tempted to wait "just a bit longer."</p>
+  <p class="stops"><b>Where it stops working:</b> the clock never skips from 12:55 to 1:20, but prices can. In fast news or over a weekend, price can jump past your stop and you get filled at a worse price (slippage). A stop-loss limits most losses; it does not promise an exact one.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You have a $1,000 account and buy 1 mini lot of EUR/USD at 1.1602, with a stop-loss at 1.1582. That is 1.1602 - 1.1582 = 0.0020, or 20 pips. At about $1 per pip, the planned loss is 20 x $1 = <b>$20</b>, which is $20 / $1,000 = 2% of the account. If news made price jump 5 pips past the stop, the loss would be about 25 x $1 = <b>$25</b> instead.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> placing a buy <i>stop</i> below the current price (or a buy <i>limit</i> above it) because the two names get mixed up. Most platforms reject it or, worse, fill it at once. Rule of thumb: a limit waits for a better price, a stop waits for a break. Also, a limit order is never guaranteed to fill, because price can touch near your level and turn away.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/l/limitorder.asp" rel="noopener">Investopedia, limit order</a>; <a href="https://www.investopedia.com/terms/s/stoporder.asp" rel="noopener">Investopedia, stop order</a>; <a href="https://www.investopedia.com/terms/s/slippage.asp" rel="noopener">Investopedia, slippage</a>.</p>
@@ -814,12 +828,14 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <section class="band" id="myths" style="padding-top:0"><div class="wrap">
  <h2>7e. Myth vs reality</h2>
- <p>Some ideas about forex spread fast online and are wrong. Here are four common ones. Educational only. Not financial advice.</p>
+ <p>Some ideas about forex spread fast online and are wrong. Here are six common ones. Educational only. Not financial advice.</p>
  <div class="myths">
   <div class="panel myth"><p class="mm">Myth: Forex is a quick way to get rich.</p><p><span class="mr">Reality:</span> Most beginners lose money early, and no one can promise profit. Treat it as a skill to practise on a demo account, with money you can afford to lose.</p></div>
   <div class="panel myth"><p class="mm">Myth: Leverage is free money.</p><p><span class="mr">Reality:</span> Leverage is borrowed buying power. It multiplies losses as much as gains, and your broker can close your trades if your margin runs low.</p></div>
   <div class="panel myth"><p class="mm">Myth: More trades means more profit.</p><p><span class="mr">Reality:</span> Every trade pays the spread, so more trades usually means more costs. Trading often can also push you to take poor setups. Fewer, planned trades are easier to review.</p></div>
   <div class="panel myth"><p class="mm">Myth: A stop-loss guarantees my loss stays small.</p><p><span class="mr">Reality:</span> A stop-loss is an order, not a promise. In fast news moves, price can jump past it and you may be filled worse than planned (slippage).</p></div>
+  <div class="panel myth"><p class="mm">Myth: If I win most of my trades, I must be making money.</p><p><span class="mr">Reality:</span> Win rate is only half the story. Winning 7 trades of $10 (+$70) and losing 3 trades of $30 (−$90) leaves you $20 down, even though you won 70% of the time. Compare the size of your wins and losses, not just how often you win.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A pair that has fallen a lot must bounce back soon.</p><p><span class="mr">Reality:</span> Prices have no memory and no "fair" level they must return to. A pair can keep falling for weeks or months. A big drop alone is not a reason to buy; you still need a plan and a stop-loss.</p></div>
  </div>
 </div></section>
 <script>
