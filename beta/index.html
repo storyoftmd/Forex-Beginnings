@@ -311,6 +311,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="chart"><div class="wrap">
  <h2>Chart lab</h2>
  <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
+ <p class="rcheck"><b>Reality check:</b> Practice on a chart is easier than the real thing. When you look back at a move, it always looks obvious, but nobody knew it at the time. Claude's read of the chart can be wrong too. Treat it as a second opinion to learn from, never as a reason to place a trade.</p>
  <div class="lab">
   <div class="tools">
    <select id="sym" aria-label="Market"></select>
@@ -688,6 +689,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="stops"><b>Where it stops working:</b> the clock never skips from 12:55 to 1:20, but prices can. In fast news or over a weekend, price can jump past your stop and you get filled at a worse price (slippage). A stop-loss limits most losses; it does not promise an exact one.</p>
   <p class="ill">Illustration only, not a prediction</p>
   <p>You have a $1,000 account and buy 1 mini lot of EUR/USD at 1.1602, with a stop-loss at 1.1582. That is 1.1602 - 1.1582 = 0.0020, or 20 pips. At about $1 per pip, the planned loss is 20 x $1 = <b>$20</b>, which is $20 / $1,000 = 2% of the account. If news made price jump 5 pips past the stop, the loss would be about 25 x $1 = <b>$25</b> instead.</p>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: moving your stop-loss (made-up numbers)</h3>
+  <p>Same trade as above: a $1,000 account, 1 mini lot of EUR/USD bought at 1.1602, stop-loss at 1.1582, so the planned loss is <b>$20</b> (2%).</p>
+  <p>Price drops to 1.1585, just above the stop. It feels unfair, so the trader moves the stop down to 1.1552 "to give it room". Price keeps falling and hits the new stop. The loss is now 1.1602 - 1.1552 = 50 pips x $1 = <b>$50</b>, which is 5% of the account instead of 2%.</p>
+  <p>The stop was chosen while calm, at the price that proved the idea wrong. Moving it further away in the moment does not make the idea right. It only makes the loss bigger. Moving a stop to <i>reduce</i> risk is a different thing; moving it to avoid being wrong is the habit to watch for.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> placing a buy <i>stop</i> below the current price (or a buy <i>limit</i> above it) because the two names get mixed up. Most platforms reject it or, worse, fill it at once. Rule of thumb: a limit waits for a better price, a stop waits for a break. Also, a limit order is never guaranteed to fill, because price can touch near your level and turn away.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/l/limitorder.asp" rel="noopener">Investopedia, limit order</a>; <a href="https://www.investopedia.com/terms/s/stoporder.asp" rel="noopener">Investopedia, stop order</a>; <a href="https://www.investopedia.com/terms/s/slippage.asp" rel="noopener">Investopedia, slippage</a>.</p>
