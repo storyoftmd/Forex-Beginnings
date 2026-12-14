@@ -606,6 +606,20 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="ill">Illustration only, not a prediction</p>
   <p>Take a 20-pip move on EUR/USD (pip values are about): micro lot 20 x $0.10 = <b>$2</b>; mini lot 20 x $1 = <b>$20</b>; standard lot 20 x $10 = <b>$200</b>. The same 20 pips against you costs the same amounts.</p>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... holiday spending money in envelopes</h3>
+  <p>Careful travellers split their spending money into one envelope per day. If Tuesday goes badly, say a pricey taxi or a lost wallet, only Tuesday's envelope is gone. The rest of the trip is safe. Risking a small, fixed share of your account on each trade (many beginners use 1%) works the same way. One bad trade, or even a bad week, cannot empty the whole account.</p>
+  <p class="stops"><b>Where it stops working:</b> an envelope can never lose more than what is inside it, but a trade can if price jumps past your stop-loss (slippage). And small envelopes do not turn a bad plan into a good one. They only buy you time to learn.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You have a $1,000 account and lose 5 trades in a row, which happens even to careful traders. Risking 1% ($10) each time: 5 x $10 = <b>$50 lost</b>, and $950 is left. Risking 10% ($100) each time: 5 x $100 = <b>$500 lost</b>, half the account. (To keep the math simple, this uses the same dollar risk on every trade.)</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... planting seeds in a garden</h3>
+  <p>A gardener spends $1 on a packet of seeds, hoping to grow $2 worth of tomatoes. Some packets fail because of frost, slugs or too little sun. So the gardener only plants when the possible harvest is worth more than the cost. Risk:reward is the same check. Your stop-loss is the $1 you could lose, and your take-profit is the $2 you hope for.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> most seeds grow, but many trades do not. A good risk:reward does not make a trade more likely to win, and a far-away target is less likely to be reached. Never stretch a target just to make the ratio look nicer.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You risk $10 per trade and aim for $20 (1:2). Over 10 trades: <b>3 wins, 7 losses:</b> 3 x $20 = $60 won, 7 x $10 = $70 lost, so <b>$10 down</b>. <b>4 wins, 6 losses:</b> $80 won, $60 lost, so <b>$20 up</b>. Both ignore the spread, which takes a little from every trade. No one can know ahead of time how many trades will win.</p>
+ </div>
  <div class="panel calc">
   <div>
    <h3>Position size calculator</h3>
@@ -689,6 +703,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="ill">Illustration only, not a prediction</p>
   <p>You have a $1,000 account and buy 1 mini lot of EUR/USD at 1.1602, with a stop-loss at 1.1582. That is 1.1602 - 1.1582 = 0.0020, or 20 pips. At about $1 per pip, the planned loss is 20 x $1 = <b>$20</b>, which is $20 / $1,000 = 2% of the account. If news made price jump 5 pips past the stop, the loss would be about 25 x $1 = <b>$25</b> instead.</p>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... shopping alerts</h3>
+  <p>A <b>limit order</b> is like telling a shop, "Sell me this jacket if the price drops to $50 or less." You will never pay more than $50, but if the price never drops, you go home without the jacket. A <b>stop order</b> is like saying, "If concert tickets climb past $60, buy me one at whatever the price is then." It makes sure you act once the level is crossed, but not at an exact price.</p>
+  <p class="stops"><b>Where it stops working:</b> shop prices change in small, slow steps, but currency prices can jump in a second. A stop order can fill well past your level, and a limit order can be missed if price only comes close. Neither type is "better". They do different jobs.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>EUR/USD is quoted 1.1600 / 1.1602. A market buy fills at about 1.1602 right now. A buy limit at 1.1570 fills at 1.1570 or better, but only if the ask falls that far. If it does, you paid 1.1602 - 1.1570 = 0.0032, or 32 pips less. On 1 mini lot that is about 32 x $1 = <b>$32</b>. If price never dips there, nothing happens and you have no trade.</p>
+ </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> placing a buy <i>stop</i> below the current price (or a buy <i>limit</i> above it) because the two names get mixed up. Most platforms reject it or, worse, fill it at once. Rule of thumb: a limit waits for a better price, a stop waits for a break. Also, a limit order is never guaranteed to fill, because price can touch near your level and turn away.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/l/limitorder.asp" rel="noopener">Investopedia, limit order</a>; <a href="https://www.investopedia.com/terms/s/stoporder.asp" rel="noopener">Investopedia, stop order</a>; <a href="https://www.investopedia.com/terms/s/slippage.asp" rel="noopener">Investopedia, slippage</a>.</p>
 <div class="quiz" data-q="orders"></div>
@@ -701,8 +722,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Leverage</dt><dd>Borrowed buying power, shown as a ratio. At 1:30, every $1 you put up controls $30 of currency.</dd>
   <dt>Used margin</dt><dd>The deposit the broker locks away to keep your trade open: position value divided by leverage. It is not a fee, and you get it back when the trade closes.</dd>
-  <dt>Free margin</dt><dd>What is left to open new trades or absorb losses: equity minus used margin. Equity is your balance plus or minus your open profit or loss.</dd>
-  <dt>Margin level</dt><dd>Equity divided by used margin, as a percentage. When it falls too low, the broker acts.</dd>
+  <dt>Free margin</dt><dd>First, <i>equity</i> is your balance plus or minus the profit or loss on your open trades. Free margin is equity minus used margin. It is the room you have left to open new trades or soak up losses.</dd>
+  <dt>Margin level</dt><dd>Equity divided by used margin, as a percentage. When it falls too low, the broker may warn you or close your trades.</dd>
   <dt>Margin call</dt><dd>A warning, or a forced action, when your margin level drops below the broker's limit. If it keeps falling, the broker closes your trades automatically (a stop-out), often around 50% for retail accounts. Exact levels vary by broker.</dd>
  </dl></div>
  <div class="panel">
@@ -869,7 +890,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <section class="band" id="myths" style="padding-top:0"><div class="wrap">
  <h2>7e. Myth vs reality</h2>
- <p>Some ideas about forex spread fast online and are wrong. Here are six common ones. Educational only. Not financial advice.</p>
+ <p>Some ideas about forex spread fast online and are wrong. Here are eight common ones. Educational only. Not financial advice.</p>
  <div class="myths">
   <div class="panel myth"><p class="mm">Myth: Forex is a quick way to get rich.</p><p><span class="mr">Reality:</span> Most beginners lose money early, and no one can promise profit. Treat it as a skill to practise on a demo account, with money you can afford to lose.</p></div>
   <div class="panel myth"><p class="mm">Myth: Leverage is free money.</p><p><span class="mr">Reality:</span> Leverage is borrowed buying power. It multiplies losses as much as gains, and your broker can close your trades if your margin runs low.</p></div>
@@ -877,6 +898,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel myth"><p class="mm">Myth: A stop-loss guarantees my loss stays small.</p><p><span class="mr">Reality:</span> A stop-loss is an order, not a promise. In fast news moves, price can jump past it and you may be filled worse than planned (slippage).</p></div>
   <div class="panel myth"><p class="mm">Myth: If I win most of my trades, I must be making money.</p><p><span class="mr">Reality:</span> Win rate is only half the story. Winning 7 trades of $10 (+$70) and losing 3 trades of $30 (−$90) leaves you $20 down, even though you won 70% of the time. Compare the size of your wins and losses, not just how often you win.</p></div>
   <div class="panel myth"><p class="mm">Myth: A pair that has fallen a lot must bounce back soon.</p><p><span class="mr">Reality:</span> Prices have no memory and no "fair" level they must return to. A pair can keep falling for weeks or months. A big drop alone is not a reason to buy; you still need a plan and a stop-loss.</p></div>
+  <div class="panel myth"><p class="mm">Myth: If I make money on a demo account, I will make the same with real money.</p><p><span class="mr">Reality:</span> Demo practice is useful, but it is not the same. Real money brings fear and greed, which change how you act. Real fills can also be worse, especially around news. If you ever go live, start very small and expect your results to be different.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A good risk:reward ratio means the trade will make money.</p><p><span class="mr">Reality:</span> The ratio only compares your planned loss with your planned gain. It says nothing about how likely the trade is to win. A far target that price rarely reaches can lose more often than a close one, so a "1:5" plan can still lose money over time.</p></div>
  </div>
 </div></section>
 <script>
