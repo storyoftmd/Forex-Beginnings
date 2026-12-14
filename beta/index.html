@@ -55,6 +55,8 @@ html body .nav a.on{color:#fff;background:transparent;border-bottom-color:var(--
 html body .builder,:root[data-theme=dark] body .builder{background:#131722!important;color:var(--ink)!important;border:1px solid var(--line)}
 :root[data-theme=dark] .builder .bsvg text{fill:#9598a1}
 .rcheck{background:#1e222d;border-left:3px solid var(--dn);border-radius:6px}
+/* red label text a touch lighter so it reads at 4.5:1+ on the #1e222d box (5.28:1); bar and candles keep --dn */
+.rcheck b:first-child{color:#ff5c67}
 /* controls */
 button,.btn,[role=button]{font-family:inherit}
 html body button{background:#1e222d;color:#d1d4dc;border:1px solid #363a45;border-radius:6px}
