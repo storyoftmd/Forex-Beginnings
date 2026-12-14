@@ -772,7 +772,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <script>
 (function(){
  const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4]];
- const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
  /* Pure maths, tested by hand. Pairs here are always USD-base or USD-quote. */
  function marginCalc(p){const units=p.lots*100000,pip=p.quote==='JPY'?0.01:0.0001,
@@ -882,7 +882,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <script>
 (function(){
  const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
- const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
  /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses). */
  function pipCalc(p){const jpy=p.quote==='JPY',pip=jpy?0.01:0.0001,units=p.lots*100000;
@@ -1236,7 +1236,7 @@ $('#liqsvg').innerHTML=`<line x1="40" y1="70" x2="560" y2="70" stroke="var(--acc
 
 /* ---------- shared helpers ---------- */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- instruments ---------- */
@@ -1571,7 +1571,8 @@ $('#csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
 
 /* ---------- events panel ---------- */
 $('#evt').innerHTML=E.map(e=>`<option value="${e.k}">${esc(e.n)} (${e.c==='ALL'?'all markets':e.c})</option>`).join('');
-const fmtT=t=>new Date(t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+/* Reuse one formatter: building a new one per call was a top cost on slow phones (Darryl). */
+const DTF=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),fmtT=t=>DTF.format(new Date(t));
 function until(t){const d=t-Date.now(),a=Math.abs(d),h=Math.floor(a/36e5),dd=Math.floor(h/24);const s=dd?`${dd}d ${h%24}h`:h?`${h}h ${Math.floor(a%36e5/6e4)}m`:`${Math.floor(a/6e4)}m`;return d>0?'in '+s:s+' ago'}
 function renderEv(){const now=Date.now(),L=allEv().filter(relevantE).filter(e=>st.tab==='up'?e.t>=now:e.t<now).sort((a,b)=>st.tab==='up'?a.t-b.t:b.t-a.t);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
