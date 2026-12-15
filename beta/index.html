@@ -1827,7 +1827,7 @@ function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){bo
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{st.tab=b.dataset.tab;renderEv()}));
 $('#evl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selEv(b.dataset.id)});
 $('#evf').addEventListener('submit',e=>{e.preventDefault();const t=Date.parse($('#evdt').value);if(!isFinite(t))return;const ne={id:'u'+Date.now(),k:$('#evt').value,t,note:$('#evn').value.trim()};mine.push(ne);store.set('lab-ev',mine);renderEv();selEv(ne.id);$('#evn').value=''});
-setInterval(()=>renderEv(),60000);
+setInterval(()=>{if(!document.hidden)renderEv()},60000);
 
 /* ---------- Ask Claude ---------- */
 let samp=null;(async()=>{try{samp=await claude.use('sample')}catch(e){samp=null}if(!samp){$('#ask').disabled=true;$('#aiout').textContent='Claude is not available in this view. Open the page in Claude to use this.'}})();
@@ -1906,7 +1906,9 @@ function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),b
  const hol=[...Array(8)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
  if(hol){const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. Spreads can be wider and moves can be jumpy or very slow. Many beginners simply take this time off.';ul.append(li)}}
 function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
-buildBar();tick();setInterval(tick,30000);
+buildBar();tick();setInterval(()=>{if(!document.hidden)tick()},30000);
+/* Skip the 30s/60s refreshes while the tab is hidden (saves phone battery), then catch up at once when it comes back. */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderEv()}});
 
 /* ---------- quizzes ---------- */
 const QZ={levels:[["Support is best described as…",["A price where buyers have shown up before","A price where sellers have shown up before","A price that never breaks"],"Support is a floor where falls have often slowed. Resistance is the ceiling where rises have stalled. Neither is guaranteed."],["Price pokes above resistance, then closes back below it. This is called a…",["Fakeout (false breakout)","Retest","Spread"],"A wick past the level without a close beyond it is often a fakeout, so many traders wait for a candle close."],["Price breaks above resistance, falls back to touch that level, and holds. This is a…",["Retest, where old resistance acts as support","Margin call","Rollover"],"Broken levels often flip roles and get tested from the other side."],["In the example, the stop is 40 pips away and you risk $10. About how much per pip?",["$0.25","$2.50","$10"],"$10 divided by 40 pips is $0.25 per pip."],["Which statement about levels is safest?",["They are places to watch, not promises","A level that held three times can never break","A level means you do not need a stop-loss"],"Levels can fail at any time, so always plan where you would be wrong."]],
