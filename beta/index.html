@@ -481,9 +481,9 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="cards">
   <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA usually means an uptrend.</p></div>
   <div class="panel"><h3>RSI</h3><p>"Relative Strength Index", scored 0–100, usually over 14 candles. Above 70 is called <i>overbought</i> and below 30 <i>oversold</i>. In a strong trend it can stay there a long time, so it isn't a sell or buy button by itself.</p></div>
-  <div class="panel"><h3>MACD</h3><p>The gap between a 12- and 26-period EMA, plus a 9-period "signal" line. When the MACD line crosses above the signal line, momentum is turning up. A cross below means it's turning down.</p></div>
+  <div class="panel"><h3>MACD</h3><p>It compares a fast average (12 candles) with a slow one (26 candles) and draws the gap as a line. A second, smoother "signal" line follows it. When the MACD line crosses above the signal line, the upward push is getting stronger. A cross below means the downward push is getting stronger. It lags behind price, like any average.</p></div>
   <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. A breakout on high volume is more convincing than one on low volume. Note that forex has no central volume, so charts show "tick volume" instead.</p></div>
-  <div class="panel"><h3>ATR</h3><p>"Average True Range": how far price typically moves per candle. Handy for setting a stop that's outside normal noise.</p></div>
+  <div class="panel"><h3>ATR</h3><p>"Average True Range": how far price typically moves per candle. It helps you place a stop-loss beyond the small, random wiggles that happen all the time.</p></div>
   <div class="panel"><h3>Fibonacci</h3><p>A tool you drag from a swing low to a high (or the reverse). It marks the 38.2%, 50%, 61.8% and 78.6% pullback levels that many traders watch.</p></div>
  </div>
 <div class="quiz" data-q="indicators"></div>
@@ -746,9 +746,29 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="ill">Illustration only, not a prediction</p>
   <p>At 1:30, a $1,000 deposit controls $1,000 x 30 = $30,000. If price moves 1% against you, the loss is $30,000 x 0.01 = <b>$300</b>, which is 30% of your $1,000. A 1% move in your favour would gain the same $300, but that is never guaranteed.</p>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... the fuel gauge on a road trip</h3>
+  <p>Your equity is the fuel in the tank. Every pip against you burns some of it. Margin level is the gauge. A margin call is the low-fuel warning light. A stop-out is the engine cutting out: the broker closes your trades, and you don't get to choose where.</p>
+  <p class="stops"><b>Where it stops working:</b> a fuel gauge drops slowly and steadily. Margin level can drop very fast in one big move, so the warning light and the engine cut-out can happen almost together. And when the broker closes your trade, it is not a rescue. The loss is locked in.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A $1,000 account at 1:30 buys 2 mini lots of EUR/USD at 1.2000. The position is worth 20,000 x 1.2 = $24,000. Used margin is $24,000 / 30 = $800. Each pip is worth about 2 x $1 = $2.</p>
+  <ul>
+   <li><b>Start:</b> margin level = $1,000 / $800 = 125%. The tank is already low.</li>
+   <li><b>100 pips against you:</b> loss = 100 x $2 = $200. Equity $800, margin level 100%. Warning light (many brokers send a margin call here).</li>
+   <li><b>300 pips against you:</b> loss = 300 x $2 = $600. Equity $400, margin level 50%. Engine cuts out (stop-out at 50%).</li>
+  </ul>
+  <p>With 1 micro lot instead, the trade would lock up only $40 of margin. The tank would stay nearly full on the same move. Size, not luck, decides how close you run to empty.</p>
+ </div>
  <div class="panel" style="margin-top:18px">
   <h3>Rollover (swap)</h3>
   <p style="margin:0">If you hold a trade past the daily cut-off (about 5 pm New York), the broker adds or subtracts a small <b>swap</b> fee based on the interest-rate gap between the two currencies. It can be a credit or a charge. Example: a swap of -$6 per lot per night costs $6 on a normal night, but about $18 on Wednesday, which usually counts triple to cover the weekend. Check your broker's swap table.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... paying for each extra night at a hotel</h3>
+  <p>Close your trade the same day and there is no swap, like a day trip with no hotel bill. Keep it open past the daily cut-off, and it is like staying another night: a small amount is added or taken each night. Wednesday is like a booking that covers the weekend, so it usually counts three nights.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a hotel always charges you, but a swap can be a charge <i>or</i> a small credit, and the broker can change it. A credit is not a reason to hold a trade. A few cents a night is tiny next to what one bad price move can cost.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Using the swap of -$6 per standard lot per night from above, you open 1 standard lot on Monday morning and close it on Friday afternoon. It stays open past four cut-offs. Monday, Tuesday and Thursday nights: 3 x $6 = $18. Wednesday night counts triple: 3 x $6 = $18. Total cost: $18 + $18 = <b>$36</b>. With a mini lot (one tenth of the size), it would be about $3.60.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> using the maximum leverage and a big lot size because the broker allows it. Leverage sets how <i>much</i> you could open, not how much you <i>should</i>. Size the trade from your stop-loss and a small risk per trade (see section 7), and keep plenty of free margin so a normal wiggle never triggers a margin call.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/m/margincall.asp" rel="noopener">Investopedia, margin call</a>; <a href="https://www.investopedia.com/terms/l/leverage.asp" rel="noopener">Investopedia, leverage</a>; <a href="https://www.investopedia.com/terms/r/rollover.asp" rel="noopener">Investopedia, rollover</a>; <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" rel="noopener">ESMA, CFD measures (30:1 limit, 50% close-out)</a>.</p>
@@ -1046,6 +1066,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>What that means:</b> $20 is 2% of your account, double the 1% you meant to risk. In practice, the two trades acted like one trade of twice the size.</li>
    <li><b>A safer habit:</b> count correlated trades as one position. Either risk 0.5% on each, or take just one of them.</li>
   </ul>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... planting two beds of tomatoes in the same garden</h3>
+  <p>Two beds feel like two separate chances. But they share the same sun, the same rain and the same late frost. If the weather turns, both beds suffer together. Buying EUR/USD and GBP/USD is a lot like that. They are two beds, and the US dollar is the weather they share.</p>
+  <p class="stops"><b>Where it stops working:</b> the weather affects every garden in the same way, but currency links are looser and they change. Two pairs that moved together last month can drift apart this month. Treat a correlation table as a weather forecast, not a fixed fact.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You plan to risk $10 on each of three trades, all buying a pair against the US dollar: EUR/USD, GBP/USD and AUD/USD. If the dollar rallies hard and all three stops are hit, you lose 3 x $10 = <b>$30</b>. That is one $30 bet on "the dollar will weaken", not three small separate ones.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> thinking more pairs means more safety. Spreading trades across pairs only helps if they are not moving together. Before you add a second trade, ask: "Is this the same idea as my first trade?" Check your <a href="#glossary" class="gterm" data-g="Lot">lot</a> sizes too, because a big total size makes the problem worse. Practise on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first.</p>
  <h3>Key takeaways</h3>
