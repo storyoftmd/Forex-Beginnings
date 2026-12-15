@@ -1112,7 +1112,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <script>
 (function(){
- const $=s=>document.querySelector(s),fm=(n,d=2)=>Number(n).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+ const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  function run(){
   const t=$('#sz-pt').value,bal=+$('#sz-bal').value,rp=+$('#sz-rp').value,sl=+$('#sz-sl').value,r=+$('#sz-r').value;
   $('#sz-rw').style.display=t==='jpy'?'':'none';
