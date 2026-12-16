@@ -1118,7 +1118,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div id="sz-rw"><label for="sz-r" id="sz-rl">USD/JPY price</label><input id="sz-r" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
     <div><label for="sz-pv">Pip value per 1 standard lot (USD)</label><input id="sz-pv" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
    </div>
-   <p class="tag" style="margin-top:8px">Pip value: one pip on 1 lot (100,000 units) is 10 units of the <b>second</b> currency. If that is USD, it is $10. For USD/CAD it is 10 Canadian dollars, so $10 ÷ the USD/CAD price (about $7.41 at 1.35). For JPY pairs a pip is 0.01, so it is 1,000 yen, or 1,000 ÷ the USD/JPY price (about $6.67 at 150). For a cross like EUR/GBP it is 10 pounds, so 10 × the GBP/USD price (about $12.70 at 1.27). Check your broker's own figure.</p>
+   <p class="tag" style="margin-top:8px">Pip value: one pip on 1 lot (100,000 units) is 10 units of the <b>second</b> currency. If that is USD, it is $10. For USD/CAD it is 10 Canadian dollars, so $10 ÷ the USD/CAD price (about $7.41 at 1.35). For JPY pairs a pip is 0.01, so it is 1,000 yen, or 1,000 ÷ the USD/JPY price (about $6.67 at 150). For a cross like EUR/GBP it is 10 pounds, so 10 × the GBP/USD price (about $12.70 at 1.27). If the second currency is usually quoted against USD the other way round, like CAD in USD/CAD, enter 1 ÷ that price (for AUD/CAD at USD/CAD 1.35, enter 0.74). Check your broker's own figure.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Lot size (rounded down)</div>
@@ -1152,7 +1152,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   const bal=+$('#sz-bal').value,rp=+$('#sz-rp').value,sl=+$('#sz-sl').value,r=+$('#sz-r').value;
   const RT={base:['USD/CAD price (or USD/CHF)','Enter the USD/CAD (or USD/CHF) price above 0.',x=>10/x,x=>'$10 ÷ '+x],
    jpy:['USD/JPY price','Enter the USD/JPY price above 0.',x=>1000/x,x=>'1,000 ÷ '+x],
-   cross:['Second currency in USD (e.g. GBP/USD for EUR/GBP)','Enter the second currency\'s price in USD above 0.',x=>10*x,x=>'$10 × '+x]}[t];
+   cross:['Dollars per 1 unit of the second currency (GBP/USD for EUR/GBP)','Enter the second currency\'s price in USD above 0.',x=>10*x,x=>'$10 × '+x]}[t];
   $('#sz-rw').style.display=RT?'':'none';
   if(RT)$('#sz-rl').textContent=RT[0];
   if(t==='usd')$('#sz-pv').value=10;
