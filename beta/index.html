@@ -396,6 +396,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p>The <b>body</b> (thick part) runs from open to close. A big body means one side was in control.</p>
    <p style="margin:0">The <b>wicks</b> (also called shadows or tails) show where price went but couldn't stay. A long upper wick means buyers pushed up and got rejected. A long lower wick means sellers pushed down and got rejected.</p></div>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... one day's weather report</h3>
+  <p>A weather report for one day tells you four numbers: the temperature in the morning, the warmest it got, the coldest it got, and the temperature at the end of the day. A candle gives the same four numbers for price: open, high, low and close. The body is the morning-to-evening change. The wicks show how far it swung but did not stay.</p>
+  <p class="stops"><b>Where it stops working:</b> weather does not care what people think, but price moves because people buy and sell. Also, a candle does not tell you <i>when</i> the high or low happened inside that hour or day, and yesterday's candle says nothing certain about tomorrow's.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A 1-hour EUR/USD candle opens at 1.1600, rises to a high of 1.1650, dips to a low of 1.1590 and closes at 1.1630. It is green, because 1.1630 is higher than 1.1600.</p>
+  <ul>
+   <li><b>Body:</b> 1.1630 - 1.1600 = 0.0030, which is <b>30 pips</b>.</li>
+   <li><b>Upper wick:</b> 1.1650 - 1.1630 = <b>20 pips</b>. Buyers pushed higher but could not hold it.</li>
+   <li><b>Lower wick:</b> 1.1600 - 1.1590 = <b>10 pips</b>.</li>
+   <li><b>Whole range:</b> 1.1650 - 1.1590 = <b>60 pips</b> from top to bottom.</li>
+  </ul>
+ </div>
 <div class="quiz" data-q="candles"></div>
 </div></section>
 
@@ -445,6 +458,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Target:</b> the nearest resistance at 1.1600 is 80 pips away. That is $20 of reward for $10 of risk, a 1:2 ratio.</li>
    <li><b>If it fails:</b> the stop is hit and you lose about $10, which is 1% of the account. That is the plan working as designed. Nothing here is a promise that price will bounce.</li>
   </ul>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... the price where shoppers always pounce</h3>
+  <p>Picture a popular pair of trainers that usually sells for about $100. Whenever a shop cuts them to $60, shoppers rush in and they sell out, so the price rarely stays below $60 for long. That $60 is like support: a price where buyers have shown up before. If shops try $140, almost nobody buys, so the price comes back down. That $140 is like resistance.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> shoppers pounce at $60 because they know the trainers are worth more. In forex there is no fixed "real" value. If big news changes the picture, buyers may simply not show up and price can fall straight through the level. A level is a reason to pay attention, never a reason to skip your stop-loss.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Support zone: 1.1490 to 1.1510. Price is at 1.1570, so it is 1.1570 - 1.1510 = 0.0060, or <b>60 pips</b>, above the top of the zone. If you planned a demo buy at 1.1520 with a stop at 1.1480, the stop is 1.1520 - 1.1480 = <b>40 pips</b> away. On 1 micro lot (about $0.10 a pip) that is 40 x $0.10 = <b>$4</b> at risk if the level fails, or more if price jumps past the stop.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> treating a level as a guarantee and skipping the stop-loss. A level only tells you where to look. It does not tell you what price will do. Practise drawing levels on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, and use a very small size once you move to real money.</p>
  <h3>Key takeaways</h3>
@@ -1135,9 +1155,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <table class="rg-tbl"><thead><tr><th>R:R</th><th>Break-even win rate</th></tr></thead><tbody id="rr-rows"></tbody></table>
    <p class="tag">A better R:R lets you be wrong more often, but it does not make any single trade more likely to win.</p></div>
   <div class="panel"><h3>Drawdowns: why losses are harder to undo</h3>
-   <p>A drawdown is a fall from your account's high point. The bigger the fall, the bigger the gain needed to get back: recovery = loss ÷ (1 − loss).</p>
+   <p>A drawdown is how far your account has fallen from its highest point. The bigger the fall, the bigger the gain you need to get back. That is because you are now growing a smaller amount. The math: gain needed = loss ÷ (100% − loss).</p>
    <table class="rg-tbl"><thead><tr><th>Loss</th><th>Gain needed to recover</th></tr></thead><tbody id="dd-rows"></tbody></table>
    <p class="tag">Ten losses in a row at 1% risk is about a 9.6% drawdown. At 10% risk it would be about 65%. This is why small risk per trade matters.</p></div>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... a jacket on sale, then back to full price</h3>
+  <p>A $100 jacket goes on sale at 50% off, so it costs $50. To get back to $100, the price does not go up 50%. It has to go up 100%, because $50 more is all of $50. An account works the same way. After a loss, you are starting from a smaller amount, so you need a bigger percentage gain just to get back to where you were.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a shop can simply put the jacket back to full price. An account only gets back by winning trades, which is never certain. And do not try to "catch up" by risking more. Bigger trades after a loss usually make the hole deeper, not shallower.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <ul>
+   <li><b>Lose 20%:</b> $1,000 becomes $800. To get back $200 from $800: 200 ÷ 800 = <b>25% gain needed</b>.</li>
+   <li><b>Lose 50%:</b> $1,000 becomes $500. To get back $500 from $500: 500 ÷ 500 = <b>100% gain needed</b>.</li>
+  </ul>
  </div>
  <p class="rcheck"><b>Leverage reminder:</b> leverage lets you open a bigger position than your deposit, so losses grow as fast as gains. Your stop-loss and your lot size, not the leverage your broker allows, set how much you can lose. A stop is not a guarantee: price can gap past it.</p>
 </div></section>
