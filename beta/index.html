@@ -1173,6 +1173,27 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <table class="rg-tbl"><thead><tr><th>Loss</th><th>Gain needed to recover</th></tr></thead><tbody id="dd-rows"></tbody></table>
    <p class="tag">Ten losses in a row at 1% risk is about a 9.6% drawdown. At 10% risk it would be about 65%. This is why small risk per trade matters.</p></div>
  </div>
+ <div class="panel calc" id="ls" style="margin-top:18px">
+  <div>
+   <h3>Losing-streak tester</h3>
+   <p style="font-size:15px">Losing streaks happen with every method, even ones that work over time. Pick a risk per trade and a run of losses to see what is left. If you win half your trades, the chance that your next 5 trades all lose is 0.5 × 0.5 × 0.5 × 0.5 × 0.5, about 3%, or 1 in 32. Over 100 trades, a run of 5 or more losses somewhere is more likely than not (about 81%).</p>
+   <div class="pair">
+    <div><label for="ls-bal">Account size (USD)</label><input id="ls-bal" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
+    <div><label for="ls-rp">Risk per trade (%)</label><input id="ls-rp" type="number" min="0" step="0.1" inputmode="decimal" value="1"></div>
+    <div><label for="ls-n">Losses in a row (1 to 50)</label><input id="ls-n" type="number" min="1" max="50" step="1" inputmode="numeric" value="10"></div>
+   </div>
+   <p class="tag" style="margin-top:8px">This assumes you risk the same percent of whatever is left after each loss, so each loss is a little smaller in dollars. It ignores spread, slippage and fees, and price can gap past a stop, so a real streak can cost more.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Account left after the streak</div>
+   <div class="big" id="ls-out">$0.00</div>
+   <p class="warn" id="ls-warn"></p>
+   <div class="pv-f">left = account × (1 − risk%)<sup>losses</sup></div>
+   <ol class="rg-steps" id="ls-steps"></ol>
+   <table class="rg-tbl"><thead><tr><th>Risk per trade</th><th>Drawdown after <span id="ls-nh">10</span> losses</th><th>Gain needed</th></tr></thead><tbody id="ls-rows"></tbody></table>
+   <p class="tag" style="margin-top:10px">Learning tool with made-up numbers, not a recommendation and not a prediction. Educational only. Not financial advice.</p>
+  </div>
+ </div>
  <div class="panel alg">
   <h3>Think of it like... a jacket on sale, then back to full price</h3>
   <p>A $100 jacket goes on sale at 50% off, so it costs $50. To get back to $100, the price does not go up 50%. It has to go up 100%, because $50 more is all of $50. An account works the same way. After a loss, you are starting from a smaller amount, so you need a bigger percentage gain just to get back to where you were.</p>
@@ -1221,6 +1242,26 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    (lots<0.01?'<li>That is below the smallest size of 0.01 lots, so this stop is too wide for this risk.</li>':'<li>Rounded down to '+fm(lots)+' lots, a stop hit loses about $'+fm(real)+'</li>');
  }
  ['sz-bal','sz-rp','sz-sl','sz-r','sz-pv','sz-pt'].forEach(i=>{$('#'+i).addEventListener('input',run);$('#'+i).addEventListener('change',run)});
+ function streak(){
+  const bal=+$('#ls-bal').value,rp=+$('#ls-rp').value,n=+$('#ls-n').value,w=$('#ls-warn'),o=$('#ls-out'),st=$('#ls-steps'),rows=$('#ls-rows');
+  let m='';
+  if(!(bal>0))m='Enter an account size above 0.';
+  else if(!(rp>0))m='Enter a risk percent above 0.';
+  else if(rp>=100)m='Risk percent must be below 100.';
+  else if(!(n>=1&&n<=50&&Number.isInteger(n)))m='Enter a whole number of losses from 1 to 50.';
+  if(m){w.textContent=m;o.textContent='n/a';st.innerHTML='';rows.innerHTML='';return}
+  const dd=r=>1-Math.pow(1-r/100,n),gn=d=>d/(1-d)*100,keep=Math.pow(1-rp/100,n),left=bal*keep,d=1-keep;
+  o.textContent='$'+fm(left);
+  w.textContent=d>=0.5?'Half or more of the account is gone. Recovering needs a gain of 100% or more, which is never certain.':(rp>2?'Above the common 1% to 2% rule of thumb. Be very careful.':'');
+  st.innerHTML='<li>Each loss keeps 100% − '+rp+'% = '+fm(100-rp,1)+'% of the account</li>'+
+   '<li>After '+n+' losses: '+fm(1-rp/100,4)+'<sup>'+n+'</sup> = '+fm(keep,4)+'</li>'+
+   '<li>Account left = $'+fm(bal)+' × '+fm(keep,4)+' = $'+fm(left)+'</li>'+
+   '<li>Drawdown = 1 − '+fm(keep,4)+' = '+fm(d*100,1)+'%, so you would need a '+fm(gn(d),1)+'% gain to get back</li>';
+  $('#ls-nh').textContent=n;
+  rows.innerHTML=[...new Set([1,2,5,10,rp])].sort((a,b)=>a-b).map(r=>'<tr'+(r===rp?' style="font-weight:700"':'')+'><td>'+r+'%</td><td>'+fm(dd(r)*100,1)+'%</td><td>'+fm(gn(dd(r)),1)+'%</td></tr>').join('');
+ }
+ ['ls-bal','ls-rp','ls-n'].forEach(i=>$('#'+i).addEventListener('input',streak));
+ streak();
  $('#rr-rows').innerHTML=[[1,'1:1'],[1.5,'1:1.5'],[2,'1:2'],[3,'1:3']].map(a=>'<tr><td>'+a[1]+'</td><td>'+fm(100/(1+a[0]),1)+'%</td></tr>').join('');
  $('#dd-rows').innerHTML=[5,10,20,30,50].map(l=>'<tr><td>'+l+'%</td><td>'+fm(l/(100-l)*100,1)+'%</td></tr>').join('');
  run();
