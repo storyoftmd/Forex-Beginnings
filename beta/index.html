@@ -430,6 +430,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, so the trend continues. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
  <div class="fig"><svg id="srsvg" viewBox="0 0 600 220" role="img" aria-label="Price bouncing between support and resistance"></svg>
   <p class="cap"><b>Support</b> is a price where buying keeps showing up, so falls tend to stop there. <b>Resistance</b> is where selling keeps showing up. When price moves sideways between them, that's a <b>range</b> or consolidation. A clean break with a close beyond the level is a <b>breakout</b>. If old resistance then holds as support, that's called a <b>retest</b>, or a "flip".</p></div>
+ <div class="panel alg">
+  <h3>Think of it like... a hiking trail that climbs a hill</h3>
+  <p>A trail up a hill is never a straight line. It climbs, dips a little, then climbs again. You know you are still going uphill if each new peak is higher than the last one, and each dip stays above the last dip. That is an uptrend: higher highs and higher lows. If the trail dips below the bottom of the last dip, you may be starting down the other side. That is the change of character (CHoCH).</p>
+  <p class="stops"><b>Where it stops working:</b> a real trail has a map, so you can see where it goes. The market has no map. It can turn downhill at any step. A trend that looks steep and strong is not a reason to trade bigger.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>EUR/USD makes a low at 1.1500, rises to 1.1560, dips to 1.1530, then rises to 1.1600.</p>
+  <ul>
+   <li><b>Higher high:</b> 1.1600 is above 1.1560, by 1.1600 - 1.1560 = <b>40 pips</b>.</li>
+   <li><b>Higher low:</b> 1.1530 is above 1.1500, by <b>30 pips</b>. So far, it is an uptrend.</li>
+   <li><b>Next dip to 1.1540:</b> still above 1.1530, so the pattern of higher lows holds.</li>
+   <li><b>Next dip to 1.1520 instead:</b> below 1.1530, so the last higher low is broken. That is an early warning, not proof, that the trend may be turning.</li>
+  </ul>
+ </div>
  <p class="rcheck"><b>Reality check:</b> A trend looks obvious once it is over. While it is happening, you can't know if a CHoCH is a real turn or just a pause before the trend carries on. Trends can end without warning, so plan where you would be wrong before you rely on one.</p>
 <div class="quiz" data-q="trend"></div>
 </div></section>
@@ -503,13 +516,26 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="indicators" style="padding-top:0"><div class="wrap">
  <h2>5. Indicators, in one line each</h2>
- <p>Indicators are maths drawn on the chart from past prices. They lag, meaning they confirm what already happened. Use one or two, not ten.</p>
+ <p>Indicators are lines and numbers worked out from past prices and drawn on the chart. They lag, which means they show what already happened, a little late. Use one or two, not ten.</p>
  <p class="rcheck"><b>Reality check:</b> No indicator predicts the future, and adding more of them does not make a signal more reliable. Most are built from the same past prices, so they often agree for the same reason. A chart where every indicator lined up perfectly is usually a hand-picked example, not proof that it works.</p>
+ <div class="panel alg">
+  <h3>Think of it like... the rear-view mirror on a road trip</h3>
+  <p>A rear-view mirror shows you the road you have already driven. That is useful: you can see how fast you were going and which way the road was bending. But you cannot drive by looking only in the mirror. Indicators work the same way. They sum up where price has been, so you can see the trend and the pace. They cannot show you the road ahead.</p>
+  <p class="stops"><b>Where it stops working:</b> a mirror shows the real road behind you. An indicator is a summary, and changing its settings (say, 5 candles instead of 50) changes the picture. Two traders can look at the same chart and see different "signals".</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A 5-candle moving average of EUR/USD. The last five closes are 1.1600, 1.1610, 1.1620, 1.1630 and 1.1640.</p>
+  <ul>
+   <li><b>Average:</b> add them up (5.8100), then divide by 5 = <b>1.1620</b>. Price at 1.1640 is 20 pips above it.</li>
+   <li><b>Next candle closes at 1.1580:</b> price has dropped 1.1640 - 1.1580 = <b>60 pips</b>.</li>
+   <li><b>New average:</b> drop the oldest close (1.1600) and add the new one: 1.1610 + 1.1620 + 1.1630 + 1.1640 + 1.1580 = 5.8080, divided by 5 = <b>1.1616</b>.</li>
+   <li><b>The lag:</b> price fell 60 pips, but the average only slipped 4 pips. The line catches up slowly. That is what "lagging" means.</li>
+  </ul>
+ </div>
  <div class="cards">
   <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA usually means an uptrend.</p></div>
   <div class="panel"><h3>RSI</h3><p>"Relative Strength Index", scored 0–100, usually over 14 candles. Above 70 is called <i>overbought</i> and below 30 <i>oversold</i>. In a strong trend it can stay there a long time, so it isn't a sell or buy button by itself.</p></div>
   <div class="panel"><h3>MACD</h3><p>It compares a fast average (12 candles) with a slow one (26 candles) and draws the gap as a line. A second, smoother "signal" line follows it. When the MACD line crosses above the signal line, the upward push is getting stronger. A cross below means the downward push is getting stronger. It lags behind price, like any average.</p></div>
-  <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. A breakout on high volume is more convincing than one on low volume. Note that forex has no central volume, so charts show "tick volume" instead.</p></div>
+  <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. A breakout on high volume is more convincing than one on low volume. Forex has no single central exchange, so no one sees the full volume. Charts show "tick volume" instead, which counts how many times the price changed.</p></div>
   <div class="panel"><h3>ATR</h3><p>"Average True Range": how far price typically moves per candle. It helps you place a stop-loss beyond the small, random wiggles that happen all the time.</p></div>
   <div class="panel"><h3>Fibonacci</h3><p>A tool you drag from a swing low to a high (or the reverse). It marks the 38.2%, 50%, 61.8% and 78.6% pullback levels that many traders watch.</p></div>
  </div>
@@ -990,6 +1016,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel myth"><p class="mm">Myth: Leverage is free money.</p><p><span class="mr">Reality:</span> Leverage is borrowed buying power. It multiplies losses as much as gains, and your broker can close your trades if your margin runs low.</p></div>
   <div class="panel myth"><p class="mm">Myth: More trades means more profit.</p><p><span class="mr">Reality:</span> Every trade pays the spread, so more trades usually means more costs. Trading often can also push you to take poor setups. Fewer, planned trades are easier to review.</p></div>
   <div class="panel myth"><p class="mm">Myth: A stop-loss guarantees my loss stays small.</p><p><span class="mr">Reality:</span> A stop-loss is an order, not a promise. In fast news moves, price can jump past it and you may be filled worse than planned (slippage).</p></div>
+  <div class="panel myth"><p class="mm">Myth: "Zero commission" means trading is free.</p><p><span class="mr">Reality:</span> You still pay the spread on every trade, and maybe swap and slippage too. Brokers with no commission often have a wider spread instead. Add up all the costs in pips before you compare. See <a href="#costs">Trading costs</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: The right indicator will tell me where price goes next.</p><p><span class="mr">Reality:</span> Indicators are worked out from past prices, so they show what already happened, a little late. They can help you describe the trend, but none of them can see the future. See <a href="#indicators">Indicators</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: If I win most of my trades, I must be making money.</p><p><span class="mr">Reality:</span> Win rate is only half the story. Winning 7 trades of $10 (+$70) and losing 3 trades of $30 (−$90) leaves you $20 down, even though you won 70% of the time. Compare the size of your wins and losses, not just how often you win.</p></div>
   <div class="panel myth"><p class="mm">Myth: A pair that has fallen a lot must bounce back soon.</p><p><span class="mr">Reality:</span> Prices have no memory and no "fair" level they must return to. A pair can keep falling for weeks or months. A big drop alone is not a reason to buy; you still need a plan and a stop-loss.</p></div>
  </div>
@@ -1281,6 +1309,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p><a href="#glossary" class="gterm" data-g="Slippage">Slippage</a> happens when your order fills at a different price from the one you expected. It is most common with market orders and stop-losses during fast news or when the market opens after the weekend. A normal stop-loss is not a promise of an exact price. Limit orders do not fill at a worse price, but they may not fill at all. Slippage can sometimes go in your favour, but plan for it to cost you.</p>
  <h3>5. Add it up: your break-even point</h3>
  <p>Your <a href="#glossary" class="gterm" data-g="Break-even">break-even</a> point is how far price must move in your favour just to cover all the costs. A good habit is to turn every cost into pips, then add them. If a trade needs 4 pips just to break even, a 5-pip target leaves almost nothing.</p>
+ <div class="panel alg">
+  <h3>Think of it like... a taxi's starting fare</h3>
+  <p>When you get into a taxi, the meter already shows a starting fare before the car moves. On a short ride, that starting fare is a big part of the bill. On a long ride, it hardly matters. Trading costs work the same way. The spread (and any commission) is charged the moment you open the trade, so you start a little behind. Slippage is like a traffic delay: you only find out what it cost at the end.</p>
+  <p class="stops"><b>Where it stops working:</b> a taxi always takes you where you asked to go. A trade can go the wrong way, and then the costs are added to your loss. Also, far targets are not "better value": price reaches far targets less often than near ones.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A mini lot of EUR/USD, where 1 pip is about $1. All the costs together come to 3 pips, so $3.</p>
+  <ul>
+   <li><b>10-pip target:</b> $10 before costs, $10 - $3 = <b>$7</b> after. Costs take 3 &divide; 10 = <b>30%</b> of the gain.</li>
+   <li><b>50-pip target:</b> $50 before costs, $50 - $3 = <b>$47</b> after. Costs take 3 &divide; 50 = <b>6%</b>.</li>
+   <li><b>If a 10-pip stop is hit:</b> $10 loss plus $3 costs = <b>$13</b> lost. Costs never make a loss smaller.</li>
+  </ul>
+ </div>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>You buy 1 mini lot of EUR/USD (10,000 euros). On this pair, 1 <a href="#glossary" class="gterm" data-g="Pip">pip</a> is worth about $1 for a mini lot. Your target is 20 pips. Your broker's costs in this example:</p>
