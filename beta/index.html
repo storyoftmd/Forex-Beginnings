@@ -1954,7 +1954,9 @@ function applyData(j){if(!j||!Array.isArray(j.events)||!j.events.length)return f
  const ev=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));if(!ev.length)return false;
  BUILT=ev;BRIEF=j.brief||null;UPDATED=j.updated||null;return true}
 function refreshData(){renderEv();draw();renderBrief();tick()}
-fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+/* Give up after 8s on a slow or stalled connection, so the saved copy shows instead of waiting minutes. */
+const evAbort=typeof AbortController==='function'?new AbortController():null,evTimer=evAbort&&setTimeout(()=>evAbort.abort(),8000);
+fetch('../events.json',{cache:'no-store',signal:evAbort?evAbort.signal:undefined}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{clearTimeout(evTimer);
  if(applyData(j)){store.set('fx_events_cache',j);LOADNOTE=''}
  else{const c=store.get('fx_events_cache',null);
   LOADNOTE=applyData(c)?'Live news could not load, so this is the last saved briefing.':'Live news could not load right now. The example events below still work for learning.'}
