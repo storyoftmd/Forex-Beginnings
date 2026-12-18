@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forex for Beginners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint: text shows at once in the fallback font, then swaps when Red Hat arrives. A slow font server can no longer leave the page blank. -->
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: a patient friend who trades, explaining every word the first time it appears.
    IDEA: a field guide you keep beside your chart — one term per entry, a drawing for each.
@@ -135,10 +138,10 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#spreadcalc">Spread cost</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#plan">Trading plan</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
+<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#spreadcalc">Spread calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#costs">Trading costs</a><a href="#plan">Trading plan</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
-html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(8px,2vw,24px)}
+html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(32px,4vw,48px)}
 html body h2{margin-bottom:.5em;letter-spacing:-.01em}
 html body h3{font-size:clamp(18px,2.2vw,21px)}
 html body .panel,html body .fig,html body .lab{border-radius:14px}
@@ -339,7 +342,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
   </div>
   <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
-  <div class="rp" id="rp">
+  <div class="rp" id="rpbox">
    <div class="rprow">
     <button class="tb" id="rpgo">Replay mode</button>
     <span id="rpctl" style="display:none">
@@ -396,6 +399,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p>The <b>body</b> (thick part) runs from open to close. A big body means one side was in control.</p>
    <p style="margin:0">The <b>wicks</b> (also called shadows or tails) show where price went but couldn't stay. A long upper wick means buyers pushed up and got rejected. A long lower wick means sellers pushed down and got rejected.</p></div>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... one day's weather report</h3>
+  <p>A weather report for one day tells you four numbers: the temperature in the morning, the warmest it got, the coldest it got, and the temperature at the end of the day. A candle gives the same four numbers for price: open, high, low and close. The body is the morning-to-evening change. The wicks show how far it swung but did not stay.</p>
+  <p class="stops"><b>Where it stops working:</b> weather does not care what people think, but price moves because people buy and sell. Also, a candle does not tell you <i>when</i> the high or low happened inside that hour or day, and yesterday's candle says nothing certain about tomorrow's.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A 1-hour EUR/USD candle opens at 1.1600, rises to a high of 1.1650, dips to a low of 1.1590 and closes at 1.1630. It is green, because 1.1630 is higher than 1.1600.</p>
+  <ul>
+   <li><b>Body:</b> 1.1630 - 1.1600 = 0.0030, which is <b>30 pips</b>.</li>
+   <li><b>Upper wick:</b> 1.1650 - 1.1630 = <b>20 pips</b>. Buyers pushed higher but could not hold it.</li>
+   <li><b>Lower wick:</b> 1.1600 - 1.1590 = <b>10 pips</b>.</li>
+   <li><b>Whole range:</b> 1.1650 - 1.1590 = <b>60 pips</b> from top to bottom.</li>
+  </ul>
+ </div>
 <div class="quiz" data-q="candles"></div>
 </div></section>
 
@@ -445,6 +461,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Target:</b> the nearest resistance at 1.1600 is 80 pips away. That is $20 of reward for $10 of risk, a 1:2 ratio.</li>
    <li><b>If it fails:</b> the stop is hit and you lose about $10, which is 1% of the account. That is the plan working as designed. Nothing here is a promise that price will bounce.</li>
   </ul>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... the price where shoppers always pounce</h3>
+  <p>Picture a popular pair of trainers that usually sells for about $100. Whenever a shop cuts them to $60, shoppers rush in and they sell out, so the price rarely stays below $60 for long. That $60 is like support: a price where buyers have shown up before. If shops try $140, almost nobody buys, so the price comes back down. That $140 is like resistance.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> shoppers pounce at $60 because they know the trainers are worth more. In forex there is no fixed "real" value. If big news changes the picture, buyers may simply not show up and price can fall straight through the level. A level is a reason to pay attention, never a reason to skip your stop-loss.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Support zone: 1.1490 to 1.1510. Price is at 1.1570, so it is 1.1570 - 1.1510 = 0.0060, or <b>60 pips</b>, above the top of the zone. If you planned a demo buy at 1.1520 with a stop at 1.1480, the stop is 1.1520 - 1.1480 = <b>40 pips</b> away. On 1 micro lot (about $0.10 a pip) that is 40 x $0.10 = <b>$4</b> at risk if the level fails, or more if price jumps past the stop.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> treating a level as a guarantee and skipping the stop-loss. A level only tells you where to look. It does not tell you what price will do. Practise drawing levels on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, and use a very small size once you move to real money.</p>
  <h3>Key takeaways</h3>
@@ -591,6 +614,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="ill">Illustration only, not a prediction</p>
   <p>Spread = 1.1602 - 1.1600 = 2 pips. On 1 mini lot, 1 pip is about $1, so 2 pips x $1 = <b>$2</b>. That is the cost of opening the trade, before price moves at all.</p>
  </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: picking an exotic because it "moves more" (made-up numbers)</h3>
+  <p>A beginner sees an exotic pair move 300 pips in a day while EUR/USD moved 60. The exotic looks like five times the opportunity.</p>
+  <ul>
+   <li><b>The cost to start:</b> on their demo, EUR/USD shows a 1-pip spread and the exotic shows 40 pips. Every exotic trade starts 40 pips behind before price does anything.</li>
+   <li><b>The stop has to be wider:</b> a pair that swings 300 pips a day needs a far wider stop than one that swings 60, or normal noise will hit it. With the same 1% risk, a wider stop means a smaller size, so the bigger moves do not mean bigger money.</li>
+   <li><b>The surprises are bigger:</b> exotic prices can jump on local news, and spreads can widen further when the market is quiet.</li>
+  </ul>
+  <p>Bigger moves are not free money. They come with bigger costs and bigger jumps against you too.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> No pair is "easy". Majors are cheaper to trade, not safer to predict, and a low spread does not stop a trade from losing. Learn one major pair well before you look at anything else.</p>
  <h3>Key takeaways</h3>
  <ul>
   <li>A pair like EUR/USD shows how much of the second (quote) currency one unit of the first (base) currency costs.</li>
@@ -916,7 +949,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <section class="band" id="spreadcalc" style="padding-top:0"><div class="wrap">
  <h2>7g. Spread cost calculator</h2>
- <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours).</p>
+ <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours). This calculator covers the spread and commission only. For swap and slippage, and why every cost matters, read <a href="#costs">7i. The full cost of a trade</a>.</p>
  <div class="panel calc">
   <div>
    <label for="sc-pair">Currency pair</label><select id="sc-pair"></select>
@@ -978,6 +1011,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   st.push(`Spread cost = ${f(sp,1)} pips × $${f(r.pipUSD)} = $${f(r.spreadUSD)}.`);
   st.push(`Commission = $${f(co)} × ${f(lots)} lots = $${f(r.comm)}.`);
   st.push(`Total = $${f(r.spreadUSD)} + $${f(r.comm)} = $${f(r.total)}. Price has to move far enough your way to earn this back before the trade breaks even.`);
+  st.push(`In pips: $${f(r.total)} ÷ $${f(r.pipUSD)} per pip = ${f(r.total/r.pipUSD,1)} pips. That is how far price must move your way before this trade breaks even, before any swap or slippage.`);
   $('#sc-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
   const L=[0.5,1,2,3,5];if(!L.some(n=>Math.abs(n-sp)<1e-9))L.push(sp);L.sort((a,b)=>a-b);
   $('#sc-tbl').innerHTML=L.map(n=>{const len=Math.min(20,Math.max(1,Math.round(n*2))),you=Math.abs(n-sp)<1e-9;return `<tr${you?' style="font-weight:700"':''}><td>${f(n,1)} pips${you?' (yours)':''}</td><td>$${f(n*r.pipUSD)}</td><td style="text-align:left;font-family:monospace" aria-hidden="true">${'█'.repeat(len)}</td></tr>`}).join('');
@@ -1105,6 +1139,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> picking a broker because it offers the highest leverage or a big bonus. Those can push you to take more risk than you can afford. Safe handling of your money matters more. Open a free <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first to test the platform before depositing anything.</p>
+ <p class="rcheck"><b>Reality check:</b> If someone from a broker calls or messages you as your "account manager" and urges you to deposit more, trade bigger, or "win back" a loss, treat them as a salesperson, not a coach. Their job is usually sales, not protecting your money. A good broker does not need to pressure you, and you can always say no and hang up.</p>
  <h3>Key takeaways</h3>
  <ul>
   <li>A broker holds your money and carries out your trades, so choose with care.</li>
@@ -1186,11 +1221,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div><label for="sz-bal">Account size (USD)</label><input id="sz-bal" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
     <div><label for="sz-rp">Risk per trade (%)</label><input id="sz-rp" type="number" min="0" step="0.1" inputmode="decimal" value="1"></div>
     <div><label for="sz-sl">Stop distance (pips)</label><input id="sz-sl" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
-    <div><label for="sz-pt">Pair type</label><select id="sz-pt"><option value="usd">USD is the second currency (EUR/USD)</option><option value="jpy">JPY pair (USD/JPY)</option><option value="custom">Custom pip value</option></select></div>
-    <div id="sz-rw"><label for="sz-r">USD/JPY price</label><input id="sz-r" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
+    <div><label for="sz-pt">Pair type</label><select id="sz-pt"><option value="usd">USD is the second currency (EUR/USD, GBP/USD)</option><option value="base">USD is the first currency (USD/CAD, USD/CHF)</option><option value="jpy">JPY pair (USD/JPY, EUR/JPY)</option><option value="cross">Other cross pair (EUR/GBP, AUD/CAD)</option><option value="custom">Custom pip value</option></select></div>
+    <div id="sz-rw"><label for="sz-r" id="sz-rl">USD/JPY price</label><input id="sz-r" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
     <div><label for="sz-pv">Pip value per 1 standard lot (USD)</label><input id="sz-pv" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
    </div>
-   <p class="tag" style="margin-top:8px">Pip value: for EUR/USD style pairs one pip on 1 lot is $10. For USD/JPY a pip is 0.01, so one pip on 1 lot is 1,000 yen. In dollars that is 1,000 ÷ the USD/JPY price (about $6.67 at 150). Check your broker's own figure.</p>
+   <p class="tag" style="margin-top:8px">Pip value: one pip on 1 lot (100,000 units) is 10 units of the <b>second</b> currency. If that is USD, it is $10. For USD/CAD it is 10 Canadian dollars, so $10 ÷ the USD/CAD price (about $7.41 at 1.35). For JPY pairs a pip is 0.01, so it is 1,000 yen, or 1,000 ÷ the USD/JPY price (about $6.67 at 150). For a cross like EUR/GBP it is 10 pounds, so 10 × the GBP/USD price (about $12.70 at 1.27). If the second currency is usually quoted against USD the other way round, like CAD in USD/CAD, enter 1 ÷ that price (for AUD/CAD at USD/CAD 1.35, enter 0.74). Check your broker's own figure.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Lot size (rounded down)</div>
@@ -1207,34 +1242,53 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <table class="rg-tbl"><thead><tr><th>R:R</th><th>Break-even win rate</th></tr></thead><tbody id="rr-rows"></tbody></table>
    <p class="tag">A better R:R lets you be wrong more often, but it does not make any single trade more likely to win.</p></div>
   <div class="panel"><h3>Drawdowns: why losses are harder to undo</h3>
-   <p>A drawdown is a fall from your account's high point. The bigger the fall, the bigger the gain needed to get back: recovery = loss ÷ (1 − loss).</p>
+   <p>A drawdown is how far your account has fallen from its highest point. The bigger the fall, the bigger the gain you need to get back. That is because you are now growing a smaller amount. The math: gain needed = loss ÷ (100% − loss).</p>
    <table class="rg-tbl"><thead><tr><th>Loss</th><th>Gain needed to recover</th></tr></thead><tbody id="dd-rows"></tbody></table>
    <p class="tag">Ten losses in a row at 1% risk is about a 9.6% drawdown. At 10% risk it would be about 65%. This is why small risk per trade matters.</p></div>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... a jacket on sale, then back to full price</h3>
+  <p>A $100 jacket goes on sale at 50% off, so it costs $50. To get back to $100, the price does not go up 50%. It has to go up 100%, because $50 more is all of $50. An account works the same way. After a loss, you are starting from a smaller amount, so you need a bigger percentage gain just to get back to where you were.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a shop can simply put the jacket back to full price. An account only gets back by winning trades, which is never certain. And do not try to "catch up" by risking more. Bigger trades after a loss usually make the hole deeper, not shallower.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <ul>
+   <li><b>Lose 20%:</b> $1,000 becomes $800. To get back $200 from $800: 200 ÷ 800 = <b>25% gain needed</b>.</li>
+   <li><b>Lose 50%:</b> $1,000 becomes $500. To get back $500 from $500: 500 ÷ 500 = <b>100% gain needed</b>.</li>
+  </ul>
  </div>
  <p class="rcheck"><b>Leverage reminder:</b> leverage lets you open a bigger position than your deposit, so losses grow as fast as gains. Your stop-loss and your lot size, not the leverage your broker allows, set how much you can lose. A stop is not a guarantee: price can gap past it.</p>
 </div></section>
 <script>
 (function(){
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
+ let lastT='';
  function run(){
-  const t=$('#sz-pt').value,bal=+$('#sz-bal').value,rp=+$('#sz-rp').value,sl=+$('#sz-sl').value,r=+$('#sz-r').value;
-  $('#sz-rw').style.display=t==='jpy'?'':'none';
+  const t=$('#sz-pt').value,DR={base:1.35,jpy:150,cross:1.27};
+  if(t!==lastT&&lastT&&DR[t])$('#sz-r').value=DR[t];
+  lastT=t;
+  const bal=+$('#sz-bal').value,rp=+$('#sz-rp').value,sl=+$('#sz-sl').value,r=+$('#sz-r').value;
+  const RT={base:['USD/CAD price (or USD/CHF)','Enter the USD/CAD (or USD/CHF) price above 0.',x=>10/x,x=>'$10 ÷ '+x],
+   jpy:['USD/JPY price','Enter the USD/JPY price above 0.',x=>1000/x,x=>'1,000 ÷ '+x],
+   cross:['Dollars per 1 unit of the second currency (GBP/USD for EUR/GBP)','Enter the second currency\'s price in USD above 0.',x=>10*x,x=>'$10 × '+x]}[t];
+  $('#sz-rw').style.display=RT?'':'none';
+  if(RT)$('#sz-rl').textContent=RT[0];
   if(t==='usd')$('#sz-pv').value=10;
-  if(t==='jpy'&&r>0)$('#sz-pv').value=(1000/r).toFixed(4);
+  if(RT)$('#sz-pv').value=r>0?RT[2](r).toFixed(4):'';
   $('#sz-pv').readOnly=t!=='custom';
-  const pv=t==='jpy'&&r>0?1000/r:+$('#sz-pv').value,w=$('#sz-warn'),o=$('#sz-out'),st=$('#sz-steps');
+  const pv=RT&&r>0?RT[2](r):+$('#sz-pv').value,w=$('#sz-warn'),o=$('#sz-out'),st=$('#sz-steps');
   let m='';
   if(!(bal>0))m='Enter an account size above 0.';
   else if(!(rp>0))m='Enter a risk percent above 0.';
   else if(rp>100)m='Risk percent cannot be above 100.';
   else if(!(sl>0))m='Enter a stop distance above 0 pips.';
-  else if(t==='jpy'&&!(r>0))m='Enter the USD/JPY price above 0.';
+  else if(RT&&!(r>0))m=RT[1];
   else if(!(pv>0))m='Enter a pip value above 0.';
   if(m){w.textContent=m;o.textContent='n/a';st.innerHTML='';return}
   const risk=bal*rp/100,raw=risk/(sl*pv),lots=Math.floor(raw*100+1e-9)/100,real=lots*sl*pv;
   o.textContent=fm(lots)+' lots';
   w.textContent=(rp>2?'Above the common 1% to 2% rule of thumb. Be very careful. ':'')+(lots<0.01?'Too small for 0.01 lots: the smallest trade would risk more than you chose. Skipping the trade is a valid choice.':'');
-  st.innerHTML='<li>Money at risk = '+fm(bal)+' × '+rp+'% = $'+fm(risk)+'</li>'+
+  st.innerHTML=(RT?'<li>Pip value per lot = '+RT[3](r)+' = $'+fm(pv,4)+'</li>':'')+
+   '<li>Money at risk = '+fm(bal)+' × '+rp+'% = $'+fm(risk)+'</li>'+
    '<li>Risk per 1 lot = '+sl+' pips × $'+fm(pv,4)+' = $'+fm(sl*pv)+'</li>'+
    '<li>Lots = $'+fm(risk)+' ÷ $'+fm(sl*pv)+' = '+fm(raw,4)+'</li>'+
    (lots<0.01?'<li>That is below the smallest size of 0.01 lots, so this stop is too wide for this risk.</li>':'<li>Rounded down to '+fm(lots)+' lots, a stop hit loses about $'+fm(real)+'</li>');
@@ -1245,6 +1299,51 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  run();
 })();
 </script>
+
+<section class="band" id="costs" style="padding-top:0"><div class="wrap">
+ <h2>7i. The full cost of a trade: spread, commission, swap and slippage</h2>
+ <p>Every trade costs money, even one that ends exactly where it started. Most beginners only think about the spread. But there can be up to four costs, and they add up fast on small trades. This lesson shows each one and how to add them together before you click. Educational only. Not financial advice.</p>
+ <p class="rcheck"><b>Risk warning:</b> Costs are only part of the picture. Trading forex, especially with leverage, carries a high risk of losing money, and low costs do not make a trade safe.</p>
+ <h3>1. The spread: paid on every trade</h3>
+ <p>The <a href="#glossary" class="gterm" data-g="Spread">spread</a> is the gap between the buy price (ask) and the sell price (bid). You pay it the moment you open a trade, so every trade starts a little behind. It is smallest on busy <a href="#glossary" class="gterm" data-g="Major pair">major pairs</a> and wider at quiet hours, on exotic pairs and around big news. See <a href="#pairs">Pairs &amp; quotes</a> for how to read it.</p>
+ <h3>2. Commission: a separate fee on some accounts</h3>
+ <p>A <a href="#glossary" class="gterm" data-g="Commission">commission</a> is a fixed fee the <a href="#glossary" class="gterm" data-g="Broker">broker</a> charges for each trade, on top of the spread. Brokers usually offer one of two account styles:</p>
+ <ul>
+  <li><b>Spread only:</b> no commission, but a wider spread. The broker's fee is built into the spread.</li>
+  <li><b>Tight spread plus commission:</b> a very small spread, plus a fee for each <a href="#glossary" class="gterm" data-g="Lot">lot</a> you trade.</li>
+ </ul>
+ <p>Neither style is always cheaper. Check how the commission is quoted. Some brokers quote it per side (once to open, once to close). Others quote a <a href="#glossary" class="gterm" data-g="Round trip">round trip</a>, which covers both. "$5 per side" is really $10 for the full trade.</p>
+ <h3>3. Swap: the fee for holding overnight</h3>
+ <p>If your trade is still open at the daily cut-off (about 5 pm New York time), the broker adds or takes a small amount called a <a href="#glossary" class="gterm" data-g="Rollover / swap">swap</a>. It is based on the interest-rate gap between the two currencies, plus the broker's markup. It can be a small credit or a charge, but it is safest to plan for a charge. Wednesday usually counts three nights to cover the weekend. Close the trade the same day and there is no swap. More in <a href="#leverage">Leverage &amp; margin</a>.</p>
+ <h3>4. Slippage: the cost you cannot see in advance</h3>
+ <p><a href="#glossary" class="gterm" data-g="Slippage">Slippage</a> happens when your order fills at a different price from the one you expected. It is most common with market orders and stop-losses during fast news or when the market opens after the weekend. A normal stop-loss is not a promise of an exact price. Limit orders do not fill at a worse price, but they may not fill at all. Slippage can sometimes go in your favour, but plan for it to cost you.</p>
+ <h3>5. Add it up: your break-even point</h3>
+ <p>Your <a href="#glossary" class="gterm" data-g="Break-even">break-even</a> point is how far price must move in your favour just to cover all the costs. A good habit is to turn every cost into pips, then add them. If a trade needs 4 pips just to break even, a 5-pip target leaves almost nothing.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>You buy 1 mini lot of EUR/USD (10,000 euros). On this pair, 1 <a href="#glossary" class="gterm" data-g="Pip">pip</a> is worth about $1 for a mini lot. Your target is 20 pips. Your broker's costs in this example:</p>
+  <ul>
+   <li><b>Spread:</b> 1 pip x $1 = <b>$1</b>.</li>
+   <li><b>Commission:</b> $10 per standard lot, round trip. A mini lot is one tenth of that = <b>$1</b>.</li>
+   <li><b>Swap:</b> -$0.50 per night. You hold it for 2 normal nights: 2 x $0.50 = <b>$1</b>.</li>
+   <li><b>Slippage:</b> your exit fills 1 pip worse than planned: 1 x $1 = <b>$1</b>.</li>
+   <li><b>Total cost:</b> $1 + $1 + $1 + $1 = <b>$4</b>, which is the same as 4 pips. That is your break-even point.</li>
+   <li><b>If the target is hit:</b> 20 pips x $1 = $20 before costs. After costs: $20 - $4 = <b>$16</b>. Costs ate 20% of the gain.</li>
+   <li><b>If your 10-pip stop is hit instead:</b> 10 pips x $1 = $10, plus the same costs = about <b>$14</b> lost.</li>
+   <li><b>Same costs, tiny target:</b> aiming for just 5 pips ($5), the $4 of costs would eat 80% of the gain. Small targets suffer the most.</li>
+  </ul>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> choosing a broker only because it says "zero commission" or "spreads from 0.0". The total matters, not one number. Look up the typical spread (not the smallest one), the commission per round trip and the swap table for your pair, then turn them all into pips. Practise reading these numbers on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, and log costs in your <a href="#journal">journal</a>.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>A trade can have up to four costs: spread, commission, swap and slippage.</li>
+  <li>The spread is paid on every trade. Commission depends on your account type.</li>
+  <li>Check whether commission is quoted per side or per round trip.</li>
+  <li>Swap only applies if you hold past the daily cut-off. Wednesday usually counts triple.</li>
+  <li>Turn every cost into pips and add them to find your break-even point. Small targets lose the biggest share to costs.</li>
+ </ul>
+<div class="quiz" data-q="costs"></div>
+</div></section>
 
 <section class="band" id="plan" style="padding-top:0"><div class="wrap">
  <h2>8a. Writing your first trading plan</h2>
@@ -1412,6 +1511,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li>☐ I have logged 30+ demo trades, with reasons and screenshots.</li>
   <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
   <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures.</li>
+  <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">7e</a>).</li>
   <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
   <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings.</li>
   <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
@@ -1576,7 +1676,7 @@ function calc(){const I=ins(cin.value),v=k=>parseFloat($('#'+k).value);
  if(!(en>0)||!(sl>0)||en===sl){w.textContent='Enter an entry and a stop-loss price that differ.';$('#lots').textContent='—';$('#rtab').innerHTML='';return}
  const long=sl<en,dist=Math.abs(en-sl);if(!(tp>0))tp=long?en+dist*rr:en-dist*rr;
  if(long?tp<=en:tp>=en)w.textContent='Take-profit is on the wrong side of entry for this direction.';
- const risk=bal*rp/100,perLot=dist*cs*f,lots=risk/perLot,rlots=Math.floor(lots*100)/100,rew=Math.abs(tp-en)*cs*f;
+ const risk=bal*rp/100,perLot=dist*cs*f,lots=risk/perLot,rlots=Math.floor(lots*100+1e-9)/100,rew=Math.abs(tp-en)*cs*f;
  $('#dir').textContent=(long?'Buy (long)':'Sell (short)')+' — stop is '+(long?'below':'above')+' entry';
  $('#lots').textContent=isFinite(lots)?fm(lots,2)+' lots':'—';
  const unit=I.unit||'pips',rows=[
@@ -1659,6 +1759,8 @@ const G=[
 ["Correlation coefficient","Correlation score","A number from -1 to +1 that measures how closely two prices move together.","+1 means they move together, -1 means they move opposite, and 0 means no link. Platforms often show a table of these scores. They shift over time, so check a recent period.","A score of +0.9 between two pairs means they usually move the same way.",null],
 ["Overexposure","Too much risk on one idea","Having more total risk than you planned, often by taking several trades that behave like one.","It often happens when you open correlated trades or add size after a win. Count correlated trades as one position and keep total risk within your plan.","Buying EUR/USD and GBP/USD at +0.9 correlation, risking 1% each, can be about 2% on one idea.",null],
 ["Currency pair","Two currencies, one price","Two currencies quoted together, like EUR/USD.","The first is the base and the second is the quote. The price tells you how much quote currency one unit of base currency costs. Buying a pair means buying the base and selling the quote.","GBP/USD at 1.3000 means 1 pound costs 1.3000 dollars.",null],
+["Break-even","Covering your costs","How far price must move in your favour just to pay for all the costs of a trade.","Add the spread, commission, swap and any slippage, and turn the total into pips. Until price moves that far, the trade is losing money even if the chart looks flat.","Costs of $4 on a mini lot ($1 a pip) means a 4-pip break-even point.",null],
+["Commission","Per-trade fee","A fixed fee some brokers charge for each trade, on top of the spread.","Accounts with very tight spreads often charge one. Check whether it is quoted per side (open or close) or per round trip (both), because per side is half the full cost.","$10 per standard lot round trip is $1 for a mini lot.",null],
 ["Daily loss limit","Stop-for-the-day rule","The amount of loss in one day that ends your trading until tomorrow.","Set it in your trading plan, often 2% to 3% of the account. It stops one bad day from turning into a disaster, and it guards against revenge trading.","With a $1,000 account and a 2% limit, you stop after losing $20 in a day.",null],
 ["Backtesting","Testing on old charts","Checking how a set of rules would have done on past price data.","Scroll back on a chart, mark every time your setup appeared, and note the result. It is quick, but it is easy to fool yourself, and past results never guarantee future ones. Follow it with demo trading.","You find 25 past examples of your setup on EUR/USD and record each win and loss.",null],
 ["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
@@ -1714,6 +1816,7 @@ const G=[
 ["Regulator","Rule-setting authority","A government body or approved agency that sets rules for brokers and can punish those who break them.","Examples include the CFTC and NFA in the US, the FCA in the UK and ASIC in Australia. Regulation lowers the risk of company fraud. It does not make trading safe or protect you from losses.","Search the regulator's official register to confirm a broker's licence.",null],
 ["Retest","Retest","Price returns to a broken level to test it from the other side.","Old resistance becoming support (or the reverse) is one of the most watched setups. Waiting for the retest helps avoid false breakouts.","Price breaks 1.1650, dips back to 1.1652, then rallies.","retest"],
 ["Rollover / swap","Overnight holding fee","A small credit or charge for holding a trade past the daily cut-off, about 5 pm New York.","It reflects the interest-rate gap between the two currencies. Buying the higher-rate currency often earns a credit and selling it often costs a charge, but brokers add their own markup. Wednesday usually counts triple for the weekend.","A swap of -$6 per lot per night costs $6 for a lot held overnight on a Tuesday.",null],
+["Round trip","Open and close together","Both halves of a trade: opening it and closing it.","Brokers often quote commission per round trip, meaning the fee covers both. If it is quoted per side instead, double it to get the full cost.","$5 per side is the same as $10 round trip.",null],
 ["RSI","Relative Strength Index","Momentum from 0 to 100. Over 70 is overbought and under 30 is oversold.","RSI compares recent gains to losses, usually over 14 candles. In strong trends it can stay overbought for ages, so it isn't a sell signal on its own. Divergence (price makes a new high and RSI doesn't) is a common warning sign.","Price makes a higher high while RSI makes a lower high: bearish divergence.","rsi"],
 ["Safe haven","Where money hides","Assets bought when markets are scared: USD, JPY, CHF and gold.","On bad global news, money tends to flow out of stocks and riskier currencies (AUD, NZD) into safe havens. It's a tendency, not a guarantee.","A sudden geopolitical headline: gold and JPY up, stocks down.",null],
 ["Sessions","Market hours","Forex runs 24 hours, 5 days a week, through Sydney, Tokyo, London and New York.","Liquidity and moves are biggest when London and New York overlap (about 8 am–noon New York time). The Asian session is often quieter and range-bound.","EUR/USD often sits in a tight range overnight, then moves at the London open.",null],
@@ -1965,7 +2068,9 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(pv&&now-pv.t<15*M)return['wait',`${evT(pv.k).n} was just released: wait 15-30 minutes for spreads to settle`];
  if(pv&&now-pv.t<=30*M)return['care',`${evT(pv.k).n} came out ${Math.round((now-pv.t)/M)} minutes ago: conditions are settling, check the spread`];
  const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
- const hm=+p.hour+ +p.minute/60;
+ const hm=+p.hour+ +p.minute/60,md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
+ if(['12/25','12/26','1/1'].includes(md))return['wait','Holiday: many big banks and markets are closed today, so liquidity is very thin and spreads can be wide'];
+ if(['12/24','12/31'].includes(md))return['care','Holiday eve: many markets close early, so liquidity thins out, especially later in the day'];
  if(hm>=16.75&&hm<17.25)return['wait','Daily rollover (about 5 pm New York): liquidity is thin and spreads can widen'];
  if(p.weekday==='Fri'&&hm>=15)return['care','Late Friday: liquidity thins out, so poor conditions are more likely'];
  const lon=sesOpen(SES[2],d),ny=sesOpen(SES[3],d);
@@ -1975,8 +2080,8 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  if(!big.length){const li=document.createElement('li');li.textContent='No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
  big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':(e.k==='CPI'||e.k==='NFP')?' The number is released at one exact moment, so the first few minutes are often fast and two-way. Many beginners wait 15-30 minutes for price to settle.':e.k==='ECB'?' The ECB press conference follows about 30 minutes later, so the euro can move again.':e.k==='BOE'?' The decision, the vote split and the minutes all come out at the same moment, so the pound can react to any of them in the first few minutes.':e.k==='BOJ'?' This lands during the Asian session, when liquidity is often thinner, and the yen can move sharply. The governor usually speaks a few hours later, which can move it again.':''}${big.some(o=>o!==e&&Math.abs(o.t-e.t)<=3*36e5)?' Another major release is within 3 hours of this one, so poor conditions can stack up and last longer that day.':''}${e.approx?' This time is approximate, so check an official calendar on the day.':''}`;ul.append(li)});
- const hol=[...Array(8)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
- if(hol){const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. Spreads can be wider and moves can be jumpy or very slow. Many beginners simply take this time off.';ul.append(li)}
+ const hol=[...Array(10)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
+ if(hol){const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. Dec 24 and Dec 31: many markets close early. Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1: most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.';ul.append(li)}
  const up=UPDATED?Date.parse(UPDATED):NaN;
  if(isFinite(up)&&now-up>7*864e5){const li=document.createElement('li');li.textContent=`This calendar was last updated on ${new Date(up).toLocaleDateString(undefined,{month:'short',day:'numeric'})}, so it may be missing some of this week's releases (for example other US data). Check an official economic calendar too before deciding conditions are calm.`;ul.append(li)}}
 function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
@@ -1985,7 +2090,8 @@ buildBar();tick();setInterval(()=>{if(!document.hidden)tick()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderEv()}});
 
 /* ---------- quizzes ---------- */
-const QZ={levels:[["Support is best described as…",["A price where buyers have shown up before","A price where sellers have shown up before","A price that never breaks"],"Support is a floor where falls have often slowed. Resistance is the ceiling where rises have stalled. Neither is guaranteed."],["Price pokes above resistance, then closes back below it. This is called a…",["Fakeout (false breakout)","Retest","Spread"],"A wick past the level without a close beyond it is often a fakeout, so many traders wait for a candle close."],["Price breaks above resistance, falls back to touch that level, and holds. This is a…",["Retest, where old resistance acts as support","Margin call","Rollover"],"Broken levels often flip roles and get tested from the other side."],["In the example, the stop is 40 pips away and you risk $10. About how much per pip?",["$0.25","$2.50","$10"],"$10 divided by 40 pips is $0.25 per pip."],["Which statement about levels is safest?",["They are places to watch, not promises","A level that held three times can never break","A level means you do not need a stop-loss"],"Levels can fail at any time, so always plan where you would be wrong."]],
+const QZ={costs:[["Which cost do you pay on every single trade?",["The spread","The swap","Slippage"],"The spread is paid the moment you open. Swap only applies overnight, and slippage only sometimes."],["A broker charges $5 commission per side. What is the full round-trip cost per lot?",["$10","$5","$2.50"],"Per side means once to open and once to close, so $5 + $5 = $10."],["When do you usually pay a swap?",["When a trade is still open at the daily cut-off","Every time you open a trade","Only when a trade loses"],"Swap is the overnight fee. Close the trade the same day and there is none."],["Costs add up to $4 and 1 pip is worth $1. What is your break-even point?",["4 pips","1 pip","40 pips"],"$4 divided by $1 per pip is 4 pips. Price must move that far just to cover costs."],["Which trade loses the biggest share of its gain to the same $4 of costs?",["One aiming for 5 pips","One aiming for 20 pips","One aiming for 50 pips"],"$4 is 80% of a $5 gain, but only 20% of $20 and 8% of $50."]],
+levels:[["Support is best described as…",["A price where buyers have shown up before","A price where sellers have shown up before","A price that never breaks"],"Support is a floor where falls have often slowed. Resistance is the ceiling where rises have stalled. Neither is guaranteed."],["Price pokes above resistance, then closes back below it. This is called a…",["Fakeout (false breakout)","Retest","Spread"],"A wick past the level without a close beyond it is often a fakeout, so many traders wait for a candle close."],["Price breaks above resistance, falls back to touch that level, and holds. This is a…",["Retest, where old resistance acts as support","Margin call","Rollover"],"Broken levels often flip roles and get tested from the other side."],["In the example, the stop is 40 pips away and you risk $10. About how much per pip?",["$0.25","$2.50","$10"],"$10 divided by 40 pips is $0.25 per pip."],["Which statement about levels is safest?",["They are places to watch, not promises","A level that held three times can never break","A level means you do not need a stop-loss"],"Levels can fail at any time, so always plan where you would be wrong."]],
 pairs:[["In EUR/USD, which currency is the base?",["The euro (EUR)","The US dollar (USD)","Both of them"],"The base is the first currency listed, and the price is shown in the second (quote) currency."],["EUR/USD is quoted 1.1600 / 1.1602. You open a market buy. At what price do you buy?",["1.1602, the ask","1.1600, the bid","1.1601, the middle"],"You buy at the higher ask price and sell at the lower bid price."],["When you buy USD/JPY, you are…",["Buying dollars and selling yen","Buying yen and selling dollars","Buying both"],"Buying a pair means buying the base (first) currency and selling the quote (second)."],["Which pair is a major?",["GBP/USD","EUR/GBP","USD/TRY"],"Majors include the US dollar and another big currency. EUR/GBP is a minor and USD/TRY is an exotic."]],leverage:[["You have $5,000 at 1:30 and open a position worth $116,000. Used margin is about…",["$3,867","$116,000","$30"],"Used margin = position value / leverage = $116,000 / 30."],["Leverage mainly does what to your results?",["Magnifies both gains and losses","Lowers risk","Guarantees profit"],"The same price move is a bigger percentage of your account."],["Your margin level falls toward the broker's limit. This is a…",["Margin call","Slippage","Rollover"],"Equity is too low compared with the margin your trades need."]],orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
 patterns:[["A hammer matters most when it forms…",["After a fall, at support","In the middle of a range","After a long rise"],"Context is everything: a rejection of lower prices at a key level."],["A bullish engulfing pattern is…",["A green body that fully covers the previous red body","Two green candles in a row","A candle with no wicks"],"The second body swallows the first, showing buyers took over."],["A doji signals…",["Indecision","A guaranteed reversal","Strong buying"],"Open and close are almost equal: neither side won."]],
 trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs and lower lows","Equal highs"],"Each peak and dip is higher than the last."],["In an uptrend, price closes below the last higher low. That's…",["A CHoCH (change of character)","A BOS in the trend's direction","A normal pullback"],"The first break against the trend is an early warning."],["Old resistance that holds as support after a breakout is a…",["Retest","Doji","Spread"],"Broken levels often flip roles."]],
