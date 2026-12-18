@@ -231,9 +231,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .sbar{position:relative;height:118px;margin:12px 0 4px}
 .srow{position:absolute;left:0;right:0;height:20px}
 .srow span{position:absolute;top:0;height:20px;border-radius:5px;opacity:.85}
-.slab{position:absolute;left:4px;font-size:11.5px;font-weight:700;color:#fff;line-height:20px;pointer-events:none;white-space:nowrap}
+/* session bar (Pam): New York orange darkened so its white label reads at 4.7:1 (was 3.85:1); labels and hour ticks up to 12px+ for small screens */
+.slab{position:absolute;left:4px;font-size:12.5px;font-weight:700;color:#fff;line-height:20px;pointer-events:none;white-space:nowrap}
 .snow{position:absolute;top:-4px;bottom:14px;width:2px;background:var(--acc)}
-.sticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:11px;color:var(--mute)}
+.sticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:12px;color:var(--mute)}
 .sticks i{position:absolute;font-style:normal;transform:translateX(-50%)}.sticks i:first-child{transform:none}
 .slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 .slist div{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -2111,7 +2112,7 @@ function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title
 renderBrief();
 
 /* ---------- session clock ---------- */
-const SES=[['Sydney',22,7,'#6b7bd6'],['Tokyo',0,9,'#9b6bd6'],['London',8,17,'#2f8f6b'],['New York',13,22,'#d6812f']];
+const SES=[['Sydney',22,7,'#6b7bd6'],['Tokyo',0,9,'#9b6bd6'],['London',8,17,'#2f8f6b'],['New York',13,22,'#c0702a']];
 function weekendClosed(d){const day=d.getUTCDay(),h=d.getUTCHours();return day===6||(day===5&&h>=22)||(day===0&&h<22)}
 function sesOpen(s,d){const h=d.getUTCHours()+d.getUTCMinutes()/60;return s[1]<s[2]?h>=s[1]&&h<s[2]:h>=s[1]||h<s[2]}
 function nextFlip(s,d){for(let m=1;m<=60*24*3;m++){const x=new Date(d.getTime()+m*6e4);if((sesOpen(s,x)&&!weekendClosed(x))!==(sesOpen(s,d)&&!weekendClosed(d)))return x}return null}
