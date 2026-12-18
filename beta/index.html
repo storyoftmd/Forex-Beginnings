@@ -1163,6 +1163,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p class="tag" style="margin-top:10px">Learning tool only. It rounds down to 0.01 lots, so the real risk is at or just under your chosen amount. It ignores spread, slippage and fees, so a real loss can be bigger.</p>
   </div>
  </div>
+ <div class="panel" id="sz-order" style="margin-top:18px">
+  <h3>Stop first, size second: the order matters (made-up numbers)</h3>
+  <p>Two beginners each have $1,000 and want to risk 1% ($10) on a EUR/USD buy. Support is 28 pips below their entry, so the idea is proven wrong if price falls clearly through it.</p>
+  <ul>
+   <li><b>The wrong order: size first.</b> Trader A always trades 0.10 lots (about $1 a pip) because it "feels right". To keep the loss at $10, the stop has to be 10 pips away, which is <i>above</i> support, inside normal back-and-forth. Price dips 15 pips, takes the stop, then bounces off support. The idea was not wrong. The stop was just in the wrong place.</li>
+   <li><b>The right order: stop first.</b> Trader B puts the stop just past support, plus 2 pips of room for the spread: 28 + 2 = 30 pips. Then sizes from it: $10 ÷ (30 pips × $10 per lot) = 0.0333, rounded down to <b>0.03 lots</b>. If the stop is hit, the loss is 30 × $0.30 = <b>$9</b>, under the $10 limit.</li>
+   <li><b>Same idea on a yen pair.</b> On USD/JPY at 150, one pip on 1 lot is 1,000 yen, or 1,000 ÷ 150 = about $6.67. With a 25-pip stop: $10 ÷ (25 × $6.67) = <b>0.06 lots</b>, and a stop hit loses about 25 × 0.06 × $6.67 = <b>$10</b>.</li>
+  </ul>
+  <p>The stop goes where the chart says your idea is wrong. The lot size then shrinks or grows so the money at risk stays the same. A wider stop means a smaller trade, not a bigger loss. If the right stop is so wide that even 0.01 lots risks too much, skipping the trade is a sound choice.</p>
+  <p class="tag"><b>Spread tip:</b> most charts show the bid (sell) price. A buy trade closes at the bid, but a sell trade closes at the ask, which sits a spread higher. So the stop-loss on a sell trade can be hit even when the chart line never quite touched it. Spreads can also widen in quiet hours or around news, so a little extra room, like Trader B's 2 pips, helps on buys and sells alike.</p>
+  <p><button class="tb" type="button" id="sz-ex">Load Trader B's numbers into the calculator</button></p>
+  <p class="tag">Illustration only, not a prediction or a trade idea. Educational only. Not financial advice.</p>
+ </div>
  <div class="two" style="margin-top:18px">
   <div class="panel"><h3>Risk and reward (R:R)</h3>
    <p>If you risk 1 unit to aim for 2, that is 1:2. Break-even win rate = risk ÷ (risk + reward), before costs.</p>
@@ -1221,6 +1234,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    (lots<0.01?'<li>That is below the smallest size of 0.01 lots, so this stop is too wide for this risk.</li>':'<li>Rounded down to '+fm(lots)+' lots, a stop hit loses about $'+fm(real)+'</li>');
  }
  ['sz-bal','sz-rp','sz-sl','sz-r','sz-pv','sz-pt'].forEach(i=>{$('#'+i).addEventListener('input',run);$('#'+i).addEventListener('change',run)});
+ $('#sz-ex').addEventListener('click',()=>{$('#sz-bal').value=1000;$('#sz-rp').value=1;$('#sz-sl').value=30;$('#sz-pt').value='usd';run();$('#sz-out').scrollIntoView({behavior:'smooth',block:'center'})});
  $('#rr-rows').innerHTML=[[1,'1:1'],[1.5,'1:1.5'],[2,'1:2'],[3,'1:3']].map(a=>'<tr><td>'+a[1]+'</td><td>'+fm(100/(1+a[0]),1)+'%</td></tr>').join('');
  $('#dd-rows').innerHTML=[5,10,20,30,50].map(l=>'<tr><td>'+l+'%</td><td>'+fm(l/(100-l)*100,1)+'%</td></tr>').join('');
  run();
