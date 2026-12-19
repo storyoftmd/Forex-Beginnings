@@ -83,6 +83,26 @@ svg .grid,svg .gl{stroke:#2a2e39}
 html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(--line)}
 </style>
 <meta name="theme-color" content="#0b0e14">
+<style id="tv-layout">
+.navbrand{position:sticky;left:0;z-index:2;background:#131722;flex:none;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#f0f3fa;padding:0 14px 0 4px;margin-right:6px;border-right:1px solid var(--line);align-self:center}
+#chart.band{padding-top:clamp(12px,2vw,24px)}
+.tvgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:stretch}
+.labcol{min-width:0;border-right:1px solid var(--line)}
+html body .chartbox{height:clamp(380px,66vh,700px)}
+.wl{display:flex;flex-direction:column;min-width:0;background:var(--panel)}
+.wlh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}.wlh span{color:var(--mute);font-size:12px}
+.wlb{overflow-y:auto;flex:1;max-height:760px}
+.wlg{position:sticky;top:0;background:#1e222d;color:#9598a1;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px}
+.wlr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #1e222d;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;font:500 13.5px system-ui,sans-serif;font-variant-numeric:tabular-nums;border-radius:0}
+.wlr:hover{background:#1e222d}.wlr[aria-current=true]{background:rgba(41,98,255,.18);box-shadow:inset 3px 0 0 #2962ff}
+.wlr .s{font-weight:700}.wlr .n{display:block;color:var(--mute);font-weight:400;font-size:11.5px}
+.wlr .px{text-align:right;transition:color .25s}.wlr .ch{min-width:58px;text-align:right;font-weight:600}
+.wlr .up{color:var(--up)}.wlr .dn{color:var(--dn)}.wlr .px.fu{color:var(--up)}.wlr .px.fd{color:var(--dn)}
+.wlf{margin:0;padding:10px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);max-width:none}
+@media(max-width:980px){.tvgrid{grid-template-columns:1fr}.labcol{border-right:0}.wl{border-top:1px solid var(--line)}.wlb{max-height:300px}html body .chartbox{height:clamp(320px,56vh,520px)}}
+@media (prefers-reduced-motion:reduce){.wlr .px{transition:none}}
+#chart h2{font-size:22px;margin-bottom:8px;padding-bottom:6px}.labintro{margin:0 0 8px;color:var(--mute);font-size:14px}.labintro summary{cursor:pointer;font-weight:600;color:#b2b5be}.labintro p{margin:8px 0 0}#chart .rcheck{margin:8px 0 12px;padding:8px 12px;font-size:13.5px}@media(max-width:760px){.navbrand{display:none}}
+</style>
 </head>
 <body>
 <!-- a11y: lets keyboard users jump past the hero builder and the long section menu; hidden until focused -->
@@ -108,6 +128,73 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){.bgrid{grid-template-columns:1fr}}
 </style>
+<nav class="nav"><div class="scroll"><span class="navbrand">Forex for Beginners</span><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#analysis">Fundamental vs technical</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#costs">Trading costs</a><a href="#plan">Trading plan</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#demo">Demo practice</a><a href="#jobsgdp">Jobs &amp; GDP</a><a href="#spreadcalc">Spread calculator</a><a href="#timeframes">Timeframes</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
+<section class="band" id="chart"><div class="wrap">
+ <h2>Chart lab</h2>
+ <details class="labintro"><summary>How to use the chart lab</summary><p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p></details>
+ <p class="rcheck"><b>Reality check:</b> Practice on a chart is easier than the real thing. When you look back at a move, it always looks obvious, but nobody knew it at the time. Claude's read of the chart can be wrong too. Treat it as a second opinion to learn from, never as a reason to place a trade.</p>
+ <div class="lab tvgrid"><div class="labcol">
+  <div class="tools">
+   <select id="sym" aria-label="Market"></select>
+   <select id="tf" aria-label="Timeframe"><option value="1">1 hour</option><option value="4" selected>4 hours</option><option value="24">Daily</option></select>
+   <span class="sep"></span>
+   <button class="tb" data-tool="move" aria-pressed="true">Move</button>
+   <button class="tb" data-tool="h" aria-pressed="false">Level</button>
+   <button class="tb" data-tool="t" aria-pressed="false">Trend line</button>
+   <button class="tb" data-tool="z" aria-pressed="false">Zone</button>
+   <button class="tb" data-tool="x" aria-pressed="false">Erase</button>
+   <button class="tb" id="undo">Undo</button>
+   <button class="tb" id="clr">Clear</button>
+   <span class="sep"></span>
+   <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
+   <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
+   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
+  </div>
+  <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
+  <div class="rp" id="rpbox">
+   <div class="rprow">
+    <button class="tb" id="rpgo">Replay mode</button>
+    <span id="rpctl" style="display:none">
+     <button class="tb" id="rpnext">Next candle ▶</button><button class="tb" id="rpplay">Play</button>
+     <select id="rpspd" aria-label="Replay speed" class="tb"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select>
+     <span class="sep"></span>
+     <button class="tb rbuy" id="rpbuy">Buy</button><button class="tb rsell" id="rpsell">Sell</button><button class="tb" id="rpclose">Close trade</button>
+     <label class="rpin">Stop <input id="rpatr" type="number" step="0.1" min="0.2" value="1.5"> × ATR</label>
+     <label class="rpin">Target <input id="rprr" type="number" step="0.1" min="0.5" value="2"> R</label>
+     <button class="tb" id="rpexit">Exit replay</button>
+    </span>
+   </div>
+   <div class="rpstat" id="rpstat">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
+  </div>
+  <p class="labnote" id="dnote">Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.</p>
+  </div>
+  <aside class="wl" aria-label="Watchlist of practice prices"><div class="wlh"><b>Watchlist</b><span>practice prices</span></div><div class="wlb" id="wlb"></div><p class="wlf">Practice data, not live prices. Tap a row to load it on the chart.</p></aside>
+ </div>
+ <div class="labgrid">
+  <div class="panel">
+   <h3>News for <span id="evsym">EUR/USD</span></h3>
+   <div style="display:flex;gap:6px;margin:6px 0 10px"><button class="tb" data-tab="up" aria-pressed="true">Coming up</button><button class="tb" data-tab="past" aria-pressed="false">Past events</button></div>
+   <ul class="evl" id="evl"></ul>
+   <div id="evd"></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Add an event from a calendar</summary>
+    <form class="f" id="evf" style="margin-top:10px">
+     <div class="full"><label for="evt">Event</label><select id="evt"></select></div>
+     <div><label for="evdt">Date and time</label><input id="evdt" type="datetime-local" required></div>
+     <div><label for="evn">Forecast / previous (optional)</label><input id="evn" placeholder="e.g. f 180K, p 150K"></div>
+     <div class="full"><button class="tb" type="submit" style="width:100%">Add flag</button></div>
+    </form>
+    <p class="tag" style="margin-top:8px">Get real dates from Forex Factory or Investing.com, or ask Claude in chat: "what's on the calendar this week for the dollar?"</p>
+   </details>
+  </div>
+  <div class="panel">
+   <h3>Ask Claude about this chart</h3>
+   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would confirm a buy or sell idea. It's for learning, not a signal to trade.</p>
+   <button class="tb" id="ask" style="width:100%">Read this chart</button>
+   <div class="ai" id="aiout" aria-live="polite">Your read will appear here.</div>
+  </div>
+ </div>
+</div></section>
+
 <header class="band hero">
  <div class="wrap">
   <div>
@@ -138,7 +225,7 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#analysis">Fundamental vs technical</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#costs">Trading costs</a><a href="#plan">Trading plan</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#demo">Demo practice</a><a href="#jobsgdp">Jobs &amp; GDP</a><a href="#spreadcalc">Spread calculator</a><a href="#timeframes">Timeframes</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
+
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(32px,4vw,48px)}
@@ -322,69 +409,6 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .exb{font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 5px;margin-left:6px}
 @media(max-width:760px){.labgrid{grid-template-columns:1fr}.tvlink{margin-left:0}}
 </style>
-<section class="band" id="chart"><div class="wrap">
- <h2>Chart lab</h2>
- <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
- <p class="rcheck"><b>Reality check:</b> Practice on a chart is easier than the real thing. When you look back at a move, it always looks obvious, but nobody knew it at the time. Claude's read of the chart can be wrong too. Treat it as a second opinion to learn from, never as a reason to place a trade.</p>
- <div class="lab">
-  <div class="tools">
-   <select id="sym" aria-label="Market"></select>
-   <select id="tf" aria-label="Timeframe"><option value="1">1 hour</option><option value="4" selected>4 hours</option><option value="24">Daily</option></select>
-   <span class="sep"></span>
-   <button class="tb" data-tool="move" aria-pressed="true">Move</button>
-   <button class="tb" data-tool="h" aria-pressed="false">Level</button>
-   <button class="tb" data-tool="t" aria-pressed="false">Trend line</button>
-   <button class="tb" data-tool="z" aria-pressed="false">Zone</button>
-   <button class="tb" data-tool="x" aria-pressed="false">Erase</button>
-   <button class="tb" id="undo">Undo</button>
-   <button class="tb" id="clr">Clear</button>
-   <span class="sep"></span>
-   <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
-   <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
-   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
-  </div>
-  <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
-  <div class="rp" id="rpbox">
-   <div class="rprow">
-    <button class="tb" id="rpgo">Replay mode</button>
-    <span id="rpctl" style="display:none">
-     <button class="tb" id="rpnext">Next candle ▶</button><button class="tb" id="rpplay">Play</button>
-     <select id="rpspd" aria-label="Replay speed" class="tb"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select>
-     <span class="sep"></span>
-     <button class="tb rbuy" id="rpbuy">Buy</button><button class="tb rsell" id="rpsell">Sell</button><button class="tb" id="rpclose">Close trade</button>
-     <label class="rpin">Stop <input id="rpatr" type="number" step="0.1" min="0.2" value="1.5"> × ATR</label>
-     <label class="rpin">Target <input id="rprr" type="number" step="0.1" min="0.5" value="2"> R</label>
-     <button class="tb" id="rpexit">Exit replay</button>
-    </span>
-   </div>
-   <div class="rpstat" id="rpstat">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
-  </div>
-  <p class="labnote" id="dnote">Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.</p>
- </div>
- <div class="labgrid">
-  <div class="panel">
-   <h3>News for <span id="evsym">EUR/USD</span></h3>
-   <div style="display:flex;gap:6px;margin:6px 0 10px"><button class="tb" data-tab="up" aria-pressed="true">Coming up</button><button class="tb" data-tab="past" aria-pressed="false">Past events</button></div>
-   <ul class="evl" id="evl"></ul>
-   <div id="evd"></div>
-   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Add an event from a calendar</summary>
-    <form class="f" id="evf" style="margin-top:10px">
-     <div class="full"><label for="evt">Event</label><select id="evt"></select></div>
-     <div><label for="evdt">Date and time</label><input id="evdt" type="datetime-local" required></div>
-     <div><label for="evn">Forecast / previous (optional)</label><input id="evn" placeholder="e.g. f 180K, p 150K"></div>
-     <div class="full"><button class="tb" type="submit" style="width:100%">Add flag</button></div>
-    </form>
-    <p class="tag" style="margin-top:8px">Get real dates from Forex Factory or Investing.com, or ask Claude in chat: "what's on the calendar this week for the dollar?"</p>
-   </details>
-  </div>
-  <div class="panel">
-   <h3>Ask Claude about this chart</h3>
-   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would confirm a buy or sell idea. It's for learning, not a signal to trade.</p>
-   <button class="tb" id="ask" style="width:100%">Read this chart</button>
-   <div class="ai" id="aiout" aria-live="polite">Your read will appear here.</div>
-  </div>
- </div>
-</div></section>
 <section class="band" id="candles"><div class="wrap">
  <h2>1. Reading one candle</h2>
  <p>A chart is just price over time. Each <span class="k">candle</span> shows what price did during one chunk of time, called the <b>timeframe</b>. On a 1-hour chart, each candle is one hour; on a daily chart, one day. The same market looks different on each, so always check which timeframe a video is using.</p>
@@ -2245,7 +2269,7 @@ function gen(I,tf){const r=rng(hash(I.s+tf)),N=tf>=24?320:tf>=4?520:360,sig=I.v*
   const o=p,c=o*(1+dr+g()*sig),h=Math.max(o,c)*(1+Math.abs(g())*sig*.45),l=Math.min(o,c)*(1-Math.abs(g())*sig*.45);out.push({t:ts[i],o,h,l,c});p=c}
  const k=I.p/p;return out.map(x=>({t:x.t,o:x.o*k,h:x.h*k,l:x.l*k,c:x.c*k}))}
 const dkey=()=>st.custom?'custom':st.sym;
-function load(){repReset();const I=ins(st.sym);if(!st.custom)st.data=gen(I,st.tf);st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));$('#evsym').textContent=st.custom?'your data':st.sym;
+function load(){if(typeof syncWL==='function')try{syncWL()}catch(e){}repReset();const I=ins(st.sym);if(!st.custom)st.data=gen(I,st.tf);st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));$('#evsym').textContent=st.custom?'your data':st.sym;
  $('#tvl').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(I.tv);$('#tvl').textContent=`Open ${I.s} live in TradingView ↗`;
  $('#dnote').innerHTML=st.custom?'Showing the CSV you loaded. Pick a market from the list to go back to practice data.':'Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.';
  st.sel=null;renderEv();draw()}
@@ -2302,6 +2326,14 @@ $('#clr').addEventListener('click',()=>{draws[dkey()]=[];save();draw()});
 $('#zi').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*.75);draw()});$('#zo').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*1.33);draw()});
 symSel.addEventListener('change',()=>{st.sym=symSel.value;st.custom=false;store.set('lab-sym',st.sym);load()});
 tfSel.addEventListener('change',()=>{st.tf=+tfSel.value;store.set('lab-tf',st.tf);load()});
+
+/* Watchlist: practice prices from the same generator as the chart. Ticks are visual only. */
+const wlb=$('#wlb'),wlBase={};
+function wlInit(){let h='';['Forex','Metals','Indices','Crypto'].forEach(g=>{h+=`<div class="wlg">${g}</div>`;INS.filter(i=>i.g===g).forEach(i=>{const d=gen(i,24),l=d[d.length-1].c,pv=d[d.length-2].c;wlBase[i.s]={px:l,prev:pv,dec:i.d};h+=`<button type="button" class="wlr" data-s="${i.s}"><span><span class="s">${i.s}</span>${i.n?`<span class="n">${i.n}</span>`:''}</span><span class="px"></span><span class="ch"></span></button>`})});wlb.innerHTML=h;wlPaint(false);syncWL()}
+function wlPaint(flash){wlb.querySelectorAll('.wlr').forEach(r=>{const b=wlBase[r.dataset.s],px=r.querySelector('.px'),ch=r.querySelector('.ch'),old=+px.dataset.v;px.textContent=b.px.toFixed(b.dec);px.dataset.v=b.px;const pc=(b.px/b.prev-1)*100;ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%';ch.className='ch '+(pc>=0?'up':'dn');if(flash&&old&&old!==b.px){px.classList.remove('fu','fd');void px.offsetWidth;px.classList.add(b.px>old?'fu':'fd');setTimeout(()=>px.classList.remove('fu','fd'),400)}})}
+function syncWL(){if(!wlb)return;wlb.querySelectorAll('.wlr').forEach(r=>r.setAttribute('aria-current',r.dataset.s===st.sym&&!st.custom?'true':'false'))}
+wlb.addEventListener('click',e=>{const r=e.target.closest('.wlr');if(!r)return;st.sym=r.dataset.s;st.custom=false;symSel.value=st.sym;store.set('lab-sym',st.sym);load()});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;INS.forEach(i=>{const b=wlBase[i.s];if(!b)return;b.px*=1+(Math.random()-.5)*i.v*.06});wlPaint(true)},2500);
 $('#csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text(),rows=txt.trim().split(/\r?\n/),hd=rows[0].toLowerCase().split(',').map(s=>s.trim().replace(/"/g,''));
  const ix=n=>hd.findIndex(h=>h===n||h.startsWith(n));const ti=ix('time')>-1?ix('time'):ix('date'),oi=ix('open'),hi=ix('high'),li=ix('low'),ci=ix('close');
  if([ti,oi,hi,li,ci].some(v=>v<0)){$('#dnote').textContent='That CSV needs time, open, high, low and close columns (TradingView: chart menu → Export chart data).';return}
@@ -2490,6 +2522,7 @@ $('#rpclose').addEventListener('click',()=>{if(rep&&rep.open)closeTrade(st.data[
 $('#rpexit').addEventListener('click',()=>{repReset();st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));draw()});
 document.addEventListener('keydown',e=>{if(rep&&!rep.pick&&e.key==='ArrowRight'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();repNext()}});
 
+wlInit();
 load();
 /* 7-day plan ticks (Erin) */
 (function(){const k='fb-week',d=store.get(k,{}),b=[...document.querySelectorAll('.wk input')],h=document.getElementById('wkhint');
