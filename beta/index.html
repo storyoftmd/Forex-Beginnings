@@ -259,10 +259,14 @@ html body .builder .bsvg text{fill:#4a5675}
 </style>
 <script>
 (function(){var L=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));if(!L.length)return;
-function sp(){var y=innerHeight*.3,cur=null,bt=-Infinity;L.forEach(function(a){var s=document.querySelector(a.getAttribute('href')),t=s&&s.getBoundingClientRect().top;if(s&&t<=y&&t>bt){bt=t;cur=a}});
+/* Darryl: look up the menu's sections once (after the page is parsed) and update at most once per frame, not on every scroll event */
+var S=null,q=0;function sec(){if(S)return S;var r=L.map(function(a){return document.querySelector(a.getAttribute('href'))});if(document.readyState!=='loading')S=r;return r}
+function spq(){if(!q)q=requestAnimationFrame(function(){q=0;sp()})}
+function sp(){var y=innerHeight*.3,cur=null,bt=-Infinity,ss=sec();L.forEach(function(a,i){var s=ss[i],t=s&&s.getBoundingClientRect().top;if(s&&t<=y&&t>bt){bt=t;cur=a}});
 L.forEach(function(a){var on=a===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
 if(cur&&cur!==sp.l){sp.l=cur;var c=cur.parentNode;c.scrollTo({left:cur.offsetLeft-c.clientWidth/2+cur.offsetWidth/2,behavior:'auto'})}}
-addEventListener('scroll',sp,{passive:true});addEventListener('load',sp);sp()})();
+addEventListener('scroll',spq,{passive:true});addEventListener('resize',spq,{passive:true});addEventListener('load',spq);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spq);else spq()})();
 </script>
 
 <style>
