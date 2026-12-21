@@ -1090,9 +1090,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div><label for="mg-bal">Account balance (USD)</label><input id="mg-bal" type="text" inputmode="decimal" value="5000" autocomplete="off"></div>
     <div><label for="mg-lots">Size (lots)</label><input id="mg-lots" type="text" inputmode="decimal" value="0.5" autocomplete="off"></div>
     <div><label for="mg-px">Price now</label><input id="mg-px" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div id="mg-cvw"><label for="mg-cv" id="mg-cvl">Conversion rate</label><input id="mg-cv" type="text" inputmode="decimal" autocomplete="off"></div>
     <div><label for="mg-lev">Leverage</label><select id="mg-lev"><option value="10">1:10</option><option value="20">1:20</option><option value="30" selected>1:30</option><option value="50">1:50</option><option value="100">1:100</option><option value="200">1:200</option><option value="500">1:500</option></select></div>
    </div>
-   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices are examples; type the live price from your broker. Stop-out is assumed at 50% margin level, but brokers differ.</p>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices are examples; type the live price from your broker. For a cross pair (no USD in it, like EUR/JPY), a conversion rate box appears, because the trade has to be turned into dollars. Stop-out is assumed at 50% margin level, but brokers differ.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Margin this trade locks up</div>
@@ -1112,43 +1113,46 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <script>
 (function(){
- const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4]];
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
- /* Pure maths, tested by hand. Pairs here are always USD-base or USD-quote. */
+ /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (crosses only). */
  function marginCalc(p){const units=p.lots*100000,pip=p.quote==='JPY'?0.01:0.0001,
-  valueUSD=p.base==='USD'?units:units*p.price,margin=valueUSD/p.lev,
-  pipUSD=p.quote==='USD'?pip*units:pip*units/p.price,free=p.bal-margin,
+  toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,
+  valueUSD=p.base==='USD'?units:units*p.price*toUSD,margin=valueUSD/p.lev,
+  pipUSD=pip*units*toUSD,free=p.bal-margin,
   stopPips=pipUSD>0?(p.bal-0.5*margin)/pipUSD:Infinity;
-  return{units,pip,valueUSD,margin,pipUSD,free,level:p.bal/margin*100,stopPips}}
+  return{units,pip,toUSD,valueUSD,margin,pipUSD,free,level:p.bal/margin*100,stopPips}}
  window.marginCalc=marginCalc;
  const sel=$('#mg-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
  function status(l){return l<=50?'Stop-out zone: broker may close the trade':l<100?'Margin call zone: no free margin left':'Open, still has free margin'}
- function load(){$('#mg-px').value=P()[3];run()}
- function run(){const p=P(),w=$('#mg-warn'),big=$('#mg-big');
-  const bal=num($('#mg-bal').value),lots=num($('#mg-lots').value),px=num($('#mg-px').value),lev=+$('#mg-lev').value;
+ function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ function load(){const p=P(),c=conv(p);$('#mg-px').value=p[3];$('#mg-cvw').style.display=c?'':'none';if(c){$('#mg-cvl').textContent=c.lab;$('#mg-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),w=$('#mg-warn'),big=$('#mg-big');
+  const bal=num($('#mg-bal').value),lots=num($('#mg-lots').value),px=num($('#mg-px').value),cv=c?num($('#mg-cv').value):1,lev=+$('#mg-lev').value;
   ['#mg-rows','#mg-steps','#mg-tbl'].forEach(s=>$(s).innerHTML='');$('#mg-form').textContent='';w.textContent='';
   let err='';
   if(!(bal>0))err='Enter an account balance above 0, for example 5000.';
   else if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
   else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
   else if(!(px>0))err='Enter a price above 0, such as '+p[3]+'.';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0, such as '+c.def+'.';
   if(err){big.textContent='—';w.textContent=err;return}
-  const r=marginCalc({base:p[1],quote:p[2],lots,price:px,lev,bal}),q=p[2],jp=q==='JPY';
+  const r=marginCalc({base:p[1],quote:p[2],lots,price:px,lev,bal,conv:c?(c.inv?1/cv:cv):null}),q=p[2],jp=q==='JPY',cq=jp?0:2,cvTxt=c?(c.inv?` ÷ ${cv} (USD/JPY)`:` × ${cv} (GBP/USD)`):'';
   big.textContent='$'+fm(r.margin,2);
   $('#mg-form').textContent='Margin = position value (USD) ÷ leverage   |   Margin level = equity ÷ margin × 100';
   $('#mg-rows').innerHTML=[['Position value','$'+fm(r.valueUSD,2)],['Used margin','$'+fm(r.margin,2)],[r.free<0?'Free margin (negative: trade too big)':'Free margin','$'+fm(r.free,2)],['Margin level',fm(r.level,1)+'%'],['One pip is worth','$'+fm(r.pipUSD,2)],['Pips against you to reach 50%',r.stopPips<=0?'Already below':fm(r.stopPips,0)+' pips']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
   const st=[`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`];
-  st.push(p[1]==='USD'?`Position value: ${p[0]} has USD as the base, so ${fm(r.units,0)} units are already worth $${fm(r.valueUSD,2)}.`:`Position value = ${fm(r.units,0)} × ${px} = $${fm(r.valueUSD,2)}.`);
+  st.push(p[1]==='USD'?`Position value: ${p[0]} has USD as the base, so ${fm(r.units,0)} units are already worth $${fm(r.valueUSD,2)}.`:c?`Position value = ${fm(r.units,0)} × ${px} = ${fm(r.units*px,cq)} ${q}. Cross pair, so turn it into dollars: ${fm(r.units*px,cq)}${cvTxt} = $${fm(r.valueUSD,2)}.`:`Position value = ${fm(r.units,0)} × ${px} = $${fm(r.valueUSD,2)}.`);
   st.push(`Used margin = $${fm(r.valueUSD,2)} ÷ ${lev} = $${fm(r.margin,2)}.`);
   st.push(`Free margin = $${fm(bal,2)} − $${fm(r.margin,2)} = $${fm(r.free,2)}.`);
   st.push(`Margin level = $${fm(bal,2)} ÷ $${fm(r.margin,2)} × 100 = ${fm(r.level,1)}%.`);
-  st.push(q==='USD'?`One pip = ${r.pip} × ${fm(r.units,0)} = $${fm(r.pipUSD,2)}.`:`One pip = ${r.pip} × ${fm(r.units,0)} ÷ ${px} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`);
+  st.push(q==='USD'?`One pip = ${r.pip} × ${fm(r.units,0)} = $${fm(r.pipUSD,2)}.`:c?`One pip = ${r.pip} × ${fm(r.units,0)} = ${fm(r.pip*r.units,cq)} ${q}, then ${fm(r.pip*r.units,cq)}${cvTxt} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`:`One pip = ${r.pip} × ${fm(r.units,0)} ÷ ${px} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`);
   st.push(`Stop-out distance = ($${fm(bal,2)} − 50% × $${fm(r.margin,2)}) ÷ $${fm(r.pipUSD,2)} = ${fm(Math.max(r.stopPips,0),0)} pips. This is an estimate; your broker's rules and spread will differ.`);
   $('#mg-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
   $('#mg-tbl').innerHTML=[0,25,50,100,200].map(n=>{const loss=n*r.pipUSD,eq=bal-loss,lv=eq/r.margin*100;return `<tr><td>${n} pips</td><td>−$${fm(loss,2)}</td><td>${eq>0?fm(lv,0)+'%':'0%'}</td><td>${eq>0?status(lv):'Account wiped out'}</td></tr>`}).join('')}
- sel.addEventListener('change',load);['#mg-bal','#mg-lots','#mg-px'].forEach(s=>$(s).addEventListener('input',run));$('#mg-lev').addEventListener('change',run);
+ sel.addEventListener('change',load);['#mg-bal','#mg-lots','#mg-px','#mg-cv'].forEach(s=>$(s).addEventListener('input',run));$('#mg-lev').addEventListener('change',run);
  load();
 })();
 </script>
