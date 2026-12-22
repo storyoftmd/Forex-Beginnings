@@ -904,7 +904,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <div class="tag" id="dir">Trade size</div>
    <div class="big" id="lots">0.00 lots</div>
    <p class="warn" id="cwarn"></p>
+   <div class="pv-f">lots = (account × risk%) ÷ (stop distance × value per lot)</div>
+   <ol class="rg-steps" id="csteps"></ol>
    <table><tbody id="rtab"></tbody></table>
+   <p class="tag" style="margin-top:10px">Learning tool only, not a recommendation. Educational only. Not financial advice. It ignores spread, slippage and fees, and price can jump past a stop, so a real loss can be bigger.</p>
    <p class="tag" style="margin-top:10px">Prices loaded with each market are examples. Type the live price from your broker. Contract sizes and pip/point sizes differ between brokers, so check theirs and edit the contract size if needed.</p>
   </div>
  </div>
@@ -2125,24 +2128,28 @@ function loadIns(keep){const I=ins(cin.value),cv=convInfo(I);
  $('#cvw').style.display=cv&&!cv.auto?'':'none';if(cv&&cv.lab)$('#cvl').textContent=cv.lab;
  $('#cnote').textContent=`${I.s}: 1 lot = ${fm(+$('#ctr').value||I.cs,0)} ${I.g==='Forex'?'units of '+I.b:I.g==='Metals'?'oz':I.g==='Indices'?'× index (USD per point)':I.b}. 1 ${I.unit||'pip'} = ${I.pip} in price.`;calc()}
 function calc(){const I=ins(cin.value),v=k=>parseFloat($('#'+k).value);
- const bal=v('bal')||0,rp=v('rp')||0,en=v('en'),sl=v('sl'),rr=v('rr')||0,lev=v('lev')||1,cs=v('ctr')||I.cs;let tp=v('tpp');
+ const bal=v('bal'),rp=v('rp'),en=v('en'),sl=v('sl'),rr=v('rr'),lev=v('lev'),cs=v('ctr')||I.cs;let tp=v('tpp');
  const cv=convInfo(I);let f=1;if(cv){if(cv.auto)f=1/en;else{const r=v('cvr');f=r>0?(cv.mul?r:1/r):NaN}}
  const w=$('#cwarn');w.textContent='';
- if(!(en>0)||!(sl>0)||en===sl){w.textContent='Enter an entry and a stop-loss price that differ.';$('#lots').textContent='—';$('#rtab').innerHTML='';return}
+ const bad=!(bal>0)?'Enter an account balance above 0.':!(rp>0)?'Enter a risk percent above 0.':rp>100?'Risk percent cannot be above 100.':
+  !(en>0)||!(sl>0)||en===sl?'Enter an entry and a stop-loss price that differ.':!(tp>0)&&!(rr>0)?'Enter a target reward:risk above 0, or a take-profit price.':
+  !(lev>=1)?'Enter leverage of 1 or more.':!(f>0)?'Enter a conversion rate above 0.':!(cs>0)?'Enter a contract size above 0.':'';
+ if(bad){w.textContent=bad;$('#dir').textContent='Trade size';$('#lots').textContent='n/a';$('#csteps').innerHTML='';$('#rtab').innerHTML='';return}
  const long=sl<en,dist=Math.abs(en-sl);if(!(tp>0))tp=long?en+dist*rr:en-dist*rr;
- if(long?tp<=en:tp>=en)w.textContent='Take-profit is on the wrong side of entry for this direction.';
- const risk=bal*rp/100,perLot=dist*cs*f,lots=risk/perLot,rlots=Math.floor(lots*100+1e-9)/100,rew=Math.abs(tp-en)*cs*f;
+ const wrong=long?tp<=en:tp>=en;
+ const risk=bal*rp/100,perLot=dist*cs*f,lots=risk/perLot,rlots=Math.floor(lots*100+1e-9)/100,small=rlots<0.01,rew=Math.abs(tp-en)*cs*f;
  $('#dir').textContent=(long?'Buy (long)':'Sell (short)')+' — stop is '+(long?'below':'above')+' entry';
- $('#lots').textContent=isFinite(lots)?fm(lots,2)+' lots':'—';
- const unit=I.unit||'pips',rows=[
-  ['Money at risk',`$${fm(risk)}`],
-  ['Stop distance',`${fm(dist/I.pip,1)} ${I.unit?'points':'pips'}`],
-  ['Value of 1 '+(I.unit?'point':'pip')+' per lot',`$${fm(I.pip*cs*f)}`],
-  ['Rounded to broker steps (0.01)',`${fm(rlots,2)} lots → risk $${fm(rlots*perLot)}`],
-  ['Take-profit price',fm(tp,I.d)],
-  ['Profit if TP hits',`$${fm(rew*lots)}`],
-  ['Risk:reward',`1 : ${fm(Math.abs(tp-en)/dist,1)}`],
-  ['Margin to open (cost tied up)',`$${fm(lots*cs*en*f/lev)}`]];
+ $('#lots').textContent=fm(rlots,2)+' lots';
+ w.textContent=[wrong?'Take-profit is on the wrong side of entry for this direction.':'',rp>2?'Above the common 1% to 2% rule of thumb. Be very careful.':'',
+  small?'Too small for 0.01 lots: the smallest trade would risk more than you chose. Skipping the trade is a valid choice.':''].filter(Boolean).join(' ');
+ const u=I.unit?'point':'pip',n=fm(dist/I.pip,1),pv=I.pip*cs*f;
+ $('#csteps').innerHTML=[`Money at risk = $${fm(bal)} × ${rp}% = $${fm(risk)}`,
+  `Stop distance = ${n} ${u}s, and 1 ${u} on 1 lot is worth $${fm(pv,4)}`,
+  `Risk per 1 lot = ${n} × $${fm(pv,4)} = $${fm(perLot)}`,
+  `Lots = $${fm(risk)} ÷ $${fm(perLot)} = ${fm(lots,4)}, rounded down to ${fm(rlots,2)}`].map(t=>`<li>${t}</li>`).join('');
+ const rows=small?[]:[['Loss if the stop is hit',`$${fm(rlots*perLot)}`],
+  ...(wrong?[]:[['Take-profit price',fm(tp,I.d)],['Profit if TP hits',`$${fm(rew*rlots)}`],['Risk:reward',`1 : ${fm(Math.abs(tp-en)/dist,1)}`]]),
+  ['Margin to open (cost tied up)',`$${fm(rlots*cs*en*f/lev)}`]];
  $('#rtab').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('');
  store.set('fx-calc',{s:cin.value,...Object.fromEntries(CK.map(k=>[k,$('#'+k).value]))})}
 {const sv=store.get('fx-calc',null);if(sv&&sv.s){cin.value=sv.s;CK.forEach(k=>{if(sv[k]!=null)$('#'+k).value=sv[k]});loadIns(true)}else loadIns(false)}
