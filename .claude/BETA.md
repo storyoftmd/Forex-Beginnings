@@ -23,5 +23,5 @@ Run `node .claude/validate-events.js` before any PR touching events.json or the 
 - [ ] Disclaimer "Educational only. Not financial advice" intact
 - [ ] Copy beta/index.html to index.html, then change `fetch('../events.json'` to `fetch('events.json'`
 - [ ] Test at 390px wide and at desktop: no console errors, charts draw, "Updated" time visible
-- [ ] Test with events.json blocked/empty: page still usable, no blank charts
+- [ ] Test with events.json blocked/empty/stalled: page still usable, no blank charts (a stalled request gives up after 8s and shows the saved copy)
 - [ ] Commit "Promote beta to live" and push to main

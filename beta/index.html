@@ -83,6 +83,26 @@ svg .grid,svg .gl{stroke:#2a2e39}
 html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(--line)}
 </style>
 <meta name="theme-color" content="#0b0e14">
+<style id="tv-layout">
+.navbrand{position:sticky;left:0;z-index:2;background:#131722;flex:none;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#f0f3fa;padding:0 14px 0 4px;margin-right:6px;border-right:1px solid var(--line);align-self:stretch;display:flex;align-items:center;box-shadow:-80px 0 0 #131722}.navbrand::after{content:"";position:absolute;left:calc(100% + 1px);top:0;bottom:0;width:30px;background:linear-gradient(90deg,#131722,rgba(19,23,34,0));pointer-events:none}
+#chart.band{padding-top:clamp(12px,2vw,24px)}
+.tvgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:stretch}
+.labcol{min-width:0;border-right:1px solid var(--line)}
+html body .chartbox{height:clamp(380px,66vh,700px)}
+.wl{display:flex;flex-direction:column;min-width:0;background:var(--panel)}
+.wlh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}.wlh span{color:var(--mute);font-size:12px}
+.wlb{overflow-y:auto;flex:1;max-height:760px}
+.wlg{position:sticky;top:0;background:#1e222d;color:#9598a1;font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px}
+.wlr{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #1e222d;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;font:500 13.5px system-ui,sans-serif;font-variant-numeric:tabular-nums;border-radius:0}
+.wlr:hover{background:#1e222d}.wlr[aria-current=true]{background:rgba(41,98,255,.18);box-shadow:inset 3px 0 0 #2962ff}
+.wlr .s{font-weight:700}.wlr .n{display:block;color:var(--mute);font-weight:400;font-size:11.5px}
+.wlr .px{text-align:right;transition:color .25s}.wlr .ch{min-width:58px;text-align:right;font-weight:600}
+.wlr .up{color:var(--up)}.wlr .dn{color:var(--dn)}.wlr .px.fu{color:var(--up)}.wlr .px.fd{color:var(--dn)}
+.wlf{margin:0;padding:10px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);max-width:none}
+@media(max-width:980px){.tvgrid{grid-template-columns:1fr}.labcol{border-right:0}.wl{border-top:1px solid var(--line)}.wlb{max-height:300px}html body .chartbox{height:clamp(320px,56vh,520px)}}
+@media (prefers-reduced-motion:reduce){.wlr .px{transition:none}}
+#chart h2{font-size:22px;margin-bottom:8px;padding-bottom:6px}.labintro{margin:0 0 8px;color:var(--mute);font-size:14px}.labintro summary{cursor:pointer;font-weight:600;color:#b2b5be}.labintro p{margin:8px 0 0}#chart .rcheck{margin:8px 0 12px;padding:8px 12px;font-size:13.5px}@media(max-width:760px){.navbrand{display:none}}
+</style>
 </head>
 <body>
 <!-- a11y: lets keyboard users jump past the hero builder and the long section menu; hidden until focused -->
@@ -108,6 +128,73 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
 @media(max-width:480px){.bgrid{grid-template-columns:1fr}}
 </style>
+<nav class="nav"><div class="scroll"><span class="navbrand">Forex for Beginners</span><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#analysis">Fundamental vs technical</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#stops">Stop &amp; target placement</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#costs">Trading costs</a><a href="#plan">Trading plan</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#demo">Demo practice</a><a href="#jobsgdp">Jobs &amp; GDP</a><a href="#spreadcalc">Spread calculator</a><a href="#timeframes">Timeframes</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
+<section class="band" id="chart"><div class="wrap">
+ <h2>Chart lab</h2>
+ <details class="labintro"><summary>How to use the chart lab</summary><p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p></details>
+ <p class="rcheck"><b>Reality check:</b> Practice on a chart is easier than the real thing. When you look back at a move, it always looks obvious, but nobody knew it at the time. Claude's read of the chart can be wrong too. Treat it as a second opinion to learn from, never as a reason to place a trade.</p>
+ <div class="lab tvgrid"><div class="labcol">
+  <div class="tools">
+   <select id="sym" aria-label="Market"></select>
+   <select id="tf" aria-label="Timeframe"><option value="1">1 hour</option><option value="4" selected>4 hours</option><option value="24">Daily</option></select>
+   <span class="sep"></span>
+   <button class="tb" data-tool="move" aria-pressed="true">Move</button>
+   <button class="tb" data-tool="h" aria-pressed="false">Level</button>
+   <button class="tb" data-tool="t" aria-pressed="false">Trend line</button>
+   <button class="tb" data-tool="z" aria-pressed="false">Zone</button>
+   <button class="tb" data-tool="x" aria-pressed="false">Erase</button>
+   <button class="tb" id="undo">Undo</button>
+   <button class="tb" id="clr">Clear</button>
+   <span class="sep"></span>
+   <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
+   <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
+   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
+  </div>
+  <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
+  <div class="rp" id="rpbox">
+   <div class="rprow">
+    <button class="tb" id="rpgo">Replay mode</button>
+    <span id="rpctl" style="display:none">
+     <button class="tb" id="rpnext">Next candle ▶</button><button class="tb" id="rpplay">Play</button>
+     <select id="rpspd" aria-label="Replay speed" class="tb"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select>
+     <span class="sep"></span>
+     <button class="tb rbuy" id="rpbuy">Buy</button><button class="tb rsell" id="rpsell">Sell</button><button class="tb" id="rpclose">Close trade</button>
+     <label class="rpin">Stop <input id="rpatr" type="number" step="0.1" min="0.2" value="1.5"> × ATR</label>
+     <label class="rpin">Target <input id="rprr" type="number" step="0.1" min="0.5" value="2"> R</label>
+     <button class="tb" id="rpexit">Exit replay</button>
+    </span>
+   </div>
+   <div class="rpstat" id="rpstat">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
+  </div>
+  <p class="labnote" id="dnote">Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.</p>
+  </div>
+  <aside class="wl" aria-label="Watchlist of practice prices"><div class="wlh"><b>Watchlist</b><span>practice prices</span></div><div class="wlb" id="wlb"></div><p class="wlf">Practice data, not live prices. Tap a row to load it on the chart.</p></aside>
+ </div>
+ <div class="labgrid">
+  <div class="panel">
+   <h3>News for <span id="evsym">EUR/USD</span></h3>
+   <div style="display:flex;gap:6px;margin:6px 0 10px"><button class="tb" data-tab="up" aria-pressed="true">Coming up</button><button class="tb" data-tab="past" aria-pressed="false">Past events</button></div>
+   <ul class="evl" id="evl"></ul>
+   <div id="evd"></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Add an event from a calendar</summary>
+    <form class="f" id="evf" style="margin-top:10px">
+     <div class="full"><label for="evt">Event</label><select id="evt"></select></div>
+     <div><label for="evdt">Date and time</label><input id="evdt" type="datetime-local" required></div>
+     <div><label for="evn">Forecast / previous (optional)</label><input id="evn" placeholder="e.g. f 180K, p 150K"></div>
+     <div class="full"><button class="tb" type="submit" style="width:100%">Add flag</button></div>
+    </form>
+    <p class="tag" style="margin-top:8px">Get real dates from Forex Factory or Investing.com, or ask Claude in chat: "what's on the calendar this week for the dollar?"</p>
+   </details>
+  </div>
+  <div class="panel">
+   <h3>Ask Claude about this chart</h3>
+   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would confirm a buy or sell idea. It's for learning, not a signal to trade.</p>
+   <button class="tb" id="ask" style="width:100%">Read this chart</button>
+   <div class="ai" id="aiout" aria-live="polite">Your read will appear here.</div>
+  </div>
+ </div>
+</div></section>
+
 <header class="band hero">
  <div class="wrap">
   <div>
@@ -138,11 +225,12 @@ html body footer.band{background:#0b0e14;color:#868993;border-top:1px solid var(
 .nav a:hover{background:var(--zone);color:var(--acc)}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav"><div class="scroll"><a href="#start">Start here</a><a href="#today">Today</a><a href="#when">When to trade</a><a href="#chart">Chart lab</a><a href="#candles">Candles</a><a href="#patterns">Patterns</a><a href="#trend">Trend</a><a href="#levels">Support &amp; resistance</a><a href="#smc">FVG &amp; jargon</a><a href="#indicators">Indicators</a><a href="#news">News &amp; events</a><a href="#pairs">Pairs &amp; quotes</a><a href="#risk">Risk &amp; lots</a><a href="#orders">Order types</a><a href="#leverage">Leverage &amp; margin</a><a href="#margincalc">Margin calculator</a><a href="#pipcalc">Pip calculator</a><a href="#myths">Myths</a><a href="#broker">Choosing a broker</a><a href="#correlation">Correlation</a><a href="#sizer">Risk lab</a><a href="#costs">Trading costs</a><a href="#plan">Trading plan</a><a href="#journal">Journal</a><a href="#psych">Psychology</a><a href="#glossary">Glossary</a><a href="#path">Learning path</a><a href="#week">7-day plan</a><a href="#faq">FAQ</a></div></nav>
+
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
 html body main>section.band{padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(32px,4vw,48px)}
 html body h2{margin-bottom:.5em;letter-spacing:-.01em}
+html body h2,html body h3{line-height:1.25}
 html body h3{font-size:clamp(18px,2.2vw,21px)}
 html body .panel,html body .fig,html body .lab{border-radius:14px}
 html body .panel{padding:clamp(16px,2.5vw,24px)}
@@ -171,10 +259,14 @@ html body .builder .bsvg text{fill:#4a5675}
 </style>
 <script>
 (function(){var L=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));if(!L.length)return;
-function sp(){var y=innerHeight*.3,cur=null;L.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<=y)cur=a});
+/* Darryl: look up the menu's sections once (after the page is parsed) and update at most once per frame, not on every scroll event */
+var S=null,q=0;function sec(){if(S)return S;var r=L.map(function(a){return document.querySelector(a.getAttribute('href'))});if(document.readyState!=='loading')S=r;return r}
+function spq(){if(!q)q=requestAnimationFrame(function(){q=0;sp()})}
+function sp(){var y=innerHeight*.3,cur=null,bt=-Infinity,ss=sec();L.forEach(function(a,i){var s=ss[i],t=s&&s.getBoundingClientRect().top;if(s&&t<=y&&t>bt){bt=t;cur=a}});
 L.forEach(function(a){var on=a===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
 if(cur&&cur!==sp.l){sp.l=cur;var c=cur.parentNode;c.scrollTo({left:cur.offsetLeft-c.clientWidth/2+cur.offsetWidth/2,behavior:'auto'})}}
-addEventListener('scroll',sp,{passive:true});addEventListener('load',sp);sp()})();
+addEventListener('scroll',spq,{passive:true});addEventListener('resize',spq,{passive:true});addEventListener('load',spq);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',spq);else spq()})();
 </script>
 
 <style>
@@ -231,9 +323,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .sbar{position:relative;height:118px;margin:12px 0 4px}
 .srow{position:absolute;left:0;right:0;height:20px}
 .srow span{position:absolute;top:0;height:20px;border-radius:5px;opacity:.85}
-.slab{position:absolute;left:4px;font-size:11.5px;font-weight:700;color:#fff;line-height:20px;pointer-events:none;white-space:nowrap}
+/* session bar (Pam): New York orange darkened so its white label reads at 4.7:1 (was 3.85:1); labels and hour ticks up to 12px+ for small screens */
+.slab{position:absolute;left:4px;font-size:12.5px;font-weight:700;color:#fff;line-height:20px;pointer-events:none;white-space:nowrap}
 .snow{position:absolute;top:-4px;bottom:14px;width:2px;background:var(--acc)}
-.sticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:11px;color:var(--mute)}
+.sticks{position:absolute;left:0;right:0;bottom:0;height:14px;font-size:12px;color:var(--mute)}
 .sticks i{position:absolute;font-style:normal;transform:translateX(-50%)}.sticks i:first-child{transform:none}
 .slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
 .slist div{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
@@ -320,69 +413,6 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .exb{font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:0 5px;margin-left:6px}
 @media(max-width:760px){.labgrid{grid-template-columns:1fr}.tvlink{margin-left:0}}
 </style>
-<section class="band" id="chart"><div class="wrap">
- <h2>Chart lab</h2>
- <p>Practise on a real-style chart. Pick a market and draw your levels. The labelled flags along the bottom are real news events: solid flags already happened (tap for the result and how markets reacted), and outlined flags are coming up (tap for what to watch). The blue line marks now. Press <b>Read this chart</b> to have Claude walk through it with you.</p>
- <p class="rcheck"><b>Reality check:</b> Practice on a chart is easier than the real thing. When you look back at a move, it always looks obvious, but nobody knew it at the time. Claude's read of the chart can be wrong too. Treat it as a second opinion to learn from, never as a reason to place a trade.</p>
- <div class="lab">
-  <div class="tools">
-   <select id="sym" aria-label="Market"></select>
-   <select id="tf" aria-label="Timeframe"><option value="1">1 hour</option><option value="4" selected>4 hours</option><option value="24">Daily</option></select>
-   <span class="sep"></span>
-   <button class="tb" data-tool="move" aria-pressed="true">Move</button>
-   <button class="tb" data-tool="h" aria-pressed="false">Level</button>
-   <button class="tb" data-tool="t" aria-pressed="false">Trend line</button>
-   <button class="tb" data-tool="z" aria-pressed="false">Zone</button>
-   <button class="tb" data-tool="x" aria-pressed="false">Erase</button>
-   <button class="tb" id="undo">Undo</button>
-   <button class="tb" id="clr">Clear</button>
-   <span class="sep"></span>
-   <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
-   <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
-   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
-  </div>
-  <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
-  <div class="rp" id="rpbox">
-   <div class="rprow">
-    <button class="tb" id="rpgo">Replay mode</button>
-    <span id="rpctl" style="display:none">
-     <button class="tb" id="rpnext">Next candle ▶</button><button class="tb" id="rpplay">Play</button>
-     <select id="rpspd" aria-label="Replay speed" class="tb"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select>
-     <span class="sep"></span>
-     <button class="tb rbuy" id="rpbuy">Buy</button><button class="tb rsell" id="rpsell">Sell</button><button class="tb" id="rpclose">Close trade</button>
-     <label class="rpin">Stop <input id="rpatr" type="number" step="0.1" min="0.2" value="1.5"> × ATR</label>
-     <label class="rpin">Target <input id="rprr" type="number" step="0.1" min="0.5" value="2"> R</label>
-     <button class="tb" id="rpexit">Exit replay</button>
-    </span>
-   </div>
-   <div class="rpstat" id="rpstat">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
-  </div>
-  <p class="labnote" id="dnote">Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.</p>
- </div>
- <div class="labgrid">
-  <div class="panel">
-   <h3>News for <span id="evsym">EUR/USD</span></h3>
-   <div style="display:flex;gap:6px;margin:6px 0 10px"><button class="tb" data-tab="up" aria-pressed="true">Coming up</button><button class="tb" data-tab="past" aria-pressed="false">Past events</button></div>
-   <ul class="evl" id="evl"></ul>
-   <div id="evd"></div>
-   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Add an event from a calendar</summary>
-    <form class="f" id="evf" style="margin-top:10px">
-     <div class="full"><label for="evt">Event</label><select id="evt"></select></div>
-     <div><label for="evdt">Date and time</label><input id="evdt" type="datetime-local" required></div>
-     <div><label for="evn">Forecast / previous (optional)</label><input id="evn" placeholder="e.g. f 180K, p 150K"></div>
-     <div class="full"><button class="tb" type="submit" style="width:100%">Add flag</button></div>
-    </form>
-    <p class="tag" style="margin-top:8px">Get real dates from Forex Factory or Investing.com, or ask Claude in chat: "what's on the calendar this week for the dollar?"</p>
-   </details>
-  </div>
-  <div class="panel">
-   <h3>Ask Claude about this chart</h3>
-   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would confirm a buy or sell idea. It's for learning, not a signal to trade.</p>
-   <button class="tb" id="ask" style="width:100%">Read this chart</button>
-   <div class="ai" id="aiout" aria-live="polite">Your read will appear here.</div>
-  </div>
- </div>
-</div></section>
 <section class="band" id="candles"><div class="wrap">
  <h2>1. Reading one candle</h2>
  <p>A chart is just price over time. Each <span class="k">candle</span> shows what price did during one chunk of time, called the <b>timeframe</b>. On a 1-hour chart, each candle is one hour; on a daily chart, one day. The same market looks different on each, so always check which timeframe a video is using.</p>
@@ -430,6 +460,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, so the trend continues. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
  <div class="fig"><svg id="srsvg" viewBox="0 0 600 220" role="img" aria-label="Price bouncing between support and resistance"></svg>
   <p class="cap"><b>Support</b> is a price where buying keeps showing up, so falls tend to stop there. <b>Resistance</b> is where selling keeps showing up. When price moves sideways between them, that's a <b>range</b> or consolidation. A clean break with a close beyond the level is a <b>breakout</b>. If old resistance then holds as support, that's called a <b>retest</b>, or a "flip".</p></div>
+ <div class="panel alg">
+  <h3>Think of it like... a hiking trail that climbs a hill</h3>
+  <p>A trail up a hill is never a straight line. It climbs, dips a little, then climbs again. You know you are still going uphill if each new peak is higher than the last one, and each dip stays above the last dip. That is an uptrend: higher highs and higher lows. If the trail dips below the bottom of the last dip, you may be starting down the other side. That is the change of character (CHoCH).</p>
+  <p class="stops"><b>Where it stops working:</b> a real trail has a map, so you can see where it goes. The market has no map. It can turn downhill at any step. A trend that looks steep and strong is not a reason to trade bigger.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>EUR/USD makes a low at 1.1500, rises to 1.1560, dips to 1.1530, then rises to 1.1600.</p>
+  <ul>
+   <li><b>Higher high:</b> 1.1600 is above 1.1560, by 1.1600 - 1.1560 = <b>40 pips</b>.</li>
+   <li><b>Higher low:</b> 1.1530 is above 1.1500, by <b>30 pips</b>. So far, it is an uptrend.</li>
+   <li><b>Next dip to 1.1540:</b> still above 1.1530, so the pattern of higher lows holds.</li>
+   <li><b>Next dip to 1.1520 instead:</b> below 1.1530, so the last higher low is broken. That is an early warning, not proof, that the trend may be turning.</li>
+  </ul>
+ </div>
  <p class="rcheck"><b>Reality check:</b> A trend looks obvious once it is over. While it is happening, you can't know if a CHoCH is a real turn or just a pause before the trend carries on. Trends can end without warning, so plan where you would be wrong before you rely on one.</p>
 <div class="quiz" data-q="trend"></div>
 </div></section>
@@ -481,6 +524,54 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <div class="quiz" data-q="levels"></div>
 </div></section>
 
+<section class="band" id="timeframes" style="padding-top:0"><div class="wrap">
+ <h2>3c. Timeframes: one market, three views</h2>
+ <p>The same pair can look like it is rising on one chart and falling on another. Nothing is broken. You are just looking at different timeframes. This lesson shows how to read them together, so a small wiggle does not fool you into thinking the whole trend has changed. Educational only. Not financial advice.</p>
+ <h3>1. What a timeframe is</h3>
+ <p>A <a href="#glossary" class="gterm" data-g="Timeframe">timeframe</a> is how much time each candle covers. Common ones are 5 minutes (5m), 15 minutes (15m), 1 hour (1H), 4 hours (4H), daily (D) and weekly (W). One daily candle holds the same trading as 24 one-hour candles. It just squeezes them into one bar.</p>
+ <h3>2. Why charts can disagree</h3>
+ <p>Price moves in waves inside bigger waves. On the daily chart EUR/USD may be in a clear uptrend, while the 15-minute chart shows a sharp drop. Both are true. The drop is a small dip inside the bigger rise. Small, random-looking moves like this are called <a href="#glossary" class="gterm" data-g="Market noise">market noise</a>. The shorter the timeframe, the more noise you see.</p>
+ <h3>3. Top-down analysis</h3>
+ <p><a href="#glossary" class="gterm" data-g="Top-down analysis">Top-down analysis</a> means reading the charts from big to small. Start on a <a href="#glossary" class="gterm" data-g="HTF / LTF">higher timeframe (HTF)</a> to see the main trend and the key <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a> levels. Then drop to a lower timeframe (LTF) to watch what price does when it reaches those levels. Many traders use three charts, each about 4 to 6 times shorter than the last:</p>
+ <ul>
+  <li><b>Daily:</b> what is the main direction, and where are the big levels?</li>
+  <li><b>4-hour:</b> is price pulling back toward one of those levels?</li>
+  <li><b>1-hour:</b> what are the candles doing at the level right now?</li>
+ </ul>
+ <p>This is a habit for organising what you see. It does not tell you what price will do next.</p>
+ <h3>4. Costs and timeframes</h3>
+ <p>Short timeframes have small moves, so the <a href="#glossary" class="gterm" data-g="Spread">spread</a> eats a bigger share of each one. They also ask you to make many fast decisions. That is why many beginners find it easier to learn on the 1-hour chart or higher, where there is more time to think.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>Your account is $1,000 and your rule is to risk 1% ($10) per trade. This is practice for a demo account.</p>
+  <ul>
+   <li><b>Daily chart:</b> EUR/USD is making higher highs and higher lows. You mark support from 1.1490 to 1.1510.</li>
+   <li><b>4-hour chart:</b> price pulls back down into that zone.</li>
+   <li><b>1-hour chart:</b> a green candle closes back above 1.1510. You note where your idea is wrong: below 1.1485, which is 25 pips away. $10 ÷ 25 pips = <b>$0.40 per pip</b>.</li>
+   <li><b>The cost side:</b> with a 2-pip spread, a 10-pip target on a 5-minute chart loses 20% of the move to the spread. A 100-pip target on the daily chart loses only 2%.</li>
+  </ul>
+  <p>None of this makes the trade a winner. It only means your plan, your stop and your costs all line up.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... zooming in and out on a road-trip map</h3>
+  <p>Zoomed out, the map shows your whole route heading north. Zoom right in and one stretch of road bends south around a lake. Both views are true. The bend is a small part of the big trip. Charts work the same way: the daily chart is the zoomed-out map, and the 15-minute chart is the street view.</p>
+  <p class="stops"><b>Where it stops working:</b> a road on a map is fixed, but price is not. The "big route" on a daily chart can change direction at any time, so a higher timeframe tells you what has been happening, not where price must go next.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Over two weeks, EUR/USD rises from 1.1500 to 1.1650 on the daily chart. That is 1.1650 - 1.1500 = 0.0150, or <b>150 pips</b>. On the 1-hour chart, one afternoon drops 20 pips. That dip is 20 &divide; 150, or about <b>13%</b> of the bigger move: a bend in the road, not a new direction.</p>
+  <p>Zooming out also changes your stop. Say you risk $10 either way. A stop 100 pips away on the daily chart means $10 &divide; 100 = <b>$0.10 per pip</b>. A stop 25 pips away on the 1-hour chart means $10 &divide; 25 = <b>$0.40 per pip</b>. A wider stop means a smaller size, so the money at risk stays the same.</p>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> switching timeframes halfway through a trade to find a chart that agrees with you. If your 1-hour trade goes wrong, the daily chart does not "save" it. Pick your timeframes before you enter, and keep your <a href="#glossary" class="gterm" data-g="SL">stop-loss</a> where you planned it. Practise on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>A timeframe is how much time each candle covers.</li>
+  <li>A chart can rise on one timeframe and fall on another. Both can be true.</li>
+  <li>Top-down analysis reads from big to small: daily for direction, lower charts for detail.</li>
+  <li>Shorter timeframes mean more noise and higher costs compared with each move.</li>
+  <li>Choose your timeframes before you trade, and stick with them.</li>
+ </ul>
+<div class="quiz" data-q="timeframes"></div>
+</div></section>
+
 <section class="band" id="smc" style="padding-top:0"><div class="wrap">
  <h2>4. The "smart money" jargon (SMC / ICT)</h2>
  <p>Many YouTube traders use terms from <b>SMC (Smart Money Concepts)</b> and <b>ICT</b> (the "Inner Circle Trader" teaching style). The idea is that big banks and funds leave footprints in price. These are popular ideas, not proven laws, but you need to know them to follow the videos.</p>
@@ -503,17 +594,77 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="indicators" style="padding-top:0"><div class="wrap">
  <h2>5. Indicators, in one line each</h2>
- <p>Indicators are maths drawn on the chart from past prices. They lag, meaning they confirm what already happened. Use one or two, not ten.</p>
+ <p>Indicators are lines and numbers worked out from past prices and drawn on the chart. They lag, which means they show what already happened, a little late. Use one or two, not ten.</p>
  <p class="rcheck"><b>Reality check:</b> No indicator predicts the future, and adding more of them does not make a signal more reliable. Most are built from the same past prices, so they often agree for the same reason. A chart where every indicator lined up perfectly is usually a hand-picked example, not proof that it works.</p>
+ <div class="panel alg">
+  <h3>Think of it like... the rear-view mirror on a road trip</h3>
+  <p>A rear-view mirror shows you the road you have already driven. That is useful: you can see how fast you were going and which way the road was bending. But you cannot drive by looking only in the mirror. Indicators work the same way. They sum up where price has been, so you can see the trend and the pace. They cannot show you the road ahead.</p>
+  <p class="stops"><b>Where it stops working:</b> a mirror shows the real road behind you. An indicator is a summary, and changing its settings (say, 5 candles instead of 50) changes the picture. Two traders can look at the same chart and see different "signals".</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A 5-candle moving average of EUR/USD. The last five closes are 1.1600, 1.1610, 1.1620, 1.1630 and 1.1640.</p>
+  <ul>
+   <li><b>Average:</b> add them up (5.8100), then divide by 5 = <b>1.1620</b>. Price at 1.1640 is 20 pips above it.</li>
+   <li><b>Next candle closes at 1.1580:</b> price has dropped 1.1640 - 1.1580 = <b>60 pips</b>.</li>
+   <li><b>New average:</b> drop the oldest close (1.1600) and add the new one: 1.1610 + 1.1620 + 1.1630 + 1.1640 + 1.1580 = 5.8080, divided by 5 = <b>1.1616</b>.</li>
+   <li><b>The lag:</b> price fell 60 pips, but the average only slipped 4 pips. The line catches up slowly. That is what "lagging" means.</li>
+  </ul>
+ </div>
  <div class="cards">
   <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA usually means an uptrend.</p></div>
   <div class="panel"><h3>RSI</h3><p>"Relative Strength Index", scored 0–100, usually over 14 candles. Above 70 is called <i>overbought</i> and below 30 <i>oversold</i>. In a strong trend it can stay there a long time, so it isn't a sell or buy button by itself.</p></div>
   <div class="panel"><h3>MACD</h3><p>It compares a fast average (12 candles) with a slow one (26 candles) and draws the gap as a line. A second, smoother "signal" line follows it. When the MACD line crosses above the signal line, the upward push is getting stronger. A cross below means the downward push is getting stronger. It lags behind price, like any average.</p></div>
-  <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. A breakout on high volume is more convincing than one on low volume. Note that forex has no central volume, so charts show "tick volume" instead.</p></div>
+  <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. A breakout on high volume is more convincing than one on low volume. Forex has no single central exchange, so no one sees the full volume. Charts show "tick volume" instead, which counts how many times the price changed.</p></div>
   <div class="panel"><h3>ATR</h3><p>"Average True Range": how far price typically moves per candle. It helps you place a stop-loss beyond the small, random wiggles that happen all the time.</p></div>
   <div class="panel"><h3>Fibonacci</h3><p>A tool you drag from a swing low to a high (or the reverse). It marks the 38.2%, 50%, 61.8% and 78.6% pullback levels that many traders watch.</p></div>
  </div>
 <div class="quiz" data-q="indicators"></div>
+</div></section>
+
+<section class="band" id="analysis" style="padding-top:0"><div class="wrap">
+ <h2>5b. Fundamental vs technical analysis: two ways to read the market</h2>
+ <p>Traders mostly try to understand price in two ways. One looks at the real-world reasons a currency might get stronger or weaker. The other looks only at the chart. Most of this page so far has been about the chart. The next part, news, is about the real world. This lesson shows how the two fit together. Educational only. Not financial advice.</p>
+ <p class="rcheck"><b>Risk warning:</b> No kind of analysis can tell you what price will do next. Both methods are often wrong, and trading forex with leverage carries a high risk of losing money. Practise on a demo account first.</p>
+ <h3>1. Fundamental analysis: the "why"</h3>
+ <p><a href="#glossary" class="gterm" data-g="Fundamental analysis">Fundamental analysis</a> means studying the economy behind a currency. The big things it looks at are interest rates, inflation, jobs and growth. A central bank is the bank that runs a country's money and sets its main interest rate. When a central bank raises rates, or sounds likely to (called <a href="#glossary" class="gterm" data-g="Hawkish / dovish">hawkish</a>), its currency often gets stronger, because savers can earn more by holding it. These reports come out on a set schedule, which you can find on an <a href="#glossary" class="gterm" data-g="Economic calendar">economic calendar</a>. See <a href="#news">News &amp; events</a> for the main ones.</p>
+ <h3>2. Technical analysis: the "where" and "when"</h3>
+ <p><a href="#glossary" class="gterm" data-g="Technical analysis">Technical analysis</a> means studying the price chart itself. It uses things you have already met on this page: candles, trends, <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a> and indicators. The idea is that past price moves leave clues about where buyers and sellers tend to show up. It does not ask <i>why</i> price moved. It asks where price is now, and where you would be proved wrong.</p>
+ <h3>3. Market sentiment: the mood behind the move</h3>
+ <p>There is a third piece that sits between the two. <a href="#glossary" class="gterm" data-g="Market sentiment">Market sentiment</a> is the overall mood of traders, often described as fearful or confident. When fear rises, money often moves into <a href="#glossary" class="gterm" data-g="Safe haven">safe havens</a> like the US dollar, Japanese yen and Swiss franc. Sentiment can push price for a while even when the economic numbers point the other way.</p>
+ <h3>4. Which one should a beginner use?</h3>
+ <p>You don't have to pick a side. A common approach is to use fundamentals to know <i>when to be careful</i>, and the chart to plan <i>where</i> a trade would start and stop. For example, many beginners learn to read charts on a demo account, while checking the calendar each morning so a big report doesn't surprise them. Whichever you lean on, decide your <a href="#glossary" class="gterm" data-g="SL">stop-loss</a> before you enter.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>Your demo account is $1,000 and your rule is to risk 1% ($10) per trade. EUR/USD is at 1.1600.</p>
+  <ul>
+   <li><b>The fundamental view:</b> the US central bank is due to announce its interest rate tomorrow. That is a high-impact event, so price could jump in either direction.</li>
+   <li><b>The technical view:</b> the daily chart shows support near 1.1550, which is 1.1600 - 1.1550 = 0.0050, or <b>50 pips</b> below the price now.</li>
+   <li><b>Putting them together:</b> the chart gives you a level to watch. The calendar tells you tomorrow is a risky day to hold a trade.</li>
+   <li><b>The size, if you did test a buy:</b> a stop just under support at 1.1540 is 60 pips away. $10 of risk divided by 60 pips is about $0.17 per pip, or under 2 micro lots (about $0.10 per pip each).</li>
+   <li><b>The catch:</b> if the rate news jumps price 80 pips past your stop, you could lose more than $10. That is why many beginners simply wait until after big news.</li>
+  </ul>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... checking the season, then checking the plant</h3>
+  <p>A gardener asks two questions. First: is it the right season, and is the soil good? That is the "why", like fundamental analysis. Second: what is this plant doing right now, and how tall has it grown? That is the "where", like technical analysis. Good soil does not tell you where to put the stake, and a tall plant does not tell you if frost is coming. You look at both.</p>
+  <p class="stops"><b>Where it stops working:</b> in a garden, good soil and a warm season usually mean growth. In forex, good economic news is often already "priced in" because traders expected it, so a currency can fall even when the story sounds strong.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>On a demo account, you read that the euro area economy is improving. EUR/USD is at 1.1600. The chart shows resistance at 1.1620 and support at 1.1500.</p>
+  <ul>
+   <li><b>Room to resistance:</b> 1.1620 - 1.1600 = <b>20 pips</b>.</li>
+   <li><b>Stop just under support:</b> 1.1600 - 1.1490 = <b>110 pips</b>.</li>
+   <li><b>What that means:</b> a buy here risks 110 pips to aim for about 20. The story may sound good, but the chart says the spot is poor. The two views together tell you more than either one alone.</li>
+  </ul>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> using only one view and ignoring the other. A perfect-looking chart setup can be wiped out by a surprise report in seconds. And a strong economic story says nothing about where to put your stop-loss. Use the chart for the plan and the calendar for the warning signs.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>Fundamental analysis studies the economy: interest rates, inflation, jobs and growth.</li>
+  <li>Technical analysis studies the chart: candles, trends, levels and indicators.</li>
+  <li>Market sentiment is the mood of traders, and it can move price for a while on its own.</li>
+  <li>Many traders use fundamentals for "when to be careful" and the chart for "where to get in and out".</li>
+  <li>Neither method can predict price. Always size from your stop-loss and practise on a demo account first.</li>
+ </ul>
+<div class="quiz" data-q="analysis"></div>
 </div></section>
 
 <style>
@@ -542,8 +693,20 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </div>
  <div class="panel" style="margin-bottom:18px">
   <h3>The one rule: surprise moves price, not "good" or "bad"</h3>
-  <p>Every release has a <b>forecast</b> (what economists expect), an <b>actual</b> number, and the <b>previous</b> one. Markets price in the forecast ahead of time, so they move on the <i>gap</i> between actual and forecast. Strong jobs numbers that were already expected may barely move anything. Weaker-than-forecast numbers can sink a currency even if they're "good" in plain terms. <a href="event-cards.html#READ">How to read a release, and why a "good" number can push a currency down</a>.</p>
+  <p>Every release has a <b>forecast</b> (what economists expect), an <b>actual</b> number, and the <b>previous</b> one. Traders act on the forecast before the release, so it is already "priced in" (built into the price). What moves price is the <i>gap</i> between the actual number and the forecast. Strong jobs numbers that were already expected may barely move anything. Weaker-than-forecast numbers can sink a currency even if they're "good" in plain terms. <a href="event-cards.html#READ">How to read a release, and why a "good" number can push a currency down</a>.</p>
   <p style="margin:0">The usual chain: <b>stronger data → the central bank more likely to keep rates high or raise them → that currency tends to rise.</b> Higher rates often weigh on stocks, so the two can move in opposite directions.</p>
+ </div>
+ <div class="panel alg" style="margin-bottom:18px">
+  <h3>Think of it like... a movie's opening weekend</h3>
+  <p>Before a big movie opens, the news says it should earn $100 million in its first weekend. If it earns $90 million, headlines call it a disappointment, even though $90 million is a lot of money. If it earns $120 million, it is a hit. People judge it against what they expected. Economic reports work the same way. The market compares the actual number with the forecast, not with "good" or "bad".</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a movie's result is final, but economic numbers are often revised later, and one report has several parts (jobs, wages, unemployment) that can point different ways. So even a clear "beat" can push price the wrong way, or up and then down in seconds. Understanding surprises helps you read the news. It does not tell you which way to trade.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Surprise = actual &minus; forecast. Two made-up jobs reports with the <b>same</b> actual number:</p>
+  <ul>
+   <li><b>Month A:</b> forecast 200,000 jobs, actual 250,000. Surprise = 250,000 &minus; 200,000 = <b>+50,000</b>. Better than expected, so the dollar often rises.</li>
+   <li><b>Month B:</b> forecast 300,000 jobs, actual 250,000. Surprise = 250,000 &minus; 300,000 = <b>&minus;50,000</b>. Worse than expected, so the dollar often falls.</li>
+  </ul>
+  <p>Same 250,000 jobs, opposite surprise. "Often" is not "always", and how far price moves can't be known in advance.</p>
  </div>
  <div class="panel scroll">
  <table class="ev stack"><thead><tr><th>Event</th><th>What it is</th><th>When (New York time)</th><th>Moves</th><th>If it beats the forecast, usually…</th></tr></thead><tbody>
@@ -635,6 +798,49 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <div class="quiz" data-q="pairs"></div>
 </div></section>
 
+<section class="band" id="jobsgdp" style="padding-top:0"><div class="wrap">
+ <h2>6d. Jobs and GDP reports: what is inside them</h2>
+ <p>A jobs report or a GDP release looks like one headline number on a calendar, but each is really a bundle of numbers. Traders often react to the details as much as the headline. This lesson shows what is inside. Educational only. Not financial advice, and none of it predicts what price will do next.</p>
+ <h3>1. A jobs report is several numbers at once</h3>
+ <p>The US jobs report, called the Employment Situation, comes from the US Bureau of Labor Statistics (BLS). It combines two separate surveys:</p>
+ <ul>
+  <li><b>A survey of businesses</b> gives the headline <a href="event-cards.html#NFP">Non-Farm Payrolls</a> number (jobs added or lost) and <b>average hourly earnings</b> (wage growth).</li>
+  <li><b>A survey of households</b> gives the <b>unemployment rate</b> and the <b>participation rate</b> (the share of adults working or looking for work).</li>
+ </ul>
+ <p>Because they ask different people, the two surveys can point in different directions in the same month. Payrolls can rise while the unemployment rate also rises. When that happens, the reaction is often messy.</p>
+ <h3>2. Wages and revisions</h3>
+ <p><b>Wage growth</b> matters because faster pay rises can feed into inflation, which central banks watch closely. A report with ordinary job gains but hot wage growth can sometimes get more attention than the headline. <b>Revisions</b> matter too. Each US report also updates the payroll figures for the two previous months, and the BLS makes a larger yearly "benchmark" revision. A strong headline with big downward revisions to earlier months may not look strong at all. <a href="event-cards.html#READ">More on reading a release</a>.</p>
+ <h3>3. Other countries' jobs reports</h3>
+ <p>Canada's jobs report comes from Statistics Canada's Labour Force Survey (<a href="event-cards.html#CAJOB">CAJOB</a>), and Australia's from the Australian Bureau of Statistics' Labour Force release (<a href="event-cards.html#AUJOB">AUJOB</a>). Both are surveys of households, so the numbers can jump around from month to month. Traders often wait to see whether a surprise repeats before treating it as a real change.</p>
+ <h3>4. GDP: a look back at the whole economy</h3>
+ <p><a href="#glossary" class="gterm" data-g="GDP">GDP</a> (Gross Domestic Product) is the total value of what an economy produced. In the US it comes from the Bureau of Economic Analysis (BEA) each quarter, as an "advance" estimate followed by a second and a third estimate, so it is often revised. Because GDP covers a quarter that has already ended, and many pieces of it are already known from earlier reports, it often moves currencies less than jobs or inflation data. A big surprise can still matter.</p>
+ <h3>5. Watch out: growth rates are not always shown the same way</h3>
+ <p>The US headline is usually an <b>annualised</b> rate: the growth for one quarter, scaled up to show what it would be over a full year at that pace. The euro area (from Eurostat) and the UK (from the Office for National Statistics) usually headline growth compared with the <b>previous quarter</b>, not annualised. So the same pace of growth can look about four times bigger in a US-style figure. Always compare a number with its own forecast, in the same format.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>Economists forecast that the US added 150,000 jobs last month. The report shows:</p>
+  <ul>
+   <li><b>Payrolls:</b> 190,000, above the forecast. On its own, that <b>often</b> supports the dollar.</li>
+   <li><b>Revisions:</b> the two earlier months are revised down by a combined 60,000. So the last three months together were weaker than people thought.</li>
+   <li><b>Unemployment rate:</b> rises slightly, when it was expected to stay the same.</li>
+   <li><b>What could happen:</b> the dollar might jump on the headline, then give the move back as traders read the details. Or it might hold. Both are possible, and the first move is <b>not always</b> the lasting one.</li>
+  </ul>
+  <p><b>Annualising, made simple:</b> a country grows 0.5% in one quarter. Four quarters at that pace is roughly 4 × 0.5% = about 2% a year (a little over 2% once growth builds on growth). A US-style headline would show about 2%. A euro-area-style headline would show 0.5%. It is the same pace.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> Even if you read every detail correctly, you cannot know how other traders will react, or how fast. Jobs releases are some of the jumpiest moments of the month, with wide spreads and slippage, so many beginners watch them rather than trade them.</p>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> reacting to the headline in the first seconds. The details (wages, the unemployment rate, revisions) can tell a different story, and the market often takes a few minutes to digest them.</p>
+ <p class="tag"><b>Learn more:</b> event cards for <a href="event-cards.html#NFP">NFP</a>, <a href="event-cards.html#USGDP">US GDP</a>, <a href="event-cards.html#CAJOB">Canada jobs</a> and <a href="event-cards.html#AUJOB">Australia jobs</a>. Official sources: <a href="https://www.bls.gov" target="_blank" rel="noopener">US Bureau of Labor Statistics</a>, <a href="https://www.bea.gov" target="_blank" rel="noopener">US Bureau of Economic Analysis</a>, <a href="https://www.statcan.gc.ca" target="_blank" rel="noopener">Statistics Canada</a>, <a href="https://www.abs.gov.au" target="_blank" rel="noopener">Australian Bureau of Statistics</a>, <a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener">Eurostat</a> and <a href="https://www.ons.gov.uk" target="_blank" rel="noopener">UK Office for National Statistics</a>.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>A US jobs report combines a business survey (payrolls, wages) and a household survey (unemployment rate), and they can disagree.</li>
+  <li>Wage growth and revisions to earlier months can matter as much as the headline.</li>
+  <li>GDP looks back at a finished quarter, so it often moves currencies less than jobs or inflation data.</li>
+  <li>US GDP is usually annualised; euro area and UK GDP usually are not. Compare like with like.</li>
+  <li>The reaction usually depends on the surprise versus the forecast, and the first move is not always the lasting one.</li>
+ </ul>
+<div class="quiz" data-q="jobsgdp"></div>
+</div></section>
+
 <section class="band" id="risk" style="padding-top:0"><div class="wrap">
  <h2>7. Risk, pips and lot size</h2>
  <p>This section matters more than any strategy. Most new traders don't fail because they read charts badly. They fail because they risk too much on one trade.</p>
@@ -644,7 +850,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <li><b>Trading the news blindly.</b> Around big releases the spread can widen and price can gap past your stop, so you are filled worse than planned (slippage). Entering seconds before a release is a gamble, not a plan.</li>
   <li><b>Chasing losses.</b> Doubling size after a loss to "win it back" turns one bad trade into a blown account. After a loss, stop, review the journal, and keep your risk per trade the same or smaller.</li>
   <li><b>Copying signal sellers.</b> You can't see how their results were measured, whether losing trades were hidden, or how their fills compare with yours. Learning your own rules on a demo account beats paying for someone else's calls.</li>
- </ul></div>
+ </ul>
+ <p class="rcheck"><b>A real example: the Swiss franc shock.</b> On 15 January 2015 the Swiss National Bank suddenly dropped its cap that had held EUR/CHF at 1.20. The franc jumped within minutes, prices skipped past many stop-losses, and some traders with big leveraged positions lost more than their deposits. Brokers also took heavy losses. The lesson is not "avoid the franc". It is that a stop-loss is not a guarantee, and a position sized from what leverage allows can fail in one move. <span class="tag">Sources: <a href="https://www.snb.ch/en/publications/communication/press-releases/2015/pre_20150115" rel="noopener">Swiss National Bank press release, 15 Jan 2015</a>; <a href="https://www.investopedia.com/terms/s/swiss-national-bank-shock.asp" rel="noopener">Investopedia, SNB shock</a>.</span></p></div>
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Stop-loss (SL)</dt><dd>An order that closes your trade at a set loss. Decide where it goes <i>before</i> you enter, at the price that proves your idea wrong.</dd>
   <dt>Take-profit (TP)</dt><dd>An order that closes your trade at a set profit, often at the next key level.</dd>
@@ -660,6 +867,20 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="stops"><b>Where it stops working:</b> apples only lose value if the price falls, but in forex you can lose when you are wrong in either direction (buying or selling). Also, a bigger lot is a bigger risk, not a better deal. Size comes from how much you can afford to lose, not from what the broker allows.</p>
   <p class="ill">Illustration only, not a prediction</p>
   <p>Take a 20-pip move on EUR/USD (pip values are about): micro lot 20 x $0.10 = <b>$2</b>; mini lot 20 x $1 = <b>$20</b>; standard lot 20 x $10 = <b>$200</b>. The same 20 pips against you costs the same amounts.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... holiday spending money in envelopes</h3>
+  <p>Careful travellers split their spending money into one envelope per day. If Tuesday goes badly, say a pricey taxi or a lost wallet, only Tuesday's envelope is gone. The rest of the trip is safe. Risking a small, fixed share of your account on each trade (many beginners use 1%) works the same way. One bad trade, or even a bad week, cannot empty the whole account.</p>
+  <p class="stops"><b>Where it stops working:</b> an envelope can never lose more than what is inside it, but a trade can if price jumps past your stop-loss (slippage). And small envelopes do not turn a bad plan into a good one. They only buy you time to learn.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You have a $1,000 account and lose 5 trades in a row, which happens even to careful traders. Risking 1% ($10) each time: 5 x $10 = <b>$50 lost</b>, and $950 is left. Risking 10% ($100) each time: 5 x $100 = <b>$500 lost</b>, half the account. (To keep the math simple, this uses the same dollar risk on every trade.)</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... planting seeds in a garden</h3>
+  <p>A gardener spends $1 on a packet of seeds, hoping to grow $2 worth of tomatoes. Some packets fail because of frost, slugs or too little sun. So the gardener only plants when the possible harvest is worth more than the cost. Risk:reward is the same check. Your stop-loss is the $1 you could lose, and your take-profit is the $2 you hope for.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> most seeds grow, but many trades do not. A good risk:reward does not make a trade more likely to win, and a far-away target is less likely to be reached. Never stretch a target just to make the ratio look nicer.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You risk $10 per trade and aim for $20 (1:2). Over 10 trades: <b>3 wins, 7 losses:</b> 3 x $20 = $60 won, 7 x $10 = $70 lost, so <b>$10 down</b>. <b>4 wins, 6 losses:</b> $80 won, $60 lost, so <b>$20 up</b>. Both ignore the spread, which takes a little from every trade. No one can know ahead of time how many trades will win.</p>
  </div>
  <div class="panel calc">
   <div>
@@ -748,21 +969,65 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p>Same trade as above: a $1,000 account, 1 mini lot of EUR/USD bought at 1.1602, stop-loss at 1.1582, so the planned loss is <b>$20</b> (2%).</p>
   <p>Price drops to 1.1585, just above the stop. It feels unfair, so the trader moves the stop down to 1.1552 "to give it room". Price keeps falling and hits the new stop. The loss is now 1.1602 - 1.1552 = 50 pips x $1 = <b>$50</b>, which is 5% of the account instead of 2%.</p>
   <p>The stop was chosen while calm, at the price that proved the idea wrong. Moving it further away in the moment does not make the idea right. It only makes the loss bigger. Moving a stop to <i>reduce</i> risk is a different thing; moving it to avoid being wrong is the habit to watch for.</p>
+ <div class="panel alg">
+  <h3>Think of it like... shopping alerts</h3>
+  <p>A <b>limit order</b> is like telling a shop, "Sell me this jacket if the price drops to $50 or less." You will never pay more than $50, but if the price never drops, you go home without the jacket. A <b>stop order</b> is like saying, "If concert tickets climb past $60, buy me one at whatever the price is then." It makes sure you act once the level is crossed, but not at an exact price.</p>
+  <p class="stops"><b>Where it stops working:</b> shop prices change in small, slow steps, but currency prices can jump in a second. A stop order can fill well past your level, and a limit order can be missed if price only comes close. Neither type is "better". They do different jobs.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>EUR/USD is quoted 1.1600 / 1.1602. A market buy fills at about 1.1602 right now. A buy limit at 1.1570 fills at 1.1570 or better, but only if the ask falls that far. If it does, you paid 1.1602 - 1.1570 = 0.0032, or 32 pips less. On 1 mini lot that is about 32 x $1 = <b>$32</b>. If price never dips there, nothing happens and you have no trade.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> placing a buy <i>stop</i> below the current price (or a buy <i>limit</i> above it) because the two names get mixed up. Most platforms reject it or, worse, fill it at once. Rule of thumb: a limit waits for a better price, a stop waits for a break. Also, a limit order is never guaranteed to fill, because price can touch near your level and turn away.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/l/limitorder.asp" rel="noopener">Investopedia, limit order</a>; <a href="https://www.investopedia.com/terms/s/stoporder.asp" rel="noopener">Investopedia, stop order</a>; <a href="https://www.investopedia.com/terms/s/slippage.asp" rel="noopener">Investopedia, slippage</a>.</p>
 <div class="quiz" data-q="orders"></div>
 </div></section>
 
+<section class="band" id="stops" style="padding-top:0"><div class="wrap">
+ <h2>7k. Where to put a stop-loss and take-profit</h2>
+ <p>Section 7b showed <i>how</i> a <a href="#glossary" class="gterm" data-g="SL">stop-loss</a> order works. This lesson is about <i>where</i> to put it, and where to put your <a href="#glossary" class="gterm" data-g="TP">take-profit</a>. Many beginners pick a random number, like "20 pips", for every trade. A better habit is to let the chart choose the spot, then size the trade to fit. Educational only. Not financial advice, and no placement method stops you from losing money.</p>
+ <h3>1. Start with the price that proves you wrong</h3>
+ <p>Every trade idea has a price where it stops making sense. That price is your <a href="#glossary" class="gterm" data-g="Invalidation point">invalidation point</a>. If you buy because price is in an uptrend, the idea is wrong once price falls below the last <a href="#glossary" class="gterm" data-g="Swing high / low">swing low</a>. If you buy at <a href="#levels">support</a>, the idea is wrong once price closes clearly below that level. Your stop-loss goes just past that point, not at a distance that "feels" right.</p>
+ <h3>2. Leave a little room</h3>
+ <p>Price often pokes a few pips past a level before it turns back. If your stop sits exactly on the swing low, a small wiggle can close your trade for no good reason. So many traders add a small <a href="#glossary" class="gterm" data-g="Stop buffer">stop buffer</a>, a few extra pips beyond the level. Remember that you sell at the bid and buy at the ask, so the <a href="#glossary" class="gterm" data-g="Spread">spread</a> counts too. Some traders use the <a href="#glossary" class="gterm" data-g="ATR">ATR</a> to judge how much room normal moves need.</p>
+ <h3>3. Size the trade to fit the stop</h3>
+ <p>Never move the stop closer just to trade a bigger size. Do it the other way round: find the stop first, count the pips, then pick a <a href="#glossary" class="gterm" data-g="Lot">lot</a> size so that a hit stop costs only your planned <a href="#glossary" class="gterm" data-g="Risk per trade">risk per trade</a>, such as 1% of the account. A wider stop simply means a smaller size. The <a href="#sizer">Risk lab</a> does this maths for you.</p>
+ <h3>4. Pick a target the chart can reach</h3>
+ <p>A common take-profit is the next clear level in your direction: the next <a href="#levels">resistance</a> if you bought, or the next support if you sold. Then compare it with your stop to get the <a href="#glossary" class="gterm" data-g="R:R">risk-to-reward</a>. If the nearest level only gives you 1:1 or less, many traders skip the trade instead of pushing the target further out. A far-away target looks good on paper but is less likely to be reached.</p>
+ <h3>5. Moving the stop while the trade is open</h3>
+ <p>Moving a stop <i>further away</i> to avoid a loss is a bad habit (see the cautionary example in 7b). Moving it <i>closer</i> to cut risk is a different thing. A <a href="#glossary" class="gterm" data-g="Break-even stop">break-even stop</a> moves the stop to your entry price once the trade is in profit. A <a href="#glossary" class="gterm" data-g="Trailing stop">trailing stop</a> follows price as it moves your way, for example below each new higher low. Both can protect gains, but both also get hit more often by normal wiggles, so some trades that would have reached the target end early. Decide in your <a href="#plan">trading plan</a> whether you will use them, before you enter.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>You have a $1,000 account and risk 1% per trade, so a hit stop should cost about $10. EUR/USD is in an uptrend. The last swing low is 1.1575, and you plan to buy at 1.1600.</p>
+  <ul>
+   <li><b>Stop-loss:</b> the swing low at 1.1575 minus a 5-pip buffer = <b>1.1570</b>. That is 1.1600 - 1.1570 = 30 pips away.</li>
+   <li><b>Size:</b> $10 &divide; 30 pips = about $0.33 per pip. Rounding down to 0.03 lots gives $0.30 per pip, so a hit stop costs about 30 &times; $0.30 = <b>$9</b>.</li>
+   <li><b>Take-profit:</b> the next resistance is 1.1660, which is 60 pips away. 60 &times; $0.30 = <b>$18</b>. That is $9 of risk for $18 of reward, a 1:2 ratio.</li>
+   <li><b>Trailing the stop:</b> price rises to 1.1640 and makes a new higher low at 1.1615. Moving the stop to 1.1610 (5 pips below it) means a reversal now closes the trade about 10 pips in profit, around <b>+$3</b>, instead of a $9 loss. That is not guaranteed: in a fast move, <a href="#glossary" class="gterm" data-g="Slippage">slippage</a> can fill you at a worse price.</li>
+  </ul>
+  <p>All numbers are before costs like the spread and commission (see <a href="#costs">7i</a>).</p>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> putting the stop right on an obvious swing low or round number like 1.1600, where lots of other stops sit. Price often dips just past those spots before it turns. Another mistake is picking the stop from how much you want to make ("I'll risk 10 pips so I can trade 1 lot"), instead of from where the idea is wrong.</p>
+ <p class="rcheck"><b>Risk warning:</b> A well-placed stop does not make a trade more likely to win. It only limits how much one wrong idea can cost. Prices can jump past a stop in news or over a weekend. Trading carries a high risk of losing money. Educational only. Not financial advice.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>Put the stop just past the price that proves your idea wrong, not at a random distance.</li>
+  <li>Add a small buffer so normal wiggles and the spread don't knock you out.</li>
+  <li>Find the stop first, then choose a lot size so a hit stop costs about 1% or less.</li>
+  <li>Aim the target at the next clear level, and skip trades where the risk-to-reward is poor.</li>
+  <li>Only move a stop to cut risk, never to avoid a loss. Decide this in your plan.</li>
+ </ul>
+<div class="quiz" data-q="stops"></div>
+</div></section>
+
 <section class="band" id="leverage" style="padding-top:0"><div class="wrap">
  <h2>7c. Leverage, margin and margin calls</h2>
  <p>Leverage lets a small deposit control a much bigger trade. It sounds generous, but it magnifies losses exactly as much as gains. Educational only. Not financial advice. Nothing here is a signal or a promise of profit.</p>
  <p class="rcheck"><b>Risk warning:</b> Leveraged trading can lose you more than you expect, and quickly. Most beginners lose money. Only ever risk money you can afford to lose, and practise on a demo account first. Learning about leverage here is not a suggestion to use it.</p>
+ <p class="rcheck"><b>Reality check:</b> More leverage does not give you a better chance of winning. It only makes each price move count for more, in both directions, so a small mistake can end an account faster.</p>
  <div class="panel" style="margin-bottom:18px"><dl class="terms">
   <dt>Leverage</dt><dd>Borrowed buying power, shown as a ratio. At 1:30, every $1 you put up controls $30 of currency.</dd>
   <dt>Used margin</dt><dd>The deposit the broker locks away to keep your trade open: position value divided by leverage. It is not a fee, and you get it back when the trade closes.</dd>
-  <dt>Free margin</dt><dd>What is left to open new trades or absorb losses: equity minus used margin. Equity is your balance plus or minus your open profit or loss.</dd>
-  <dt>Margin level</dt><dd>Equity divided by used margin, as a percentage. When it falls too low, the broker acts.</dd>
+  <dt>Free margin</dt><dd>First, <i>equity</i> is your balance plus or minus the profit or loss on your open trades. Free margin is equity minus used margin. It is the room you have left to open new trades or soak up losses.</dd>
+  <dt>Margin level</dt><dd>Equity divided by used margin, as a percentage. When it falls too low, the broker may warn you or close your trades.</dd>
   <dt>Margin call</dt><dd>A warning, or a forced action, when your margin level drops below the broker's limit. If it keeps falling, the broker closes your trades automatically (a stop-out), often around 50% for retail accounts. Exact levels vary by broker.</dd>
  </dl></div>
  <div class="panel">
@@ -829,9 +1094,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div><label for="mg-bal">Account balance (USD)</label><input id="mg-bal" type="text" inputmode="decimal" value="5000" autocomplete="off"></div>
     <div><label for="mg-lots">Size (lots)</label><input id="mg-lots" type="text" inputmode="decimal" value="0.5" autocomplete="off"></div>
     <div><label for="mg-px">Price now</label><input id="mg-px" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div id="mg-cvw"><label for="mg-cv" id="mg-cvl">Conversion rate</label><input id="mg-cv" type="text" inputmode="decimal" autocomplete="off"></div>
     <div><label for="mg-lev">Leverage</label><select id="mg-lev"><option value="10">1:10</option><option value="20">1:20</option><option value="30" selected>1:30</option><option value="50">1:50</option><option value="100">1:100</option><option value="200">1:200</option><option value="500">1:500</option></select></div>
    </div>
-   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices are examples; type the live price from your broker. Stop-out is assumed at 50% margin level, but brokers differ.</p>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices are examples; type the live price from your broker. For a cross pair (no USD in it, like EUR/JPY), a conversion rate box appears, because the trade has to be turned into dollars. Stop-out is assumed at 50% margin level, but brokers differ.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Margin this trade locks up</div>
@@ -851,43 +1117,46 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <script>
 (function(){
- const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4]];
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
- /* Pure maths, tested by hand. Pairs here are always USD-base or USD-quote. */
+ /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (crosses only). */
  function marginCalc(p){const units=p.lots*100000,pip=p.quote==='JPY'?0.01:0.0001,
-  valueUSD=p.base==='USD'?units:units*p.price,margin=valueUSD/p.lev,
-  pipUSD=p.quote==='USD'?pip*units:pip*units/p.price,free=p.bal-margin,
+  toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,
+  valueUSD=p.base==='USD'?units:units*p.price*toUSD,margin=valueUSD/p.lev,
+  pipUSD=pip*units*toUSD,free=p.bal-margin,
   stopPips=pipUSD>0?(p.bal-0.5*margin)/pipUSD:Infinity;
-  return{units,pip,valueUSD,margin,pipUSD,free,level:p.bal/margin*100,stopPips}}
+  return{units,pip,toUSD,valueUSD,margin,pipUSD,free,level:p.bal/margin*100,stopPips}}
  window.marginCalc=marginCalc;
  const sel=$('#mg-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
  function status(l){return l<=50?'Stop-out zone: broker may close the trade':l<100?'Margin call zone: no free margin left':'Open, still has free margin'}
- function load(){$('#mg-px').value=P()[3];run()}
- function run(){const p=P(),w=$('#mg-warn'),big=$('#mg-big');
-  const bal=num($('#mg-bal').value),lots=num($('#mg-lots').value),px=num($('#mg-px').value),lev=+$('#mg-lev').value;
+ function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ function load(){const p=P(),c=conv(p);$('#mg-px').value=p[3];$('#mg-cvw').style.display=c?'':'none';if(c){$('#mg-cvl').textContent=c.lab;$('#mg-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),w=$('#mg-warn'),big=$('#mg-big');
+  const bal=num($('#mg-bal').value),lots=num($('#mg-lots').value),px=num($('#mg-px').value),cv=c?num($('#mg-cv').value):1,lev=+$('#mg-lev').value;
   ['#mg-rows','#mg-steps','#mg-tbl'].forEach(s=>$(s).innerHTML='');$('#mg-form').textContent='';w.textContent='';
   let err='';
   if(!(bal>0))err='Enter an account balance above 0, for example 5000.';
   else if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
   else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
   else if(!(px>0))err='Enter a price above 0, such as '+p[3]+'.';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0, such as '+c.def+'.';
   if(err){big.textContent='—';w.textContent=err;return}
-  const r=marginCalc({base:p[1],quote:p[2],lots,price:px,lev,bal}),q=p[2],jp=q==='JPY';
+  const r=marginCalc({base:p[1],quote:p[2],lots,price:px,lev,bal,conv:c?(c.inv?1/cv:cv):null}),q=p[2],jp=q==='JPY',cq=jp?0:2,cvTxt=c?(c.inv?` ÷ ${cv} (USD/JPY)`:` × ${cv} (GBP/USD)`):'';
   big.textContent='$'+fm(r.margin,2);
   $('#mg-form').textContent='Margin = position value (USD) ÷ leverage   |   Margin level = equity ÷ margin × 100';
   $('#mg-rows').innerHTML=[['Position value','$'+fm(r.valueUSD,2)],['Used margin','$'+fm(r.margin,2)],[r.free<0?'Free margin (negative: trade too big)':'Free margin','$'+fm(r.free,2)],['Margin level',fm(r.level,1)+'%'],['One pip is worth','$'+fm(r.pipUSD,2)],['Pips against you to reach 50%',r.stopPips<=0?'Already below':fm(r.stopPips,0)+' pips']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
   const st=[`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`];
-  st.push(p[1]==='USD'?`Position value: ${p[0]} has USD as the base, so ${fm(r.units,0)} units are already worth $${fm(r.valueUSD,2)}.`:`Position value = ${fm(r.units,0)} × ${px} = $${fm(r.valueUSD,2)}.`);
+  st.push(p[1]==='USD'?`Position value: ${p[0]} has USD as the base, so ${fm(r.units,0)} units are already worth $${fm(r.valueUSD,2)}.`:c?`Position value = ${fm(r.units,0)} × ${px} = ${fm(r.units*px,cq)} ${q}. Cross pair, so turn it into dollars: ${fm(r.units*px,cq)}${cvTxt} = $${fm(r.valueUSD,2)}.`:`Position value = ${fm(r.units,0)} × ${px} = $${fm(r.valueUSD,2)}.`);
   st.push(`Used margin = $${fm(r.valueUSD,2)} ÷ ${lev} = $${fm(r.margin,2)}.`);
   st.push(`Free margin = $${fm(bal,2)} − $${fm(r.margin,2)} = $${fm(r.free,2)}.`);
   st.push(`Margin level = $${fm(bal,2)} ÷ $${fm(r.margin,2)} × 100 = ${fm(r.level,1)}%.`);
-  st.push(q==='USD'?`One pip = ${r.pip} × ${fm(r.units,0)} = $${fm(r.pipUSD,2)}.`:`One pip = ${r.pip} × ${fm(r.units,0)} ÷ ${px} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`);
+  st.push(q==='USD'?`One pip = ${r.pip} × ${fm(r.units,0)} = $${fm(r.pipUSD,2)}.`:c?`One pip = ${r.pip} × ${fm(r.units,0)} = ${fm(r.pip*r.units,cq)} ${q}, then ${fm(r.pip*r.units,cq)}${cvTxt} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`:`One pip = ${r.pip} × ${fm(r.units,0)} ÷ ${px} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`);
   st.push(`Stop-out distance = ($${fm(bal,2)} − 50% × $${fm(r.margin,2)}) ÷ $${fm(r.pipUSD,2)} = ${fm(Math.max(r.stopPips,0),0)} pips. This is an estimate; your broker's rules and spread will differ.`);
   $('#mg-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
   $('#mg-tbl').innerHTML=[0,25,50,100,200].map(n=>{const loss=n*r.pipUSD,eq=bal-loss,lv=eq/r.margin*100;return `<tr><td>${n} pips</td><td>−$${fm(loss,2)}</td><td>${eq>0?fm(lv,0)+'%':'0%'}</td><td>${eq>0?status(lv):'Account wiped out'}</td></tr>`}).join('')}
- sel.addEventListener('change',load);['#mg-bal','#mg-lots','#mg-px'].forEach(s=>$(s).addEventListener('input',run));$('#mg-lev').addEventListener('change',run);
+ sel.addEventListener('change',load);['#mg-bal','#mg-lots','#mg-px','#mg-cv'].forEach(s=>$(s).addEventListener('input',run));$('#mg-lev').addEventListener('change',run);
  load();
 })();
 </script>
@@ -897,6 +1166,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .pv-f{font:600 15px/1.4 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
 .pv-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
 .pv-tbl th,.pv-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.pv-tbl th:first-child,.pv-tbl td:first-child{text-align:left}
+.pv-bar{display:block;height:8px;border-radius:4px;background:var(--acc);margin:4px 0 0 auto;min-width:2px}
 .pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pv-seg label{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0;cursor:pointer}
 .pv-seg input{width:22px;min-height:0;height:22px}
@@ -946,17 +1216,104 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value and a 20-pip move for <span id="pv-lpair">EUR/USD</span></caption>
    <thead><tr><th scope="col">Size</th><th scope="col">Units</th><th scope="col">1 pip</th><th scope="col">20 pips</th></tr></thead><tbody id="pv-lots-tbl"></tbody></table>
  </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>One pip across pairs</h3>
+  <p class="tag">Same size as above (<span id="pv-xsize">0.50 lots</span>), but different pairs. A pip is not always worth $10 per lot. It depends on the quote currency (the second one) and the price. When the USD is the quote, as in EUR/USD, a 1-lot pip is exactly $10. When the USD is the base, as in USD/JPY, or for a cross like EUR/GBP, the pip is first worth an amount in the other currency, which is then converted to dollars. This table uses the example prices from the list, not live prices.</p>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value in USD at example prices. Each bar's length matches the dollar amount.</caption>
+   <thead><tr><th scope="col">Pair</th><th scope="col">How it converts</th><th scope="col">1 pip</th></tr></thead><tbody id="pv-x-tbl"></tbody></table>
+ </div>
 </div></section>
+<section class="band" id="spreadcalc" style="padding-top:0"><div class="wrap">
+ <h2>7g. Spread cost calculator</h2>
+ <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours). This calculator covers the spread and commission only. For swap and slippage, and why every cost matters, read <a href="#costs">7i. The full cost of a trade</a>.</p>
+ <div class="panel calc">
+  <div>
+   <label for="sc-pair">Currency pair</label><select id="sc-pair"></select>
+   <div class="pair">
+    <div><label for="sc-lots">Size (lots)</label><input id="sc-lots" type="text" inputmode="decimal" value="0.5" autocomplete="off"></div>
+    <div><label for="sc-sp">Spread (pips)</label><input id="sc-sp" type="text" inputmode="decimal" value="1.2" autocomplete="off"></div>
+    <div id="sc-pxw"><label for="sc-px">Price of this pair</label><input id="sc-px" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="sc-co">Commission ($ per lot, round trip)</label><input id="sc-co" type="text" inputmode="decimal" value="0" autocomplete="off"></div>
+    <div id="sc-cvw"><label for="sc-cv" id="sc-cvl">Conversion rate</label><input id="sc-cv" type="text" inputmode="decimal" autocomplete="off"></div>
+   </div>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. The price box only shows for pairs where USD comes first, because that is when the price is needed to turn the cost into dollars. Many brokers charge no commission and build their fee into the spread, so 0 is a fair start.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Cost of this trade (spread plus commission)</div>
+   <div class="big" id="sc-big">—</div>
+   <p class="warn" id="sc-warn"></p>
+   <div class="pv-f" id="sc-form"></div>
+   <ol class="pv-steps" id="sc-steps"></ol>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Spread comparison for your size</h3>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Cost grows in a straight line with the spread. Wider means more expensive.</caption>
+   <thead><tr><th scope="col">Spread</th><th scope="col">Cost</th><th scope="col"><span aria-hidden="true">Bar</span></th></tr></thead><tbody id="sc-tbl"></tbody></table>
+ </div>
+</div></section>
+<script>
+(function(){
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600],['GBP/USD','GBP','USD',1.3300],['AUD/USD','AUD','USD',0.6600],['USD/JPY','USD','JPY',150.00],['USD/CHF','USD','CHF',0.8000],['USD/CAD','USD','CAD',1.3800],['EUR/JPY','EUR','JPY',174.00],['EUR/GBP','EUR','GBP',0.8700]];
+ const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
+ const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ /* Pure maths, checked by hand. conv = USD value of 1 quote-currency unit (crosses only). */
+ function spreadCost(p){const pip=p.quote==='JPY'?0.01:0.0001,units=p.lots*100000,toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,pipUSD=pip*units*toUSD,spreadUSD=p.spread*pipUSD,comm=p.comm*p.lots;
+  return {pip,units,toUSD,pipUSD,spreadUSD,comm,total:spreadUSD+comm}}
+ window.spreadCost=spreadCost;
+ const sel=$('#sc-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+ const P=()=>PAIRS[+sel.value];
+ function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ function load(){const p=P(),c=conv(p);$('#sc-px').value=p[3];$('#sc-pxw').style.display=p[1]==='USD'?'':'none';$('#sc-cvw').style.display=c?'':'none';if(c){$('#sc-cvl').textContent=c.lab;$('#sc-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),w=$('#sc-warn'),q=p[2],f=fm;
+  const lots=num($('#sc-lots').value),sp=num($('#sc-sp').value),px=p[1]==='USD'?num($('#sc-px').value):p[3],co=num($('#sc-co').value),cv=c?num($('#sc-cv').value):1;
+  ['#sc-steps','#sc-tbl'].forEach(s=>$(s).innerHTML='');$('#sc-form').textContent='';w.textContent='';
+  let err='';
+  if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
+  else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
+  else if(!(sp>=0))err='Enter the spread in pips as 0 or more, for example 1.2.';
+  else if(sp>200)err='That spread looks too wide for a normal quote. Spreads are in pips, so 1.2 means 1.2 pips.';
+  else if(!(px>0))err='Enter a price above 0, such as '+p[3]+'.';
+  else if(!(co>=0))err='Commission must be 0 or more. Use 0 if your broker charges none.';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0.';
+  if(err){$('#sc-big').textContent='—';w.textContent=err;return}
+  const r=spreadCost({base:p[1],quote:q,lots,spread:sp,price:px,comm:co,conv:c?(c.inv?1/cv:cv):null}),pq=r.pip*r.units;
+  $('#sc-big').textContent='$'+f(r.total);
+  $('#sc-form').textContent='Spread cost = spread (pips) × pip value. Total = spread cost + commission.';
+  const st=[`Pip size for ${p[0]} is ${r.pip}${q==='JPY'?' because it is a yen pair':''}. Units = ${f(lots)} lots × 100,000 = ${f(r.units,0)}.`];
+  if(q==='USD')st.push(`Quote currency is USD, so one pip = ${r.pip} × ${f(r.units,0)} = $${f(r.pipUSD)}.`);
+  else if(p[1]==='USD')st.push(`USD is the base, so one pip = ${r.pip} × ${f(r.units,0)} ÷ ${px} = $${f(r.pipUSD)}.`);
+  else st.push(`Cross pair: one pip = ${f(pq,q==='JPY'?0:2)} ${q} × ${f(r.toUSD,6)} USD per ${q} = $${f(r.pipUSD)}.`);
+  st.push(`Spread cost = ${f(sp,1)} pips × $${f(r.pipUSD)} = $${f(r.spreadUSD)}.`);
+  st.push(`Commission = $${f(co)} × ${f(lots)} lots = $${f(r.comm)}.`);
+  st.push(`Total = $${f(r.spreadUSD)} + $${f(r.comm)} = $${f(r.total)}. Price has to move far enough your way to earn this back before the trade breaks even.`);
+  st.push(`In pips: $${f(r.total)} ÷ $${f(r.pipUSD)} per pip = ${f(r.total/r.pipUSD,1)} pips. That is how far price must move your way before this trade breaks even, before any swap or slippage.`);
+  $('#sc-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
+  const L=[0.5,1,2,3,5];if(!L.some(n=>Math.abs(n-sp)<1e-9))L.push(sp);L.sort((a,b)=>a-b);
+  $('#sc-tbl').innerHTML=L.map(n=>{const len=Math.min(20,Math.max(1,Math.round(n*2))),you=Math.abs(n-sp)<1e-9;return `<tr${you?' style="font-weight:700"':''}><td>${f(n,1)} pips${you?' (yours)':''}</td><td>$${f(n*r.pipUSD)}</td><td style="text-align:left;font-family:monospace" aria-hidden="true">${'█'.repeat(len)}</td></tr>`}).join('');
+ }
+ sel.addEventListener('change',load);['#sc-lots','#sc-sp','#sc-px','#sc-co','#sc-cv'].forEach(s=>$(s).addEventListener('input',run));
+ load();
+})();
+</script>
 <section class="band" id="myths" style="padding-top:0"><div class="wrap">
  <h2>7e. Myth vs reality</h2>
- <p>Some ideas about forex spread fast online and are wrong. Here are six common ones. Educational only. Not financial advice.</p>
+ <p>Some ideas about forex spread fast online and are wrong. Here are some common ones. Educational only. Not financial advice.</p>
  <div class="myths">
   <div class="panel myth"><p class="mm">Myth: Forex is a quick way to get rich.</p><p><span class="mr">Reality:</span> Most beginners lose money early, and no one can promise profit. Treat it as a skill to practise on a demo account, with money you can afford to lose.</p></div>
   <div class="panel myth"><p class="mm">Myth: Leverage is free money.</p><p><span class="mr">Reality:</span> Leverage is borrowed buying power. It multiplies losses as much as gains, and your broker can close your trades if your margin runs low.</p></div>
   <div class="panel myth"><p class="mm">Myth: More trades means more profit.</p><p><span class="mr">Reality:</span> Every trade pays the spread, so more trades usually means more costs. Trading often can also push you to take poor setups. Fewer, planned trades are easier to review.</p></div>
   <div class="panel myth"><p class="mm">Myth: A stop-loss guarantees my loss stays small.</p><p><span class="mr">Reality:</span> A stop-loss is an order, not a promise. In fast news moves, price can jump past it and you may be filled worse than planned (slippage).</p></div>
+  <div class="panel myth"><p class="mm">Myth: "Zero commission" means trading is free.</p><p><span class="mr">Reality:</span> You still pay the spread on every trade, and maybe swap and slippage too. Brokers with no commission often have a wider spread instead. Add up all the costs in pips before you compare. See <a href="#costs">Trading costs</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: The right indicator will tell me where price goes next.</p><p><span class="mr">Reality:</span> Indicators are worked out from past prices, so they show what already happened, a little late. They can help you describe the trend, but none of them can see the future. See <a href="#indicators">Indicators</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: If I win most of my trades, I must be making money.</p><p><span class="mr">Reality:</span> Win rate is only half the story. Winning 7 trades of $10 (+$70) and losing 3 trades of $30 (−$90) leaves you $20 down, even though you won 70% of the time. Compare the size of your wins and losses, not just how often you win.</p></div>
   <div class="panel myth"><p class="mm">Myth: A pair that has fallen a lot must bounce back soon.</p><p><span class="mr">Reality:</span> Prices have no memory and no "fair" level they must return to. A pair can keep falling for weeks or months. A big drop alone is not a reason to buy; you still need a plan and a stop-loss.</p></div>
+  <div class="panel myth"><p class="mm">Myth: Good news for a country always makes its currency rise.</p><p><span class="mr">Reality:</span> Price moves on surprise, not on good or bad. If strong data was already expected, the currency may barely move, or even fall. See <a href="#news">News and economic events</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A small account can grow fast if I just use more leverage.</p><p><span class="mr">Reality:</span> More leverage makes losses bigger and faster too. At 1:30, a $500 account controls $500 &times; 30 = $15,000. A 2% move against you costs $15,000 &times; 0.02 = $300, which is 60% of the account. Growing a small account takes time, if it grows at all, and that is normal.</p></div>
+  <div class="panel myth"><p class="mm">Myth: If I make money on a demo account, I will make the same with real money.</p><p><span class="mr">Reality:</span> Demo practice is useful, but it is not the same. Real money brings fear and greed, which change how you act. Real fills can also be worse, especially around news. If you ever go live, start very small and expect your results to be different.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A good risk:reward ratio means the trade will make money.</p><p><span class="mr">Reality:</span> The ratio only compares your planned loss with your planned gain. It says nothing about how likely the trade is to win. A far target that price rarely reaches can lose more often than a close one, so a "1:5" plan can still lose money over time.</p></div>
+  <div class="panel myth"><p class="mm">Myth: The bigger chart is always right.</p><p><span class="mr">Reality:</span> A daily or weekly chart shows the bigger picture, but trends still end. A higher timeframe also needs a wider stop, so you must trade a smaller size to keep the same risk. It helps you see more, not know more. See <a href="#timeframes">Timeframes</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: Good traders win almost every trade.</p><p><span class="mr">Reality:</span> Many experienced traders lose often, sometimes on half their trades or more. What matters is keeping each loss small and planned. Anyone who says they almost never lose is likely leaving out the losses.</p></div>
  </div>
 </div></section>
 <script>
@@ -1012,7 +1369,14 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   if(mine>0&&mine<=1000&&!L.some(x=>Math.abs(x[1]-mine)<1e-9))L.push([fm(mine,2)+' lots',mine]);
   t.innerHTML=L.map(x=>{const r=pipCalc({base:p[1],quote:p[2],lots:x[1],entry:en,conv:cvU}),you=Math.abs(x[1]-mine)<1e-9;
    return `<tr${you?' style="font-weight:700"':''}><td>${x[0]}${you?' (your size)':''}</td><td>${fm(r.units,0)}</td><td>$${fm(r.pvUSD,2)}</td><td>$${fm(20*r.pvUSD,2)}</td></tr>`}).join('')}
- const run0=run;run=function(){run0();lotTable()};
+ function pairTable(){const t=$('#pv-x-tbl'),lots=num($('#pv-lots').value),jpy=PAIRS[3][3],gbp=PAIRS[1][3],cur=+sel.value;
+  if(!(lots>0&&lots<=1000)){t.innerHTML='<tr><td colspan="3">Enter a valid size above to fill this table.</td></tr>';return}
+  $('#pv-xsize').textContent=fm(lots,2)+' lots';
+  const R=PAIRS.map((p,i)=>{const q=p[2],cv=p[1]==='USD'||q==='USD'?null:(q==='JPY'?1/jpy:gbp),r=pipCalc({base:p[1],quote:q,lots,entry:p[3],conv:cv}),
+   pq=fm(r.pvQuote,q==='JPY'?0:2)+' '+q,how=q==='USD'?'Quote is USD, no conversion':p[1]==='USD'?pq+' ÷ '+fm(p[3],p[4]):pq+(q==='JPY'?' ÷ '+fm(jpy,2)+' (USD/JPY)':' × '+fm(gbp,4)+' (GBP/USD)');
+   return {p,i,r,how}}),max=Math.max(...R.map(x=>x.r.pvUSD));
+  t.innerHTML=R.map(x=>`<tr${x.i===cur?' style="font-weight:700"':''}><td>${x.p[0]}${x.i===cur?' (selected)':''}</td><td>${x.how}</td><td>$${fm(x.r.pvUSD,2)}<span class="pv-bar" aria-hidden="true" style="width:${(x.r.pvUSD/max*100).toFixed(1)}%"></span></td></tr>`).join('')}
+ const run0=run;run=function(){run0();lotTable();pairTable()};
  sel.addEventListener('change',load);['#pv-lots','#pv-en','#pv-ex','#pv-cv'].forEach(s=>$(s).addEventListener('input',run));
  document.querySelectorAll('input[name=pv-dir]').forEach(e=>e.addEventListener('change',run));
  load();
@@ -1042,6 +1406,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <li>No licence number, or one you cannot find on the regulator's site.</li>
   <li>Pressure to send more money, or excuses and fees when you ask to withdraw.</li>
   <li><b>Signal sellers and "gurus"</b> who show screenshots of winning trades, rented cars or testimonials. Screenshots are easy to fake or cherry-pick, and you cannot see the losers.</li>
+  <li>Trading robots or "AI bots" sold with a backtest chart and a promise of steady returns. A backtest can be tuned to fit the past.</li>
   <li>A stranger offering to "recover" money you already lost, for an upfront fee. This is usually a second scam.</li>
  </ul>
  <p class="tag"><b>Quick safety habits:</b> never share your password or let anyone trade your account; never send money by crypto or bank transfer to a person; find the broker's website yourself through the regulator's register, not through a link in a message; and if it feels rushed, stop. This lesson does not recommend any broker. Always do your own checks.</p>
@@ -1065,6 +1430,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>What this tells you:</b> a pile of winning screenshots says nothing about the losses. Without a full, checkable record of every trade, you cannot know if a seller makes money at all.</li>
   </ul>
  </div>
+ <div class="panel" style="margin-top:12px">
+  <h3>Cautionary example: buying a trading robot (made-up numbers)</h3>
+  <p>An ad offers a "trading robot" for $499. It shows a backtest chart that turns $1,000 into $9,000 over two years, with almost no losing months.</p>
+  <ul>
+   <li><b>How that chart can be made:</b> the seller tries hundreds of settings on old prices and shows only the one that fit best. That setting was tuned to the past, so it can fall apart on new prices. This is called overfitting.</li>
+   <li><b>What the backtest leaves out:</b> often the real spread, commission, swap and slippage. Take 2 pips of costs off each of 1,000 small trades and a lot of that "profit" can vanish.</li>
+   <li><b>What you actually know:</b> the $499 is gone the day you pay it. The robot's future results are unknown, and it will keep trading through news and losing streaks unless you stop it.</li>
+   <li><b>What this tells you:</b> a robot follows rules faster than you can. It does not know anything about the future that you don't. If it really made steady money, the seller would have little reason to sell it for $499.</li>
+  </ul>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> A backtest is a story about the past, told by whoever ran it. If you test any automated idea, run it on a demo account with live prices for months, and count every cost, before you let it near real money.</p>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> picking a broker because it offers the highest leverage or a big bonus. Those can push you to take more risk than you can afford. Safe handling of your money matters more. Open a free <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first to test the platform before depositing anything.</p>
  <p class="rcheck"><b>Reality check:</b> If someone from a broker calls or messages you as your "account manager" and urges you to deposit more, trade bigger, or "win back" a loss, treat them as a salesperson, not a coach. Their job is usually sales, not protecting your money. A good broker does not need to pressure you, and you can always say no and hang up.</p>
  <h3>Key takeaways</h3>
@@ -1173,6 +1549,27 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <table class="rg-tbl"><thead><tr><th>Loss</th><th>Gain needed to recover</th></tr></thead><tbody id="dd-rows"></tbody></table>
    <p class="tag">Ten losses in a row at 1% risk is about a 9.6% drawdown. At 10% risk it would be about 65%. This is why small risk per trade matters.</p></div>
  </div>
+ <div class="panel calc" id="ls" style="margin-top:18px">
+  <div>
+   <h3>Losing-streak tester</h3>
+   <p style="font-size:15px">Losing streaks happen with every method, even ones that work over time. Pick a risk per trade and a run of losses to see what is left. If you win half your trades, the chance that your next 5 trades all lose is 0.5 × 0.5 × 0.5 × 0.5 × 0.5, about 3%, or 1 in 32. Over 100 trades, a run of 5 or more losses somewhere is more likely than not (about 81%).</p>
+   <div class="pair">
+    <div><label for="ls-bal">Account size (USD)</label><input id="ls-bal" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
+    <div><label for="ls-rp">Risk per trade (%)</label><input id="ls-rp" type="number" min="0" step="0.1" inputmode="decimal" value="1"></div>
+    <div><label for="ls-n">Losses in a row (1 to 50)</label><input id="ls-n" type="number" min="1" max="50" step="1" inputmode="numeric" value="10"></div>
+   </div>
+   <p class="tag" style="margin-top:8px">This assumes you risk the same percent of whatever is left after each loss, so each loss is a little smaller in dollars. It ignores spread, slippage and fees, and price can gap past a stop, so a real streak can cost more.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Account left after the streak</div>
+   <div class="big" id="ls-out">$0.00</div>
+   <p class="warn" id="ls-warn"></p>
+   <div class="pv-f">left = account × (1 − risk%)<sup>losses</sup></div>
+   <ol class="rg-steps" id="ls-steps"></ol>
+   <table class="rg-tbl"><thead><tr><th>Risk per trade</th><th>Drawdown after <span id="ls-nh">10</span> losses</th><th>Gain needed</th></tr></thead><tbody id="ls-rows"></tbody></table>
+   <p class="tag" style="margin-top:10px">Learning tool with made-up numbers, not a recommendation and not a prediction. Educational only. Not financial advice.</p>
+  </div>
+ </div>
  <div class="panel alg">
   <h3>Think of it like... a jacket on sale, then back to full price</h3>
   <p>A $100 jacket goes on sale at 50% off, so it costs $50. To get back to $100, the price does not go up 50%. It has to go up 100%, because $50 more is all of $50. An account works the same way. After a loss, you are starting from a smaller amount, so you need a bigger percentage gain just to get back to where you were.</p>
@@ -1221,6 +1618,26 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    (lots<0.01?'<li>That is below the smallest size of 0.01 lots, so this stop is too wide for this risk.</li>':'<li>Rounded down to '+fm(lots)+' lots, a stop hit loses about $'+fm(real)+'</li>');
  }
  ['sz-bal','sz-rp','sz-sl','sz-r','sz-pv','sz-pt'].forEach(i=>{$('#'+i).addEventListener('input',run);$('#'+i).addEventListener('change',run)});
+ function streak(){
+  const bal=+$('#ls-bal').value,rp=+$('#ls-rp').value,n=+$('#ls-n').value,w=$('#ls-warn'),o=$('#ls-out'),st=$('#ls-steps'),rows=$('#ls-rows');
+  let m='';
+  if(!(bal>0))m='Enter an account size above 0.';
+  else if(!(rp>0))m='Enter a risk percent above 0.';
+  else if(rp>=100)m='Risk percent must be below 100.';
+  else if(!(n>=1&&n<=50&&Number.isInteger(n)))m='Enter a whole number of losses from 1 to 50.';
+  if(m){w.textContent=m;o.textContent='n/a';st.innerHTML='';rows.innerHTML='';return}
+  const dd=r=>1-Math.pow(1-r/100,n),gn=d=>d/(1-d)*100,keep=Math.pow(1-rp/100,n),left=bal*keep,d=1-keep;
+  o.textContent='$'+fm(left);
+  w.textContent=d>=0.5?'Half or more of the account is gone. Recovering needs a gain of 100% or more, which is never certain.':(rp>2?'Above the common 1% to 2% rule of thumb. Be very careful.':'');
+  st.innerHTML='<li>Each loss keeps 100% − '+rp+'% = '+fm(100-rp,1)+'% of the account</li>'+
+   '<li>After '+n+' losses: '+fm(1-rp/100,4)+'<sup>'+n+'</sup> = '+fm(keep,4)+'</li>'+
+   '<li>Account left = $'+fm(bal)+' × '+fm(keep,4)+' = $'+fm(left)+'</li>'+
+   '<li>Drawdown = 1 − '+fm(keep,4)+' = '+fm(d*100,1)+'%, so you would need a '+fm(gn(d),1)+'% gain to get back</li>';
+  $('#ls-nh').textContent=n;
+  rows.innerHTML=[...new Set([1,2,5,10,rp])].sort((a,b)=>a-b).map(r=>'<tr'+(r===rp?' style="font-weight:700"':'')+'><td>'+r+'%</td><td>'+fm(dd(r)*100,1)+'%</td><td>'+fm(gn(dd(r)),1)+'%</td></tr>').join('');
+ }
+ ['ls-bal','ls-rp','ls-n'].forEach(i=>$('#'+i).addEventListener('input',streak));
+ streak();
  $('#rr-rows').innerHTML=[[1,'1:1'],[1.5,'1:1.5'],[2,'1:2'],[3,'1:3']].map(a=>'<tr><td>'+a[1]+'</td><td>'+fm(100/(1+a[0]),1)+'%</td></tr>').join('');
  $('#dd-rows').innerHTML=[5,10,20,30,50].map(l=>'<tr><td>'+l+'%</td><td>'+fm(l/(100-l)*100,1)+'%</td></tr>').join('');
  run();
@@ -1246,6 +1663,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p><a href="#glossary" class="gterm" data-g="Slippage">Slippage</a> happens when your order fills at a different price from the one you expected. It is most common with market orders and stop-losses during fast news or when the market opens after the weekend. A normal stop-loss is not a promise of an exact price. Limit orders do not fill at a worse price, but they may not fill at all. Slippage can sometimes go in your favour, but plan for it to cost you.</p>
  <h3>5. Add it up: your break-even point</h3>
  <p>Your <a href="#glossary" class="gterm" data-g="Break-even">break-even</a> point is how far price must move in your favour just to cover all the costs. A good habit is to turn every cost into pips, then add them. If a trade needs 4 pips just to break even, a 5-pip target leaves almost nothing.</p>
+ <div class="panel alg">
+  <h3>Think of it like... a taxi's starting fare</h3>
+  <p>When you get into a taxi, the meter already shows a starting fare before the car moves. On a short ride, that starting fare is a big part of the bill. On a long ride, it hardly matters. Trading costs work the same way. The spread (and any commission) is charged the moment you open the trade, so you start a little behind. Slippage is like a traffic delay: you only find out what it cost at the end.</p>
+  <p class="stops"><b>Where it stops working:</b> a taxi always takes you where you asked to go. A trade can go the wrong way, and then the costs are added to your loss. Also, far targets are not "better value": price reaches far targets less often than near ones.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A mini lot of EUR/USD, where 1 pip is about $1. All the costs together come to 3 pips, so $3.</p>
+  <ul>
+   <li><b>10-pip target:</b> $10 before costs, $10 - $3 = <b>$7</b> after. Costs take 3 &divide; 10 = <b>30%</b> of the gain.</li>
+   <li><b>50-pip target:</b> $50 before costs, $50 - $3 = <b>$47</b> after. Costs take 3 &divide; 50 = <b>6%</b>.</li>
+   <li><b>If a 10-pip stop is hit:</b> $10 loss plus $3 costs = <b>$13</b> lost. Costs never make a loss smaller.</li>
+  </ul>
+ </div>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>You buy 1 mini lot of EUR/USD (10,000 euros). On this pair, 1 <a href="#glossary" class="gterm" data-g="Pip">pip</a> is worth about $1 for a mini lot. Your target is 20 pips. Your broker's costs in this example:</p>
@@ -1301,6 +1730,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>What that does not mean:</b> 20 trades is a tiny sample, and the <a href="#glossary" class="gterm" data-g="Spread">spread</a> and slippage would shrink that $40. The next 20 trades could easily lose. Keep testing before you risk real money.</li>
   </ul>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... a shopping list written at home</h3>
+  <p>You write a shopping list at home, when you are calm and not hungry. In the store, the smell of fresh bread and the "today only" signs pull at you. The list keeps you to what you decided you need, and to your budget. A trading plan is your list. You write it before the charts are moving, so a fast candle or an exciting headline doesn't decide for you.</p>
+  <p class="stops"><b>Where it stops working:</b> a shopping list almost always gets you your groceries. A trading plan does not promise any profit. Its job is to keep your losses small and your choices steady, so you can learn what works. Following a plan and still losing for a while is normal.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Say your demo account is $2,000. Your plan allows 1% risk per trade and a 2% daily loss limit.</p>
+  <ul>
+   <li><b>Your budget per trade:</b> 1% of $2,000 = 0.01 &times; $2,000 = <b>$20</b>.</li>
+   <li><b>Your budget for the day:</b> 2% of $2,000 = 0.02 &times; $2,000 = <b>$40</b>.</li>
+   <li><b>Two losing trades:</b> 2 &times; $20 = $40. The daily budget is used up, so you stop, even if a third chart "looks perfect".</li>
+   <li><b>Without the list:</b> a frustrated third trade at double size risks another $40, and a loss would make the day &minus;$80, twice what you planned.</li>
+  </ul>
+ </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> writing a plan and then ignoring it the moment a trade feels exciting. The plan only helps if you follow it when it is hard, such as staying out after hitting your daily loss limit. Keep it short enough to read before every trade.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -1311,6 +1753,64 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <li>Review on a schedule and change one thing at a time.</li>
  </ul>
 <div class="quiz" data-q="plan"></div>
+</div></section>
+
+<section class="band" id="demo" style="padding-top:0"><div class="wrap">
+ <h2>8c. Practising on a demo account, the right way</h2>
+ <p>Almost every lesson on this page says "practise on a demo account first". This lesson shows how to make that practice count. A demo used badly can teach bad habits. A demo used well is the cheapest way to learn. Educational only. Not financial advice.</p>
+ <h3>1. What a demo account is</h3>
+ <p>A <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> is a practice account from a <a href="#glossary" class="gterm" data-g="Broker">broker</a>. It shows live prices, but the money is fake. You can place orders, set a stop-loss and watch trades win or lose without risking a cent. A <a href="#glossary" class="gterm" data-g="Live account">live account</a> is the real thing, where every win and loss is real money. Many brokers offer a demo for free, and some close it after a set number of days.</p>
+ <h3>2. Make it as real as you can</h3>
+ <ul>
+  <li><b>Use a real balance.</b> Change the starting balance to the amount you might one day deposit. Many demos start with a huge balance, like $100,000, which makes big trades feel normal.</li>
+  <li><b>Use your real size.</b> Pick your <a href="#glossary" class="gterm" data-g="Lot">lot</a> size from your <a href="#glossary" class="gterm" data-g="Risk per trade">risk per trade</a>, exactly as you would with real money.</li>
+  <li><b>Follow your plan.</b> Trade only the setup in your <a href="#plan">trading plan</a>, at the hours you would really trade. This is called <a href="#glossary" class="gterm" data-g="Forward testing">forward testing</a>.</li>
+  <li><b>Log everything.</b> Write every trade in the <a href="#journal">journal</a>, including the losers and the ones you are embarrassed about.</li>
+ </ul>
+ <h3>3. What a demo cannot teach you</h3>
+ <p>A demo is useful, but it is not the same as real trading. Fake money does not make your heart race, so it does not test your nerves. Most people find it much harder to stick to their rules once real money is at stake. Your orders can also be filled differently. On a live account you can get <a href="#glossary" class="gterm" data-g="Slippage">slippage</a>, and the <a href="#glossary" class="gterm" data-g="Spread">spread</a> can widen around big news, so live results are often a little worse than demo results. Good demo results never guarantee real ones.</p>
+ <h3>4. When to think about real money</h3>
+ <p>There is no deadline, and staying on a demo is a fine choice. A sensible minimum is 30 or more demo trades that follow your plan, with a written record of each one. Then work through the <a href="#path">"Ready for real money?"</a> checklist honestly. If you do move to a live account, start with a much smaller size than you used on demo, and only with money you can afford to lose.</p>
+ <div class="panel" style="margin-bottom:12px">
+  <h3>Cautionary example: paying for a "funded trader" challenge (made-up numbers)</h3>
+  <p>An ad says: "Don't risk your own money. Pass our challenge, trade our $50,000 account and keep 80% of the profit." The challenge costs <b>$300</b>.</p>
+  <ul>
+   <li><b>The rules:</b> make $4,000 (8%) within 30 days, and never be down more than $2,500 (5%) in total. Break a rule and the challenge ends.</li>
+   <li><b>The pressure:</b> the target is bigger than the loss limit, and there is a clock. That pushes you to trade bigger and more often than your plan allows. Even at a careful 1% risk ($500 a trade), five losses in a row would use up the whole $2,500 limit.</li>
+   <li><b>What you actually know:</b> the $300 is gone whether you pass or fail. Paying again for "one more try" after a fail is chasing losses with a different name.</li>
+   <li><b>Read the small print:</b> the "funded" account is often a simulated (demo) account, and the firm sets the rules for when it pays out. Many of these firms are not licensed as brokers, so the protections in <a href="#broker">7e</a> may not apply.</li>
+   <li><b>What this tells you:</b> the fee is certain and the payout is not. A challenge is not a cheaper way to start. It is a paid test with stricter rules than your own demo.</li>
+  </ul>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> You can copy any challenge's target and loss limit on a free demo account. If you can't stay inside those rules for free, paying for the same test will not change that.</p>
+ <div class="panel">
+  <h3>Worked example (made-up numbers)</h3>
+  <p>Sam opens a demo account. It starts with $100,000 of fake money. Sam plans to deposit $1,000 one day, and the plan says to risk 1% per trade.</p>
+  <ul>
+   <li><b>If Sam keeps the $100,000 balance:</b> 1% risk is <b>$1,000</b> per trade. A single loss feels like nothing, because it is only 1% of a huge fake pile.</li>
+   <li><b>On a real $1,000 account:</b> 1% risk is <b>$10</b> per trade. That is 100 times smaller.</li>
+   <li><b>The bad habit:</b> on the big demo, Sam starts trading 1 full lot because it "feels small". With a 20-pip stop on EUR/USD, that is about $10 per pip, or <b>$200</b> lost on one trade. On a real $1,000 account, that is 20% gone in one go.</li>
+   <li><b>The better way:</b> Sam resets the demo to $1,000 and risks $10 a trade. With a 20-pip stop, that is $10 &divide; 20 = $0.50 per pip, a size of about 0.05 lots. Now every demo trade looks like the real thing.</li>
+  </ul>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... learning to drive in an empty parking lot</h3>
+  <p>An empty lot is a great place to learn the pedals, the mirrors and how to park. You can make mistakes and nothing bad happens. A demo account is the same: you learn the buttons, the order types and your plan without risking money. But an empty lot does not teach you rush-hour traffic, and a demo does not teach you how it feels when real money is moving.</p>
+  <p class="stops"><b>Where it stops working:</b> after enough practice, most people do become safe drivers. A good demo record does not mean you will make money with real money. Many people who do well on demo still lose when they go live, so treat demo results as practice, not proof.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>On demo, you buy 0.1 lots of EUR/USD (about $1 per pip) with a 20-pip stop. If the stop is hit, you lose 20 &times; $1 = <b>$20</b>, exactly as planned.</p>
+  <p>On a live account, the same stop is hit during a fast news move and fills 5 pips worse (slippage). Now the loss is 25 &times; $1 = <b>$25</b>. That is $5, or 25%, more than you planned. This is one of the "traffic" problems an empty lot cannot show you.</p>
+ </div>
+ <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> treating the demo like a video game, with huge sizes and random trades, then expecting the same results with real money. Another is rushing to a live account after a few lucky demo wins. A short winning streak proves very little. Judge yourself on 30 or more trades and on whether you followed your rules.</p>
+ <h3>Key takeaways</h3>
+ <ul>
+  <li>A demo account uses live prices and fake money, so you can practise without risk.</li>
+  <li>Set the balance and lot size to match what you would really use.</li>
+  <li>Trade only your plan, and log every trade in a journal.</li>
+  <li>A demo does not test your emotions, and live fills can be worse.</li>
+  <li>There is no rush to go live. If you do, start smaller than on demo.</li>
+ </ul>
+<div class="quiz" data-q="demo"></div>
 </div></section>
 
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
@@ -1365,6 +1865,28 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p>Your memory edits itself and remembers the wins. A journal records what you planned, what you did and how you felt, so patterns show up after 20 to 30 trades. Use the trade journal in section 8 above, or print the template below.</p>
    <p class="tag">Educational only. Not financial advice. Practise on a demo account first.</p></div>
  </div>
+ <p class="rcheck"><b>Reality check:</b> Knowing the names of these feelings does not switch them off. Everyone who trades feels fear and greed, including people who have done it for years. The aim is not to feel nothing. It is to keep your risk small and your rules written down, so you can follow them even when you feel the pull.</p>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: adding to a losing trade (made-up numbers)</h3>
+  <p>A beginner buys 0.1 lots of EUR/USD at 1.1000, so each pip is worth about $1. The plan says the stop-loss goes at 1.0980, a 20-pip loss of about $20.</p>
+  <p>Price drops to 1.0980. Instead of taking the loss, they cancel the stop and buy another 0.1 lots there, telling themselves it is a "better price". Their average entry is now 1.0990, so price only has to come back 10 pips for them to break even. That is what makes this habit so tempting.</p>
+  <p>Price keeps falling to 1.0940 and they finally close both trades. The first trade lost 60 pips (about $60) and the second lost 40 pips (about $40). The total is about <b>$100, five times the $20 they planned to risk</b>, from one idea that was already wrong.</p>
+  <p>Adding to a loser doubles down on a trade the market has already said no to. If your stop is hit, the plan has done its job. Take the small loss, write it in your <a href="#journal">journal</a>, and wait for the next setup.</p>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: chasing a move you saw online (made-up numbers)</h3>
+  <p>EUR/USD climbs 80 pips in an hour after a headline. A beginner's feed fills with screenshots of winning trades and posts saying "it's going higher". Afraid of missing out, they buy 0.1 lots at 1.1080, near the top of the move, with no plan and no stop-loss. Each pip is worth about $1.</p>
+  <p>The move runs out of buyers and price slips back to 1.1030 within the hour. They are down 50 pips, about <b>$50</b>, on a trade they never planned. With no stop, they have no idea where to get out, so they hold and hope.</p>
+  <p>By the time a move is all over social media, much of it may have already happened. Entering late usually means your stop has to be far away, or you skip it, and both mean a bigger loss if price turns. People post their wins far more often than their losses, so a busy feed tells you about excitement, not about what price will do next.</p>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: closing winners early out of fear (made-up numbers)</h3>
+  <p>A beginner's plan risks $10 on each trade and aims for $20, a 1:2 <a href="#glossary" class="gterm" data-g="R:R">risk:reward</a>. Over 10 practice trades, 4 reach their target and 6 hit the stop-loss.</p>
+  <ul>
+   <li><b>Following the plan:</b> 4 wins x $20 = $80 won. 6 losses x $10 = $60 lost. Result: <b>$20 up</b>.</li>
+   <li><b>Closing early out of fear:</b> on the same 4 winning trades, price wobbles and they grab $5 each "before it disappears". 4 x $5 = $20 won. The 6 losses still cost $60. Result: <b>$40 down</b>.</li>
+   <li><b>Why it hurts so much:</b> at 1:2 you need to win about 1 trade in 3 (33%) to break even, before costs. Taking $5 for a $10 risk is 1:0.5, and then you need to win 2 trades in 3 (67%) just to break even. The losses stay full size while the wins shrink.</li>
+  </ul>
+  <p>In real time you never know which trades would have reached their target, and some do turn around. The point is the pattern over many trades: if fear decides your exits, small wins cannot pay for normal losses. Decide your stop-loss and take-profit before you enter, and only change them by a rule you wrote down in advance. Mark "Followed my plan?" in your journal so you can see how often fear made the call. Illustration only, not a prediction. These figures ignore the spread and fees.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> Missing a move costs you nothing. Chasing one can cost a lot. There will always be another setup tomorrow. If the main reason you want to trade is that other people seem to be making money, close the app and check your <a href="#plan">plan</a> instead.</p>
  <div class="panel" id="psy-print" style="margin-top:18px">
   <h3>Before-you-trade checklist (demo practice)</h3>
   <ul class="rg-chk">
@@ -1377,7 +1899,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><input type="checkbox" id="pc7"><label for="pc7">I will write this trade in my journal whatever the result.</label></li>
   </ul>
   <h3>Simple trade journal template</h3>
-  <div class="scroll"><table class="rg-jt"><thead><tr><th>Date</th><th>Pair</th><th>Why I took it</th><th>Risk %</th><th>Result (R)</th><th>How I felt</th><th>What I will do differently</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="scroll"><table class="rg-jt"><thead><tr><th>Date</th><th>Pair</th><th>Why I took it</th><th>Risk %</th><th>Result (R)</th><th>How I felt</th><th>Followed my plan? (Y/N)</th><th>What I will do differently</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
   <p class="tag">Educational only. Not financial advice. Trading carries a high risk of loss.</p>
  </div>
  <p style="margin-top:10px"><button class="tb" type="button" onclick="window.print()">Print checklist and journal</button></p>
@@ -1424,12 +1946,12 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  <h2>10. A learning path that doesn't overwhelm</h2>
  <p class="rcheck"><b>Risk warning:</b> Moving from demo to live trading means real money can be lost, and with leverage a loss can be larger than you expect. Most beginners lose money early. There is no rush, and staying on demo is a fine choice. Educational only. Not financial advice.</p>
  <ol class="path">
-  <li><b>Week 1: candles and timeframes.</b> Open a free chart (TradingView works) and, at the end of each day, describe the last 10 daily candles in words.</li>
-  <li><b>Week 2: structure.</b> Mark swing highs and lows on one pair, like EUR/USD, and label each HH, HL, LH or LL. Find one BOS and one CHoCH.</li>
-  <li><b>Week 3: levels.</b> Draw 2–3 support and resistance lines, then watch how candles behave when they get there.</li>
-  <li><b>Week 4: one setup.</b> Pick one idea, such as "buy a pullback into a bullish FVG in an uptrend", and write down exact rules for entry (and whether it is a market, limit or stop order, see section 7b), stop-loss and take-profit.</li>
-  <li><b>Weeks 5–8: demo only.</b> Take that one setup on a demo account, and log every trade with a screenshot, the reason, and the result.</li>
-  <li><b>Then review.</b> After 30+ demo trades, check your win rate and average R:R. Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
+  <li><b>Week 1: candles and timeframes.</b> Read <a href="#candles">Candles</a> first. Then open a free chart (TradingView works) and, at the end of each day, describe the last 10 daily candles in words.</li>
+  <li><b>Week 2: structure.</b> Mark swing highs and lows on one pair, like EUR/USD, and label each <a href="#glossary" class="gterm" data-g="HH / HL">HH, HL</a>, <a href="#glossary" class="gterm" data-g="LH / LL">LH or LL</a>. Find one <a href="#glossary" class="gterm" data-g="BOS">BOS</a> and one <a href="#glossary" class="gterm" data-g="CHoCH">CHoCH</a>. The <a href="#trend">Trend</a> lesson shows how.</li>
+  <li><b>Week 3: levels.</b> Draw 2–3 <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a> lines (see <a href="#levels">Support &amp; resistance</a>), then watch how candles behave when they get there.</li>
+  <li><b>Week 4: one setup.</b> Pick one idea, such as "buy a pullback into a bullish FVG in an uptrend", and write down exact rules for entry (and whether it is a market, limit or stop order, see section 7b), stop-loss and take-profit (section <a href="#stops">7k</a> shows where to put them).</li>
+  <li><b>Weeks 5–8: demo only.</b> Take that one setup on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>, and log every trade in the <a href="#journal">journal</a> with a screenshot, the reason, and the result.</li>
+  <li><b>Then review.</b> After 30+ demo trades, check your <a href="#glossary" class="gterm" data-g="Win rate">win rate</a> and average <a href="#glossary" class="gterm" data-g="R:R">R:R</a>. Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
  </ol>
  <div class="panel" style="margin-top:18px"><h3>Ready for real money?</h3>
  <p>There is no deadline. Tick these honestly. If any is a "no", stay on the demo account a while longer.</p>
@@ -1437,12 +1959,16 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li>☐ I have a written <a href="#plan">trading plan</a>: setup, entry, stop-loss, take-profit, and when I do nothing.</li>
   <li>☐ I have logged 30+ demo trades, with reasons and screenshots.</li>
   <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
-  <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures.</li>
+  <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures (see <a href="#costs">7i</a> for what a trade really costs).</li>
   <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">7e</a>).</li>
   <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
+  <li>☐ I only take trades my plan allows, not because of a tip, a signal or a social media post.</li>
+  <li>☐ I take my stop-loss when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
   <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings.</li>
   <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
- </ul></div>
+  <li>☐ I am not paying for signals or copying someone else's trades, and nobody is pressuring me to deposit.</li>
+ </ul>
+ <p class="rcheck"><b>Reality check:</b> Ticking every box does not mean you will make money. It only means you are less likely to lose it for avoidable reasons. Many people choose to stay on demo, and that is a fine choice.</p></div>
 
 </div></section>
 <section class="band" id="week" style="padding-top:0"><div class="wrap">
@@ -1451,26 +1977,28 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  <ul class="wk">
   <li id="day1"><label><input type="checkbox" data-day="1"><span>Day 1: Candles and time</span></label><p>Learn what one <a href="#glossary" class="gterm" data-g="Candle">candle</a> shows and what a <a href="#glossary" class="gterm" data-g="Timeframe">timeframe</a> is.</p><p class="tag">Go to: <a href="#candles">Candles</a> · <a href="#patterns">Patterns</a>. Both end with a short quiz.</p></li>
   <li id="day2"><label><input type="checkbox" data-day="2"><span>Day 2: Trend and levels</span></label><p>See which way price is moving. Spot <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a>.</p><p class="tag">Go to: <a href="#trend">Trend</a> · <a href="#levels">Support &amp; resistance</a>. Both end with a short quiz.</p></li>
-  <li id="day3"><label><input type="checkbox" data-day="3"><span>Day 3: Pairs, pips and spread</span></label><p>Learn to read a quote. A <a href="#glossary" class="gterm" data-g="Pip">pip</a> is a tiny price step. The <a href="#glossary" class="gterm" data-g="Spread">spread</a> is the cost of each trade.</p><p class="tag">Go to: <a href="#pairs">Pairs &amp; quotes</a> (ends with a quiz) · <a href="#pipcalc">Pip calculator</a>.</p></li>
-  <li id="day4"><label><input type="checkbox" data-day="4"><span>Day 4: Risk and lot size</span></label><p>Work out how much you could lose before you click, using the <a href="#glossary" class="gterm" data-g="Lot">lot</a> size tools.</p><p class="tag">Go to: <a href="#risk">Risk &amp; lots</a> · <a href="#correlation">Correlation</a>. Both end with a short quiz.</p></li>
+  <li id="day3"><label><input type="checkbox" data-day="3"><span>Day 3: Pairs, pips and spread</span></label><p>Learn to read a quote. A <a href="#glossary" class="gterm" data-g="Pip">pip</a> is a tiny price step. The <a href="#glossary" class="gterm" data-g="Spread">spread</a> is the cost of each trade.</p><p class="tag">Go to: <a href="#pairs">Pairs &amp; quotes</a> (ends with a quiz) · <a href="#pipcalc">Pip calculator</a>. Then see the <a href="#costs">full cost of a trade</a>.</p></li>
+  <li id="day4"><label><input type="checkbox" data-day="4"><span>Day 4: Risk and lot size</span></label><p>Work out how much you could lose before you click, using the <a href="#glossary" class="gterm" data-g="Lot">lot</a> size tools.</p><p class="tag">Go to: <a href="#risk">Risk &amp; lots</a> · <a href="#correlation">Correlation</a>. Both end with a short quiz. Then try the <a href="#sizer">Risk lab</a>.</p></li>
   <li id="day5"><label><input type="checkbox" data-day="5"><span>Day 5: Orders, leverage and margin</span></label><p>Learn <a href="#glossary" class="gterm" data-g="Market order">order types</a>. See why <a href="#glossary" class="gterm" data-g="Leverage">leverage</a> and a <a href="#glossary" class="gterm" data-g="Margin call">margin call</a> can hurt.</p><p class="tag">Go to: <a href="#orders">Order types</a> · <a href="#leverage">Leverage &amp; margin</a> (both end with a quiz) · <a href="#margincalc">Margin calculator</a>.</p></li>
   <li id="day6"><label><input type="checkbox" data-day="6"><span>Day 6: News and brokers</span></label><p>See how events like <a href="#glossary" class="gterm" data-g="NFP">NFP</a> move prices. Learn how to check that a <a href="#glossary" class="gterm" data-g="Broker">broker</a> is regulated.</p><p class="tag">Go to: <a href="#news">News &amp; events</a> · <a href="#when">When to trade</a> · <a href="#broker">Choosing a broker</a>. News and brokers end with a short quiz.</p></li>
-  <li id="day7"><label><input type="checkbox" data-day="7"><span>Day 7: Practise on a demo</span></label><p>Use the Chart lab and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>. Write each practice trade in the journal. Read the <a href="#myths">myths</a> first so a lucky practice trade does not fool you.</p><p class="tag">Go to: <a href="#myths">Myths</a> · <a href="#chart">Chart lab</a> · <a href="#journal">Journal</a>. No quiz today, just practice.</p></li>
+  <li id="day7"><label><input type="checkbox" data-day="7"><span>Day 7: Practise on a demo</span></label><p>Use the Chart lab and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>. Write each practice trade in the journal. Read the <a href="#myths">myths</a> first so a lucky practice trade does not fool you.</p><p class="tag">Go to: <a href="#demo">Demo practice</a> · <a href="#myths">Myths</a> · <a href="#chart">Chart lab</a> · <a href="#journal">Journal</a>. Demo practice has a short quiz. The rest is practice.</p></li>
  </ul>
  <p class="tag" id="wkhint" aria-live="polite"></p>
- <p><b>After Day 7:</b> there is no rush. When the basics feel easy, read <a href="#indicators">Indicators</a> and <a href="#smc">FVG &amp; jargon</a>, then follow the slower <a href="#path">learning path</a>. Stay on a demo account for as long as you like.</p>
+ <p><b>After Day 7:</b> there is no rush. Write your first <a href="#plan">trading plan</a> and read <a href="#psych">Psychology</a>, so you have rules before you need them. When the basics feel easy, read <a href="#indicators">Indicators</a> and <a href="#smc">FVG &amp; jargon</a>, then follow the slower <a href="#path">learning path</a>. Stay on a demo account for as long as you like.</p>
 </div></section>
 <section class="band faq" id="faq" style="padding-top:0"><div class="wrap">
  <h2>Beginner FAQ</h2>
  <details><summary>Is forex gambling?</summary><p>It can feel like it if you trade with no plan. Prices are uncertain and nobody wins every time. People who treat it with rules, small risk and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> are more careful. But there are no guarantees, and many beginners lose money.</p></details>
  <details><summary>How much money do I need?</summary><p>Some brokers let you start with very little. But a small account does not make it safe. Only ever use money you can afford to lose. Start on a free <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, which uses fake money.</p></details>
  <details><summary>What is a pip?</summary><p>A <a href="#glossary" class="gterm" data-g="Pip">pip</a> is the usual small step in a price. For most pairs it is 0.0001. For yen pairs it is 0.01. Try the <a href="#pipcalc">pip calculator</a>.</p></details>
- <details><summary>Can I lose more than I put in?</summary><p>Yes, it can happen. With <a href="#glossary" class="gterm" data-g="Leverage">leverage</a>, losses grow fast. Some brokers stop your balance at zero, and some do not. Ask your <a href="#glossary" class="gterm" data-g="Broker">broker</a> before you deposit, and read <a href="#leverage">Leverage &amp; margin</a>.</p></details>
+ <details><summary>Can I lose more than I put in?</summary><p>Yes, it can happen. With <a href="#glossary" class="gterm" data-g="Leverage">leverage</a>, losses grow fast. Some brokers stop your balance at zero (<a href="#glossary" class="gterm" data-g="Negative balance protection">negative balance protection</a>), and some do not. Ask your <a href="#glossary" class="gterm" data-g="Broker">broker</a> before you deposit, and read <a href="#leverage">Leverage &amp; margin</a>.</p></details>
+ <details><summary>What does one trade cost?</summary><p>More than most beginners think. You always pay the <a href="#glossary" class="gterm" data-g="Spread">spread</a>. Some accounts add a <a href="#glossary" class="gterm" data-g="Commission">commission</a>. Holding overnight can cost a <a href="#glossary" class="gterm" data-g="Rollover / swap">swap</a> fee, and fast markets can cause <a href="#glossary" class="gterm" data-g="Slippage">slippage</a>. So a trade that ends where it started still loses a little. Read <a href="#costs">The full cost of a trade</a>.</p></details>
  <details><summary>Can I make a living from forex?</summary><p>Very few people do. Most beginners lose money. Treat it as a skill to learn, not a way to get rich. No lesson here promises a profit.</p></details>
  <details><summary>Can I learn forex in a week?</summary><p>You can learn the basic words in a week. That is what the <a href="#week">7-day plan</a> is for. Getting steady takes months of practice on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>, and even then nothing is guaranteed. The <a href="#path">learning path</a> shows a slower, safer pace.</p></details>
  <details><summary>Do I need to watch charts all day?</summary><p>No. Many beginners do better with less screen time. Pick one or two set hours a day, write down your rules in a <a href="#plan">trading plan</a>, and check <a href="#when">When to trade</a> to see when markets are busy. Staring at charts for hours often leads to tired, rushed choices.</p></details>
  <details><summary>Should I pay for signals, a course or a robot that promises profits?</summary><p>Be very careful. Nobody can promise forex profits. Big claims, screenshots of wins and "only today" prices are common warning signs. Read <a href="#myths">Myths</a> and <a href="#broker">Choosing a broker</a> to learn how to spot scams. Everything on this page is free.</p></details>
  <details><summary>How long should I practise on a demo account?</summary><p>There is no deadline. A <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> uses fake money with live prices. Many people log 30 or more practice trades in the <a href="#journal">journal</a> first. Then they check the "Ready for real money?" list in the <a href="#path">learning path</a>. Staying on demo longer is always fine.</p></details>
+ <details><summary>Will this site tell me what to buy or sell?</summary><p>No. This site teaches how forex works. It never gives trade tips or buy and sell calls. Your choices, and any losses, are your own. Practise on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> before you risk real money.</p></details>
  <details><summary>Which lesson should I read first?</summary><p>Start with <a href="#candles">Candles</a>, then follow the <a href="#week">7-day plan</a>.</p></details>
  <p class="tag">Educational only. Not financial advice.</p>
 </div></section>
@@ -1691,6 +2219,8 @@ const G=[
 ["Daily loss limit","Stop-for-the-day rule","The amount of loss in one day that ends your trading until tomorrow.","Set it in your trading plan, often 2% to 3% of the account. It stops one bad day from turning into a disaster, and it guards against revenge trading.","With a $1,000 account and a 2% limit, you stop after losing $20 in a day.",null],
 ["Backtesting","Testing on old charts","Checking how a set of rules would have done on past price data.","Scroll back on a chart, mark every time your setup appeared, and note the result. It is quick, but it is easy to fool yourself, and past results never guarantee future ones. Follow it with demo trading.","You find 25 past examples of your setup on EUR/USD and record each win and loss.",null],
 ["Demo account","Paper trading","A practice account with fake money and live prices.","Every major broker offers one. Use it until you have a written plan and 30+ logged trades. Demo doesn't feel like real money emotionally, so start real trading very small.","Trade your one setup on demo for 6 weeks and track the results in a journal.",null],
+["Live account","Real-money account","A trading account that uses your real money.","Every win and loss on a live account is real. Fills can differ from a demo, with slippage and wider spreads around news. Most beginners lose money early, so start with a small size and only money you can afford to lose.","You move from a $1,000 demo to a $1,000 live account and risk $10 a trade, not more.",null],
+["Forward testing","Testing in real time","Trading your plan on live prices, usually on a demo account, and logging every result.","Backtesting looks at the past. Forward testing follows your rules as new candles form, so you cannot peek ahead. It is slower but more honest. Results still never guarantee the future.","You trade your one setup on demo for 6 weeks and log all 30 trades in a journal.",null],
 ["Displacement","Strong, fast move","A burst of big-bodied candles in one direction, often leaving FVGs.","Some traders read displacement as a sign that big players have committed, but that is an interpretation, not proof. SMC traders look for it after a liquidity sweep to confirm direction.","After sweeping a low, price shoots up 60 pips in three big green candles.","disp"],
 ["Doji","Indecision candle","Open and close are almost equal.","A doji means neither side won the period. After a long trend it can be an early sign the move is tiring, but it needs a follow-up candle to confirm.","After five red days, a doji prints on support. Watch the next candle.","doji"],
 ["DXY","US Dollar Index","The US dollar measured against a basket of major currencies.","The euro makes up over half of the DXY basket, so DXY and EUR/USD usually move opposite. Traders check DXY to confirm the dollar's overall direction.","DXY rising usually means EUR/USD and gold are falling.",null],
@@ -1699,10 +2229,12 @@ const G=[
 ["EMA","Exponential moving average","A moving average that weights recent prices more.","The EMA reacts faster than a simple MA. The 20 EMA is common for short-term trend, and the 50 and 200 for bigger picture.","Price pulls back to the rising 20 EMA and bounces.","ma"],
 ["Engulfing","Engulfing pattern","A candle whose body fully covers the previous candle's body, in the opposite colour.","A bullish engulfing after a drop shows buyers overpowering sellers in one period. It's stronger at a key level and on higher timeframes.","At daily support, a green candle swallows the prior red one.","beng"],
 ["FOMC","Federal Open Market Committee","The US Federal Reserve meeting that sets interest rates.","It meets 8 times a year. The decision comes out at 2:00 pm New York time with a press conference after. The tone ('hawkish' or 'dovish') can matter more than the decision itself.","Rates are unchanged as expected, but the chair hints at more hikes. USD rises.","news"],
+["GDP","Gross Domestic Product","The total value of what an economy produced, usually reported each quarter.","GDP shows whether an economy is growing or shrinking. It covers a period that has already ended and is often revised, so it often moves currencies less than jobs or inflation data. The US headline is usually annualised; the euro area and UK usually show growth versus the previous quarter.","US GDP grows faster than the forecast. The dollar often, but not always, rises.",null],
 ["Fakeout","False breakout","Price pokes past a level, then closes back inside it.","Fakeouts catch people who act on a wick. Waiting for a candle close does not remove them, but it helps avoid some.","Price spikes to 1.1612 above 1.1600 resistance, then closes at 1.1590.","sr"],
 ["FVG","Fair value gap","A three-candle gap where candle 1 and candle 3 wicks don't overlap.","The middle candle moved so fast that one side barely traded. The gap between candle 1's high and candle 3's low (for a bullish FVG) is the imbalance. Traders who use FVGs watch for price to return to it, often as an entry zone, but plenty never get filled.","Candle 1 high 1.1620, candle 3 low 1.1645: the FVG is 1.1620–1.1645.","fvg"],
 ["Fib","Fibonacci retracement","A tool marking 23.6%, 38.2%, 50%, 61.8% and 78.6% pullback levels.","Drag it from a swing low to a swing high (for an uptrend). Pullbacks often pause around 38.2–61.8%. It works best when a level lines up with support, an FVG or an order block.","EUR/USD rallies 100 pips, then pulls back exactly 61.8 pips before continuing.","fib"],
 ["Free margin","Money still available","Equity minus used margin: what you can still use to open trades or absorb losses.","Equity is your balance plus or minus open profit or loss. Free margin shrinks as a trade moves against you, and at zero you cannot open anything new.","$5,000 equity with $3,867 used margin leaves $1,133 free. A $600 floating loss cuts equity to $4,400 and free margin to about $533.",null],
+["Fundamental analysis","Studying the economy","Judging a currency by the economy behind it: interest rates, inflation, jobs and growth.","It asks why a currency might get stronger or weaker over weeks and months. It relies on reports from the economic calendar and on what central banks say. It does not tell you an exact price to enter or exit.","The US central bank sounds likely to raise rates, so a fundamental trader expects the dollar may strengthen, but still uses the chart to plan a stop-loss.",null],
 ["Hawkish / dovish","Central bank tone","Hawkish leans toward higher rates. Dovish leans toward lower rates.","Hawkish surprises usually lift a currency and dovish ones weaken it. Markets react to the words in statements and press conferences, not just the rate.","'Inflation remains too high' is hawkish. 'We are watching for weakness' is dovish.",null],
 ["HH / HL","Higher high / higher low","The building blocks of an uptrend.","An uptrend is a staircase: each peak higher than the last (HH) and each dip shallower (HL). As long as higher lows hold, the uptrend is intact.","Lows at 1.1500, 1.1540 and 1.1580 are higher lows.","trend"],
 ["LH / LL","Lower high / lower low","The building blocks of a downtrend.","A downtrend is a staircase going down. Each bounce fails lower (LH) and each drop goes deeper (LL).","Highs at 1.1700, 1.1660 and 1.1620 are lower highs.","down"],
@@ -1726,6 +2258,7 @@ const G=[
 ["Margin","Deposit for a leveraged trade","Money set aside to keep a trade open.","Margin isn't a fee. It's locked while the trade is open. If losses eat into it too far, the broker issues a margin call or closes trades automatically.","1 lot of EUR/USD at 1:30 needs about $3,870 in margin.",null],
 ["Margin call","Broker warning on low margin","A warning or forced closing when your equity falls too low compared with the margin your trades need.","It is triggered by margin level (equity / used margin). Below the broker's limit you may be told to add funds, and further down the broker closes trades (stop-out), often near 50%. Levels vary by broker. Losing trades, high leverage and oversized lots make it likely.","Used margin $3,867 and equity $3,850 gives a margin level of 99.6%, which can trigger a call.",null],
 ["Market order","Instant order","Buy or sell immediately at the current price.","A market order fills fast at the best available price, which can be worse than you see during news (slippage).","You click Buy at 1.1600 and get filled at 1.1601.",null],
+["Market sentiment","The mood of traders","The overall mood of the market, usually described as fearful (risk-off) or confident (risk-on).","When fear rises, money often moves into safe havens like the US dollar, yen and Swiss franc. When confidence returns, it often flows back to riskier currencies like the Australian dollar. It is a tendency, not a rule.","A sudden crisis makes traders nervous, and the yen strengthens even though no Japanese report came out.",null],
 ["Major pair","Most-traded pairs","A pair that includes the US dollar and another large currency.","Majors such as EUR/USD, GBP/USD, USD/JPY and USD/CHF are traded the most, so spreads are usually the lowest. Minors (crosses) skip the dollar, like EUR/GBP. Exotics pair a major with a smaller economy's currency and usually have wider spreads.","EUR/USD is a major. EUR/GBP is a minor. USD/TRY is an exotic.",null],
 ["Marubozu","Full-body candle","A big candle with little or no wick.","A marubozu shows one side controlled the whole period. A green one closing at its high is strong buying.","After a break of resistance, a daily marubozu closes at the top.","maru"],
 ["Morning star","Three-candle reversal","Big red, small indecisive, then big green.","The small middle candle shows sellers running out of steam, and the green candle shows buyers taking over. The bearish version is an evening star.","Three daily candles at support form a morning star.","morning"],
@@ -1758,10 +2291,18 @@ const G=[
 ["Support / resistance","Key levels","Support is a floor where buying shows up. Resistance is a ceiling where selling shows up.","The more times a level holds, the more traders watch it. Once broken, levels often flip roles.","EUR/USD bounces off 1.1500 three times. That's strong support.","sr"],
 ["Swing high / low","Turning points","Peaks and valleys in price.","A simple definition is a candle with a lower high on each side (swing high), or a higher low on each side (swing low). Structure, stops and Fibonacci are all measured from them.","The peak at 1.1650 with lower candles either side is a swing high.","trend"],
 ["Trading plan","Your rule book","A short written set of rules for what, when and how you trade, made before you trade.","It covers your pairs and hours, one setup, risk per trade, stop-loss and take-profit, a daily loss limit, and when you do nothing. Test it on a demo account before using real money.","Trade EUR/USD in the London session only, risk 1%, and stop after losing 2% in a day.",null],
+["Technical analysis","Studying the chart","Judging where price might go next by studying past price on a chart.","It uses candles, trends, support and resistance and indicators. It does not ask why price moved, only where buyers and sellers have shown up before. Patterns often fail, so it is a way to plan, not a way to predict.","EUR/USD has bounced near 1.1550 three times, so a technical trader marks it as support and plans a stop-loss just below it.",null],
 ["Ticker","Symbol","The short code for a market.","Forex uses six letters (EURUSD), metals XAUUSD and XAGUSD, and indices names like US500 or SPX. Brokers sometimes add suffixes.","AAPL is Apple, US500 is the S&P 500.",null],
 ["Timeframe","Candle duration","1m, 5m, 15m, 1H, 4H, D (daily), W (weekly).","Higher timeframes show the main trend, and lower ones show entries. A common habit is to set direction on the daily or 4H, then enter on the 15m or 1H.","Daily uptrend, 1H pullback into an FVG, then the entry.",null],
+["Top-down analysis","Reading charts from big to small","Start on a higher timeframe for direction and levels, then use lower ones for detail.","A common set is daily, 4-hour and 1-hour. The higher chart shows the main trend and key levels. The lower chart shows what price is doing when it reaches them. It is a way to organise your view, not a prediction.","Daily uptrend with support at 1.1500, 4H pulls back to it, 1H shows a green candle closing back above it.",null],
+["HTF / LTF","Higher and lower timeframe","HTF is the bigger-picture chart, LTF the more detailed one.","The words are relative. If you use the daily and 1-hour charts, the daily is your HTF and the 1-hour is your LTF. Lower timeframes show more detail but also more noise.","You check direction on the 4H (HTF) and watch the 15m (LTF) at your level.",null],
+["Market noise","Small random-looking moves","Short-term ups and downs that do not change the bigger trend.","Noise is strongest on very short timeframes. Reacting to every small wiggle leads to overtrading and to stops that sit too close.","On a 5-minute chart price drops 8 pips, but the daily uptrend is unchanged.",null],
 ["TP","Take-profit","An order that closes your trade at a set profit.","Common targets are the next resistance or support, the opposing liquidity, or a fixed R:R like 1:2. Some traders take partial profit and move the stop to breakeven.","Long at 1.1600, TP at the previous high 1.1650.","long"],
 ["Win rate","Hit rate","The share of your trades that ended in profit.","A low win rate can still work if wins are bigger than losses, and a high one can still lose money if losses are bigger. Look at it together with your R:R, over 30 or more trades.","8 wins out of 20 trades is a 40% win rate.",null],
+["Invalidation point","Where your idea is wrong","The price at which your reason for the trade no longer makes sense.","Your stop-loss goes just beyond it. In an uptrend it is often just below the last swing low; at support, just below the level.","You buy at 1.1600 because of an uptrend. The last swing low is 1.1575, so a close below it means the idea is wrong.",null],
+["Stop buffer","Extra room for the stop","A few extra pips placed beyond a level, so small wiggles and the spread don't close your trade.","Price often pokes a little past a swing low or high before it turns. Some traders size the buffer using the ATR. A bigger buffer means a smaller lot size for the same risk.","Swing low 1.1575 with a 5-pip buffer puts the stop at 1.1570.",null],
+["Trailing stop","Stop that follows price","A stop-loss you move in your favour as the trade moves your way.","You can move it by hand, for example below each new higher low, or some platforms move it automatically by a set number of pips. It can protect gains, but it also ends more trades early.","Long from 1.1600, price makes a higher low at 1.1615, so you move the stop up to 1.1610.",null],
+["Break-even stop","Stop moved to entry","Moving the stop-loss to your entry price once a trade is in profit.","It removes most of the risk on that trade, but costs like the spread mean a hit still loses a little, and normal wiggles hit it often.","Long at 1.1600, price reaches 1.1630, so you move the stop to 1.1600.",null],
 ["Wick","Shadow / tail","The thin line showing where price went but didn't close.","Long wicks are rejection. A long upper wick means sellers pushed price back down, and a long lower wick means buyers pushed it back up.","A daily candle wicks to 1.1700 but closes at 1.1640, so 1.1700 was rejected.","wick"]];
 const gq=$('#q');let gList=[],gIdx=0;
 function gl(){const q=gq.value.trim().toLowerCase();gList=G.filter(g=>!q||(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q));if(q){const sc=g=>g[0].toLowerCase()===q?0:g[0].toLowerCase().includes(q)?1:g[1].toLowerCase().includes(q)?2:3;gList.sort((a,b)=>sc(a)-sc(b))}
@@ -1838,7 +2379,7 @@ function gen(I,tf){const r=rng(hash(I.s+tf)),N=tf>=24?320:tf>=4?520:360,sig=I.v*
   const o=p,c=o*(1+dr+g()*sig),h=Math.max(o,c)*(1+Math.abs(g())*sig*.45),l=Math.min(o,c)*(1-Math.abs(g())*sig*.45);out.push({t:ts[i],o,h,l,c});p=c}
  const k=I.p/p;return out.map(x=>({t:x.t,o:x.o*k,h:x.h*k,l:x.l*k,c:x.c*k}))}
 const dkey=()=>st.custom?'custom':st.sym;
-function load(){repReset();const I=ins(st.sym);if(!st.custom)st.data=gen(I,st.tf);st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));$('#evsym').textContent=st.custom?'your data':st.sym;
+function load(){if(typeof syncWL==='function')try{syncWL()}catch(e){}repReset();const I=ins(st.sym);if(!st.custom)st.data=gen(I,st.tf);st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));$('#evsym').textContent=st.custom?'your data':st.sym;
  $('#tvl').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(I.tv);$('#tvl').textContent=`Open ${I.s} live in TradingView ↗`;
  $('#dnote').innerHTML=st.custom?'Showing the CSV you loaded. Pick a market from the list to go back to practice data.':'Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.';
  st.sel=null;renderEv();draw()}
@@ -1895,6 +2436,14 @@ $('#clr').addEventListener('click',()=>{draws[dkey()]=[];save();draw()});
 $('#zi').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*.75);draw()});$('#zo').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*1.33);draw()});
 symSel.addEventListener('change',()=>{st.sym=symSel.value;st.custom=false;store.set('lab-sym',st.sym);load()});
 tfSel.addEventListener('change',()=>{st.tf=+tfSel.value;store.set('lab-tf',st.tf);load()});
+
+/* Watchlist: practice prices from the same generator as the chart. Ticks are visual only. */
+const wlb=$('#wlb'),wlBase={};
+function wlInit(){let h='';['Forex','Metals','Indices','Crypto'].forEach(g=>{h+=`<div class="wlg">${g}</div>`;INS.filter(i=>i.g===g).forEach(i=>{const d=gen(i,24),l=d[d.length-1].c,pv=d[d.length-2].c;wlBase[i.s]={px:l,prev:pv,dec:i.d};h+=`<button type="button" class="wlr" data-s="${i.s}"><span><span class="s">${i.s}</span>${i.n?`<span class="n">${i.n}</span>`:''}</span><span class="px"></span><span class="ch"></span></button>`})});wlb.innerHTML=h;wlPaint(false);syncWL()}
+function wlPaint(flash){wlb.querySelectorAll('.wlr').forEach(r=>{const b=wlBase[r.dataset.s],px=r.querySelector('.px'),ch=r.querySelector('.ch'),old=+px.dataset.v;px.textContent=b.px.toFixed(b.dec);px.dataset.v=b.px;const pc=(b.px/b.prev-1)*100;ch.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%';ch.className='ch '+(pc>=0?'up':'dn');if(flash&&old&&old!==b.px){px.classList.remove('fu','fd');void px.offsetWidth;px.classList.add(b.px>old?'fu':'fd');setTimeout(()=>px.classList.remove('fu','fd'),400)}})}
+function syncWL(){if(!wlb)return;wlb.querySelectorAll('.wlr').forEach(r=>r.setAttribute('aria-current',r.dataset.s===st.sym&&!st.custom?'true':'false'))}
+wlb.addEventListener('click',e=>{const r=e.target.closest('.wlr');if(!r)return;st.sym=r.dataset.s;st.custom=false;symSel.value=st.sym;store.set('lab-sym',st.sym);load()});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;INS.forEach(i=>{const b=wlBase[i.s];if(!b)return;b.px*=1+(Math.random()-.5)*i.v*.06});wlPaint(true)},2500);
 $('#csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text(),rows=txt.trim().split(/\r?\n/),hd=rows[0].toLowerCase().split(',').map(s=>s.trim().replace(/"/g,''));
  const ix=n=>hd.findIndex(h=>h===n||h.startsWith(n));const ti=ix('time')>-1?ix('time'):ix('date'),oi=ix('open'),hi=ix('high'),li=ix('low'),ci=ix('close');
  if([ti,oi,hi,li,ci].some(v=>v<0)){$('#dnote').textContent='That CSV needs time, open, high, low and close columns (TradingView: chart menu → Export chart data).';return}
@@ -1954,7 +2503,9 @@ function applyData(j){if(!j||!Array.isArray(j.events)||!j.events.length)return f
  const ev=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));if(!ev.length)return false;
  BUILT=ev;BRIEF=j.brief||null;UPDATED=j.updated||null;return true}
 function refreshData(){renderEv();draw();renderBrief();tick()}
-fetch('../events.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+/* Give up after 8s on a slow or stalled connection, so the saved copy shows instead of waiting minutes. */
+const evAbort=typeof AbortController==='function'?new AbortController():null,evTimer=evAbort&&setTimeout(()=>evAbort.abort(),8000);
+fetch('../events.json',{cache:'no-store',signal:evAbort?evAbort.signal:undefined}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{clearTimeout(evTimer);
  if(applyData(j)){store.set('fx_events_cache',j);LOADNOTE=''}
  else{const c=store.get('fx_events_cache',null);
   LOADNOTE=applyData(c)?'Live news could not load, so this is the last saved briefing.':'Live news could not load right now. The example events below still work for learning.'}
@@ -1969,7 +2520,7 @@ function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title
 renderBrief();
 
 /* ---------- session clock ---------- */
-const SES=[['Sydney',22,7,'#6b7bd6'],['Tokyo',0,9,'#9b6bd6'],['London',8,17,'#2f8f6b'],['New York',13,22,'#d6812f']];
+const SES=[['Sydney',22,7,'#6b7bd6'],['Tokyo',0,9,'#9b6bd6'],['London',8,17,'#2f8f6b'],['New York',13,22,'#c0702a']];
 function weekendClosed(d){const day=d.getUTCDay(),h=d.getUTCHours();return day===6||(day===5&&h>=22)||(day===0&&h<22)}
 function sesOpen(s,d){const h=d.getUTCHours()+d.getUTCMinutes()/60;return s[1]<s[2]?h>=s[1]&&h<s[2]:h>=s[1]||h<s[2]}
 function nextFlip(s,d){for(let m=1;m<=60*24*3;m++){const x=new Date(d.getTime()+m*6e4);if((sesOpen(s,x)&&!weekendClosed(x))!==(sesOpen(s,d)&&!weekendClosed(d)))return x}return null}
@@ -1999,25 +2550,33 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(['12/25','12/26','1/1'].includes(md))return['wait','Holiday: many big banks and markets are closed today, so liquidity is very thin and spreads can be wide'];
  if(['12/24','12/31'].includes(md))return['care','Holiday eve: many markets close early, so liquidity thins out, especially later in the day'];
  if(hm>=16.75&&hm<17.25)return['wait','Daily rollover (about 5 pm New York): liquidity is thin and spreads can widen'];
+ const sub=ukSub(d).find(x=>x[0]===md);if(sub)return['care',`UK bank holiday (${sub[1]} moved to a weekday): London is closed, so liquidity is thinner than usual even though other markets are open`];
+ if(/^12\/(2[7-9]|30)$/.test(md))return['care','Holiday week between Christmas and New Year: many traders are away, so liquidity is often thin and moves can be jumpy or very slow'];
  if(p.weekday==='Fri'&&hm>=15)return['care','Late Friday: liquidity thins out, so poor conditions are more likely'];
  const lon=sesOpen(SES[2],d),ny=sesOpen(SES[3],d);
  if(lon&&ny)return['ok','London/New York overlap: liquidity is high'+(nx?` (next major news ${until(nx.t)})`:'')];
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
+/* UK moves Christmas, Boxing Day and New Year's Day to a weekday when they fall on a weekend. Returns [['m/d',name],...] for the year around d. */
+function ukSub(d){const y=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(d),w=new Date(Date.UTC(y,11,25)).getUTCDay(),j=new Date(Date.UTC(y,0,1)).getUTCDay(),r=[];
+ if(w===6)r.push(['12/27','Christmas Day'],['12/28','Boxing Day']);if(w===0)r.push(['12/27','Christmas Day']);if(w===5)r.push(['12/28','Boxing Day']);
+ if(j===6)r.push(['1/3',"New Year's Day"]);if(j===0)r.push(['1/2',"New Year's Day"]);return r}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
- if(!big.length){const li=document.createElement('li');li.textContent='No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
+ const up=UPDATED?Date.parse(UPDATED):NaN,old=isFinite(up)&&now-up>7*864e5;
+ if(!big.length){const li=document.createElement('li');li.textContent=old?'The loaded calendar shows no major releases in the next 7 days, but it is out of date (see the note below), so there may well be some. Check an official economic calendar.':'No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
  big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':(e.k==='CPI'||e.k==='NFP')?' The number is released at one exact moment, so the first few minutes are often fast and two-way. Many beginners wait 15-30 minutes for price to settle.':e.k==='ECB'?' The ECB press conference follows about 30 minutes later, so the euro can move again.':e.k==='BOE'?' The decision, the vote split and the minutes all come out at the same moment, so the pound can react to any of them in the first few minutes.':e.k==='BOJ'?' This lands during the Asian session, when liquidity is often thinner, and the yen can move sharply. The governor usually speaks a few hours later, which can move it again.':''}${big.some(o=>o!==e&&Math.abs(o.t-e.t)<=3*36e5)?' Another major release is within 3 hours of this one, so poor conditions can stack up and last longer that day.':''}${e.approx?' This time is approximate, so check an official calendar on the day.':''}`;ul.append(li)});
  const hol=[...Array(10)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
- if(hol){const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. Dec 24 and Dec 31: many markets close early. Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1: most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.';ul.append(li)}
- const up=UPDATED?Date.parse(UPDATED):NaN;
- if(isFinite(up)&&now-up>7*864e5){const li=document.createElement('li');li.textContent=`This calendar was last updated on ${new Date(up).toLocaleDateString(undefined,{month:'short',day:'numeric'})}, so it may be missing some of this week's releases (for example other US data). Check an official economic calendar too before deciding conditions are calm.`;ul.append(li)}}
-function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'. Conditions only, not a signal.'}
+ if(hol){const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. Dec 24 and Dec 31: many markets close early. Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1: most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.'+(()=>{const u=ukSub(new Date(now-10*864e5)).filter(x=>x[0].startsWith('12/'));return u.length?` This year ${u.map(x=>x[1]).join(' and ')} ${u.length>1?'fall':'falls'} on a weekend, so the UK holiday moves to ${u.map(x=>'Dec '+x[0].slice(3)).join(' and ')}: London is closed that day, so liquidity is thinner even though other markets are open.`:''})();ul.append(li)}
+ const past=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t<=now&&e.t>now-3*864e5}).sort((x,y)=>x.t-y.t);
+ if(past.length){const li=document.createElement('li');li.textContent=`Recently released: ${past.map(e=>evT(e.k).n+' ('+fmtT(e.t)+')').join(', ')}. After big releases, especially central bank decisions, price can stay more jumpy than usual for a day or so while traders digest the news. Check that spreads look normal again.`;ul.append(li)}
+ if(old){const li=document.createElement('li');li.textContent=`This calendar was last updated on ${new Date(up).toLocaleDateString(undefined,{month:'short',day:'numeric'})}, so it may be missing some of this week's releases (for example other US data). Check an official economic calendar too before deciding conditions are calm.`;ul.append(li)}}
+function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];const up=UPDATED?Date.parse(UPDATED):NaN;el.textContent='Right now: '+r[1]+'.'+(isFinite(up)&&Date.now()-up>7*864e5&&r[0]!=='wait'?' The news calendar is out of date, so scheduled news may be missing here.':'')+' Conditions only, not a signal.'}
 buildBar();tick();setInterval(()=>{if(!document.hidden)tick()},30000);
 /* Skip the 30s/60s refreshes while the tab is hidden (saves phone battery), then catch up at once when it comes back. */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderEv()}});
 
 /* ---------- quizzes ---------- */
-const QZ={costs:[["Which cost do you pay on every single trade?",["The spread","The swap","Slippage"],"The spread is paid the moment you open. Swap only applies overnight, and slippage only sometimes."],["A broker charges $5 commission per side. What is the full round-trip cost per lot?",["$10","$5","$2.50"],"Per side means once to open and once to close, so $5 + $5 = $10."],["When do you usually pay a swap?",["When a trade is still open at the daily cut-off","Every time you open a trade","Only when a trade loses"],"Swap is the overnight fee. Close the trade the same day and there is none."],["Costs add up to $4 and 1 pip is worth $1. What is your break-even point?",["4 pips","1 pip","40 pips"],"$4 divided by $1 per pip is 4 pips. Price must move that far just to cover costs."],["Which trade loses the biggest share of its gain to the same $4 of costs?",["One aiming for 5 pips","One aiming for 20 pips","One aiming for 50 pips"],"$4 is 80% of a $5 gain, but only 20% of $20 and 8% of $50."]],
+const QZ={stops:[["Where does this lesson suggest putting a stop-loss?",["Just past the price that proves your idea wrong","Always exactly 20 pips from entry","Wherever lets you trade the biggest size"],"Let the chart pick the spot: just beyond the invalidation point, plus a small buffer."],["Why do many traders add a few pips of buffer beyond a swing low?",["Price often pokes past a level before turning","It guarantees the trade wins","Brokers require it"],"A small buffer helps stop normal wiggles and the spread from closing a trade for no good reason."],["Your stop is 30 pips away and you want to risk $9. Roughly what is your size?",["$0.30 per pip (0.03 lots)","$3 per pip (0.3 lots)","$9 per pip (0.9 lots)"],"$9 divided by 30 pips is $0.30 per pip, which is about 0.03 lots on EUR/USD."],["Stop 30 pips away, next resistance 60 pips away. What is the risk-to-reward?",["1:2","1:1","2:1"],"You risk 30 pips to aim for 60, which is 1:2. That does not make the trade more likely to win."],["Which stop move is the bad habit?",["Moving it further away to avoid a loss","Moving it to break-even once in profit","Trailing it below a new higher low"],"Moving a stop closer cuts risk. Moving it further away only makes the loss bigger."]],analysis:[["Which question does fundamental analysis try to answer?",["Why a currency might get stronger or weaker","Where to draw a trend line","How many candles are on the chart"],"Fundamental analysis looks at the economy: interest rates, inflation, jobs and growth."],["Marking support at 1.1550 on a daily chart is an example of…",["Technical analysis","Fundamental analysis","Market sentiment"],"Anything you read off the price chart, like levels, candles and indicators, is technical analysis."],["Traders get scared and the yen rises even with no Japanese news. This is driven by…",["Market sentiment","A stop-loss","The spread"],"Sentiment is the mood of the market. Fear often sends money into safe havens like the yen."],["A big rate decision is due tomorrow, and your chart setup looks great. What does this lesson suggest?",["Be careful: news can jump price past your stop","Ignore the news because the chart is clear","Double your size because both agree"],"Fundamentals warn you when to be careful. A surprise can move price past a stop-loss in seconds."]],costs:[["Which cost do you pay on every single trade?",["The spread","The swap","Slippage"],"The spread is paid the moment you open. Swap only applies overnight, and slippage only sometimes."],["A broker charges $5 commission per side. What is the full round-trip cost per lot?",["$10","$5","$2.50"],"Per side means once to open and once to close, so $5 + $5 = $10."],["When do you usually pay a swap?",["When a trade is still open at the daily cut-off","Every time you open a trade","Only when a trade loses"],"Swap is the overnight fee. Close the trade the same day and there is none."],["Costs add up to $4 and 1 pip is worth $1. What is your break-even point?",["4 pips","1 pip","40 pips"],"$4 divided by $1 per pip is 4 pips. Price must move that far just to cover costs."],["Which trade loses the biggest share of its gain to the same $4 of costs?",["One aiming for 5 pips","One aiming for 20 pips","One aiming for 50 pips"],"$4 is 80% of a $5 gain, but only 20% of $20 and 8% of $50."]],
 levels:[["Support is best described as…",["A price where buyers have shown up before","A price where sellers have shown up before","A price that never breaks"],"Support is a floor where falls have often slowed. Resistance is the ceiling where rises have stalled. Neither is guaranteed."],["Price pokes above resistance, then closes back below it. This is called a…",["Fakeout (false breakout)","Retest","Spread"],"A wick past the level without a close beyond it is often a fakeout, so many traders wait for a candle close."],["Price breaks above resistance, falls back to touch that level, and holds. This is a…",["Retest, where old resistance acts as support","Margin call","Rollover"],"Broken levels often flip roles and get tested from the other side."],["In the example, the stop is 40 pips away and you risk $10. About how much per pip?",["$0.25","$2.50","$10"],"$10 divided by 40 pips is $0.25 per pip."],["Which statement about levels is safest?",["They are places to watch, not promises","A level that held three times can never break","A level means you do not need a stop-loss"],"Levels can fail at any time, so always plan where you would be wrong."]],
 pairs:[["In EUR/USD, which currency is the base?",["The euro (EUR)","The US dollar (USD)","Both of them"],"The base is the first currency listed, and the price is shown in the second (quote) currency."],["EUR/USD is quoted 1.1600 / 1.1602. You open a market buy. At what price do you buy?",["1.1602, the ask","1.1600, the bid","1.1601, the middle"],"You buy at the higher ask price and sell at the lower bid price."],["When you buy USD/JPY, you are…",["Buying dollars and selling yen","Buying yen and selling dollars","Buying both"],"Buying a pair means buying the base (first) currency and selling the quote (second)."],["Which pair is a major?",["GBP/USD","EUR/GBP","USD/TRY"],"Majors include the US dollar and another big currency. EUR/GBP is a minor and USD/TRY is an exotic."]],leverage:[["You have $5,000 at 1:30 and open a position worth $116,000. Used margin is about…",["$3,867","$116,000","$30"],"Used margin = position value / leverage = $116,000 / 30."],["Leverage mainly does what to your results?",["Magnifies both gains and losses","Lowers risk","Guarantees profit"],"The same price move is a bigger percentage of your account."],["Your margin level falls toward the broker's limit. This is a…",["Margin call","Slippage","Rollover"],"Equity is too low compared with the margin your trades need."]],orders:[["EUR/USD trades at 1.1600. Which order waits for a LOWER price to buy?",["Buy limit at 1.1570","Buy stop at 1.1640","Market buy"],"A buy limit sits below the current price and fills only if price falls to it."],["Price is 1.1600. You want to buy only if it breaks UP through 1.1640. You use…",["A buy stop at 1.1640","A buy limit at 1.1640","A sell limit at 1.1640"],"A buy stop sits above the market and triggers on a break upward."],["You click a market buy at 1.1602 and are filled at 1.1605. The 3 pips are…",["Slippage","Spread","Margin"],"Slippage is the gap between the expected and the actual fill price."]],candles:[["A candle opens at 1.1600 and closes at 1.1640. What colour is it?",["Green","Red","Grey"],"It closed higher than it opened, so buyers won the period."],["What does a long upper wick tell you?",["Buyers pushed higher but were rejected","Price closed at its high","Volume was low"],"The wick shows where price went but couldn't stay."],["On a 4-hour chart, each candle shows…",["4 hours of trading","4 days of trading","4 trades"],"The timeframe is the time each candle covers."]],
 patterns:[["A hammer matters most when it forms…",["After a fall, at support","In the middle of a range","After a long rise"],"Context is everything: a rejection of lower prices at a key level."],["A bullish engulfing pattern is…",["A green body that fully covers the previous red body","Two green candles in a row","A candle with no wicks"],"The second body swallows the first, showing buyers took over."],["A doji signals…",["Indecision","A guaranteed reversal","Strong buying"],"Open and close are almost equal: neither side won."]],
@@ -2025,9 +2584,10 @@ trend:[["An uptrend is made of…",["Higher highs and higher lows","Lower highs 
 smc:[["A bullish FVG is the gap between…",["Candle 1's high and candle 3's low","Candle 1's open and close","Candle 2's two wicks"],"Those wicks don't overlap, leaving an imbalance."],["Why do equal highs attract price?",["Stop orders sit just above them (liquidity)","They're permanent resistance","Spreads are lower there"],"Big players can use those orders to fill large positions."],["An order block is…",["The last opposite-coloured candle before a strong move","Any big green candle","The 50% level of a range"],"Traders watch for price to return to it."]],
 indicators:[["RSI above 70 is traditionally called…",["Overbought","Oversold","Neutral"],"But in strong trends it can stay there a long time."],["Compared with an SMA, an EMA…",["Reacts faster to recent prices","Ignores recent prices","Only works on daily charts"],"It weights recent candles more heavily."],["Indicators are 'lagging' because…",["They're calculated from past prices","They update once a week","They predict the news"],"They confirm what already happened."]],
 correlation:[["Two pairs have a correlation coefficient of +0.9. This means they…",["Usually move in the same direction","Usually move in opposite directions","Have no link at all"],"Near +1 means strong movement together. Near -1 means opposite, and near 0 means no link."],["You buy two strongly positively correlated pairs and risk 1% on each. Your real risk is closer to…",["About 2% on one idea","1% in total","0% because trades cancel"],"Both trades tend to win or lose together, so the risks add up."],["A correlation coefficient of -1 means two pairs…",["Move in exactly opposite directions","Move together","Never move"],"-1 is the strongest negative link. Real pairs rarely reach it, and it changes over time."],["Which statement about correlation is safest?",["It can change, so treat it as a guide","It stays the same forever","It guarantees profit"],"Correlations shift over weeks and months and can break on big news days."]],
-plan:[["What is a trading plan?",["Written rules you make before you trade","A promise of profit from your broker","A list of tips from social media"],"A plan is your own rule book, written while you are calm, so each trade can be checked against it."],["Your account is $1,000 and you risk 1% per trade. What is the most you plan to lose on one trade?",["$10","$100","$1"],"1% of $1,000 is $10."],["You hit your daily loss limit before lunch. What does your plan say to do?",["Stop trading for the day","Take a bigger trade to win it back","Move your stop-loss further away"],"The limit only protects you if you stop when you reach it. Trying to win it back is how small losses become big ones."],["You followed your rules and had a few losing trades. What is the best next step?",["Keep testing, and change one thing at a time if results stay poor","Rewrite the whole plan after every loss","Stop using a stop-loss"],"Losing streaks happen with any plan. Changing everything after each loss means you never learn what works."]],
+demo:[["What is the main difference between a demo account and a live account?",["A demo uses fake money with live prices","A demo shows made-up prices","A demo guarantees the same results as live"],"A demo shows real market prices, but the money is fake, so nothing real is won or lost."],["Your demo starts with $100,000, but you plan to deposit $1,000. What is the best first step?",["Reset the demo balance to $1,000","Keep $100,000 so trades feel small","Use the biggest size allowed"],"A realistic balance keeps your lot sizes and risk the same as they would be with real money."],["On a $1,000 account, you risk 1% with a 20-pip stop. About how much is that per pip?",["$0.50","$5","$10"],"1% of $1,000 is $10. $10 divided by 20 pips is $0.50 per pip."],["What can a demo account NOT fully test?",["How you feel with real money at stake","Whether you can place an order","How to set a stop-loss"],"Fake money does not test your nerves. Most people find it harder to follow their rules with real money."],["After 5 winning demo trades in a row, what is the careful next step?",["Keep practising until you have 30 or more logged trades","Move to a live account with a big size","Stop using a stop-loss"],"A short streak proves very little. Judge yourself on many trades and on following your rules."]],plan:[["What is a trading plan?",["Written rules you make before you trade","A promise of profit from your broker","A list of tips from social media"],"A plan is your own rule book, written while you are calm, so each trade can be checked against it."],["Your account is $1,000 and you risk 1% per trade. What is the most you plan to lose on one trade?",["$10","$100","$1"],"1% of $1,000 is $10."],["You hit your daily loss limit before lunch. What does your plan say to do?",["Stop trading for the day","Take a bigger trade to win it back","Move your stop-loss further away"],"The limit only protects you if you stop when you reach it. Trying to win it back is how small losses become big ones."],["You followed your rules and had a few losing trades. What is the best next step?",["Keep testing, and change one thing at a time if results stay poor","Rewrite the whole plan after every loss","Stop using a stop-loss"],"Losing streaks happen with any plan. Changing everything after each loss means you never learn what works."]],
+timeframes:[["A timeframe tells you…",["How much time each candle covers","How long you must hold a trade","How many trades to take"],"On a 1-hour chart each candle is one hour of trading. On a daily chart it is one day."],["The daily chart is rising but the 15-minute chart is falling. What is most likely?",["A small dip inside a bigger uptrend","The chart is wrong","The trend has surely ended"],"Charts can disagree because smaller waves sit inside bigger ones. Both views can be true."],["In top-down analysis you usually start on…",["The higher timeframe","The lowest timeframe you can find","Whichever chart agrees with you"],"Start big for direction and key levels, then go smaller for detail."],["With a 2-pip spread, which target loses the biggest share to the spread?",["A 10-pip target","A 50-pip target","A 100-pip target"],"2 pips is 20% of a 10-pip move, but only 2% of a 100-pip move."]],correlation:[["Two pairs have a correlation coefficient of +0.9. This means they…",["Usually move in the same direction","Usually move in opposite directions","Have no link at all"],"Near +1 means strong movement together. Near -1 means opposite, and near 0 means no link."],["You buy two strongly positively correlated pairs and risk 1% on each. Your real risk is closer to…",["About 2% on one idea","1% in total","0% because trades cancel"],"Both trades tend to win or lose together, so the risks add up."],["A correlation coefficient of -1 means two pairs…",["Move in exactly opposite directions","Move together","Never move"],"-1 is the strongest negative link. Real pairs rarely reach it, and it changes over time."],["Which statement about correlation is safest?",["It can change, so treat it as a guide","It stays the same forever","It guarantees profit"],"Correlations shift over weeks and months and can break on big news days."]],
 broker:[["What does a regulator do?",["Sets and enforces rules for brokers","Guarantees you will make a profit","Picks your trades for you"],"Regulators set rules and can punish brokers who break them. They cannot protect you from normal trading losses."],["The best way to check a broker's licence is to…",["Look it up on the regulator's own website","Trust the logo on the broker's page","Ask the broker's chat agent"],"Logos can be copied. The regulator's official register is the reliable check."],["Which is a scam red flag?",["A promise of guaranteed monthly profit","A clear list of fees","Funds kept in segregated accounts"],"No one can guarantee trading profit. The other two are signs of a more careful broker."],["A stranger online sells trading signals and posts screenshots of big wins. The safest view is…",["Screenshots prove nothing, because losers are easy to hide","The screenshots prove the signals work","Paying more means better signals"],"Screenshots can be edited or cherry-picked, and you cannot see the losses. Learn your own rules on demo instead of paying for calls."],["Negative balance protection means…",["You cannot lose more than your deposit","You can never lose money","The broker pays your losses"],"It limits the loss to what is in your account. Trades can still lose all of it."]],
-news:[["Markets mostly move on…",["The surprise versus the forecast","Whether the number sounds good","Last month's number"],"The forecast is already priced in."],["Hotter-than-forecast US inflation usually makes the dollar…",["Rise, as rate hikes get more likely","Fall, because prices are higher","Stay flat"],"Higher rate expectations attract money to the dollar."],["A sensible beginner habit around red-flag news is…",["Not holding trades into it","Doubling position size","Moving the stop further away"],"Spreads widen and slippage is common in those minutes."]],
+jobsgdp:[["Which number in the US jobs report comes from the survey of households?",["The unemployment rate","Non-Farm Payrolls","Average hourly earnings"],"Payrolls and wages come from the business survey; the unemployment rate comes from the household survey."],["Payrolls beat the forecast, but the two earlier months are revised down a lot. The dollar…",["Could go either way","Must rise","Must fall"],"Revisions can change the story, so the reaction is not certain."],["A country grows 0.5% in one quarter. A US-style annualised headline would show about…",["2%","0.5%","0.125%"],"Four quarters at 0.5% is roughly 2% a year."]],news:[["Markets mostly move on…",["The surprise versus the forecast","Whether the number sounds good","Last month's number"],"The forecast is already priced in."],["Hotter-than-forecast US inflation usually makes the dollar…",["Rise, as rate hikes get more likely","Fall, because prices are higher","Stay flat"],"Higher rate expectations attract money to the dollar."],["A sensible beginner habit around red-flag news is…",["Not holding trades into it","Doubling position size","Moving the stop further away"],"Spreads widen and slippage is common in those minutes."]],
 risk:[["With $1,000 and 1% risk, the most you should lose on one trade is…",["$10","$100","$1"],"1% of $1,000 is $10. Size the trade so the stop costs that."],["At 1:2 reward:risk, roughly what win rate breaks even before costs?",["About 33%","50%","67%"],"One win (+2) covers two losses (−2)."],["On EUR/USD, 1 standard lot is worth about how much per pip?",["$10","$1","$100"],"A mini lot is about $1 and a micro about $0.10."]]};
 document.querySelectorAll('.quiz[data-q]').forEach(box=>{const qs=QZ[box.dataset.q];if(!qs)return;let score=0,done=0;
  box.innerHTML=`<h3>Check yourself</h3><div class="tag qs">0 of ${qs.length} answered</div>`+qs.map((q,i)=>{const ord=[0,1,2].sort((a,b)=>((hash(q[0]+a)%7)-(hash(q[0]+b)%7)));return `<div class="qq" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div class="qo">${ord.map(o=>`<button data-o="${o}">${esc(q[1][o])}</button>`).join('')}</div><div class="qx" hidden></div></div>`}).join('');
@@ -2078,6 +2638,7 @@ $('#rpclose').addEventListener('click',()=>{if(rep&&rep.open)closeTrade(st.data[
 $('#rpexit').addEventListener('click',()=>{repReset();st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));draw()});
 document.addEventListener('keydown',e=>{if(rep&&!rep.pick&&e.key==='ArrowRight'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();repNext()}});
 
+wlInit();
 load();
 /* 7-day plan ticks (Erin) */
 (function(){const k='fb-week',d=store.get(k,{}),b=[...document.querySelectorAll('.wk input')],h=document.getElementById('wkhint');
