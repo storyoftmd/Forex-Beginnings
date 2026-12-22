@@ -2455,6 +2455,9 @@ $('#csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
 $('#evt').innerHTML=E.map(e=>`<option value="${e.k}">${esc(e.n)} (${e.c==='ALL'?'all markets':e.c})</option>`).join('');
 /* Reuse one formatter: building a new one per call was a top cost on slow phones (Darryl). */
 const DTF=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),fmtT=t=>DTF.format(new Date(t));
+/* Times show in the visitor's own time zone, so say so, and add the New York time when the two differ (Darryl). */
+const NYF=new Intl.DateTimeFormat(undefined,{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'}),HMF=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'});
+const fmtTZ=t=>{const d=new Date(t),ny=NYF.format(d);return fmtT(t)+(HMF.format(d)===ny?' New York time':` your time (${ny} in New York)`)};
 function until(t){const d=t-Date.now(),a=Math.abs(d),h=Math.floor(a/36e5),dd=Math.floor(h/24);const s=dd?`${dd}d ${h%24}h`:h?`${h}h ${Math.floor(a%36e5/6e4)}m`:`${Math.floor(a/6e4)}m`;return d>0?'in '+s:s+' ago'}
 function renderEv(){const now=Date.now(),L=allEv().filter(relevantE).filter(e=>st.tab==='up'?e.t>=now:e.t<now).sort((a,b)=>st.tab==='up'?a.t-b.t:b.t-a.t);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
@@ -2465,7 +2468,7 @@ function selEv(id){st.sel=id;const e=allEv().find(x=>x.id===id);if(e){const tab=
 function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){box.innerHTML='';return}const ev=evT(e.k),I=ins(st.sym),past=e.t<Date.now();
  box.innerHTML=`<div class="evd"><div class="tag" id="evst"></div><h3 style="margin:2px 0"></h3><div class="tag" id="evw"></div><div id="evbody"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="tb" id="evask"></button>${e.real?'':'<button class="tb" id="evdel">Remove flag</button>'}</div><div class="ai" id="evai" hidden></div></div>`;
  $('#evst').textContent=past?'Happened':'Coming up';box.querySelector('h3').textContent=ev.n;
- $('#evw').textContent=`${fmtT(e.t)} New York time${e.approx?' (approx.)':''} · ${until(e.t)}${e.note?' · '+e.note:''}`;
+ $('#evw').textContent=`${fmtTZ(e.t)}${e.approx?' (approx.)':''} · ${until(e.t)}${e.note?' · '+e.note:''}`;
  const body=$('#evbody'),add=(lab,txt)=>{if(!txt)return;const p=document.createElement('p');const b=document.createElement('b');b.textContent=lab+' ';p.append(b,txt);body.append(p)};
  add('Result:',e.res);add('What happened:',e.sum);add(e.react&&e.react.startsWith('What it meant')?'':'Market reaction:',e.react);add('What to watch:',e.up);
  add(past?'How it usually moves '+(st.custom?'markets':I.s)+':':'How it could move '+(st.custom?'markets':I.s)+':',st.custom?effect(ev,INS[0]):effect(ev,I));
