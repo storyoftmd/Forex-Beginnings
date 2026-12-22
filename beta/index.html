@@ -479,7 +479,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="levels" style="padding-top:0"><div class="wrap">
  <h2>3b. Support and resistance: finding price levels</h2>
- <p>Price does not turn around at random spots. Over and over, it stalls or bounces near the same few prices. Those prices are called levels. This lesson shows how to find them, how to read what price does there, and why you should never treat one as a sure thing. Educational only. Not financial advice.</p>
+ <p>Price sometimes stalls or bounces near a price where it has turned before. Traders call those prices levels. This lesson shows how to find them, how to read what price does there, and why you should never treat one as a sure thing. Educational only. Not financial advice.</p>
  <h3>1. What support and resistance are</h3>
  <p><a href="#glossary" class="gterm" data-g="Support / resistance">Support</a> is a price where buyers have shown up before, so falls have often slowed or stopped there. Think of a floor. Resistance is a price where sellers have shown up before, so rises have often stalled there. Think of a ceiling. Both are zones, not exact lines, so draw them as a thin band rather than one perfect price.</p>
  <h3>2. How to find a level</h3>
@@ -512,6 +512,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="ill">Illustration only, not a prediction</p>
   <p>Support zone: 1.1490 to 1.1510. Price is at 1.1570, so it is 1.1570 - 1.1510 = 0.0060, or <b>60 pips</b>, above the top of the zone. If you planned a demo buy at 1.1520 with a stop at 1.1480, the stop is 1.1520 - 1.1480 = <b>40 pips</b> away. On 1 micro lot (about $0.10 a pip) that is 40 x $0.10 = <b>$4</b> at risk if the level fails, or more if price jumps past the stop.</p>
  </div>
+ <p class="rcheck"><b>Reality check:</b> Levels look neat on old charts because you can see which ones held. Live, you find out only afterwards. If you draw enough lines, price will bounce off one of them by luck, so count the levels that broke as well as the ones that held.</p>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> treating a level as a guarantee and skipping the stop-loss. A level only tells you where to look. It does not tell you what price will do. Practise drawing levels on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, and use a very small size once you move to real money.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -1442,6 +1443,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </div>
  <p class="rcheck"><b>Reality check:</b> A backtest is a story about the past, told by whoever ran it. If you test any automated idea, run it on a demo account with live prices for months, and count every cost, before you let it near real money.</p>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> picking a broker because it offers the highest leverage or a big bonus. Those can push you to take more risk than you can afford. Safe handling of your money matters more. Open a free <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first to test the platform before depositing anything.</p>
+ <div class="panel" style="margin-top:12px">
+  <h3>Cautionary example: paying a "fee" to withdraw (made-up numbers)</h3>
+  <p>Someone friendly you met online shows you a trading website. You deposit $500, and the screen soon says $650. You ask for $50 back and it arrives, so you trust the site and deposit $3,000 more.</p>
+  <ul>
+   <li><b>The screen looks great:</b> a few weeks later the balance says <b>$9,000</b>. On a fake site that number is just typed in. No trades need to exist.</li>
+   <li><b>The catch:</b> you ask to withdraw. The site says you must first pay a 15% "tax": $9,000 x 0.15 = <b>$1,350</b>.</li>
+   <li><b>If you pay:</b> you have now sent $500 + $3,000 + $1,350 = $4,850 and got $50 back, so you are <b>$4,800</b> down. Often another "fee" comes next.</li>
+   <li><b>What this tells you:</b> one small withdrawal that works does not prove a site is real. Never send more money to get your own money out. Stop, keep your records, and tell your bank and your country's regulator.</li>
+  </ul>
+  <p>Falling for this is nothing to be ashamed of. These scams are run by people who practise them. <span class="tag">Source for the pattern: <a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/RomanceScam.html" rel="noopener">US CFTC customer advisory on online financial romance frauds</a>.</span></p>
+ </div>
  <p class="rcheck"><b>Reality check:</b> If someone from a broker calls or messages you as your "account manager" and urges you to deposit more, trade bigger, or "win back" a loss, treat them as a salesperson, not a coach. Their job is usually sales, not protecting your money. A good broker does not need to pressure you, and you can always say no and hang up.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -1886,7 +1898,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
   <p>In real time you never know which trades would have reached their target, and some do turn around. The point is the pattern over many trades: if fear decides your exits, small wins cannot pay for normal losses. Decide your stop-loss and take-profit before you enter, and only change them by a rule you wrote down in advance. Mark "Followed my plan?" in your journal so you can see how often fear made the call. Illustration only, not a prediction. These figures ignore the spread and fees.</p>
  </div>
- <p class="rcheck"><b>Reality check:</b> Missing a move costs you nothing. Chasing one can cost a lot. There will always be another setup tomorrow. If the main reason you want to trade is that other people seem to be making money, close the app and check your <a href="#plan">plan</a> instead.</p>
+ <p class="rcheck"><b>Reality check:</b> Missing a move costs you nothing. Chasing one can cost a lot. You do not have to catch every move. If the main reason you want to trade is that other people seem to be making money, close the app and check your <a href="#plan">plan</a> instead.</p>
  <div class="panel" id="psy-print" style="margin-top:18px">
   <h3>Before-you-trade checklist (demo practice)</h3>
   <ul class="rg-chk">
@@ -1958,13 +1970,14 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  <ul style="list-style:none;padding-left:0">
   <li>☐ I have a written <a href="#plan">trading plan</a>: setup, entry, stop-loss, take-profit, and when I do nothing.</li>
   <li>☐ I have logged 30+ demo trades, with reasons and screenshots.</li>
+  <li>☐ I practised with a demo balance close to what I would really deposit, not the $100,000 many demos start with.</li>
   <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
   <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures (see <a href="#costs">7i</a> for what a trade really costs).</li>
   <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">7e</a>).</li>
   <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
   <li>☐ I only take trades my plan allows, not because of a tip, a signal or a social media post.</li>
   <li>☐ I take my stop-loss when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
-  <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings.</li>
+  <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings. None of it is borrowed, including on a credit card.</li>
   <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
   <li>☐ I am not paying for signals or copying someone else's trades, and nobody is pressuring me to deposit.</li>
  </ul>
@@ -2232,7 +2245,7 @@ const G=[
 ["GDP","Gross Domestic Product","The total value of what an economy produced, usually reported each quarter.","GDP shows whether an economy is growing or shrinking. It covers a period that has already ended and is often revised, so it often moves currencies less than jobs or inflation data. The US headline is usually annualised; the euro area and UK usually show growth versus the previous quarter.","US GDP grows faster than the forecast. The dollar often, but not always, rises.",null],
 ["Fakeout","False breakout","Price pokes past a level, then closes back inside it.","Fakeouts catch people who act on a wick. Waiting for a candle close does not remove them, but it helps avoid some.","Price spikes to 1.1612 above 1.1600 resistance, then closes at 1.1590.","sr"],
 ["FVG","Fair value gap","A three-candle gap where candle 1 and candle 3 wicks don't overlap.","The middle candle moved so fast that one side barely traded. The gap between candle 1's high and candle 3's low (for a bullish FVG) is the imbalance. Traders who use FVGs watch for price to return to it, often as an entry zone, but plenty never get filled.","Candle 1 high 1.1620, candle 3 low 1.1645: the FVG is 1.1620–1.1645.","fvg"],
-["Fib","Fibonacci retracement","A tool marking 23.6%, 38.2%, 50%, 61.8% and 78.6% pullback levels.","Drag it from a swing low to a swing high (for an uptrend). Pullbacks often pause around 38.2–61.8%. It works best when a level lines up with support, an FVG or an order block.","EUR/USD rallies 100 pips, then pulls back exactly 61.8 pips before continuing.","fib"],
+["Fib","Fibonacci retracement","A tool marking 23.6%, 38.2%, 50%, 61.8% and 78.6% pullback levels.","Drag it from a swing low to a swing high (for an uptrend). Many traders watch for a pullback to pause around 38.2–61.8%. They pay more attention when a level lines up with support, an FVG or an order block, but price can go straight through all of them.","EUR/USD rallies 100 pips, then pulls back exactly 61.8 pips before continuing.","fib"],
 ["Free margin","Money still available","Equity minus used margin: what you can still use to open trades or absorb losses.","Equity is your balance plus or minus open profit or loss. Free margin shrinks as a trade moves against you, and at zero you cannot open anything new.","$5,000 equity with $3,867 used margin leaves $1,133 free. A $600 floating loss cuts equity to $4,400 and free margin to about $533.",null],
 ["Fundamental analysis","Studying the economy","Judging a currency by the economy behind it: interest rates, inflation, jobs and growth.","It asks why a currency might get stronger or weaker over weeks and months. It relies on reports from the economic calendar and on what central banks say. It does not tell you an exact price to enter or exit.","The US central bank sounds likely to raise rates, so a fundamental trader expects the dollar may strengthen, but still uses the chart to plan a stop-loss.",null],
 ["Hawkish / dovish","Central bank tone","Hawkish leans toward higher rates. Dovish leans toward lower rates.","Hawkish surprises usually lift a currency and dovish ones weaken it. Markets react to the words in statements and press conferences, not just the rate.","'Inflation remains too high' is hawkish. 'We are watching for weakness' is dovish.",null],
@@ -2264,9 +2277,9 @@ const G=[
 ["Morning star","Three-candle reversal","Big red, small indecisive, then big green.","The small middle candle shows sellers running out of steam, and the green candle shows buyers taking over. The bearish version is an evening star.","Three daily candles at support form a morning star.","morning"],
 ["MSS","Market structure shift","Another name for CHoCH.","The first break against the trend. Many ICT traders want it to come with displacement and an FVG.","After a sweep of the high, price drops through the last higher low with big candles.","choch"],
 ["NFP","Non-Farm Payrolls","The monthly US jobs report.","Usually out on the first Friday of the month at 8:30 am New York time. It's one of the most volatile releases for USD, gold and indices. Spreads widen and price can whip both ways.","Forecast 150K jobs, actual 250K. The dollar spikes up.","news"],
-["OB","Order block","The last opposite-coloured candle before a strong move that breaks structure.","The idea is that big orders were placed there and some are still waiting. Traders watch for price to come back to the zone for an entry. It works best with displacement and an FVG right after.","The last red 4H candle before a 120-pip rally becomes a bullish OB.","ob"],
+["OB","Order block","The last opposite-coloured candle before a strong move that breaks structure.","The idea is that big orders were placed there and some are still waiting. Traders watch for price to come back to the zone for an entry. Traders who use it look for displacement and an FVG right after, but the zone can still fail.","The last red 4H candle before a 120-pip rally becomes a bullish OB.","ob"],
 ["OHLC","Open, high, low, close","The four prices every candle shows.","Data downloads and chart readouts use this order. TradingView's top-left readout shows O, H, L and C for the candle under your cursor.","O 1.1600 H 1.1640 L 1.1590 C 1.1630 is a green candle.","candle"],
-["OTE","Optimal trade entry","The ICT zone about 62–79% back into a move.","Measured with the Fibonacci tool. The idea is to enter on a deep pullback for a better R:R. It's strongest when an FVG or OB sits in the zone.","A rally from 1.1500 to 1.1600 has its OTE at about 1.1521–1.1538.","fib"],
+["OTE","Optimal trade entry","The ICT zone about 62–79% back into a move.","Measured with the Fibonacci tool. The idea is to enter on a deep pullback for a better R:R. Traders who use it like to see an FVG or OB in the zone, but 'optimal' is only a name, not a promise.","A rally from 1.1500 to 1.1600 has its OTE at about 1.1521–1.1538.","fib"],
 ["Pip","Percentage in point","0.0001 for most forex pairs, 0.01 for yen pairs.","Pips are how forex traders measure moves. A pip's money value depends on your lot size.","EUR/USD going from 1.1600 to 1.1625 is 25 pips.",null],
 ["Premium / discount","Above / below 50%","The top half of a range is premium and the bottom half is discount.","SMC traders prefer buying in discount and selling in premium, measured from the latest swing low to high.","In a 1.1500–1.1600 range, buying at 1.1520 is buying in discount.","pd"],
 ["Pullback","Retracement","A temporary move against the trend before it continues.","Entering on a pullback rather than chasing gives a closer stop and better R:R. The risk is that a pullback turns into a reversal.","In an uptrend, price dips 40 pips, then resumes upward.","pullback"],
