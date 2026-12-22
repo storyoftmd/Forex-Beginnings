@@ -28,11 +28,12 @@ p{margin:0 0 1em;max-width:68ch}
 .k{color:var(--acc);font-weight:600}.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
 svg text{font-family:"Red Hat Text",system-ui,sans-serif}
 .scroll{overflow-x:auto}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+/* jumps are instant on purpose: smooth scrolling aims at the placeholder heights set by content-visibility below and stops at the wrong section */
+html{scroll-padding-top:72px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* speed: skip layout and paint for sections far below the screen until they are scrolled near */
 .band:not(#today):not(#when):not(#chart){content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="tv-theme">
 /* TradingView-style dark theme: near-black canvas, flat panels, thin borders, blue accent, tight toolbar nav */
@@ -374,6 +375,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel poor"><h3>Poor conditions to look for</h3><ul>
    <li>The minutes around high-impact news</li>
    <li>Thin liquidity: late Friday, holidays, and the daily rollover (about 5 pm New York)</li>
+   <li>The Sunday reopening (about 5 pm New York): the first hours are often thin, and price can jump from Friday's close (a weekend gap)</li>
    <li>Wide spreads, which often appear around rollover and major news</li>
    <li>Bank holidays in the US, UK or Europe, when volume can be thin</li>
    <li>Sudden volatility spikes, when fills can slip away from the price you expected</li>
@@ -2604,7 +2606,7 @@ function buildBar(){const bar=$('#sbar'),d=new Date(),mid=new Date(d);mid.setHou
  SES.forEach((s,i)=>{const a=pos(s[1]),b=pos(s[2]),segs=a<b?[[a,b]]:[[a,100],[0,b]];h+=`<div class="srow" style="top:${i*24}px">`+segs.map(([x,y])=>`<span style="left:${x}%;width:${y-x}%;background:${s[3]}"></span>`).join('')+`<b class="slab" style="left:calc(${segs.reduce((m,g)=>g[1]-g[0]>m[1]-m[0]?g:m)[0]}% + 4px)">${s[0]}</b></div>`});
  h+=`<div class="snow" id="snow"></div><div class="sticks">`+[0,6,12,18].map(x=>`<i style="left:${x/24*100}%">${new Date(2026,0,1,x).toLocaleTimeString(undefined,{hour:'numeric'})}</i>`).join('')+`</div>`;bar.innerHTML=h}
 function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
- $('#clkd').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+(weekendClosed(d)?' · forex market closed for the weekend':'');
+ $('#clkd').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+(weekendClosed(d)?' · forex market closed for the weekend':holNote(d));
  const sn=$('#snow');if(sn)sn.style.left=((d.getHours()*60+d.getMinutes())/1440*100)+'%';
  $('#slist').innerHTML=SES.map(s=>{const op=sesOpen(s,d)&&!weekendClosed(d),n=nextFlip(s,d);return `<div><b>${s[0]}</b><span class="${op?'open':'shut'}">${op?'Open':'Closed'}</span>${n?` · ${op?'closes':'opens'} in ${dur(n-d)}`:''}</div>`}).join('');
  const nx=allEv().filter(e=>e.t>Date.now()).sort((a,b)=>a.t-b.t)[0],box=$('#nextev');box.textContent='';
@@ -2621,8 +2623,9 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
  const hm=+p.hour+ +p.minute/60,md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
  if(['12/25','12/26','1/1'].includes(md))return['wait','Holiday: many big banks and markets are closed today, so liquidity is very thin and spreads can be wide'];
- if(['12/24','12/31'].includes(md))return['care','Holiday eve: many markets close early, so liquidity thins out, especially later in the day'];
+ if(p.weekday==='Sun')return['care','Sunday reopening: the first hours of the week are often thin, spreads can be wide, and price can jump from Friday\'s close'];
  if(hm>=16.75&&hm<17.25)return['wait','Daily rollover (about 5 pm New York): liquidity is thin and spreads can widen'];
+ if(['12/24','12/31'].includes(md))return['care','Holiday eve: many markets close early, so liquidity thins out, especially later in the day'];
  const sub=ukSub(d).find(x=>x[0]===md);if(sub)return['care',`UK bank holiday (${sub[1]} moved to a weekday): London is closed, so liquidity is thinner than usual even though other markets are open`];
  if(/^12\/(2[7-9]|30)$/.test(md))return['care','Holiday week between Christmas and New Year: many traders are away, so liquidity is often thin and moves can be jumpy or very slow'];
  if(p.weekday==='Fri'&&hm>=15)return['care','Late Friday: liquidity thins out, so poor conditions are more likely'];
@@ -2634,6 +2637,9 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
 function ukSub(d){const y=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(d),w=new Date(Date.UTC(y,11,25)).getUTCDay(),j=new Date(Date.UTC(y,0,1)).getUTCDay(),r=[];
  if(w===6)r.push(['12/27','Christmas Day'],['12/28','Boxing Day']);if(w===0)r.push(['12/27','Christmas Day']);if(w===5)r.push(['12/28','Boxing Day']);
  if(j===6)r.push(['1/3',"New Year's Day"]);if(j===0)r.push(['1/2',"New Year's Day"]);return r}
+/* Holiday note for the session clock, which only knows the usual hours. */
+function holNote(d){const md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
+ return ['12/25','12/26','1/1'].includes(md)?' · holiday: many markets are closed, so the usual hours below may not apply':ukSub(d).some(x=>x[0]===md)?' · UK bank holiday: London is closed, even if it shows as open below':''}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  const up=UPDATED?Date.parse(UPDATED):NaN,old=isFinite(up)&&now-up>7*864e5;
  if(!big.length){const li=document.createElement('li');li.textContent=old?'The loaded calendar shows no major releases in the next 7 days, but it is out of date (see the note below), so there may well be some. Check an official economic calendar.':'No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
