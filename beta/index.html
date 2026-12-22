@@ -1139,7 +1139,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div id="mg-cvw"><label for="mg-cv" id="mg-cvl">Conversion rate</label><input id="mg-cv" type="text" inputmode="decimal" autocomplete="off"></div>
     <div><label for="mg-lev">Leverage</label><select id="mg-lev"><option value="10">1:10</option><option value="20">1:20</option><option value="30" selected>1:30</option><option value="50">1:50</option><option value="100">1:100</option><option value="200">1:200</option><option value="500">1:500</option></select></div>
    </div>
-   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices are examples; type the live price from your broker. For a cross pair (no USD in it, like EUR/JPY), a conversion rate box appears, because the trade has to be turned into dollars. Stop-out is assumed at 50% margin level, but brokers differ.</p>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices are examples; type the live price from your broker. For a cross pair (no USD in it, like EUR/JPY), a conversion rate box appears, because the trade has to be turned into dollars. Stop-out is assumed at 50% margin level, but brokers differ. You can type decimals with a dot or a comma: 0.5 and 0,5 are the same. In the balance box, 5,000 means five thousand.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Margin this trade locks up</div>
@@ -1161,7 +1161,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 (function(){
  const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
- const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ /* Reads a typed number, shared by 7d, 7e and 7g. Many phone keypads only offer a comma, so 0,5 means 0.5.
+    Money boxes pass money=true, where 5,000 means five thousand. If both marks are used, the last one is the decimal. */
+ function fxNum(s,money){s=String(s).trim().replace(/\s/g,'');
+  const i=Math.max(s.lastIndexOf(','),s.lastIndexOf('.')),two=s.includes(',')&&s.includes('.'),
+   grouped=/^-?\d{1,3}(,\d{3})+$/.test(s)&&(money||s.split(',').length>2);
+  if(grouped)s=s.replace(/,/g,'');
+  else if(two){const a=s.slice(0,i);if(!/^-?\d{1,3}(,\d{3})+$|^-?\d{1,3}(\.\d{3})+$/.test(a)||a.includes(s[i]))return NaN;s=a.replace(/[.,]/g,'')+'.'+s.slice(i+1)}
+  else s=s.replace(',','.');
+  return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN}
+ window.fxNum=fxNum;const num=fxNum;
  /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (crosses only). */
  function marginCalc(p){const units=p.lots*100000,pip=p.quote==='JPY'?0.01:0.0001,
   toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,
@@ -1176,7 +1185,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
  function load(){const p=P(),c=conv(p);$('#mg-px').value=p[3];$('#mg-cvw').style.display=c?'':'none';if(c){$('#mg-cvl').textContent=c.lab;$('#mg-cv').value=c.def}run()}
  function run(){const p=P(),c=conv(p),w=$('#mg-warn'),big=$('#mg-big');
-  const bal=num($('#mg-bal').value),lots=num($('#mg-lots').value),px=num($('#mg-px').value),cv=c?num($('#mg-cv').value):1,lev=+$('#mg-lev').value;
+  const bal=num($('#mg-bal').value,true),lots=num($('#mg-lots').value),px=num($('#mg-px').value),cv=c?num($('#mg-cv').value):1,lev=+$('#mg-lev').value;
   ['#mg-rows','#mg-steps','#mg-tbl'].forEach(s=>$(s).innerHTML='');$('#mg-form').textContent='';w.textContent='';
   let err='';
   if(!(bal>0))err='Enter an account balance above 0, for example 5000.';
@@ -1236,7 +1245,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    </div>
    <fieldset class="pv-seg" style="border:0;padding:0;margin:10px 0 0"><legend style="font-weight:600;font-size:14px;padding:0 0 4px">Direction</legend>
     <label><input type="radio" name="pv-dir" value="1" checked> Buy (long)</label><label><input type="radio" name="pv-dir" value="-1"> Sell (short)</label></fieldset>
-   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices shown are examples; type the live price from your broker.</p>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. Prices shown are examples; type the live price from your broker. You can type decimals with a dot or a comma: 0.5 and 0,5 are the same.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">One pip is worth (for your size)</div>
@@ -1278,7 +1287,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div><label for="sc-co">Commission ($ per lot, round trip)</label><input id="sc-co" type="text" inputmode="decimal" value="0" autocomplete="off"></div>
     <div id="sc-cvw"><label for="sc-cv" id="sc-cvl">Conversion rate</label><input id="sc-cv" type="text" inputmode="decimal" autocomplete="off"></div>
    </div>
-   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. The price box only shows for pairs where USD comes first, because that is when the price is needed to turn the cost into dollars. Many brokers charge no commission and build their fee into the spread, so 0 is a fair start.</p>
+   <p class="tag" style="margin-top:8px">1 lot = 100,000 units. The price box only shows for pairs where USD comes first, because that is when the price is needed to turn the cost into dollars. Many brokers charge no commission and build their fee into the spread, so 0 is a fair start. You can type decimals with a dot or a comma: 0.5 and 0,5 are the same.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Cost of this trade (spread plus commission)</div>
@@ -1298,7 +1307,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 (function(){
  const PAIRS=[['EUR/USD','EUR','USD',1.1600],['GBP/USD','GBP','USD',1.3300],['AUD/USD','AUD','USD',0.6600],['USD/JPY','USD','JPY',150.00],['USD/CHF','USD','CHF',0.8000],['USD/CAD','USD','CAD',1.3800],['EUR/JPY','EUR','JPY',174.00],['EUR/GBP','EUR','GBP',0.8700]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
- const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ const num=window.fxNum;
  /* Pure maths, checked by hand. conv = USD value of 1 quote-currency unit (crosses only). */
  function spreadCost(p){const pip=p.quote==='JPY'?0.01:0.0001,units=p.lots*100000,toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,pipUSD=pip*units*toUSD,spreadUSD=p.spread*pipUSD,comm=p.comm*p.lots;
   return {pip,units,toUSD,pipUSD,spreadUSD,comm,total:spreadUSD+comm}}
@@ -1364,7 +1373,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 (function(){
  const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
- const num=s=>{s=String(s).trim().replace(/,/g,'');return s===''||!/^-?\d*\.?\d+$/.test(s)?NaN:parseFloat(s)};
+ const num=window.fxNum;
  /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses). */
  function pipCalc(p){const jpy=p.quote==='JPY',pip=jpy?0.01:0.0001,units=p.lots*100000;
   let toUSD,how;
