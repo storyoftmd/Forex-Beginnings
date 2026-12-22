@@ -2566,7 +2566,7 @@ function ukSub(d){const y=+new Intl.DateTimeFormat('en-US',{timeZone:'America/Ne
  if(j===6)r.push(['1/3',"New Year's Day"]);if(j===0)r.push(['1/2',"New Year's Day"]);return r}
 /* Holiday note for the session clock, which only knows the usual hours. */
 function holNote(d){const md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
- return ['12/25','12/26','1/1'].includes(md)?' · holiday: the usual hours below may not apply, many markets are closed':ukSub(d).some(x=>x[0]===md)?' · UK bank holiday: London is closed, even if it shows as open below':''}
+ return ['12/25','12/26','1/1'].includes(md)?' · holiday: many markets are closed, so the usual hours below may not apply':ukSub(d).some(x=>x[0]===md)?' · UK bank holiday: London is closed, even if it shows as open below':''}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  const up=UPDATED?Date.parse(UPDATED):NaN,old=isFinite(up)&&now-up>7*864e5;
  if(!big.length){const li=document.createElement('li');li.textContent=old?'The loaded calendar shows no major releases in the next 7 days, but it is out of date (see the note below), so there may well be some. Check an official economic calendar.':'No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
