@@ -460,7 +460,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h2>3. Trend and market structure</h2>
  <p>Price moves in zigzags. The turning points are called <b>swing highs</b> and <b>swing lows</b>. An <span class="up">uptrend</span> makes <b>higher highs (HH)</b> and <b>higher lows (HL)</b>. A <span class="dn">downtrend</span> makes <b>lower highs (LH)</b> and <b>lower lows (LL)</b>.</p>
  <div class="fig"><svg id="trendsvg" viewBox="0 0 600 260" role="img" aria-label="Uptrend with a break of structure, then a change of character"></svg>
-  <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, so the trend continues. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
+  <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, a sign the trend may be continuing. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
  <div class="fig"><svg id="srsvg" viewBox="0 0 600 220" role="img" aria-label="Price bouncing between support and resistance"></svg>
   <p class="cap"><b>Support</b> is a price where buying keeps showing up, so falls tend to stop there. <b>Resistance</b> is where selling keeps showing up. When price moves sideways between them, that's a <b>range</b> or consolidation. A clean break with a close beyond the level is a <b>breakout</b>. If old resistance then holds as support, that's called a <b>retest</b>, or a "flip".</p></div>
  <div class="panel alg">
@@ -1106,6 +1106,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
   <p>With 1 micro lot instead, the trade would lock up only $40 of margin. The tank would stay nearly full on the same move. Size, not luck, decides how close you run to empty.</p>
  </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: overleveraging a small account (made-up numbers)</h3>
+  <p>Two beginners each have a <b>$500</b> account and the same idea: buy EUR/USD at 1.1600 with a 20-pip stop-loss.</p>
+  <ul>
+   <li><b>Trader A sizes from the stop.</b> 1% risk is $5. That works out at 0.025 lots, so they round down to 0.02 lots, about $0.20 per pip. One loss is 20 x $0.20 = <b>$4</b>.</li>
+   <li><b>Trader B sizes from the leverage.</b> At 1:30 the broker lets them open 1 mini lot (0.10 lots), because it needs only about $387 of margin. That is about $1 per pip. One loss is 20 x $1 = <b>$20</b>, or 4% of the account.</li>
+  </ul>
+  <p>Now both lose five trades in a row, which can happen with any plan. Trader A is down 5 x $4 = $20, or 4%. Trader B is down 5 x $20 = <b>$100</b>, or 20%, and needs a 25% gain on the $400 left just to get back to $500.</p>
+  <p>The chart was the same for both. Only the size was different. Leverage made the bigger trade possible. It did not make it sensible.</p>
+ </div>
  <div class="panel" style="margin-top:18px">
   <h3>Rollover (swap)</h3>
   <p style="margin:0">If you hold a trade past the daily cut-off (about 5 pm New York), the broker adds or subtracts a small <b>swap</b> fee based on the interest-rate gap between the two currencies. It can be a credit or a charge. Example: a swap of -$6 per lot per night costs $6 on a normal night, but about $18 on Wednesday, which usually counts triple to cover the weekend. Check your broker's swap table.</p>
@@ -1116,15 +1125,6 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="stops"><b>Where it stops working, and a warning:</b> a hotel always charges you, but a swap can be a charge <i>or</i> a small credit, and the broker can change it. A credit is not a reason to hold a trade. A small nightly credit is tiny next to what one bad price move can cost.</p>
   <p class="ill">Illustration only, not a prediction</p>
   <p>Using the swap of -$6 per standard lot per night from above, you open 1 standard lot on Monday morning and close it on Friday afternoon. It stays open past four cut-offs. Monday, Tuesday and Thursday nights: 3 x $6 = $18. Wednesday night counts triple: 3 x $6 = $18. Total cost: $18 + $18 = <b>$36</b>. With a mini lot (one tenth of the size), it would be about $3.60.</p>
- </div>
- <div class="panel" style="margin-top:18px"><h3>Cautionary example: overleveraging a small account (made-up numbers)</h3>
-  <p>Two beginners each have a <b>$500</b> account and the same idea: buy EUR/USD at 1.1600 with a 20-pip stop-loss.</p>
-  <ul>
-   <li><b>Trader A sizes from the stop.</b> 1% risk is $5. That works out at 0.025 lots, so they round down to 0.02 lots, about $0.20 per pip. One loss is 20 x $0.20 = <b>$4</b>.</li>
-   <li><b>Trader B sizes from the leverage.</b> At 1:30 the broker lets them open 1 mini lot (0.10 lots), because it needs only about $387 of margin. That is about $1 per pip. One loss is 20 x $1 = <b>$20</b>, or 4% of the account.</li>
-  </ul>
-  <p>Now both lose five trades in a row, which can happen with any plan. Trader A is down 5 x $4 = $20, or 4%. Trader B is down 5 x $20 = <b>$100</b>, or 20%, and needs a 25% gain on the $400 left just to get back to $500.</p>
-  <p>The chart was the same for both. Only the size was different. Leverage made the bigger trade possible. It did not make it sensible.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> using the maximum leverage and a big lot size because the broker allows it. Leverage sets how <i>much</i> you could open, not how much you <i>should</i>. Size the trade from your stop-loss and a small risk per trade (see section 7), and keep plenty of free margin so a normal wiggle never triggers a margin call.</p>
  <p class="tag">Sources: <a href="https://www.investopedia.com/terms/m/margincall.asp" rel="noopener">Investopedia, margin call</a>; <a href="https://www.investopedia.com/terms/l/leverage.asp" rel="noopener">Investopedia, leverage</a>; <a href="https://www.investopedia.com/terms/r/rollover.asp" rel="noopener">Investopedia, rollover</a>; <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors" rel="noopener">ESMA, CFD measures (30:1 limit, 50% close-out)</a>.</p>
@@ -2322,7 +2322,7 @@ const G=[
 ["Economic calendar","Event schedule","A list of upcoming reports and central bank meetings.","Calendars show the time, the expected impact (colour), the forecast, the previous figure and then the actual number. Check one every morning before trading.","Forex Factory shows a red folder for NFP on Friday at 8:30 am New York time.","news"],
 ["ECB / BoE / BoJ","Central banks","European Central Bank (euro), Bank of England (pound), Bank of Japan (yen).","Central banks set interest rates. Higher rates attract money into a currency, so rate decisions, and especially surprises, are among the biggest movers in forex.","The BoE raises rates unexpectedly and GBP/USD jumps 100 pips.",null],
 ["EMA","Exponential moving average","A moving average that weights recent prices more.","The EMA reacts faster than a simple MA. The 20 EMA is common for short-term trend, and the 50 and 200 for bigger picture.","Price pulls back to the rising 20 EMA and bounces.","ma"],
-["Engulfing","Engulfing pattern","A candle whose body fully covers the previous candle's body, in the opposite colour.","A bullish engulfing after a drop shows buyers overpowering sellers in one period. Many traders give it more weight at a key level and on higher timeframes, but it can still fail.","At daily support, a green candle swallows the prior red one.","beng"],
+["Engulfing","Engulfing pattern","A candle whose body fully covers the previous candle's body, in the opposite colour.","A bullish engulfing after a drop shows buyers overpowering sellers in one period. It's stronger at a key level and on higher timeframes.","At daily support, a green candle swallows the prior red one.","beng"],
 ["FOMC","Federal Open Market Committee","The US Federal Reserve meeting that sets interest rates.","It usually meets 8 times a year, though not every meeting has to end in a rate decision. A decision comes out at 2:00 pm New York time with a press conference after. The tone ('hawkish' or 'dovish') can matter more than the decision itself.","Rates are unchanged as expected, but the chair hints at more hikes. USD rises.","news"],
 ["GDP","Gross Domestic Product","The total value of what an economy produced, usually reported each quarter.","GDP shows whether an economy is growing or shrinking. It covers a period that has already ended and is often revised, so it often moves currencies less than jobs or inflation data. The US headline is usually annualised; the euro area and UK usually show growth versus the previous quarter.","US GDP grows faster than the forecast. The dollar often, but not always, rises.",null],
 ["Fakeout","False breakout","Price pokes past a level, then closes back inside it.","Fakeouts catch people who act on a wick. Waiting for a candle close does not remove them, but it helps avoid some.","Price spikes to 1.1612 above 1.1600 resistance, then closes at 1.1590.","sr"],
