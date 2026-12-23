@@ -2459,15 +2459,20 @@ const tfms=()=>st.tf*3600e3;
 function idxOf(t){const d=st.data,n=d.length;if(!n)return 0;if(t>=d[n-1].t)return n-1+(t-d[n-1].t)/(st.custom?(d[n-1].t-d[n-2].t||tfms()):tfms());if(t<=d[0].t)return 0;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;d[m].t<=t?lo=m:hi=m}return lo+(t-d[lo].t)/((d[hi].t-d[lo].t)||1)}
 let geo=null;
 function draw(){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const I=ins(st.sym),dec=st.custom?(st.data[0]&&st.data[0].c<20?5:2):I.d;
- const pr=W<520?56:72,pb=78,pt=14,pw=W-pr,ph=H-pb-pt,n=Math.max(20,Math.min(st.zoom,st.data.length+fut()));st.zoom=n;
+ const pr=W<520?56:72,pt=14,pw=W-pr,n=Math.max(20,Math.min(st.zoom,st.data.length+fut()));st.zoom=n;
  st.end=Math.max(n-1,Math.min(st.end,st.data.length-1+fut()));const s0=st.end-n+1,cw=pw/n,vis=st.data.slice(Math.max(0,s0),Math.min(st.data.length,st.end+1));
  if(!vis.length){cv.innerHTML='';cv.setAttribute('aria-label','Candlestick chart: no data to show');return}
  cv.setAttribute('aria-label','Practice candlestick chart, '+st.sym+', '+(st.tf>=24?'daily':st.tf+' hour')+' candles. Showing '+vis.length+' candles, last close '+vis[vis.length-1].c.toFixed(dec)+'. Practice data, not real prices.');
+ /* news flags (Pam): place them first, so the space under the candles grows with the number of rows and flags never cover the dates or run off the edge */
+ const now=Date.now(),rows=[],flags=[],evs=allEv().filter(relevantE).map(e=>({e,i:idxOf(e.t)})).sort((a,b)=>a.e.t-b.e.t),off=evs.filter(o=>o.i>st.end+.5).length;
+ evs.forEach(({e,i})=>{if(i>st.end+.5||i<s0-.5||e.t<st.data[0].t)return;const code=CODE[e.k]||e.k,w=code.length*8+14,x=(i-s0+.5)*cw,bx=Math.max(w/2+2,Math.min(pw-w/2-2,x));
+  let r=off&&bx+w/2>pw-122?1:0;while(rows[r]!=null&&bx-w/2<rows[r]+4)r++;rows[r]=bx+w/2;flags.push({e,code,w,x,bx,r})});
+ const pb=Math.max(78,34+rows.length*24),ph=H-pb-pt;
  let lo=Math.min(...vis.map(k=>k.l)),hi=Math.max(...vis.map(k=>k.h));const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
  const X=i=>(i-s0+.5)*cw,Y=v=>pt+(hi-v)/(hi-lo)*ph,P=y=>hi-(y-pt)/ph*(hi-lo),IX=x=>x/cw-.5+s0;geo={X,Y,P,IX,pw,ph,pt,cw,dec};
- let s='';const tick=(hi-lo)/5;
+ let s='',dates='';const tick=(hi-lo)/5;
  for(let j=0;j<=5;j++){const v=lo+tick*j,y=Y(v);s+=`<line x1="0" y1="${y}" x2="${pw}" y2="${y}" stroke="var(--line)"/><text x="${pw+6}" y="${y+4}" font-size="12" fill="var(--mute)">${fm(v,dec)}</text>`}
- const lab=n/(W<520?3:6);for(let i=Math.ceil(s0/lab)*lab;i<=Math.min(st.end,st.data.length-1);i+=Math.round(lab)){const k=st.data[Math.round(i)];if(!k)continue;const d=new Date(k.t);s+=`<text x="${X(i)}" y="${pt+ph+16}" text-anchor="middle" font-size="12" fill="var(--mute)">${st.tf>=24?d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.getHours()+':00'}</text>`}
+ const lab=n/(W<520?3:6);for(let i=Math.ceil(s0/lab)*lab;i<=Math.min(st.end,st.data.length-1);i+=Math.round(lab)){const k=st.data[Math.round(i)];if(!k)continue;const d=new Date(k.t);dates+=`<text x="${X(i)}" y="${pt+ph+16}" text-anchor="middle" font-size="12" fill="var(--mute)" stroke="var(--panel)" stroke-width="5" paint-order="stroke">${st.tf>=24?d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.getHours()+':00'}</text>`}
  s+=`<line x1="${X(st.data.length-1)+cw/2}" y1="${pt}" x2="${X(st.data.length-1)+cw/2}" y2="${pt+ph}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
  const bw=Math.max(1,cw*.68);
  vis.forEach((k,j)=>{const i=Math.max(0,s0)+j,col=k.c>=k.o?'var(--up)':'var(--dn)';s+=`<line x1="${X(i)}" y1="${Y(k.h)}" x2="${X(i)}" y2="${Y(k.l)}" stroke="${col}" stroke-width="${cw>6?1.5:1}"/><rect x="${X(i)-bw/2}" y="${Y(Math.max(k.o,k.c))}" width="${bw}" height="${Math.max(1,Math.abs(Y(k.o)-Y(k.c)))}" fill="${col}"/>`});
@@ -2476,11 +2481,10 @@ function draw(){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const 
  dl.forEach(d=>{if(d.k==='h')s+=`<line x1="0" y1="${Y(d.p)}" x2="${pw}" y2="${Y(d.p)}" stroke="var(--acc)" stroke-width="2"/><text x="6" y="${Y(d.p)-5}" font-size="12" font-weight="700" fill="var(--acc)">${fm(d.p,dec)}</text>`;
   if(d.k==='t')s+=`<line x1="${X(d.i1)}" y1="${Y(d.p1)}" x2="${X(d.i2)}" y2="${Y(d.p2)}" stroke="#3b82f6" stroke-width="2.5"/>`;
   if(d.k==='z'){const x1=Math.min(X(d.i1),X(d.i2)),y1=Math.min(Y(d.p1),Y(d.p2));s+=`<rect x="${x1}" y="${y1}" width="${Math.abs(X(d.i2)-X(d.i1))}" height="${Math.abs(Y(d.p2)-Y(d.p1))}" fill="var(--zone)" stroke="var(--acc)"/>`}});
- const now=Date.now(),nowI=idxOf(now);if(nowI>=s0&&nowI<=st.end)s+=`<line x1="${X(nowI)}" y1="${pt}" x2="${X(nowI)}" y2="${pt+ph+22}" stroke="var(--acc)" stroke-width="1.5"/><text x="${X(nowI)+4}" y="${pt+12}" font-size="11" font-weight="700" fill="var(--acc)">now</text>`;
- const rows=[],evs=allEv().filter(relevantE).sort((a,b)=>a.t-b.t);let off=0;
- evs.forEach(e=>{const i=idxOf(e.t);if(i>st.end+.5){off++;return}if(i<s0-.5)return;const ev=evT(e.k),x=X(i),past=e.t<now,sel=st.sel===e.id,code=CODE[e.k]||e.k,w=code.length*8+14,col=ICOL[ev.i];
-  let r=0;while(rows[r]!=null&&x-rows[r]<w+4)r++;rows[r]=x;const y=H-24-r*24;
-  s+=`<line x1="${x}" y1="${pt}" x2="${x}" y2="${y-10}" stroke="${col}" stroke-dasharray="3 5" opacity="${sel?1:.45}"/><g class="flag" data-id="${esc(e.id)}" style="cursor:pointer"><title>${esc(ev.n)} · ${esc(fmtT(e.t))}</title><rect x="${x-w/2}" y="${y-10}" width="${w}" height="20" rx="10" fill="${past?col:'var(--panel)'}" stroke="${col}" stroke-width="${sel?3:2}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="${past?'#fff':col}" pointer-events="none">${code}</text></g>`});
+ const nowI=idxOf(now);if(nowI>=s0&&nowI<=st.end)s+=`<line x1="${X(nowI)}" y1="${pt}" x2="${X(nowI)}" y2="${pt+ph+22}" stroke="var(--acc)" stroke-width="1.5"/><text x="${X(nowI)+4}" y="${pt+12}" font-size="11" font-weight="700" fill="var(--acc)">now</text>`;
+ flags.forEach(({e,code,w,x,bx,r})=>{const ev=evT(e.k),past=e.t<now,sel=st.sel===e.id,col=ICOL[ev.i],y=H-24-r*24;
+  s+=`<line x1="${x}" y1="${pt}" x2="${x}" y2="${y-10}" stroke="${col}" stroke-dasharray="3 5" opacity="${sel?1:.45}"/><g class="flag" data-id="${esc(e.id)}" style="cursor:pointer"><title>${esc(ev.n)} · ${esc(fmtT(e.t))}</title><rect x="${bx-w/2}" y="${y-10}" width="${w}" height="20" rx="10" fill="${past?col:'var(--panel)'}" stroke="${col}" stroke-width="${sel?3:2}"/><text x="${bx}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="${past?'#fff':col}" pointer-events="none">${code}</text></g>`});
+ s+=dates;
  if(off)s+=`<g class="more" style="cursor:pointer"><rect x="${pw-118}" y="${H-34}" width="114" height="22" rx="11" fill="var(--acc)"/><text x="${pw-61}" y="${H-19}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${off} more ahead →</text></g>`;
  s+=repSVG(X,Y,pw);
  if(st.hover&&st.hover.x<pw){s+=`<line x1="${st.hover.x}" y1="${pt}" x2="${st.hover.x}" y2="${pt+ph}" stroke="var(--mute)" stroke-dasharray="3 3"/><line x1="0" y1="${st.hover.y}" x2="${pw}" y2="${st.hover.y}" stroke="var(--mute)" stroke-dasharray="3 3"/>`}
