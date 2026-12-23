@@ -320,7 +320,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <style>
 .today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 .brief ul{margin:8px 0 0;padding-left:20px}.brief li{margin-bottom:6px;font-size:15.5px}
-.upd{font-size:13px;color:var(--mute)}
+.upd{font-size:13px;color:var(--mute)}.upd.old{color:var(--ink);border-left:3px solid var(--dn);padding-left:10px;margin:6px 0}
 .clk{font:800 clamp(30px,4.5vw,44px)/1 "Red Hat Display",sans-serif;margin:4px 0 2px}
 .sbar{position:relative;height:118px;margin:12px 0 4px}
 .srow{position:absolute;left:0;right:0;height:20px}
@@ -2531,9 +2531,13 @@ const DTF=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'
 const NYF=new Intl.DateTimeFormat(undefined,{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'}),HMF=new Intl.DateTimeFormat(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'});
 const fmtTZ=t=>{const d=new Date(t),ny=NYF.format(d);return fmtT(t)+(HMF.format(d)===ny?' New York time':` your time (${ny} in New York)`)};
 function until(t){const d=t-Date.now(),a=Math.abs(d),h=Math.floor(a/36e5),dd=Math.floor(h/24);const s=dd?`${dd}d ${h%24}h`:h?`${h}h ${Math.floor(a%36e5/6e4)}m`:`${Math.floor(a/6e4)}m`;return d>0?'in '+s:s+' ago'}
+/* Reliability: an empty list must not look like an all-clear when the news file is over 7 days old or did not load (Darryl). */
+function calNote(){const up=UPDATED?Date.parse(UPDATED):NaN;
+ return isFinite(up)?(Date.now()-up>7*864e5?'The news calendar is out of date, so events may be missing here. Check an official economic calendar too.':''):LOADNOTE?'Live news could not load, so events may be missing here. Check an official economic calendar too.':''}
 function renderEv(){const now=Date.now(),L=allEv().filter(relevantE).filter(e=>st.tab==='up'?e.t>=now:e.t<now).sort((a,b)=>st.tab==='up'?a.t-b.t:b.t-a.t);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
- $('#evl').innerHTML=L.length?L.map(e=>{const ev=evT(e.k);return `<li><button data-id="${esc(e.id)}"><span class="dot" style="background:${ICOL[ev.i]}"></span><span><b>${esc(CODE[e.k]||e.k)}</b> · ${esc(ev.n)}${e.real?'':'<span class="exb">added by you</span>'}${e.res?`<br><span class="when" style="white-space:normal">${esc(e.res)}</span>`:''}</span><span class="when">${until(e.t)}</span></button></li>`}).join(''):`<li class="tag">${st.tab==='up'?'No upcoming events for this market.':'No past events for this market.'}</li>`;
+ $('#evl').innerHTML=L.length?L.map(e=>{const ev=evT(e.k);return `<li><button data-id="${esc(e.id)}"><span class="dot" style="background:${ICOL[ev.i]}"></span><span><b>${esc(CODE[e.k]||e.k)}</b> · ${esc(ev.n)}${e.real?'':'<span class="exb">added by you</span>'}${e.res?`<br><span class="when" style="white-space:normal">${esc(e.res)}</span>`:''}</span><span class="when">${until(e.t)}</span></button></li>`}).join(''):`<li class="tag">${st.tab==='up'?(calNote()?'No upcoming events loaded for this market.':'No upcoming events for this market.'):'No past events for this market.'}</li>`;
+ if(st.tab==='up'&&calNote())$('#evl').insertAdjacentHTML('beforeend',`<li class="tag">${calNote()}</li>`);
  showEv()}
 const relevantE=e=>{const ev=evT(e.k);return ev&&(st.custom||relevant(ev,ins(st.sym)))};
 function selEv(id){st.sel=id;const e=allEv().find(x=>x.id===id);if(e){const tab=e.t<Date.now()?'past':'up';if(tab!==st.tab){st.tab=tab}const i=idxOf(e.t);if(i>st.end||i<st.end-st.zoom+1)st.end=Math.round(i+st.zoom*.3)}renderEv();draw();$('#evd').scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -2588,6 +2592,8 @@ fetch('../events.json',{cache:'no-store',signal:evAbort?evAbort.signal:undefined
 function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title:'Daily briefing';
  $('#bupd').textContent=UPDATED?'Updated '+new Date(UPDATED).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
  if(b&&b.for&&b.for<new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()))$('#bupd').textContent+=(UPDATED?'. ':'')+'This briefing is from an earlier day; a fresh one appears after the next morning update';
+ const days=UPDATED?Math.floor((Date.now()-Date.parse(UPDATED))/864e5):0,old=!!UPDATED&&!!calNote();$('#bupd').classList.toggle('old',old);
+ if(old)$('#bupd').textContent=`Out of date: last updated ${new Date(UPDATED).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})} (${days} days ago). Newer events and results may be missing, so check an official economic calendar too`;
  if(LOADNOTE)$('#bupd').textContent=(UPDATED?$('#bupd').textContent+'. ':'')+LOADNOTE;
  const ul=$('#blist');ul.textContent='';const pts=b&&Array.isArray(b.points)?b.points:[];
  if(!pts.length){const li=document.createElement('li');li.textContent='The next briefing appears here after the morning update.';ul.append(li)}
@@ -2610,7 +2616,7 @@ function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(un
  const sn=$('#snow');if(sn)sn.style.left=((d.getHours()*60+d.getMinutes())/1440*100)+'%';
  $('#slist').innerHTML=SES.map(s=>{const op=sesOpen(s,d)&&!weekendClosed(d),n=nextFlip(s,d);return `<div><b>${s[0]}</b><span class="${op?'open':'shut'}">${op?'Open':'Closed'}</span>${n?` · ${op?'closes':'opens'} in ${dur(n-d)}`:''}</div>`}).join('');
  const nx=allEv().filter(e=>e.t>Date.now()).sort((a,b)=>a.t-b.t)[0],box=$('#nextev');box.textContent='';
- if(nx){const ev=evT(nx.k),b=document.createElement('b');b.textContent='Next big release: ';box.append(b,`${ev.n} · ${fmtT(nx.t)} (${until(nx.t)})`)}else box.textContent='No upcoming releases loaded.';renderWTT()}
+ if(nx){const ev=evT(nx.k),b=document.createElement('b');b.textContent='Next big release: ';box.append(b,`${ev.n} · ${fmtT(nx.t)} (${until(nx.t)})`)}else box.textContent='No upcoming releases loaded.'+(calNote()?' '+calNote():'');renderWTT()}
 
 /* ---------- when to trade: right-now status ---------- */
 function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
