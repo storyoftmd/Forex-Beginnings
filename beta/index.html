@@ -487,7 +487,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h2>3. Trend and market structure</h2>
  <p>Price moves in zigzags. The turning points are called <b>swing highs</b> and <b>swing lows</b>. An <span class="up">uptrend</span> makes <b>higher highs (HH)</b> and <b>higher lows (HL)</b>. A <span class="dn">downtrend</span> makes <b>lower highs (LH)</b> and <b>lower lows (LL)</b>.</p>
  <div class="fig"><svg id="trendsvg" viewBox="0 0 600 260" role="img" aria-label="Uptrend with a break of structure, then a change of character"></svg>
-  <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, so the trend continues. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
+  <p class="cap"><b>BOS (break of structure):</b> price breaks the last high in the trend's direction, a sign the trend may be continuing. <b>CHoCH (change of character)</b>, also called <b>MSS (market structure shift)</b>: the first time price breaks the <i>other</i> way. Here it breaks below the last higher low, which is an early warning the trend may be turning.</p></div>
  <div class="fig"><svg id="srsvg" viewBox="0 0 600 220" role="img" aria-label="Price bouncing between support and resistance"></svg>
   <p class="cap"><b>Support</b> is a price where buying keeps showing up, so falls tend to stop there. <b>Resistance</b> is where selling keeps showing up. When price moves sideways between them, that's a <b>range</b> or consolidation. A clean break with a close beyond the level is a <b>breakout</b>. If old resistance then holds as support, that's called a <b>retest</b>, or a "flip".</p></div>
  <div class="panel alg">
@@ -1166,6 +1166,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>300 pips against you:</b> loss = 300 x $2 = $600. Equity $400, margin level 50%. Engine cuts out (stop-out at 50%).</li>
   </ul>
   <p>With 1 micro lot instead, the trade would lock up only $40 of margin. The tank would stay nearly full on the same move. Size, not luck, decides how close you run to empty.</p>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: overleveraging a small account (made-up numbers)</h3>
+  <p>Two beginners each have a <b>$500</b> account and the same idea: buy EUR/USD at 1.1600 with a 20-pip stop-loss.</p>
+  <ul>
+   <li><b>Trader A sizes from the stop.</b> 1% risk is $5. That works out at 0.025 lots, so they round down to 0.02 lots, about $0.20 per pip. One loss is 20 x $0.20 = <b>$4</b>.</li>
+   <li><b>Trader B sizes from the leverage.</b> At 1:30 the broker lets them open 1 mini lot (0.10 lots), because it needs only about $387 of margin. That is about $1 per pip. One loss is 20 x $1 = <b>$20</b>, or 4% of the account.</li>
+  </ul>
+  <p>Now both lose five trades in a row, which can happen with any plan. Trader A is down 5 x $4 = $20, or 4%. Trader B is down 5 x $20 = <b>$100</b>, or 20%, and needs a 25% gain on the $400 left just to get back to $500.</p>
+  <p>The chart was the same for both. Only the size was different. Leverage made the bigger trade possible. It did not make it sensible.</p>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Rollover (swap)</h3>
@@ -1896,6 +1905,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Same costs, tiny target:</b> aiming for just 5 pips ($5), the $4 of costs would eat 80% of the gain. Small targets suffer the most.</li>
   </ul>
  </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: overtrading small targets (made-up numbers)</h3>
+  <p>A trader with a $1,000 account gets bored waiting for their setup. They start taking 10 quick trades a day on 1 mini lot of EUR/USD, each with a 5-pip target and a 5-pip stop. The spread and commission are the same as in the worked example above:</p>
+  <ul>
+   <li><b>Cost per trade:</b> $1 spread + $1 commission = <b>$2</b>, or 2 pips, before any slippage.</li>
+   <li><b>Cost per month:</b> 10 trades x $2 = $20 a day. Over about 20 trading days that is <b>$400</b>, or 40% of the starting account.</li>
+   <li><b>What a win and a loss are really worth:</b> a win is $5 - $2 = <b>+$3</b>. A loss is $5 + $2 = <b>-$7</b>.</li>
+   <li><b>What that means:</b> they must win 7 trades out of every 10 just to break even. At 5 out of 10, the account shrinks by about $20 a day.</li>
+  </ul>
+  <p>Trading more often is not the same as learning faster, because every extra trade pays the costs again.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> Low costs do not make a strategy work. They only take less away from it. And busy is not the same as productive: if you are trading because you are bored, close the platform and come back when your <a href="#plan">plan</a> gives you a reason.</p>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> choosing a broker only because it says "zero commission" or "spreads from 0.0". The total matters, not one number. Look up the typical spread (not the smallest one), the commission per round trip and the swap table for your pair, then turn them all into pips. Practise reading these numbers on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first, and log costs in your <a href="#journal">journal</a>.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -1950,6 +1970,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Without the list:</b> a frustrated third trade at double size risks another $40, and a loss would make the day &minus;$80, twice what you planned.</li>
   </ul>
  </div>
+ <p class="rcheck"><b>Reality check:</b> A written plan does not make you profitable. It makes your mistakes visible, so you can work on them. Many people break their own rules now and then, especially at first. Write it down in the <a href="#journal">journal</a> when you do.</p>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> writing a plan and then ignoring it the moment a trade feels exciting. The plan only helps if you follow it when it is hard, such as staying out after hitting your daily loss limit. Keep it short enough to read before every trade.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -2166,12 +2187,14 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li>☐ I have a written <a href="#plan">trading plan</a>: setup, entry, stop-loss, take-profit, and when I do nothing.</li>
   <li>☐ I have logged 30+ demo trades, with reasons and screenshots.</li>
   <li>☐ I practised with a demo balance close to what I would really deposit, not the $100,000 many demos start with.</li>
+  <li>☐ I can work out the full cost of one trade in pips, and my targets are big enough to cover it.</li>
   <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
   <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures (see <a href="#costs">Trading costs</a> for what a trade really costs).</li>
   <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">Choosing a broker</a>).</li>
   <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
   <li>☐ I only take trades my plan allows, not because of a tip, a signal or a social media post.</li>
   <li>☐ I take my stop-loss when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
+  <li>☐ I have been through a losing streak on demo and still kept to my rules and my risk size.</li>
   <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings. None of it is borrowed, including on a credit card.</li>
   <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
   <li>☐ I am not paying for signals or copying someone else's trades, and nobody is pressuring me to deposit.</li>
@@ -2192,7 +2215,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li id="day7"><label><input type="checkbox" data-day="7"><span>Day 7: Practise on a demo</span></label><p>Use the Chart lab and a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>. Write each practice trade in the journal. Read the <a href="#myths">myths</a> first so a lucky practice trade does not fool you.</p><p class="tag">Go to: <a href="#demo">Demo practice</a> · <a href="#myths">Myths</a> · <a href="#chart">Chart lab</a> · <a href="#journal">Journal</a>. Demo practice has a short quiz. The rest is practice.</p></li>
  </ul>
  <p class="tag" id="wkhint" aria-live="polite"></p>
- <p><b>After Day 7:</b> there is no rush. Write your first <a href="#plan">trading plan</a> and read <a href="#psych">Psychology</a>, so you have rules before you need them. When the basics feel easy, read <a href="#indicators">Indicators</a> and <a href="#smc">Smart money jargon</a>, then follow the slower <a href="#path">learning path</a>. Stay on a demo account for as long as you like.</p>
+ <p><b>After Day 7:</b> there is no rush. Write your first <a href="#plan">trading plan</a> and read <a href="#psych">Psychology</a>, so you have rules before you need them. When the basics feel familiar, read <a href="#indicators">Indicators</a> and <a href="#smc">Smart money jargon</a>, then follow the slower <a href="#path">learning path</a>. Stay on a demo account for as long as you like.</p>
 </div></section>
 <section class="band faq" id="faq" style="padding-top:0"><div class="wrap">
  <h2>Beginner FAQ</h2>
@@ -2414,14 +2437,14 @@ const G=[
 ["Ask / Bid","Buy and sell prices","You buy at the ask and sell at the bid.","There are always two prices. The ask is slightly higher, and it's what you pay to buy. The bid is slightly lower, and it's what you get when you sell. Because of that gap, every trade starts a little negative.","EUR/USD bid 1.1600 / ask 1.1601. Buy, and you're instantly 1 pip down.","spread"],
 ["Bearish","Expecting price to fall","A view that price will go down. A 'bear' is a seller.","Bearish can describe a trader's view, a candle (a red one), or a setup. Bearish signs include lower highs, rejection wicks at resistance and breaks below support.","A big red engulfing candle at resistance is a bearish signal.","seng"],
 ["Bullish","Expecting price to rise","A view that price will go up. A 'bull' is a buyer.","Bullish signs include higher highs and higher lows, strong green candles and bounces off support.","A hammer that forms right on support is a bullish signal.","beng"],
-["BOS","Break of structure","Price breaks the last swing high (uptrend) or swing low (downtrend), so the trend continues.","In an uptrend, each new higher high that closes above the previous high is a BOS. It confirms buyers are still in control. Many traders want a candle body to close beyond the level, not just a wick.","Price makes a high at 1.1650, pulls back, then closes at 1.1665. That's a bullish BOS.","bos"],
+["BOS","Break of structure","Price breaks the last swing high (uptrend) or swing low (downtrend), a sign the trend may be continuing.","In an uptrend, each new higher high that closes above the previous high is a BOS. It suggests buyers are still in control, but the break can fail. Many traders want a candle body to close beyond the level, not just a wick.","Price makes a high at 1.1650, pulls back, then closes at 1.1665. That's a bullish BOS.","bos"],
 ["BSL","Buy-side liquidity","Buy stop orders resting above highs.","Traders who are short put their stop-losses (buy orders) above obvious highs, and breakout traders put buy stops there too. That pool of orders is buy-side liquidity. Big players can use it to fill large sell orders.","Three equal highs at 1.1700 means lots of stops sit around 1.1705.","liq"],
 ["SSL","Sell-side liquidity","Sell stop orders resting below lows.","The mirror of BSL. Stop-losses from buyers sit below obvious lows and equal lows. A sweep below them, followed by a sharp reversal up, is a setup ICT traders watch for.","Gold forms equal lows at 3980. Price dips to 3972, triggering stops, then rallies.","ssl"],
 ["Breakout","Price closes beyond a level","A candle that closes clearly above resistance or below support.","Many breakouts fail and snap back (see Fakeout), so some traders wait for a candle close and a retest.","EUR/USD stalls at 1.1600 several times, then a daily candle closes at 1.1625.","sr"],
 ["Breaker block","Failed order block","An order block that price broke through, now expected to act from the other side.","When price smashes through a bullish order block, that zone can flip and act as resistance on the way back up. It's the same idea as old support becoming new resistance.","A bullish OB at 1.1600 gets broken. Later price rallies back to 1.1600 and is rejected.","retest"],
 ["Candle","Candlestick","One bar showing open, high, low and close for one timeframe.","Candles came from Japanese rice traders. The colour tells you direction, the body shows how far price travelled, and the wicks show where price was rejected.","On a 4-hour chart, each candle is 4 hours of trading squeezed into one bar.","candle"],
-["CHoCH","Change of character","The first break of structure against the trend.","In an uptrend, the first time price breaks below the last higher low is a CHoCH. It doesn't guarantee a reversal, but it's an early warning that sellers are stepping in. Some call it an MSS.","EUR/USD has made higher lows all week. It then closes below the last one at 1.1580.","choch"],
-["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges often end in a strong breakout, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
+["CHoCH","Change of character","The first break of structure against the trend.","In an uptrend, the first time price breaks below the last higher low is a CHoCH. It doesn't guarantee a reversal, but it can be an early sign that sellers are stepping in. Some call it an MSS.","EUR/USD has made higher lows all week. It then closes below the last one at 1.1580.","choch"],
+["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges end when price breaks out, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
 ["Broker","Your gateway to the market","The company that holds your account and carries out your trades.","It earns money from spreads and sometimes commissions. Because it holds your deposit, check that it is regulated before you send any money.","Look up a broker's licence number on the regulator's website before depositing.",null],
 ["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD jumps and the S&P 500 drops.","news"],
 ["Correlation","How closely two prices move together","A link between two markets: they tend to rise and fall together (positive) or in opposite directions (negative).","Pairs that share a currency are often correlated. Trading two positively correlated pairs in the same direction can double your real risk. Correlation changes over time and can break down on big news.","EUR/USD and GBP/USD often move together because both are priced in US dollars.",null],
@@ -2463,7 +2486,7 @@ const G=[
 ["GTC","Good till cancelled","A pending order that stays active until you cancel it.","The alternative is an expiry such as end of day. Forgotten GTC orders can fill days later at a time you did not plan for.","A GTC sell limit placed on Monday fills on Thursday when price finally reaches it.",null],
 ["OCO","One cancels the other","Two linked orders where filling one cancels the other.","Often used for a take-profit and stop-loss pair, so only one can close the trade. Check your platform supports it.","A TP at 1.1700 and an SL at 1.1560 are linked. When price hits 1.1700, the SL is cancelled.",null],
 ["Limit order","Order at your price","Buy below or sell above the current price.","A limit order fills only if price reaches your level. Traders use limits to enter at a zone (FVG, order block) rather than chase.","Price is 1.1650. You place a buy limit at 1.1625, inside the FVG.",null],
-["Liquidity sweep","Stop hunt","Price spikes past a high or low to trigger stops, then reverses.","The spike grabs the orders sitting there, and once they're used up, price snaps back. A sweep followed by a CHoCH is a classic SMC reversal setup.","Gold wicks above yesterday's high by $4, then closes back below and falls.","liq"],
+["Liquidity sweep","Stop hunt","Price spikes past a high or low to trigger stops, then reverses.","The spike grabs the orders sitting there, and price sometimes snaps back once they're used up. SMC traders look for a sweep followed by a CHoCH as a possible reversal, but price can also keep going.","Gold wicks above yesterday's high by $4, then closes back below and falls.","liq"],
 ["Long","Buy position","You profit if price rises.","Going long means buying first and selling later. Your stop-loss goes below entry.","Long EUR/USD at 1.1600, stop at 1.1580, take-profit at 1.1640.","long"],
 ["Short","Sell position","You profit if price falls.","Going short means selling first and buying back later. Your stop-loss goes above entry.","Short US500 at 6800, stop 6830, take-profit 6740.","short"],
 ["Lot","Trade size","Forex: standard 100,000 units, mini 10,000, micro 1,000.","On pairs ending in USD, 1 standard lot is about $10 per pip, a mini about $1 and a micro about $0.10. Gold, indices and crypto use other contract sizes, so check your broker's specs.","0.05 lots on EUR/USD = $0.50 per pip.",null],
@@ -2495,8 +2518,8 @@ const G=[
 ["Risk-on / risk-off","Market mood","Risk-on: investors feel brave and buy stocks and higher-yielding currencies. Risk-off: they feel scared and move toward safe havens.","The mood can shift quickly on news. Past habits are not rules, and a safe haven can still fall.","A scary headline: stocks fall while the yen and gold rise.",null],
 ["Safe haven","Where money hides","Assets bought when markets are scared: USD, JPY, CHF and gold.","On bad global news, money tends to flow out of stocks and riskier currencies (AUD, NZD) into safe havens. It's a tendency, not a guarantee.","A sudden geopolitical headline: gold and JPY up, stocks down.",null],
 ["Sessions","Market hours","Forex runs 24 hours, 5 days a week, through Sydney, Tokyo, London and New York.","Liquidity and moves are biggest when London and New York overlap (about 8 am–noon New York time). The Asian session is often quieter and range-bound.","EUR/USD often sits in a tight range overnight, then moves at the London open.",null],
-["Shooting star","Rejection at the top","Small body at the bottom, long upper wick, after a rise.","Buyers pushed higher but got rejected hard, a possible top. It's stronger at resistance, and confirmation comes when the next candle closes lower.","At a daily high, a shooting star prints, and the next day is red.","shoot"],
-["Hammer","Rejection at the bottom","Small body at the top, long lower wick, after a fall.","Sellers pushed down but buyers took it all back, a possible bounce. Confirmation comes when the next candle closes higher.","After a sell-off, a hammer forms right on weekly support.","hammer"],
+["Shooting star","Rejection at the top","Small body at the bottom, long upper wick, after a rise.","Buyers pushed higher but got rejected hard, a possible top. Many traders give it more weight at resistance and wait for the next candle to close lower, but it can still fail.","At a daily high, a shooting star prints, and the next day is red.","shoot"],
+["Hammer","Rejection at the bottom","Small body at the top, long lower wick, after a fall.","Sellers pushed down but buyers took it all back, a possible bounce. Many traders wait for the next candle to close higher, but it can still fail.","After a sell-off, a hammer forms right on weekly support.","hammer"],
 ["SL","Stop-loss","An order that closes your trade at a set loss.","Place it where your idea is proven wrong, beyond a swing low/high or zone, not at a random distance. Then size the trade so that distance equals your 1% risk.","Long at 1.1600, with the stop just below the last higher low at 1.1578.","long"],
 ["Segregated funds","Client money kept apart","Client deposits held in accounts separate from the broker's own money.","If the broker runs into trouble, separate accounts can make it easier to return client money. Rules and protection differ by country, so read the broker's terms.","Check the broker's client agreement for how deposits are held.",null],
 ["Slippage","Worse fill","Your order fills at a worse price than you set.","It's common during news and gaps, when there's no one to trade with at your price. Stops are not guaranteed unless your broker offers 'guaranteed stops'.","Your stop is at 1.1580, but NFP gaps price and you're filled at 1.1565.","slip"],
