@@ -1282,6 +1282,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .pv-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
 .pv-tbl th,.pv-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.pv-tbl th:first-child,.pv-tbl td:first-child{text-align:left}
 .pv-bar{display:block;height:8px;border-radius:4px;background:var(--acc);margin:4px 0 0 auto;min-width:2px}
+.sr-q{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 10px;margin:8px 0}.sr-q>b{width:7.5em;font-size:14px;padding-bottom:20px}
+.sr-d{display:flex;align-items:flex-start;font:700 20px/1 "Red Hat Text",sans-serif;font-variant-numeric:tabular-nums}
+.sr-d span{display:grid;justify-items:center;min-width:16px;padding:6px 1px}.sr-d small{font-size:12px;line-height:14px;font-weight:600;margin-top:8px;min-height:14px}
+.sr-d .p{border:2px solid var(--acc);border-radius:8px;padding:4px 6px}.sr-d .t{border:2px dashed var(--mute);border-radius:8px;padding:4px 6px;margin-left:4px}
 .pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pv-seg label{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0;cursor:pointer}
 .pv-seg input{width:22px;min-height:0;height:22px}
@@ -1340,7 +1344,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <section class="band" id="spreadcalc" style="padding-top:0"><div class="wrap">
  <h2>7g. Spread cost calculator</h2>
- <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours). This calculator covers the spread and commission only. For swap and slippage, and why every cost matters, read <a href="#costs">7i. The full cost of a trade</a>.</p>
+ <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours). If you only have a buy and a sell price, use the <a href="#spreadread">spread reader</a> below the calculator. This calculator covers the spread and commission only. For swap and slippage, and why every cost matters, read <a href="#costs">7i. The full cost of a trade</a>.</p>
  <div class="panel calc">
   <div>
    <label for="sc-pair">Currency pair</label><select id="sc-pair"></select>
@@ -1361,6 +1365,29 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <ol class="pv-steps" id="sc-steps"></ol>
   </div>
  </div>
+ <div class="panel" style="margin-top:18px" id="spreadread">
+  <h3>Don't know your spread? Read it from two prices</h3>
+  <p class="tag">Your broker shows two prices for <span id="sr-pair">EUR/USD</span>: a lower one to sell at (the bid) and a higher one to buy at (the ask). Type both here to turn the gap into pips. The prices below are examples.</p>
+  <div class="calc">
+   <div>
+    <div class="pair">
+     <div><label for="sr-bid">Sell price (bid)</label><input id="sr-bid" type="text" inputmode="decimal" autocomplete="off"></div>
+     <div><label for="sr-ask">Buy price (ask)</label><input id="sr-ask" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <button type="button" class="btn" id="sr-use" style="width:100%;min-height:48px;margin-top:12px">Use this spread</button>
+    <p class="tag" id="sr-done" role="status" style="margin:8px 0 0;min-height:1.6em"></p>
+   </div>
+   <div class="res">
+    <div aria-live="polite"><div class="tag">Spread in pips</div>
+    <div class="big" id="sr-big">—</div>
+    <p class="warn" id="sr-warn"></p></div>
+    <div id="sr-digits"></div>
+    <div class="pv-f">Spread in pips = (buy price − sell price) ÷ pip size</div>
+    <ol class="pv-steps" id="sr-steps"></ol>
+   </div>
+  </div>
+  <p class="tag" style="margin:12px 0 0">Many brokers show one extra digit after the pip digit. It is a tenth of a pip, sometimes called a pipette. The spread changes all day and can widen a lot around news, so check it again just before any practice trade.</p>
+ </div>
  <div class="panel" style="margin-top:18px">
   <h3>Spread comparison for your size</h3>
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Cost grows in a straight line with the spread. Wider means more expensive.</caption>
@@ -1376,10 +1403,31 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  function spreadCost(p){const pip=p.quote==='JPY'?0.01:0.0001,units=p.lots*100000,toUSD=p.quote==='USD'?1:p.base==='USD'?1/p.price:p.conv,pipUSD=pip*units*toUSD,spreadUSD=p.spread*pipUSD,comm=p.comm*p.lots;
   return {pip,units,toUSD,pipUSD,spreadUSD,comm,total:spreadUSD+comm}}
  window.spreadCost=spreadCost;
+ /* Gap between two prices in pips, rounded to a tenth of a pip (the smallest step brokers quote). */
+ function spreadPips(bid,ask,quote){return Math.round((ask-bid)/(quote==='JPY'?0.01:0.0001)*10)/10}
+ window.spreadPips=spreadPips;
  const sel=$('#sc-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
  function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
- function load(){const p=P(),c=conv(p);$('#sc-px').value=p[3];$('#sc-pxw').style.display=p[1]==='USD'?'':'none';$('#sc-cvw').style.display=c?'':'none';if(c){$('#sc-cvl').textContent=c.lab;$('#sc-cv').value=c.def}run()}
+ function load(){const p=P(),c=conv(p);$('#sc-px').value=p[3];$('#sc-pxw').style.display=p[1]==='USD'?'':'none';$('#sc-cvw').style.display=c?'':'none';if(c){$('#sc-cvl').textContent=c.lab;$('#sc-cv').value=c.def}run();loadRead()}
+ function digits(name,x,d){const t=x.toFixed(d+1),n=t.length;return `<div class="sr-q" role="img" aria-label="${name} ${t}. The pip digit is ${t[n-2]}. The last digit, ${t[n-1]}, is tenths of a pip."><b>${name}</b><div class="sr-d">${[...t].map((ch,i)=>i===n-2?`<span class="p">${ch}<small>pip</small></span>`:i===n-1?`<span class="t">${ch}<small>tenth</small></span>`:`<span>${ch}<small></small></span>`).join('')}</div></div>`}
+ function loadRead(){const p=P(),d=p[2]==='JPY'?2:4,u=10**-(d+1);$('#sr-pair').textContent=p[0];$('#sr-bid').value=(p[3]+3*u).toFixed(d+1);$('#sr-ask').value=(p[3]+15*u).toFixed(d+1);read()}
+ let gap=null;
+ function read(){const p=P(),jp=p[2]==='JPY',d=jp?2:4,pip=jp?0.01:0.0001,bid=num($('#sr-bid').value),ask=num($('#sr-ask').value),btn=$('#sr-use');
+  $('#sr-done').textContent='';$('#sr-digits').innerHTML='';$('#sr-steps').innerHTML='';gap=null;
+  const g=spreadPips(bid,ask,p[2]);let err='';
+  if(!(bid>0))err='Enter the sell price (bid) as a number above 0, such as '+p[3].toFixed(d+1)+'.';
+  else if(!(ask>0))err='Enter the buy price (ask) as a number above 0, such as '+(p[3]+pip).toFixed(d+1)+'.';
+  else if(ask<bid)err='The buy price (ask) should be the higher one. Check that the two prices are not swapped.';
+  else if(g>200)err='Those prices are more than 200 pips apart, which is too wide for a normal quote. Check the decimals, and that both prices are for '+p[0]+'.';
+  $('#sr-warn').textContent=err;btn.disabled=!!err;btn.style.opacity=err?.5:1;
+  if(err){$('#sr-big').textContent='—';btn.textContent='Use this spread';return}
+  gap=g;$('#sr-big').textContent=fm(g,1)+' pips';btn.textContent=`Use ${fm(g,1)} pips in the calculator above`;
+  $('#sr-digits').innerHTML=digits('Buy (ask)',ask,d)+digits('Sell (bid)',bid,d);
+  const df=(ask-bid).toFixed(d+1);
+  $('#sr-steps').innerHTML=[`Pip size for ${p[0]} is ${pip}${jp?' because it is a yen pair':''}, so the pip digit is decimal place number ${d}.`,`Gap = ${ask.toFixed(d+1)} − ${bid.toFixed(d+1)} = ${df}.`,`Spread = ${df} ÷ ${pip} = ${fm(g,1)} pips.`,`If your platform counts in points (tenths of a pip), the same spread shows as ${fm(g*10,0)}.`].map(s=>`<li>${s}</li>`).join('')}
+ ['#sr-bid','#sr-ask'].forEach(s=>$(s).addEventListener('input',read));
+ $('#sr-use').addEventListener('click',()=>{if(gap==null)return;$('#sc-sp').value=gap;run();const t=$('#sc-big').textContent;$('#sr-done').textContent=t==='—'?'Spread filled in above. Another box up there still needs fixing.':`Done. Spread set to ${fm(gap,1)} pips. Cost of this trade with your size and commission: ${t}.`});
  function run(){const p=P(),c=conv(p),w=$('#sc-warn'),q=p[2],f=fm;
   const lots=num($('#sc-lots').value),sp=num($('#sc-sp').value),px=p[1]==='USD'?num($('#sc-px').value):p[3],co=num($('#sc-co').value),cv=c?num($('#sc-cv').value):1;
   ['#sc-steps','#sc-tbl'].forEach(s=>$(s).innerHTML='');$('#sc-form').textContent='';w.textContent='';
