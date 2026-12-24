@@ -2898,17 +2898,28 @@ function until(t){const d=t-Date.now(),a=Math.abs(d),h=Math.floor(a/36e5),dd=Mat
 /* Reliability: an empty list must not look like an all-clear when the news file is over 7 days old or did not load (Darryl). */
 function calNote(){const up=UPDATED?Date.parse(UPDATED):NaN;
  return isFinite(up)?(Date.now()-up>7*864e5?'The news calendar is out of date, so events may be missing here. Check an official economic calendar too.':''):LOADNOTE?'Live news could not load, so events may be missing here. Check an official economic calendar too.':''}
+/* Reliability: this runs every minute. Rebuild the list and the open event only when their content changed, otherwise just refresh the times,
+   so keyboard focus and an answer from Claude are not wiped while someone is reading (Darryl). */
+let evHTML='',evKey='';
+const focusTab=()=>{const b=document.querySelector('[data-tab][aria-pressed="true"]');if(b)b.focus({preventScroll:true})};
 function renderEv(){const now=Date.now(),L=allEv().filter(relevantE).filter(e=>st.tab==='up'?e.t>=now:e.t<now).sort((a,b)=>st.tab==='up'?a.t-b.t:b.t-a.t);
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
- $('#evl').innerHTML=L.length?L.map(e=>{const ev=evT(e.k);return `<li><button data-id="${esc(e.id)}"><span class="dot" style="background:${ICOL[ev.i]}"></span><span><b>${esc(CODE[e.k]||e.k)}</b> · ${esc(ev.n)}${e.real?'':'<span class="exb">added by you</span>'}${e.res?`<br><span class="when" style="white-space:normal">${esc(e.res)}</span>`:''}</span><span class="when">${until(e.t)}</span></button></li>`}).join(''):`<li class="tag">${st.tab==='up'?(calNote()?'No upcoming events loaded for this market.':'No upcoming events for this market.'):'No past events for this market.'}</li>`;
- if(st.tab==='up'&&calNote())$('#evl').insertAdjacentHTML('beforeend',`<li class="tag">${calNote()}</li>`);
+ let h=L.length?L.map(e=>{const ev=evT(e.k);return `<li><button data-id="${esc(e.id)}"><span class="dot" style="background:${ICOL[ev.i]}"></span><span><b>${esc(CODE[e.k]||e.k)}</b> · ${esc(ev.n)}${e.real?'':'<span class="exb">added by you</span>'}${e.res?`<br><span class="when" style="white-space:normal">${esc(e.res)}</span>`:''}</span><span class="when" data-t="${e.t}"></span></button></li>`}).join(''):`<li class="tag">${st.tab==='up'?(calNote()?'No upcoming events loaded for this market.':'No upcoming events for this market.'):'No past events for this market.'}</li>`;
+ if(st.tab==='up'&&calNote())h+=`<li class="tag">${calNote()}</li>`;
+ const ul=$('#evl');
+ if(h!==evHTML){const a=document.activeElement,id=ul.contains(a)?a.dataset.id:null;ul.innerHTML=evHTML=h;
+  if(id){const b=[...ul.querySelectorAll('button')].find(x=>x.dataset.id===id);b?b.focus({preventScroll:true}):focusTab()}}
+ ul.querySelectorAll('[data-t]').forEach(x=>{x.textContent=until(+x.dataset.t)});
  showEv()}
 const relevantE=e=>{const ev=evT(e.k);return ev&&(st.custom||relevant(ev,ins(st.sym)))};
 function selEv(id){st.sel=id;const e=allEv().find(x=>x.id===id);if(e){const tab=e.t<Date.now()?'past':'up';if(tab!==st.tab){st.tab=tab}const i=idxOf(e.t);if(i>st.end||i<st.end-st.zoom+1)st.end=Math.round(i+st.zoom*.3)}renderEv();draw();$('#evd').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){box.innerHTML='';return}const ev=evT(e.k),I=ins(st.sym),past=e.t<Date.now();
+function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){box.innerHTML=evKey='';return}const ev=evT(e.k),I=ins(st.sym),past=e.t<Date.now();
+ const when=`${fmtTZ(e.t)}${e.approx?' (approx.)':''} · ${until(e.t)}${e.note?' · '+e.note:''}`,key=JSON.stringify([e,st.sym,st.custom,past]);
+ if(key===evKey){$('#evw').textContent=when;return}
+ const had=box.contains(document.activeElement)?document.activeElement.id:'';evKey=key;
  box.innerHTML=`<div class="evd"><div class="tag" id="evst"></div><h3 style="margin:2px 0"></h3><div class="tag" id="evw"></div><div id="evbody"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="tb" id="evask"></button>${e.real?'':'<button class="tb" id="evdel">Remove flag</button>'}</div><div class="ai" id="evai" hidden></div></div>`;
  $('#evst').textContent=past?'Happened':'Coming up';box.querySelector('h3').textContent=ev.n;
- $('#evw').textContent=`${fmtTZ(e.t)}${e.approx?' (approx.)':''} · ${until(e.t)}${e.note?' · '+e.note:''}`;
+ $('#evw').textContent=when;
  const body=$('#evbody'),add=(lab,txt)=>{if(!txt)return;const p=document.createElement('p');const b=document.createElement('b');b.textContent=lab+' ';p.append(b,txt);body.append(p)};
  add('Result:',e.res);add('What happened:',e.sum);add(e.react&&e.react.startsWith('What it meant')?'':'Market reaction:',e.react);add('What to watch:',e.up);
  add(past?'How it usually moves '+(st.custom?'markets':I.s)+':':'How it could move '+(st.custom?'markets':I.s)+':',st.custom?effect(ev,INS[0]):effect(ev,I));
@@ -2916,8 +2927,9 @@ function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){bo
  add('Source:',e.src?e.src:'Added by you. Typical timing: '+ev.w+'.');
  if(CODE[e.k]){const p=document.createElement('p'),a=document.createElement('a');a.href='event-cards.html#'+encodeURIComponent(e.k);a.textContent='What is this event, and why do traders watch it?';p.append(a);body.append(p)}
  $('#evask').textContent=past?'Ask Claude to explain what happened':'Ask Claude what to watch for';
- if($('#evdel'))$('#evdel').addEventListener('click',()=>{mine=mine.filter(x=>x!==e);store.set('lab-ev',mine);st.sel=null;renderEv();draw()});
- $('#evask').addEventListener('click',()=>askEvent(e,ev,I,past))}
+ if($('#evdel'))$('#evdel').addEventListener('click',()=>{mine=mine.filter(x=>x!==e);store.set('lab-ev',mine);st.sel=null;renderEv();draw();focusTab()});
+ $('#evask').addEventListener('click',()=>askEvent(e,ev,I,past));
+ if(had&&$('#'+had))$('#'+had).focus({preventScroll:true})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{st.tab=b.dataset.tab;renderEv()}));
 $('#evl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selEv(b.dataset.id)});
 $('#evf').addEventListener('submit',e=>{e.preventDefault();const t=Date.parse($('#evdt').value);if(!isFinite(t))return;const ne={id:'u'+Date.now(),k:$('#evt').value,t,note:$('#evn').value.trim()};mine.push(ne);store.set('lab-ev',mine);renderEv();selEv(ne.id);$('#evn').value=''});
