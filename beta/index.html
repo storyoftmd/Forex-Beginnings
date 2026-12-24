@@ -1421,7 +1421,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <section class="band" id="spreadcalc" style="padding-top:0"><div class="wrap">
  <h2>7g. Spread cost calculator</h2>
- <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours). If you only have a buy and a sell price, use the <a href="#spreadread">spread reader</a> below the calculator. This calculator covers the spread and commission only. For swap and slippage, and why every cost matters, read <a href="#costs">7i. The full cost of a trade</a>.</p>
+ <p>The spread is the small gap between the buy and sell price. You pay it every time you open a trade, even before the price moves. This shows what that gap costs in dollars for your size. Educational only. Not financial advice. Account currency is USD. The spreads in the table are examples, not any broker's real prices. Your own spread is shown in bold and marked (yours). If you only have a buy and a sell price, use the <a href="#spreadread">spread reader</a> below the calculator. This calculator covers the spread and commission only. If you hold a trade overnight, use the <a href="#swapcalc">swap calculator</a> too. For slippage, and why every cost matters, read <a href="#costs">7i. The full cost of a trade</a>.</p>
  <div class="panel calc">
   <div>
    <label for="sc-pair">Currency pair</label><select id="sc-pair"></select>
@@ -1486,6 +1486,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  const sel=$('#sc-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
  function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ window.fxPairs=PAIRS;window.fxConv=conv; /* shared with the swap calculator in 7i */
  function load(){const p=P(),c=conv(p);$('#sc-px').value=p[3];$('#sc-pxw').style.display=p[1]==='USD'?'':'none';$('#sc-cvw').style.display=c?'':'none';if(c){$('#sc-cvl').textContent=c.lab;$('#sc-cv').value=c.def}run();loadRead()}
  function digits(name,x,d){const t=x.toFixed(d+1),n=t.length;return `<div class="sr-q" role="img" aria-label="${name} ${t}. The pip digit is ${t[n-2]}. The last digit, ${t[n-1]}, is tenths of a pip."><b>${name}</b><div class="sr-d">${[...t].map((ch,i)=>i===n-2?`<span class="p">${ch}<small>pip</small></span>`:i===n-1?`<span class="t">${ch}<small>tenth</small></span>`:`<span>${ch}<small></small></span>`).join('')}</div></div>`}
  function loadRead(){const p=P(),d=p[2]==='JPY'?2:4,u=10**-(d+1);$('#sr-pair').textContent=p[0];$('#sr-bid').value=(p[3]+3*u).toFixed(d+1);$('#sr-ask').value=(p[3]+15*u).toFixed(d+1);read()}
@@ -1957,7 +1958,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </ul>
  <p>Neither style is always cheaper. Check how the commission is quoted. Some brokers quote it per side (once to open, once to close). Others quote a <a href="#glossary" class="gterm" data-g="Round trip">round trip</a>, which covers both. "$5 per side" is really $10 for the full trade.</p>
  <h3>3. Swap: the fee for holding overnight</h3>
- <p>If your trade is still open at the daily cut-off (about 5 pm New York time), the broker adds or takes a small amount called a <a href="#glossary" class="gterm" data-g="Rollover / swap">swap</a>. It is based on the interest-rate gap between the two currencies, plus the broker's markup. It can be a small credit or a charge, but it is safest to plan for a charge. Wednesday usually counts three nights to cover the weekend. Close the trade the same day and there is no swap. More in <a href="#leverage">Leverage &amp; margin</a>.</p>
+ <p>If your trade is still open at the daily cut-off (about 5 pm New York time), the broker adds or takes a small amount called a <a href="#glossary" class="gterm" data-g="Rollover / swap">swap</a>. It is based on the interest-rate gap between the two currencies, plus the broker's markup. It can be a small credit or a charge, but it is safest to plan for a charge. Wednesday usually counts three nights to cover the weekend. Close the trade the same day and there is no swap. Work out your own with the <a href="#swapcalc">swap calculator</a> below. More in <a href="#leverage">Leverage &amp; margin</a>.</p>
  <h3>4. Slippage: the cost you cannot see in advance</h3>
  <p><a href="#glossary" class="gterm" data-g="Slippage">Slippage</a> happens when your order fills at a different price from the one you expected. It is most common with market orders and stop-losses during fast news or when the market opens after the weekend. A normal stop-loss is not a promise of an exact price. Limit orders do not fill at a worse price, but they may not fill at all. Slippage can sometimes go in your favour, but plan for it to cost you.</p>
  <h3>5. Add it up: your break-even point</h3>
@@ -1988,6 +1989,40 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Same costs, tiny target:</b> aiming for just 5 pips ($5), the $4 of costs would eat 80% of the gain. Small targets suffer the most.</li>
   </ul>
  </div>
+ <div class="panel" style="margin-top:18px" id="swapcalc">
+  <h3>Swap calculator: what does holding overnight cost?</h3>
+  <p class="tag">Copy the swap from your broker's swap table. The numbers below are made up, not any broker's real rates. Account currency is USD.</p>
+  <div class="calc">
+   <div>
+    <label for="sw-pair">Currency pair</label><select id="sw-pair"></select>
+    <div class="pair">
+     <div><label for="sw-lots">Size (lots)</label><input id="sw-lots" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+     <div id="sw-pxw"><label for="sw-px">Price of this pair</label><input id="sw-px" type="text" inputmode="decimal" autocomplete="off"></div>
+     <div id="sw-cvw"><label for="sw-cv" id="sw-cvl">Conversion rate</label><input id="sw-cv" type="text" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <label id="sw-dl">What the swap table shows</label>
+    <div class="pv-seg" role="radiogroup" aria-labelledby="sw-dl"><label><input type="radio" name="sw-dir" value="1" checked> A charge (−)</label><label><input type="radio" name="sw-dir" value="-1"> A credit (+)</label></div>
+    <div class="pair">
+     <div><label for="sw-rate">Nightly swap per lot</label><input id="sw-rate" type="text" inputmode="decimal" value="6" autocomplete="off"></div>
+     <div><label for="sw-unit">Swap is given in</label><select id="sw-unit"><option value="usd">US dollars</option><option value="pts">Points</option></select></div>
+     <div><label for="sw-day">Day you open</label><select id="sw-day"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option></select></div>
+     <div><label for="sw-n">Weekday nights held</label><input id="sw-n" type="text" inputmode="numeric" value="4" autocomplete="off"></div>
+     <div><label for="sw-tri">Triple night</label><select id="sw-tri"><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option></select></div>
+    </div>
+    <p class="tag" style="margin-top:8px">Count one night each time the trade is still open at 5 pm New York time, Monday to Friday. Don't count Saturday or Sunday: the triple night covers them. It is usually Wednesday, but some brokers use Thursday for USD/CAD, and bank holidays can move it. A point is a tenth of a pip. Buying and selling the same pair have different swaps, so copy the right one.</p>
+   </div>
+   <div class="res" aria-live="polite">
+    <div class="tag" id="sw-tag">Total swap</div>
+    <div class="big" id="sw-big">—</div>
+    <p class="warn" id="sw-warn"></p>
+    <div class="pv-f" id="sw-form"></div>
+    <ol class="pv-steps" id="sw-steps"></ol>
+   </div>
+  </div>
+  <div style="overflow-x:auto;margin-top:14px"><table class="pv-tbl" style="margin-top:0"><caption class="tag" style="text-align:left;caption-side:top" id="sw-cap">Night by night</caption>
+   <thead><tr><th scope="col">Night</th><th scope="col">Counts</th><th scope="col">Swap</th><th scope="col">Total so far</th></tr></thead><tbody id="sw-tbl"></tbody></table></div>
+  <p class="tag" style="margin:12px 0 0"><b>Keep in mind:</b> brokers can change swaps at any time. A credit is not a reason to hold a trade: one ordinary price move against you can be many times bigger. Educational only. Not financial advice.</p>
+ </div>
  <div class="panel" style="margin-top:18px"><h3>Cautionary example: overtrading small targets (made-up numbers)</h3>
   <p>A trader with a $1,000 account gets bored waiting for their setup. They start taking 10 quick trades a day on 1 mini lot of EUR/USD, each with a 5-pip target and a 5-pip stop. The spread and commission are the same as in the worked example above:</p>
   <ul>
@@ -2010,6 +2045,50 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </ul>
 <div class="quiz" data-q="costs"></div>
 </div></section>
+<script>
+(function(){
+ const PAIRS=window.fxPairs,conv=window.fxConv,num=window.fxNum,D=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+ const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n)),pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+ /* Pure maths, checked by hand. pipLot = USD value of 1 pip on 1 lot. A point is a tenth of a pip. day and tri: 0 = Monday ... 4 = Friday. */
+ function swapCost(p){const perLot=p.unit==='pts'?p.rate/10*p.pipLot:p.rate,night=perLot*p.lots,list=Array.from({length:p.nights},(_,i)=>{const d=(p.day+i)%5;return {d,x:d===p.tri?3:1}}),
+  triples=list.filter(n=>n.x===3).length,count=p.nights+2*triples,total=night*count;return {perLot,night,list,triples,count,total,pips:total/(p.pipLot*p.lots)}}
+ window.swapCost=swapCost;
+ const sel=$('#sw-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+ const P=()=>PAIRS[+sel.value];
+ function load(){const p=P(),c=conv(p);$('#sw-px').value=p[3];$('#sw-pxw').style.display=p[1]==='USD'?'':'none';$('#sw-cvw').style.display=c?'':'none';if(c){$('#sw-cvl').textContent=c.lab;$('#sw-cv').value=c.def}run()}
+ function run(){const p=P(),c=conv(p),q=p[2],w=$('#sw-warn'),pay=$('input[name=sw-dir]:checked').value==='1',unit=$('#sw-unit').value,day=+$('#sw-day').value,tri=+$('#sw-tri').value;
+  const lots=num($('#sw-lots').value),px=p[1]==='USD'?num($('#sw-px').value):p[3],cv=c?num($('#sw-cv').value):1,rate=num($('#sw-rate').value),n=num($('#sw-n').value);
+  ['#sw-steps','#sw-tbl'].forEach(s=>$(s).innerHTML='');$('#sw-form').textContent='';$('#sw-cap').textContent='Night by night';$('#sw-tag').textContent='Total swap';w.textContent='';
+  let err='';
+  if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
+  else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
+  else if(!(px>0))err='Enter a price above 0, such as '+p[3]+'.';
+  else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0.';
+  else if(rate<0)err='Leave out the minus sign and pick "A charge" instead.';
+  else if(!(rate>=0))err='Enter the swap as a number, for example 6. Use 0 if there is none.';
+  else if(rate>1000)err='That swap looks too big. Check whether your broker shows it in dollars or in points, for 1 lot and 1 night.';
+  else if(!(n>=0&&Number.isInteger(n)))err='Enter the nights as a whole number, such as 0, 1 or 4.';
+  else if(n>260)err='That is more than a year of weekday nights. Enter 260 or fewer.';
+  if(err){$('#sw-big').textContent='—';w.textContent=err;return}
+  const s=spreadCost({base:p[1],quote:q,lots:1,spread:0,price:px,comm:0,conv:c?(c.inv?1/cv:cv):null}),r=swapCost({rate,unit,pipLot:s.pipUSD,lots,day,nights:n,tri}),sg=r.total===0?'':pay?'−':'+';
+  $('#sw-tag').textContent=r.total===0?'No swap to pay':pay?'Total swap you pay':'Total swap you receive';
+  $('#sw-big').textContent='$'+fm(r.total);
+  $('#sw-form').textContent='Total swap = swap per lot × lots × nights charged. The triple night counts as 3.';
+  const st=[],pq=s.pip*s.units,pv=`${s.pip} × 100,000`+(q==='USD'?'':p[1]==='USD'?` ÷ ${px}`:` = ${fm(pq,q==='JPY'?0:2)} ${q}, then ${c.inv?'÷':'×'} ${cv}`)+` = $${fm(s.pipUSD)}`;
+  if(unit==='pts'){st.push(`One pip on 1 lot = ${pv}${q==='JPY'?' (yen pair, so pip size is 0.01)':''}.`);st.push(`${rate} points = ${+(rate/10).toFixed(4)} pips, so swap per lot = ${+(rate/10).toFixed(4)} × $${fm(s.pipUSD)} = $${fm(r.perLot)}.`)}
+  st.push(`One normal night = $${fm(r.perLot)} × ${pl(lots,'lot')} = $${fm(r.night)}.`);
+  st.push(n===0?'The trade closes before the cut-off, so no nights are charged.':`${pl(n,'night')} held${r.triples?`, and ${r.triples} of them ${r.triples===1?'is a':'are'} ${D[tri]}${r.triples===1?'':'s'} (triple). Nights charged = ${n-r.triples} + ${r.triples} × 3 = ${r.count}`:`, with no ${D[tri]} among them. Nights charged = ${r.count}`}.`);
+  st.push(`Total = $${fm(r.night)} × ${r.count} = $${fm(r.total)}.`);
+  if(r.total>0)st.push(`In pips: one pip at your size is $${fm(s.pipUSD*lots)}${unit==='pts'?'':` (${pv} for 1 lot)`}, so this swap equals ${fm(r.pips,1)} pips.${pay?' Price must move that far your way just to cover it, on top of the spread and other costs.':''}`);
+  $('#sw-steps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');
+  const show=r.list.slice(0,10);let run_=0;
+  $('#sw-cap').textContent=n>10?`Night by night (first 10 of ${n} nights)`:'Night by night';
+  $('#sw-tbl').innerHTML=show.length?show.map((x,i)=>{run_+=x.x;return `<tr${x.x===3?' style="font-weight:700"':''}><td>${i+1}. ${D[x.d].slice(0,3)}</td><td>${x.x===3?'3 (triple)':'1'}</td><td style="white-space:nowrap">${sg}$${fm(x.x*r.night)}</td><td style="white-space:nowrap">${sg}$${fm(run_*r.night)}<span class="pv-bar" aria-hidden="true" style="width:${r.total?(run_/show.reduce((a,b)=>a+b.x,0)*100).toFixed(1):0}%"></span></td></tr>`}).join(''):'<tr><td colspan="4">No nights held, so nothing to show.</td></tr>'}
+ sel.addEventListener('change',load);['#sw-lots','#sw-px','#sw-cv','#sw-rate','#sw-n'].forEach(s=>$(s).addEventListener('input',run));
+ ['#sw-unit','#sw-day','#sw-tri'].forEach(s=>$(s).addEventListener('change',run));document.querySelectorAll('input[name=sw-dir]').forEach(e=>e.addEventListener('change',run));
+ load();
+})();
+</script>
 
 <section class="band" id="plan" style="padding-top:0"><div class="wrap">
  <h2>8a. Writing your first trading plan</h2>
