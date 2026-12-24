@@ -347,7 +347,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <div class="sbar" id="sbar"></div>
    <div class="slist" id="slist"></div>
    <div class="nextev" id="nextev"></div>
-   <p class="tag" style="margin:8px 0 0">Session hours are approximate and shift by an hour when clocks change. The shaded band is the London–New York overlap, usually the busiest time.</p>
+   <p class="tag" style="margin:8px 0 0">Session hours are approximate: about 8 am to 5 pm in each city (9 am to 6 pm in Tokyo), adjusted when its clocks change. The shaded band is the London–New York overlap, usually the busiest time.</p>
   </div>
  </div>
  <p class="rcheck"><b>Reality check:</b> The briefing tells you what is scheduled and what happened, not which way price will go next. A busy news day is a reason to be more careful, not a reason to trade. Doing nothing is always an option.</p>
@@ -366,7 +366,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="panel" id="wnow" data-s="care" role="status" aria-live="polite">Right now: checking conditions...</div>
  <div class="wtt">
   <div class="panel good"><h3>Good conditions to look for</h3><ul>
-   <li>The hours when London and New York are both open. This is usually when the most people are trading</li>
+   <li>The hours when London and New York are both open, about 8 am to noon New York time. This is usually when the most people are trading</li>
    <li>A clear trend, or a price that keeps turning at the same high and low (a range)</li>
    <li>Spread looks normal for that market</li>
    <li>Volatility that is moderate: price moves, but not in wild spikes</li>
@@ -2977,15 +2977,21 @@ function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?b.title
 renderBrief();
 
 /* ---------- session clock ---------- */
-const SES=[['Sydney',22,7,'#6b7bd6'],['Tokyo',0,9,'#9b6bd6'],['London',8,17,'#2f8f6b'],['New York',13,22,'#c0702a']];
-function weekendClosed(d){const day=d.getUTCDay(),h=d.getUTCHours();return day===6||(day===5&&h>=22)||(day===0&&h<22)}
-function sesOpen(s,d){const h=d.getUTCHours()+d.getUTCMinutes()/60;return s[1]<s[2]?h>=s[1]&&h<s[2]:h>=s[1]||h<s[2]}
+/* Hours are in each city's own local time, so summer and winter clock changes are handled by the browser. */
+const SES=[['Sydney',8,17,'#6b7bd6','Australia/Sydney'],['Tokyo',9,18,'#9b6bd6','Asia/Tokyo'],['London',8,17,'#2f8f6b','Europe/London'],['New York',8,17,'#c0702a','America/New_York']];
+/* Weekday and hour in a time zone. Cached per hour because nextFlip looks minute by minute; these zones are whole hours from UTC and change on the hour. */
+const TZF={},TZC={};
+function cityTime(z,d){const n=Math.floor(d.getTime()/36e5),k=z+n;if(TZC[k])return TZC[k];const p={};
+ (TZF[z]=TZF[z]||new Intl.DateTimeFormat('en-US',{timeZone:z,weekday:'short',hour:'numeric',hourCycle:'h23'})).formatToParts(n*36e5).forEach(x=>p[x.type]=x.value);return TZC[k]={wd:p.weekday,h:+p.hour}}
+function weekendClosed(d){const {wd,h}=cityTime('America/New_York',d);return wd==='Sat'||(wd==='Fri'&&h>=17)||(wd==='Sun'&&h<17)}
+function sesOpen(s,d){const h=cityTime(s[4],d).h;return h>=s[1]&&h<s[2]}
 function nextFlip(s,d){for(let m=1;m<=60*24*3;m++){const x=new Date(d.getTime()+m*6e4);if((sesOpen(s,x)&&!weekendClosed(x))!==(sesOpen(s,d)&&!weekendClosed(d)))return x}return null}
 const dur=ms=>{const m=Math.round(ms/6e4),h=Math.floor(m/60);return h?`${h}h ${m%60}m`:`${m}m`};
 function buildBar(){const bar=$('#sbar'),d=new Date(),mid=new Date(d);mid.setHours(0,0,0,0);let h='';
- const pos=u=>{const x=new Date(mid);x.setUTCHours(u,0,0,0);let l=(x-mid)/864e5;l=((l%1)+1)%1;return l*100};
- const ov=[pos(13),pos(17)];h+=ov[0]<ov[1]?`<div class="srow" style="top:0;bottom:14px;height:auto"><span style="left:${ov[0]}%;width:${ov[1]-ov[0]}%;height:100%;background:var(--zone);opacity:1"></span></div>`:'';
- SES.forEach((s,i)=>{const a=pos(s[1]),b=pos(s[2]),segs=a<b?[[a,b]]:[[a,100],[0,b]];h+=`<div class="srow" style="top:${i*24}px">`+segs.map(([x,y])=>`<span style="left:${x}%;width:${y-x}%;background:${s[3]}"></span>`).join('')+`<b class="slab" style="left:calc(${segs.reduce((m,g)=>g[1]-g[0]>m[1]-m[0]?g:m)[0]}% + 4px)">${s[0]}</b></div>`});
+ const pos=(s,hr)=>{const x=new Date(mid);x.setUTCHours(hr-cityTime(s[4],d).h+d.getUTCHours(),0,0,0);let l=(x-mid)/864e5;l=((l%1)+1)%1;return l*100};
+ const split=(a,b)=>a<b?[[a,b]]:[[a,100],[0,b]];
+ h+=`<div class="srow" style="top:0;bottom:14px;height:auto">`+split(pos(SES[3],SES[3][1]),pos(SES[2],SES[2][2])).map(([x,y])=>`<span style="left:${x}%;width:${y-x}%;height:100%;background:var(--zone);opacity:1"></span>`).join('')+`</div>`;
+ SES.forEach((s,i)=>{const segs=split(pos(s,s[1]),pos(s,s[2]));h+=`<div class="srow" style="top:${i*24}px">`+segs.map(([x,y])=>`<span style="left:${x}%;width:${y-x}%;background:${s[3]}"></span>`).join('')+`<b class="slab" style="left:calc(${segs.reduce((m,g)=>g[1]-g[0]>m[1]-m[0]?g:m)[0]}% + 4px)">${s[0]}</b></div>`});
  h+=`<div class="snow" id="snow"></div><div class="sticks">`+[0,6,12,18].map(x=>`<i style="left:${x/24*100}%">${new Date(2026,0,1,x).toLocaleTimeString(undefined,{hour:'numeric'})}</i>`).join('')+`</div>`;bar.innerHTML=h}
 function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
  $('#clkd').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+(weekendClosed(d)?' · forex market closed for the weekend':holNote(d));
@@ -3041,6 +3047,7 @@ function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),b
  const up=UPDATED?Date.parse(UPDATED):NaN,old=isFinite(up)&&now-up>7*864e5;
  if(!big.length){const li=document.createElement('li');li.textContent=old?'The loaded calendar shows no major releases in the next 7 days, but it is out of date (see the note below), so there may well be some. Check an official economic calendar.':'No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
  big.forEach(e=>{const li=document.createElement('li');li.textContent=`${evT(e.k).n}: ${fmtT(e.t)} (${until(e.t)}). Expect wider spreads and fast moves around it.${e.k==='FOMC'?' The chair\'s press conference follows about 30 minutes later and can cause a second burst of movement, so conditions may stay poor longer than usual.':(e.k==='CPI'||e.k==='NFP')?' The number is released at one exact moment, so the first few minutes are often fast and two-way. Many beginners wait 15-30 minutes for price to settle.':e.k==='ECB'?' The ECB press conference follows about 30 minutes later, so the euro can move again.':e.k==='BOE'?' The decision, the vote split and the minutes all come out at the same moment, so the pound can react to any of them in the first few minutes.':e.k==='BOJ'?' This lands during the Asian session, when liquidity is often thinner, and the yen can move sharply. The governor usually speaks a few hours later, which can move it again.':''}${big.some(o=>o!==e&&Math.abs(o.t-e.t)<=3*36e5)?' Another major release is within 3 hours of this one, so poor conditions can stack up and last longer that day.':''}${e.approx?' This time is approximate, so check an official calendar on the day.':''}`;ul.append(li)});
+ if((cityTime('Europe/London',new Date(now)).h-cityTime('America/New_York',new Date(now)).h+24)%24===4){const li=document.createElement('li');li.textContent='Clock-change weeks: the US and UK change their clocks on different dates, so right now London is 4 hours ahead of New York instead of the usual 5. The London/New York overlap runs until about 1 pm New York time instead of noon.';ul.append(li)}
  const hol=[...Array(10)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
  if(hol){const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. Dec 24 and Dec 31: many markets close early. Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1: most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.'+(()=>{const u=ukSub(new Date(now-10*864e5)).filter(x=>x[0].startsWith('12/'));return u.length?` This year ${u.map(x=>x[1]).join(' and ')} ${u.length>1?'fall':'falls'} on a weekend, so the UK holiday moves to ${u.map(x=>'Dec '+x[0].slice(3)).join(' and ')}: London is closed that day, so liquidity is thinner even though other markets are open.`:''})();ul.append(li)}
  for(let i=0;i<7;i++){const x=new Date(now+i*864e5),b=bankHol(x);if(b){const li=document.createElement('li');li.textContent=`${b[0]} bank holiday on ${x.toLocaleDateString(undefined,{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})} (${b[1]}): liquidity is often thinner than usual that day, so spreads can be wider.`;ul.append(li)}}
