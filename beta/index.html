@@ -1433,11 +1433,12 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <h3>Pip movement for your size</h3>
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
    <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
+  <p class="tag" id="pv-note" style="margin:8px 0 0"></p>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Lot sizes compared</h3>
   <p class="tag">Same pair and price as above. A standard lot is 10 times a mini lot, and a mini lot is 10 times a micro lot, so the money per pip is 10 times bigger at each step. Not every broker offers every size.</p>
-  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value and a 20-pip move for <span id="pv-lpair">EUR/USD</span></caption>
+  <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value and a 20-pip move for <span id="pv-lpair">EUR/USD</span>, using the entry price</caption>
    <thead><tr><th scope="col">Size</th><th scope="col">Units</th><th scope="col">1 pip</th><th scope="col">20 pips</th></tr></thead><tbody id="pv-lots-tbl"></tbody></table>
  </div>
  <div class="panel" style="margin-top:18px">
@@ -1598,14 +1599,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=window.fxNum;
- /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses). */
+ /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses).
+    pvUSD is at the entry price. When USD is the base, P/L turns into dollars at the exit price, because that is when it is locked in. */
  function pipCalc(p){const jpy=p.quote==='JPY',pip=jpy?0.01:0.0001,units=p.lots*100000;
   let toUSD,how;
   if(p.quote==='USD'){toUSD=1;how='quote is USD, so no conversion'}
   else if(p.base==='USD'){toUSD=1/p.entry;how='USD is the base, so divide by the price'}
   else{toUSD=p.conv;how='cross pair, so convert with the rate you entered'}
   const pvQuote=pip*units,pvUSD=pvQuote*toUSD,out={pip,units,pvQuote,pvUSD,toUSD,how};
-  if(p.exit!=null){out.pips=(p.exit-p.entry)/pip*p.dir;out.pl=out.pips*pvUSD}
+  if(p.exit!=null){out.pips=Math.round((p.exit-p.entry)/pip*p.dir*1e6)/1e6||0;out.plQuote=out.pips*pvQuote;out.pl=out.plQuote*(p.base==='USD'?1/p.exit:toUSD)}
   return out}
  window.pipCalc=pipCalc;
  const sel=$('#pv-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
@@ -1615,7 +1617,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   $('#pv-cvw').style.display=c?'':'none';if(c){$('#pv-cvl').textContent=c.lab;$('#pv-cv').value=c.def}run()}
  function run(){const p=P(),c=conv(p),w=$('#pv-warn'),set=(b)=>{$('#pv-big').textContent=b;};
   const lots=num($('#pv-lots').value),en=num($('#pv-en').value),exs=$('#pv-ex').value.trim(),ex=exs===''?null:num(exs),cv=c?num($('#pv-cv').value):1,dir=+document.querySelector('input[name=pv-dir]:checked').value;
-  ['#pv-rows','#pv-steps','#pv-tbl'].forEach(s=>$(s).innerHTML='');$('#pv-form').textContent='';w.textContent='';
+  ['#pv-rows','#pv-steps','#pv-tbl','#pv-note'].forEach(s=>$(s).innerHTML='');$('#pv-form').textContent='';w.textContent='';
   let err='';
   if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
   else if(lots>1000)err='That size looks too large. Sizes are in lots, so 1 means 100,000 units.';
@@ -1627,18 +1629,23 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   const r=pipCalc({base:p[1],quote:p[2],lots,entry:en,exit:ex,dir,conv:conv_});
   set('$'+fm(r.pvUSD,2));
   const q=p[2];
-  $('#pv-form').textContent='Pip value = pip size × units'+(q==='USD'?'':' × '+(p[1]==='USD'?'(1 ÷ price)':'(USD per '+q+')'))+(ex!=null?'   |   P/L = pips × pip value':'');
+  $('#pv-form').textContent='Pip value = pip size × units'+(q==='USD'?'':' × '+(p[1]==='USD'?'(1 ÷ price)':'(USD per '+q+')'))+(ex!=null?'   |   P/L = pips × pip value'+(p[1]==='USD'?' in '+q+' ÷ exit price':''):'');
   const rows=[['Pip size',String(pip)+(q==='JPY'?' (yen pair)':'')],['Units',fm(r.units,0)],...(q==='USD'?[]:[['Pip value in '+q,fm(r.pvQuote,q==='JPY'?0:2)+' '+q]]),['Pip value in USD','$'+fm(r.pvUSD,2)]];
-  if(ex!=null){rows.push(['Pips moved (your direction)',fm(r.pips,1)]);rows.push([r.pl>=0?'Profit':'Loss','$'+fm(Math.abs(r.pl),2)])}
+  if(ex!=null){rows.push(['Pips moved (your direction)',fm(r.pips,1)]);rows.push([r.pl>0?'Profit':r.pl<0?'Loss':'No profit or loss','$'+fm(Math.abs(r.pl),2)])}
   $('#pv-rows').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
   const st=[`Pip size for ${p[0]} is ${pip}${q==='JPY'?' because it is a yen pair':''}.`,`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`,`Pip value in ${q} = ${pip} × ${fm(r.units,0)} = ${fm(r.pvQuote,q==='JPY'?0:2)} ${q}.`];
   if(q==='USD')st.push('Quote currency is USD, so one pip is $'+fm(r.pvUSD,2)+'.');
   else if(p[1]==='USD')st.push(`USD is the base, so convert: ${fm(r.pvQuote,q==='JPY'?0:2)} ÷ ${en} = $${fm(r.pvUSD,2)} per pip.`);
   else st.push(`Cross pair: ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} × ${fm(r.toUSD,6)} USD per ${q} = $${fm(r.pvUSD,2)} per pip.`);
-  if(ex!=null){st.push(`Pips = (${ex} − ${en}) ÷ ${pip} × ${dir>0?'1 (buy)':'−1 (sell)'} = ${fm(r.pips,1)}.`);st.push(`P/L = ${fm(r.pips,1)} × $${fm(r.pvUSD,2)} = ${r.pl<0?'−':''}$${fm(Math.abs(r.pl),2)}.`);
-   if(p[1]==='USD'||c)st.push('Note: the pip value uses today’s rate, so the result is a close estimate. Your broker uses the exact rate when the trade closes.')}
+  if(ex!=null){st.push(`Pips = (${ex} − ${en}) ÷ ${pip} × ${dir>0?'1 (buy)':'−1 (sell)'} = ${fm(r.pips,1)}.`);const m=(n,u)=>(n<0?'−':'')+(u?fm(Math.abs(n),q==='JPY'?0:2)+' '+q:'$'+fm(Math.abs(n),2));
+   if(p[1]==='USD'){st.push(`P/L in ${q} = ${fm(r.pips,1)} × ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} = ${m(r.plQuote,1)}.`);
+    st.push(`P/L in USD = ${m(r.plQuote,1)} ÷ ${ex} = ${m(r.pl)}. Use the exit price here, not the entry price, because the profit or loss is only fixed when the trade closes.`)}
+   else st.push(`P/L = ${fm(r.pips,1)} × $${fm(r.pvUSD,2)} = ${m(r.pl)}.`);
+   if(c)st.push(`Note: this uses the ${c.inv?'USD/JPY':'GBP/USD'} rate you typed, so it is a close estimate. Your broker uses the rate at the moment the trade closes.`)}
   $('#pv-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
-  $('#pv-tbl').innerHTML=[5,10,25,50,100].map(n=>`<tr><td>${n} pips</td><td>${fm(n*pip,p[4])}</td><td>+$${fm(n*r.pvUSD,2)}</td><td>−$${fm(n*r.pvUSD,2)}</td></tr>`).join('')}
+  const at=n=>{const x=en+n*pip*dir;return x>0?(n>0?'+$':'−$')+fm(Math.abs(pipCalc({base:p[1],quote:q,lots,entry:en,exit:x,dir,conv:conv_}).pl),2):'n/a'};
+  $('#pv-tbl').innerHTML=[5,10,25,50,100].map(n=>`<tr style="white-space:nowrap"><td>${n} pips</td><td>${fm(n*pip,p[4])}</td><td>${at(n)}</td><td>${at(-n)}</td></tr>`).join('');
+  $('#pv-note').textContent=p[1]==='USD'?`Why are the gain and the loss not quite equal? USD comes first in ${p[0]}, so each result is in ${q} and is turned into dollars at the price where the trade closes. That price is different for a gain and a loss.`:''}
  function lotTable(){const p=P(),c=conv(p),en=num($('#pv-en').value),cv=c?num($('#pv-cv').value):1,t=$('#pv-lots-tbl'),mine=num($('#pv-lots').value);
   $('#pv-lpair').textContent=p[0];
   if(!(en>0)||(c&&!(cv>0))){t.innerHTML='<tr><td colspan="4">Enter a valid price above to fill this table.</td></tr>';return}
