@@ -937,6 +937,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p>Bigger moves are not free money. They come with bigger costs and bigger jumps against you too.</p>
  </div>
  <p class="rcheck"><b>Reality check:</b> No pair is "easy". Majors are cheaper to trade, not safer to predict, and a low spread does not stop a trade from losing. Learn one major pair well before you look at anything else.</p>
+ <div class="panel" id="dyk" style="margin-top:18px"><h3>Did you know?</h3>
+  <div aria-live="polite"><p id="dykt" style="margin:0 0 6px"></p><p class="tag" style="margin:0">Source:&nbsp;<a id="dyks" target="_blank" rel="noopener"></a></p></div>
+  <button class="btn" id="dykn" type="button">Another fact</button> <span class="tag" id="dykc"></span>
+  <p class="tag" style="margin:8px 0 0">Just for fun. Facts about the past or about names say nothing about where prices go next. Educational only. Not financial advice.</p>
+ </div>
  <h3>Key takeaways</h3>
  <ul>
   <li>A pair like EUR/USD shows how much of the second (quote) currency one unit of the first (base) currency costs.</li>
@@ -3080,6 +3085,20 @@ document.querySelectorAll('.quiz[data-q]').forEach(box=>{const qs=QZ[box.dataset
  box.addEventListener('click',e=>{const b=e.target.closest('.qo button');if(!b)return;const qq=b.closest('.qq');if(qq.dataset.done)return;qq.dataset.done=1;done++;const ok=b.dataset.o==='0';if(ok)score++;
   b.classList.add(ok?'ok':'no');if(!ok)qq.querySelector('[data-o="0"]').classList.add('ok');const x=qq.querySelector('.qx');x.hidden=false;x.textContent=(ok?'Correct. ':'Not quite. ')+qs[+qq.dataset.i][2];
   box.querySelector('.qs').textContent=done<qs.length?`${done} of ${qs.length} answered`:`Score: ${score} / ${qs.length}${score===qs.length?' — nailed it':' — reread the section and try the glossary'}`})});
+
+/* ---------- did you know (Creed): [fact, source name, source link]; starts on a new fact each day ---------- */
+const DYK=[
+["Canada's dollar is nicknamed the \"loonie\". The name comes from the loon, a water bird, on the Canadian $1 coin that came out in 1987.","Royal Canadian Mint","https://www.mint.ca/en/discover/canadian-circulation/1-dollar"],
+["Traders call GBP/USD \"cable\". The name is usually traced to the telegraph cable under the Atlantic Ocean that carried the pound-dollar price between London and New York in the 1800s.","The Christian Science Monitor","https://www.csmonitor.com/Arts-Culture/Verbal-Energy/2016/0825/Taking-care-lest-you-trip-over-cable"],
+["The US dollar was on one side of about 89% of all forex trading, measured by value, in April 2025, when central banks last ran their big three-yearly count.","Bank for International Settlements","https://www.bis.org/statistics/rpfx25_fx.pdf"],
+["The New Zealand dollar is nicknamed the \"kiwi\", after the country's national bird. The bird is on New Zealand's $1 coin too.","Te Ara, the Encyclopedia of New Zealand","https://www.teara.govt.nz/en/coins-and-banknotes/print"],
+["Forex has no single building or exchange. Banks and brokers around the world trade with each other, so as one city's working day ends, another takes over. That is why the market runs day and night on weekdays.","IG","https://www.ig.com/uk/learn/trading/when-is-the-forex-market-open-and-when-should-you-trading-in-the-191106"],
+["Guides do not agree on what \"pip\" stands for. Many say \"percentage in point\", while others say \"price interest point\". The size of a pip is the same either way.","FXCM","https://www.fxcm.com/uk/insights/what-is-a-pip/"],
+["Canada's $2 coin has a nickname as well: the \"toonie\", a play on \"loonie\".","Bank of Canada Museum","https://www.bankofcanadamuseum.ca/2019/02/the-coming-of-the-toonie/"],
+["More than $9 trillion changed hands in forex on an average day in April 2025. Nine trillion is a 9 followed by 12 zeros.","Bank for International Settlements","https://www.bis.org/media-releases/20250930-global-fx-trading-hits-96-trillion-day-april-2025-and-otc-interest-rate-derivatives-surge-79"]];
+{const d=new Date();let i=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%DYK.length;
+const show=()=>{const f=DYK[i],a=$('#dyks');$('#dykt').textContent=f[0];a.textContent=f[1];a.href=f[2];$('#dykc').textContent=`Fact ${i+1} of ${DYK.length}`};
+$('#dykn').addEventListener('click',()=>{i=(i+1)%DYK.length;show()});show()}
 
 /* ---------- trade journal ---------- */
 let J=store.get('fx-journal',[]);$('#jsym').innerHTML=insOpts();
