@@ -2455,7 +2455,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </div></section>
 <div id="gm" role="dialog" aria-modal="true" aria-labelledby="gmt"><div class="gmp">
  <button class="tb gmx" id="gmc" aria-label="Close">Close</button>
- <h3 id="gmt"></h3><div class="full" id="gmf"></div>
+ <h3 id="gmt" aria-live="polite"></h3><div class="full" id="gmf"></div>
  <p id="gml"></p><div id="gmfig"></div>
  <div class="exbox"><b>Example: </b><span id="gme"></span></div>
  <div class="gnav"><button class="tb" id="gmp">← Previous</button><button class="tb" id="gmn">Next →</button></div>
@@ -2851,16 +2851,19 @@ const G=[
 ["Break-even stop","Stop moved to entry","Moving the stop-loss to your entry price once a trade is in profit.","It removes most of the risk on that trade, but costs like the spread mean a hit still loses a little, and normal wiggles hit it often.","Long at 1.1600, price reaches 1.1630, so you move the stop to 1.1600.",null],
 ["Volatility","How much price moves","The size of price moves over a period of time, in either direction.","High volatility means big swings, and low volatility means small ones. It does not tell you which way price will go. The ATR is a common way to measure it.","A pair that covers 100 pips a day is more volatile than one that covers 40.",null],
 ["Wick","Shadow / tail","The thin line showing where price went but didn't close.","Long wicks are rejection. A long upper wick means sellers pushed price back down, and a long lower wick means buyers pushed it back up.","A daily candle wicks to 1.1700 but closes at 1.1640, so 1.1700 was rejected.","wick"]];
-const gq=$('#q');let gList=[],gIdx=0;
+const gq=$('#q');let gList=[],gIdx=0,gFrom=null;
 function gl(){const q=gq.value.trim().toLowerCase();gList=G.filter(g=>!q||(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q));if(q){const sc=g=>g[0].toLowerCase()===q?0:g[0].toLowerCase().includes(q)?1:g[1].toLowerCase().includes(q)?2:3;gList.sort((a,b)=>sc(a)-sc(b))}
  $('#gl').innerHTML=gList.map((g,i)=>`<button data-i="${i}"><b>${esc(g[0])}</b><i>${esc(g[1])}</i>${esc(g[2])}<span class="more">Explain + example${g[5]?' + chart':''} →</span></button>`).join('');$('#glempty').hidden=gList.length>0}
-function gopen(i){gIdx=(i+gList.length)%gList.length;const g=gList[gIdx];$('#gmt').textContent=g[0];$('#gmf').textContent=g[1];$('#gml').textContent=g[3];$('#gme').textContent=g[4];$('#gmfig').innerHTML=g[5]&&F[g[5]]?figSVG(F[g[5]]):'';$('#gm').classList.add('on');$('#gmc').focus()}
-const gclose=()=>$('#gm').classList.remove('on');
-document.addEventListener('click',e=>{const a=e.target.closest('a.gterm');if(!a)return;e.preventDefault();gq.value=a.dataset.g;gl();if(gList.length)gopen(0)});
-$('#gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gopen(+b.dataset.i)});
+function gopen(i,from){gIdx=(i+gList.length)%gList.length;const g=gList[gIdx];$('#gmt').textContent=g[0];$('#gmf').textContent=g[1];$('#gml').textContent=g[3];$('#gme').textContent=g[4];$('#gmfig').innerHTML=g[5]&&F[g[5]]?figSVG(F[g[5]]):'';if(from){gFrom=from;$('#gm').classList.add('on');$('#gmc').focus()}}
+/* closing puts keyboard focus back on the word or card that opened the pop-up */
+const gclose=()=>{$('#gm').classList.remove('on');if(gFrom)gFrom.focus();gFrom=null};
+document.addEventListener('click',e=>{const a=e.target.closest('a.gterm');if(!a)return;e.preventDefault();gq.value=a.dataset.g;gl();if(gList.length)gopen(0,a)});
+$('#gl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gopen(+b.dataset.i,b)});
 $('#gmc').addEventListener('click',gclose);$('#gm').addEventListener('click',e=>{if(e.target.id==='gm')gclose()});
 $('#gmp').addEventListener('click',()=>gopen(gIdx-1));$('#gmn').addEventListener('click',()=>gopen(gIdx+1));
-document.addEventListener('keydown',e=>{if(!$('#gm').classList.contains('on'))return;if(e.key==='Escape')gclose();if(e.key==='ArrowRight')gopen(gIdx+1);if(e.key==='ArrowLeft')gopen(gIdx-1)});
+document.addEventListener('keydown',e=>{if(!$('#gm').classList.contains('on'))return;if(e.key==='Escape')gclose();if(e.key==='ArrowRight')gopen(gIdx+1);if(e.key==='ArrowLeft')gopen(gIdx-1);
+ /* Tab goes round the pop-up's own buttons, not out to the page behind it */
+ if(e.key==='Tab'){const b=[...$('#gm').querySelectorAll('button')],a=document.activeElement,to=e.shiftKey?b[b.length-1]:b[0],end=e.shiftKey?b[0]:b[b.length-1];if(a===end||!b.includes(a)){e.preventDefault();to.focus()}}});
 gq.addEventListener('input',gl);gl();
 
 /* ---------- events library ---------- */
