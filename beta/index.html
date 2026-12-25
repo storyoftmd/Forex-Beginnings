@@ -1302,6 +1302,9 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .mg-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
 .mg-tbl th,.mg-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.mg-tbl th:first-child,.mg-tbl td:first-child{text-align:left}
 .mg-tbl td:last-child{text-align:left;font-weight:600}
+/* keep "10 pips" and "−$125.00" on one line, so a minus sign never sits apart from its amount; very big sizes scroll inside the card (.scroll) */
+#pv-tbl td,#mg-tbl td:not(:last-child){white-space:nowrap}
+@media(max-width:480px){table:has(>#pv-tbl),table:has(>#mg-tbl){font-size:14px}table:has(>#pv-tbl) :is(th,td),table:has(>#mg-tbl) :is(th,td){padding-inline:3px}}
 .mg-f{font:600 15px/1.4 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
 .mg-steps{margin:8px 0 0;padding-left:20px;font-size:15px}.mg-steps li{margin:4px 0}
 </style>
@@ -1329,7 +1332,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <ol class="mg-steps" id="mg-steps"></ol>
   </div>
  </div>
- <div class="panel" style="margin-top:18px">
+ <div class="panel scroll" style="margin-top:18px">
   <h3>If price moves against you</h3>
   <table class="mg-tbl"><caption class="tag" style="text-align:left;caption-side:top">Equity and margin level after a loss, with no other trades open</caption>
    <thead><tr><th scope="col">Pips against</th><th scope="col">Loss</th><th scope="col">Margin level</th><th scope="col">Status</th></tr></thead><tbody id="mg-tbl"></tbody></table>
@@ -1439,7 +1442,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <ol class="pv-steps" id="pv-steps"></ol>
   </div>
  </div>
- <div class="panel" style="margin-top:18px">
+ <div class="panel scroll" style="margin-top:18px">
   <h3>Pip movement for your size</h3>
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
    <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
