@@ -673,7 +673,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h3>1. What volatility is</h3>
  <p><a href="#glossary" class="gterm" data-g="Volatility">Volatility</a> means how much price moves, up or down, over a period of time. A pair that covers 100 <a href="#glossary" class="gterm" data-g="Pip">pips</a> a day is more volatile than one that covers 40. It says nothing about direction. A fast rise, a fast fall and a wild day that ends where it began can all be equally volatile.</p>
  <h3>2. Measuring it with ATR</h3>
- <p>The usual tool is the <a href="#glossary" class="gterm" data-g="ATR">ATR</a>, short for Average True Range. It starts with the <a href="#glossary" class="gterm" data-g="True range">true range</a> of each candle. That is the distance from high to low, stretched to reach the last candle's close if price jumped between the two. The ATR then averages those ranges, usually over 14 candles.</p>
+ <p>The usual tool is the <a href="#glossary" class="gterm" data-g="ATR">ATR</a>, short for Average True Range. It starts with the <a href="#glossary" class="gterm" data-g="True range">true range</a> of each candle. That is usually just the distance from the candle's high to its low. If price jumped after the last candle closed, the jump is counted too. The ATR is the average of those ranges, usually over 14 candles.</p>
  <p>The answer depends on the <a href="#glossary" class="gterm" data-g="Timeframe">timeframe</a>. An ATR of 60 pips on the daily chart means recent days covered about 60 pips on average. On the 1-hour chart of the same pair, the ATR will be much smaller. Always compare like with like.</p>
  <h3>3. Why it goes up and down</h3>
  <p>Quiet and busy spells come and go. Markets often move more when big trading centres are open, and around major news such as <a href="#glossary" class="gterm" data-g="NFP">NFP</a> or a central bank decision. They are often quieter around bank holidays. Quiet does not always mean safe: with fewer people trading, the <a href="#glossary" class="gterm" data-g="Spread">spread</a> can widen and a surprise can cause a sudden jump. The <a href="#when">When to trade</a> section covers this.</p>
@@ -695,6 +695,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>If Sam forgets to change the size:</b> 0.02 lots with a 100-pip stop risks 100 &times; $0.20 = <b>$20</b>. That is 2% of the account, double the plan.</li>
   </ul>
   <p>Either trade can still lose. Matching the size to the movement only keeps the planned loss at $10, before the spread, fees and <a href="#glossary" class="gterm" data-g="Slippage">slippage</a>.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... how long your trip to work takes</h3>
+  <p>Your trip to work takes about 30 minutes on average. Some days it is 20, and on a bad day it is 50. So you do not plan as if every trip takes 20 minutes. You leave some spare time. ATR is that kind of average, but for price: it tells you how far a pair has usually moved lately. A stop-loss placed much closer than a normal move is like leaving no spare time at all.</p>
+  <p class="stops"><b>Where it stops working:</b> your trip has a fixed route and a known end. Price has neither, and a surprise can move it many times its average. Spare room does not make a trade safe, and a wider stop loses more money if you do not make the trade smaller.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <ul>
+   <li><b>The trip:</b> five days take 20, 30, 20, 30 and 50 minutes. That adds up to 150, and 150 &divide; 5 = <b>30 minutes</b> on average.</li>
+   <li><b>The pair:</b> its daily ATR is 60 pips. A 15-pip stop is 15 &divide; 60 = <b>25%</b> of a normal day's range, so an ordinary wiggle could hit it.</li>
+   <li><b>A far target:</b> 180 pips is 180 &divide; 60 = <b>3</b> normal days of movement, and only if every day went the same way. Price rarely moves that neatly.</li>
+  </ul>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> using the same stop, such as 20 pips, on every pair and every day. Twenty pips may be plenty of room on a calm chart and almost none on a wild one. Another mistake is chasing the most volatile pair because it "pays more". Bigger moves bring bigger losses just as easily.</p>
  <p class="rcheck"><b>Risk warning:</b> High volatility can fill your stop-loss at a worse price than you set, so you can lose more than planned. Trading forex with leverage carries a high risk of losing money. Practise on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a> first.</p>
@@ -898,7 +909,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h3>1. Reading the name</h3>
  <p>EUR/USD at 1.1600 means 1 euro costs 1.1600 US dollars. If the price rises to 1.1650, the euro got stronger against the dollar. If it falls to 1.1550, the euro got weaker. The base currency is always worth exactly 1, and the number is the price in the quote currency.</p>
  <h3>2. Buying and selling a pair</h3>
- <p>You always trade both sides at once. <b>Buying EUR/USD</b> means you buy euros and sell dollars, because you expect the euro to rise against the dollar. <b>Selling EUR/USD</b> means the reverse. You do not pick one currency to hold. You are trading the <i>gap</i> between them, and you can lose if it moves the wrong way.</p>
+ <p>You always trade both sides at once. <b>Buying EUR/USD</b> means you buy euros and sell dollars, because you expect the euro to rise against the dollar. <b>Selling EUR/USD</b> is the reverse: you sell euros and buy dollars, because you expect the euro to fall against the dollar. What matters is how one currency moves <i>against the other</i>. If it moves the wrong way, you lose money.</p>
  <h3>3. Two prices: bid and ask</h3>
  <p>Every pair shows two prices. The <a href="#glossary" class="gterm" data-g="Ask / Bid">ask</a> is what you pay to buy. The bid is what you get when you sell. The ask is always a little higher. The difference is the <a href="#glossary" class="gterm" data-g="Spread">Spread</a>, and you pay it on every trade. A quote of 1.1600 / 1.1602 has a spread of 2 pips. A <a href="#glossary" class="gterm" data-g="Pip">Pip</a> is the standard small step in price: 0.0001 for most pairs, so 1.1600 to 1.1602 is 2 pips. Yen pairs use 0.01 instead.</p>
  <h3>4. Majors, minors and exotics</h3>
@@ -926,6 +937,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p class="stops"><b>Where it stops working:</b> a booth's gap is mostly fixed, but a forex spread changes with the pair and the time of day, and it can widen a lot around big news.</p>
   <p class="ill">Illustration only, not a prediction</p>
   <p>Spread = 1.1602 - 1.1600 = 2 pips. On 1 mini lot, 1 pip is about $1, so 2 pips x $1 = <b>$2</b>. That is the cost of opening the trade, before price moves at all.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... borrowing a neighbour's bag of sugar</h3>
+  <p>How can you sell something you do not own? Say you borrow a bag of sugar from a neighbour and sell it for $5. You still owe them a bag. If the shop price drops to $4, you buy a new bag, give it back and keep $1. If the price climbs to $7, you must still replace it, and you are $2 worse off. Selling a pair first, called <a href="#glossary" class="gterm" data-g="Short">going short</a>, works in a similar way. You sell now and must buy back later.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> with most forex brokers you do not borrow or hand over any real euros. The broker just tracks the price change. The trades are also much bigger than a bag of sugar, because of <a href="#leverage">leverage</a>. And there is no ceiling on how high a price can climb, so a short trade without a stop-loss has no set limit on its loss. Selling is not a safer or easier way to trade than buying.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You sell 1 mini lot (10,000 euros) of EUR/USD at 1.1600. That is 10,000 x 1.1600 = <b>$11,600</b>. These are the prices you actually get, so the spread is already counted.</p>
+  <ul>
+   <li><b>Price falls and you buy back at 1.1560:</b> 10,000 x 1.1560 = $11,560. You keep $11,600 - $11,560 = <b>$40</b> (40 pips x $1).</li>
+   <li><b>Price rises and you buy back at 1.1640:</b> 10,000 x 1.1640 = $11,640. You lose $11,640 - $11,600 = <b>$40</b>.</li>
+   <li><b>Price jumps and you buy back at 1.1800:</b> 10,000 x 1.1800 = $11,800. You lose <b>$200</b>.</li>
+  </ul>
  </div>
  <div class="panel" style="margin-top:18px"><h3>Cautionary example: picking an exotic because it "moves more" (made-up numbers)</h3>
   <p>A beginner sees an exotic pair move 300 pips in a day while EUR/USD moved 60. The exotic looks like five times the opportunity.</p>
@@ -1566,6 +1589,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel myth"><p class="mm">Myth: My broker is regulated, so my money is safe.</p><p><span class="mr">Reality:</span> Regulation makes it less likely that the company cheats you. It does not protect you from trading losses, and you may not get everything back if the broker fails. The rules differ by country. See <a href="#broker">Choosing a broker</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: A currency with a high interest rate is easy extra income.</p><p><span class="mr">Reality:</span> The currency can fall by more than the interest you earn. Some countries have high rates because prices there are rising fast or their economy is in trouble. Your broker's swap can also be a cost, not a payment. See <a href="#macro">Interest rates and inflation</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: Safe-haven currencies are safe to trade.</p><p><span class="mr">Reality:</span> "Safe haven" describes where money often goes when investors are nervous. It does not mean the price cannot fall. You can lose money on the yen, the Swiss franc or the US dollar like any other currency, and leverage makes those losses bigger. See <a href="#macro">Risk-on and risk-off</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A pair that moves more will pay me more.</p><p><span class="mr">Reality:</span> Bigger moves make losses bigger just as easily as gains. On a mini lot at about $1 per pip, a 100-pip move against you costs $100, and a 40-pip move costs $40. Jumpy pairs often have wider spreads too. See <a href="#volatility">Volatility</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: Selling a pair is an easy way to profit when prices look too high.</p><p><span class="mr">Reality:</span> A price that looks high can keep climbing, and a short trade loses more with every pip it rises. Selling is as hard to get right as buying, and it needs a stop-loss just as much. See <a href="#pairs">Pairs &amp; quotes</a>.</p></div>
  </div>
 </div></section>
 <script>
@@ -1966,6 +1991,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p>If your trade is still open at the daily cut-off (about 5 pm New York time), the broker adds or takes a small amount called a <a href="#glossary" class="gterm" data-g="Rollover / swap">swap</a>. It is based on the interest-rate gap between the two currencies, plus the broker's markup. It can be a small credit or a charge, but it is safest to plan for a charge. Wednesday usually counts three nights to cover the weekend. Close the trade the same day and there is no swap. Work out your own with the <a href="#swapcalc">swap calculator</a> below. More in <a href="#leverage">Leverage &amp; margin</a>.</p>
  <h3>4. Slippage: the cost you cannot see in advance</h3>
  <p><a href="#glossary" class="gterm" data-g="Slippage">Slippage</a> happens when your order fills at a different price from the one you expected. It is most common with market orders and stop-losses during fast news or when the market opens after the weekend. A normal stop-loss is not a promise of an exact price. Limit orders do not fill at a worse price, but they may not fill at all. Slippage can sometimes go in your favour, but plan for it to cost you.</p>
+ <div class="panel alg" style="margin-bottom:18px">
+  <h3>Think of it like... a plane ticket that changes price at checkout</h3>
+  <p>You see a ticket for $200. While you type in your details, other people are buying seats too. When you press "pay", the price is $212. Nobody promised to hold the first price for you. Slippage is the same: the price you saw when you clicked, or the price you set for your stop-loss, may be gone by the time your order is filled.</p>
+  <p class="stops"><b>Where it stops working:</b> at checkout you can say no and walk away. When a normal stop-loss is triggered, you cannot. It closes your trade at the next price available, even if that price is much worse.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You have 1 mini lot of EUR/USD, where 1 pip is about $1, and a stop-loss 20 pips away. Your planned loss is 20 x $1 = <b>$20</b>.</p>
+  <ul>
+   <li><b>Calm market, filled 1 pip worse:</b> 21 x $1 = <b>$21</b> lost.</li>
+   <li><b>Big news, filled 15 pips worse:</b> 20 + 15 = 35 pips, and 35 x $1 = <b>$35</b> lost. That is $15 more than you planned.</li>
+  </ul>
+ </div>
  <h3>5. Add it up: your break-even point</h3>
  <p>Your <a href="#glossary" class="gterm" data-g="Break-even">break-even</a> point is how far price must move in your favour just to cover all the costs. A good habit is to turn every cost into pips, then add them. If a trade needs 4 pips just to break even, a 5-pip target leaves almost nothing.</p>
  <div class="panel alg">
