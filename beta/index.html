@@ -347,7 +347,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <div class="sbar" id="sbar"></div>
    <div class="slist" id="slist"></div>
    <div class="nextev" id="nextev"></div>
-   <p class="tag" style="margin:8px 0 0">Session hours are approximate: about 8 am to 5 pm in each city (9 am to 6 pm in Tokyo), adjusted when its clocks change. The shaded band is the London–New York overlap, usually the busiest time.</p>
+   <p class="tag" style="margin:8px 0 0">Session hours are approximate: about 8 am to 5 pm in each city (9 am to 6 pm in Tokyo), adjusted when its clocks change. The shaded band is the London–New York overlap, usually the busiest time. The main US and UK bank holidays are marked, but not every local holiday.</p>
   </div>
  </div>
  <p class="rcheck"><b>Reality check:</b> The briefing tells you what is scheduled and what happened, not which way price will go next. A busy news day is a reason to be more careful, not a reason to trade. Doing nothing is always an option.</p>
@@ -3114,7 +3114,7 @@ function buildBar(){const bar=$('#sbar'),d=new Date(),mid=new Date(d);mid.setHou
 function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
  $('#clkd').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+(weekendClosed(d)?' · forex market closed for the weekend':holNote(d));
  const sn=$('#snow');if(sn)sn.style.left=((d.getHours()*60+d.getMinutes())/1440*100)+'%';
- $('#slist').innerHTML=SES.map(s=>{const op=sesOpen(s,d)&&!weekendClosed(d),n=nextFlip(s,d);return `<div><b>${s[0]}</b><span class="${op?'open':'shut'}">${op?'Open':'Closed'}</span>${n?` · ${op?'closes':'opens'} in ${dur(n-d)}`:''}</div>`}).join('');
+ $('#slist').innerHTML=SES.map(s=>{const op=sesOpen(s,d)&&!weekendClosed(d),n=nextFlip(s,d);if(op&&cityHol(s,d))return `<div><b>${s[0]}</b><span class="shut">Bank holiday</span></div>`;return `<div><b>${s[0]}</b><span class="${op?'open':'shut'}">${op?'Open':'Closed'}</span>${n?` · ${op?'closes':'opens'} in ${dur(n-d)}${!op&&cityHol(s,n)?' (bank holiday)':''}`:''}</div>`}).join('');
  const nx=allEv().filter(e=>e.t>Date.now()).sort((a,b)=>a.t-b.t)[0],box=$('#nextev');box.textContent='';
  if(nx){const ev=evT(nx.k),b=document.createElement('b');b.textContent='Next big release: ';box.append(b,`${ev.n} · ${fmtT(nx.t)} (${until(nx.t)})`)}else box.textContent='No upcoming releases loaded.'+(calNote()?' '+calNote():'');renderWTT()}
 
@@ -3158,9 +3158,17 @@ function bankHol(d){const [m,dd,y]=new Intl.DateTimeFormat('en-US',{timeZone:'Am
  const fix=(mm,x,name)=>m===mm&&(dd===x&&wd>0&&wd<6||dd===x+1&&wd===1)?['US',name]:null;
  return fix(6,19,'Juneteenth')||fix(7,4,'Independence Day')||fix(11,11,'Veterans Day')}
 const newsOld=()=>{const up=UPDATED?Date.parse(UPDATED):NaN;return isFinite(up)&&Date.now()-up>7*864e5};
+/* Is it a bank holiday in this city, on its own local date? Covers the holidays this page knows about, not every local one. */
+function cityHol(s,d){const [m,dd,y]=new Intl.DateTimeFormat('en-US',{timeZone:s[4],year:'numeric',month:'numeric',day:'numeric'}).format(d).split('/').map(Number),md=m+'/'+dd,mon=new Date(Date.UTC(y,m-1,dd)).getUTCDay()===1;
+ if(s[0]==='Tokyo')return m===1&&dd<=3;
+ if(md==='12/25'||md==='1/1')return true;
+ if(s[0]==='Sydney')return md==='12/26';
+ const b=bankHol(d);
+ if(s[0]==='London')return md==='12/26'||ukSub(d).some(x=>x[0]===md)||!!b&&b[0].includes('UK');
+ return mon&&(md==='12/26'||md==='1/2')||!!b&&b[0].includes('US')}
 /* Holiday note for the session clock, which only knows the usual hours. */
 function holNote(d){const md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
- return ['12/25','12/26','1/1'].includes(md)?' · holiday: many markets are closed, so the usual hours below may not apply':ukSub(d).some(x=>x[0]===md)?' · UK bank holiday: London is closed, even if it shows as open below':(b=>b?` · ${b[0]} bank holiday (${b[1]}): trading there may be thinner than the hours below suggest`:'')(bankHol(d))}
+ return ['12/25','12/26','1/1'].includes(md)?' · holiday: many markets are closed, so the usual hours below may not apply':ukSub(d).some(x=>x[0]===md)?' · UK bank holiday: London is closed':(b=>b?` · ${b[0]} bank holiday (${b[1]}): trading there may be thinner than the hours below suggest`:'')(bankHol(d))}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  const up=UPDATED?Date.parse(UPDATED):NaN,old=isFinite(up)&&now-up>7*864e5;
  if(!big.length){const li=document.createElement('li');li.textContent=old?'The loaded calendar shows no major releases in the next 7 days, but it is out of date (see the note below), so there may well be some. Check an official economic calendar.':'No major releases in the next 7 days on the loaded calendar. Check the News & events section for later dates.';ul.append(li)}
