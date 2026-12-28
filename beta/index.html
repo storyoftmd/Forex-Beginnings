@@ -1085,17 +1085,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p style="font-size:15px">Pick a market and enter your entry and stop-loss prices. It works out the lot size that keeps you at your chosen risk, plus your take-profit and how much margin the trade ties up.</p>
    <label for="cin">Market</label><select id="cin"></select>
    <div class="pair">
-    <div><label for="bal">Account balance (USD)</label><input id="bal" type="number" min="0" step="any" value="1000"></div>
-    <div><label for="rp">Risk per trade (%)</label><input id="rp" type="number" min="0" step="0.1" value="1"></div>
-    <div><label for="en">Entry price</label><input id="en" type="number" step="any"></div>
-    <div><label for="sl">Stop-loss price</label><input id="sl" type="number" step="any"></div>
-    <div><label for="rr">Target reward:risk</label><input id="rr" type="number" min="0" step="0.1" value="2"></div>
-    <div><label for="tpp">Take-profit price (optional)</label><input id="tpp" type="number" step="any" placeholder="auto from R:R"></div>
-    <div><label for="lev">Leverage (1:x)</label><input id="lev" type="number" min="1" step="1" value="30"></div>
-    <div id="cvw"><label for="cvr" id="cvl">Conversion rate</label><input id="cvr" type="number" step="any"></div>
-    <div><label for="ctr">Contract size per lot</label><input id="ctr" type="number" min="0" step="any"></div>
+    <div><label for="bal">Account balance (USD)</label><input id="bal" type="text" inputmode="decimal" value="1000" autocomplete="off"></div>
+    <div><label for="rp">Risk per trade (%)</label><input id="rp" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+    <div><label for="en">Entry price</label><input id="en" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="sl">Stop-loss price</label><input id="sl" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="rr">Target reward:risk</label><input id="rr" type="text" inputmode="decimal" value="2" autocomplete="off"></div>
+    <div><label for="tpp">Take-profit price (optional)</label><input id="tpp" type="text" inputmode="decimal" placeholder="auto from R:R" autocomplete="off"></div>
+    <div><label for="lev">Leverage (1:x)</label><input id="lev" type="text" inputmode="decimal" value="30" autocomplete="off"></div>
+    <div id="cvw"><label for="cvr" id="cvl">Conversion rate</label><input id="cvr" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="ctr">Contract size per lot</label><input id="ctr" type="text" inputmode="decimal" autocomplete="off"></div>
    </div>
    <p class="tag" id="cnote" style="margin-top:8px"></p>
+   <p class="tag">You can type decimals with a dot or a comma: 0.5 and 0,5 are the same. In the account balance box, 5,000 means five thousand.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag" id="dir">Trade size</div>
@@ -1355,7 +1356,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 (function(){
  const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
- /* Reads a typed number, shared by 7d, 7e and 7g. Many phone keypads only offer a comma, so 0,5 means 0.5.
+ /* Reads a typed number, shared by 7, 7d, 7e, 7g, 7h, 7i and the journal. Many phone keypads only offer a comma, so 0,5 means 0.5.
     Money boxes pass money=true, where 5,000 means five thousand. If both marks are used, the last one is the decimal. */
  function fxNum(s,money){s=String(s).trim().replace(/\s/g,'');
   const i=Math.max(s.lastIndexOf(','),s.lastIndexOf('.')),two=s.includes(',')&&s.includes('.'),
@@ -1948,12 +1949,12 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div>
    <h3>Lot size from pips</h3>
    <div class="pair">
-    <div><label for="sz-bal">Account size (USD)</label><input id="sz-bal" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
-    <div><label for="sz-rp">Risk per trade (%)</label><input id="sz-rp" type="number" min="0" step="0.1" inputmode="decimal" value="1"></div>
-    <div><label for="sz-sl">Stop distance (pips)</label><input id="sz-sl" type="number" min="0" step="any" inputmode="decimal" value="20"></div>
+    <div><label for="sz-bal">Account size (USD)</label><input id="sz-bal" type="text" inputmode="decimal" value="1000" autocomplete="off"></div>
+    <div><label for="sz-rp">Risk per trade (%)</label><input id="sz-rp" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+    <div><label for="sz-sl">Stop distance (pips)</label><input id="sz-sl" type="text" inputmode="decimal" value="20" autocomplete="off"></div>
     <div><label for="sz-pt">Pair type</label><select id="sz-pt"><option value="usd">USD is the second currency (EUR/USD, GBP/USD)</option><option value="base">USD is the first currency (USD/CAD, USD/CHF)</option><option value="jpy">JPY pair (USD/JPY, EUR/JPY)</option><option value="cross">Other cross pair (EUR/GBP, AUD/CAD)</option><option value="custom">Custom pip value</option></select></div>
-    <div id="sz-rw"><label for="sz-r" id="sz-rl">USD/JPY price</label><input id="sz-r" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
-    <div><label for="sz-pv">Pip value per 1 standard lot (USD)</label><input id="sz-pv" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
+    <div id="sz-rw"><label for="sz-r" id="sz-rl">USD/JPY price</label><input id="sz-r" type="text" inputmode="decimal" value="150" autocomplete="off"></div>
+    <div><label for="sz-pv">Pip value per 1 standard lot (USD)</label><input id="sz-pv" type="text" inputmode="decimal" value="10" autocomplete="off"></div>
    </div>
    <p class="tag" style="margin-top:8px">Pip value: on most pairs, one pip on 1 lot (100,000 units) is 10 units of the <b>second</b> currency. If that is USD, it is $10. For USD/CAD it is 10 Canadian dollars. To turn that into US dollars, do 10 ÷ the USD/CAD price (about $7.41 at 1.35). For JPY pairs a pip is 0.01, so it is 1,000 yen, or 1,000 ÷ the USD/JPY price (about $6.67 at 150). For a cross like EUR/GBP it is 10 pounds, so 10 × the GBP/USD price (about $12.70 at 1.27). If the second currency is usually quoted against USD the other way round, like CAD in USD/CAD, enter 1 ÷ that price (for AUD/CAD at USD/CAD 1.35, enter 0.74). Check your broker's own figure.</p>
   </div>
@@ -1964,6 +1965,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <div class="pv-f" style="background:var(--zone);border-radius:10px;padding:8px 12px">lots = (account × risk%) ÷ (stop pips × pip value per lot)</div>
    <ol class="rg-steps" id="sz-steps"></ol>
    <p class="tag" style="margin-top:10px">Learning tool only. It rounds down to 0.01 lots, so the real risk is at or just under your chosen amount. It ignores spread, slippage and fees, so a real loss can be bigger.</p>
+   <p class="tag">You can type decimals with a dot or a comma: 0.5 and 0,5 are the same. In the account size box, 5,000 means five thousand.</p>
   </div>
  </div>
  <div class="panel" id="sz-order" style="margin-top:18px">
@@ -2005,11 +2007,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <h3>Losing-streak tester</h3>
    <p style="font-size:15px">Losing streaks happen with every method, even ones that work over time. Pick a risk per trade and a run of losses to see what is left. If you win half your trades, the chance that your next 5 trades all lose is 0.5 × 0.5 × 0.5 × 0.5 × 0.5, about 3%, or 1 in 32. Over 100 trades, a run of 5 or more losses somewhere is more likely than not (about 81%).</p>
    <div class="pair">
-    <div><label for="ls-bal">Account size (USD)</label><input id="ls-bal" type="number" min="0" step="any" inputmode="decimal" value="1000"></div>
-    <div><label for="ls-rp">Risk per trade (%)</label><input id="ls-rp" type="number" min="0" step="0.1" inputmode="decimal" value="1"></div>
-    <div><label for="ls-n">Losses in a row (1 to 50)</label><input id="ls-n" type="number" min="1" max="50" step="1" inputmode="numeric" value="10"></div>
+    <div><label for="ls-bal">Account size (USD)</label><input id="ls-bal" type="text" inputmode="decimal" value="1000" autocomplete="off"></div>
+    <div><label for="ls-rp">Risk per trade (%)</label><input id="ls-rp" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+    <div><label for="ls-n">Losses in a row (1 to 50)</label><input id="ls-n" type="text" inputmode="numeric" value="10" autocomplete="off"></div>
    </div>
-   <p class="tag" style="margin-top:8px">This assumes you risk the same percent of whatever is left after each loss, so each loss is a little smaller in dollars. It ignores spread, slippage and fees, and price can gap past a stop, so a real streak can cost more.</p>
+   <p class="tag" style="margin-top:8px">This assumes you risk the same percent of whatever is left after each loss, so each loss is a little smaller in dollars. It ignores spread, slippage and fees, and price can gap past a stop, so a real streak can cost more. You can type decimals with a dot or a comma: 0.5 and 0,5 are the same.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Account left after the streak</div>
@@ -2041,7 +2043,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   const t=$('#sz-pt').value,DR={base:1.35,jpy:150,cross:1.27};
   if(t!==lastT&&lastT&&DR[t])$('#sz-r').value=DR[t];
   lastT=t;
-  const bal=+$('#sz-bal').value,rp=+$('#sz-rp').value,sl=+$('#sz-sl').value,r=+$('#sz-r').value;
+  const bal=fxNum($('#sz-bal').value,true),rp=fxNum($('#sz-rp').value),sl=fxNum($('#sz-sl').value,true),r=fxNum($('#sz-r').value);
   const RT={base:['USD/CAD price (or USD/CHF)','Enter the USD/CAD (or USD/CHF) price above 0.',x=>10/x,x=>'$10 ÷ '+x],
    jpy:['USD/JPY price','Enter the USD/JPY price above 0.',x=>1000/x,x=>'1,000 ÷ '+x],
    cross:['Dollars per 1 unit of the second currency (GBP/USD for EUR/GBP)','Enter the second currency\'s price in USD above 0.',x=>10*x,x=>'$10 × '+x]}[t];
@@ -2050,7 +2052,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   if(t==='usd')$('#sz-pv').value=10;
   if(RT)$('#sz-pv').value=r>0?RT[2](r).toFixed(4):'';
   $('#sz-pv').readOnly=t!=='custom';
-  const pv=RT&&r>0?RT[2](r):+$('#sz-pv').value,w=$('#sz-warn'),o=$('#sz-out'),st=$('#sz-steps');
+  const pv=RT&&r>0?RT[2](r):fxNum($('#sz-pv').value),w=$('#sz-warn'),o=$('#sz-out'),st=$('#sz-steps');
   let m='';
   if(!(bal>0))m='Enter an account size above 0.';
   else if(!(rp>0))m='Enter a risk percent above 0.';
@@ -2070,7 +2072,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  }
  ['sz-bal','sz-rp','sz-sl','sz-r','sz-pv','sz-pt'].forEach(i=>{$('#'+i).addEventListener('input',run);$('#'+i).addEventListener('change',run)});
  function streak(){
-  const bal=+$('#ls-bal').value,rp=+$('#ls-rp').value,n=+$('#ls-n').value,w=$('#ls-warn'),o=$('#ls-out'),st=$('#ls-steps'),rows=$('#ls-rows');
+  const bal=fxNum($('#ls-bal').value,true),rp=fxNum($('#ls-rp').value),n=fxNum($('#ls-n').value),w=$('#ls-warn'),o=$('#ls-out'),st=$('#ls-steps'),rows=$('#ls-rows');
   let m='';
   if(!(bal>0))m='Enter an account size above 0.';
   else if(!(rp>0))m='Enter a risk percent above 0.';
@@ -2396,10 +2398,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div><label for="jsym">Market</label><select id="jsym"></select></div>
     <div><label for="jdir">Direction</label><select id="jdir"><option value="1">Buy</option><option value="-1">Sell</option></select></div>
     <div><label for="jset">Setup</label><input id="jset" list="jsets" placeholder="e.g. FVG pullback"><datalist id="jsets"><option>FVG pullback</option><option>Order block</option><option>Breakout retest</option><option>Liquidity sweep</option><option>Trend pullback</option><option>Support bounce</option><option>News</option></datalist></div>
-    <div><label for="jen">Entry</label><input id="jen" type="number" step="any" required></div>
-    <div><label for="jsl">Stop-loss</label><input id="jsl" type="number" step="any" required></div>
-    <div><label for="jtp">Take-profit</label><input id="jtp" type="number" step="any"></div>
-    <div><label for="jex">Exit price</label><input id="jex" type="number" step="any" required></div>
+    <div><label for="jen">Entry</label><input id="jen" type="text" inputmode="decimal" required autocomplete="off"></div>
+    <div><label for="jsl">Stop-loss</label><input id="jsl" type="text" inputmode="decimal" required autocomplete="off"></div>
+    <div><label for="jtp">Take-profit</label><input id="jtp" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="jex">Exit price</label><input id="jex" type="text" inputmode="decimal" required autocomplete="off"></div>
     <div class="w2" style="grid-column:1/-1"><label for="jnote">Why I took it / what I learned</label><input id="jnote"></div>
     <div style="grid-column:1/-1"><button class="tb" type="submit" style="width:100%">Add to journal</button></div>
    </form>
@@ -2785,6 +2787,8 @@ const INS=[
  {s:'ETH/USD',n:'Ethereum',g:'Crypto',b:'ETH',q:'USD',cs:1,pip:.1,p:3000,d:2,tv:'BITSTAMP:ETHUSD',v:.04,unit:'$0.10 move',c24:1}];
 const insOpts=()=>['Forex','Metals','Indices','Crypto'].map(g=>`<optgroup label="${g}">`+INS.filter(i=>i.g===g).map(i=>`<option value="${i.s}">${i.s}${i.n?' · '+i.n:''}</option>`).join('')+'</optgroup>').join('');
 const ins=s=>INS.find(i=>i.s===s)||INS[0];
+/* price box: 4,000 means four thousand on markets priced in thousands (gold, indices, crypto); elsewhere the comma is a decimal */
+const pxNum=(s,I)=>fxNum(s,I.p>=1000);
 const ex=s=>ins(s).p;
 
 /* ---------- calculator ---------- */
@@ -2795,13 +2799,13 @@ function convInfo(I){if(I.q==='USD')return null;if(I.b==='USD')return{auto:1};
 function loadIns(keep){const I=ins(cin.value),cv=convInfo(I);
  if(!keep){$('#en').value=I.p;const st=I.pip*(I.g==='Forex'?20:I.g==='Metals'?100:I.g==='Indices'?30:I.p*0.01/I.pip);$('#sl').value=+(I.p-st).toFixed(I.d);$('#tpp').value='';$('#ctr').value=I.cs;if(cv&&cv.def)$('#cvr').value=cv.def}
  $('#cvw').style.display=cv&&!cv.auto?'':'none';if(cv&&cv.lab)$('#cvl').textContent=cv.lab;
- $('#cnote').textContent=`${I.s}: 1 lot = ${fm(+$('#ctr').value||I.cs,0)} ${I.g==='Forex'?'units of '+I.b:I.g==='Metals'?'oz':I.g==='Indices'?'× index (USD per point)':I.b}. 1 ${I.unit||'pip'} = ${I.pip} in price.`;calc()}
-function calc(){const I=ins(cin.value),v=k=>parseFloat($('#'+k).value);
- const bal=v('bal'),rp=v('rp'),en=v('en'),sl=v('sl'),rr=v('rr'),lev=v('lev'),cs=v('ctr')||I.cs;let tp=v('tpp');
+ $('#cnote').textContent=`${I.s}: 1 lot = ${fm(fxNum($('#ctr').value,true)||I.cs,0)} ${I.g==='Forex'?'units of '+I.b:I.g==='Metals'?'oz':I.g==='Indices'?'× index (USD per point)':I.b}. 1 ${I.unit||'pip'} = ${I.pip} in price.`;calc()}
+function calc(){const I=ins(cin.value),v=k=>{const x=$('#'+k).value;return ['en','sl','tpp'].includes(k)?pxNum(x,I):fxNum(x,k==='bal'||k==='ctr')};
+ const bal=v('bal'),rp=v('rp'),en=v('en'),sl=v('sl'),rr=v('rr'),lev=v('lev'),cs=$('#ctr').value.trim()?v('ctr'):I.cs;let tp=v('tpp');
  const cv=convInfo(I);let f=1;if(cv){if(cv.auto)f=1/en;else{const r=v('cvr');f=r>0?(cv.mul?r:1/r):NaN}}
  const w=$('#cwarn');w.textContent='';
  const bad=!(bal>0)?'Enter an account balance above 0.':!(rp>0)?'Enter a risk percent above 0.':rp>100?'Risk percent cannot be above 100.':
-  !(en>0)||!(sl>0)||en===sl?'Enter an entry and a stop-loss price that differ.':!(tp>0)&&!(rr>0)?'Enter a target reward:risk above 0, or a take-profit price.':
+  !(en>0)||!(sl>0)||en===sl?'Enter an entry and a stop-loss price that differ.':$('#tpp').value.trim()&&!(tp>0)?'Enter the take-profit price as a number above 0, or leave it empty.':!(tp>0)&&!(rr>0)?'Enter a target reward:risk above 0, or a take-profit price.':
   !(lev>=1)?'Enter leverage of 1 or more.':!(f>0)?'Enter a conversion rate above 0.':!(cs>0)?'Enter a contract size above 0.':'';
  if(bad){w.textContent=bad;$('#dir').textContent='Trade size';$('#lots').textContent='n/a';$('#csteps').innerHTML='';$('#rtab').innerHTML='';return}
  const long=sl<en,dist=Math.abs(en-sl);if(!(tp>0))tp=long?en+dist*rr:en-dist*rr;
@@ -3362,7 +3366,8 @@ function renderJ(){const n=J.length,rs=J.map(rOf),w=rs.filter(r=>r>0).length,tot
  $('#jbars').innerHTML=ks.length?ks.map(k=>{const s=by[k].reduce((a,b)=>a+b,0);return `<div><span>${esc(k)} (${by[k].length})</span><i style="width:${Math.max(3,Math.abs(s)/mx*100)}%;background:${s>=0?'var(--up)':'var(--dn)'}"></i><span style="text-align:right;font-weight:700">${s>=0?'+':''}${fm(s,1)}R</span></div>`}).join(''):'<p class="tag">Tag each trade with a setup to see which ones make money.</p>';
  $('#jhint').textContent=n&&n<20?`${20-n} more trades before these numbers start to mean much.`:'';store.set('fx-journal',J)}
 function addJ(t){J.push({id:'j'+Date.now()+Math.random().toString(36).slice(2,6),...t});renderJ()}
-$('#jf').addEventListener('submit',e=>{e.preventDefault();const v=k=>parseFloat($('#'+k).value);const t={d:$('#jd').value,sym:$('#jsym').value,dir:+$('#jdir').value,set:$('#jset').value.trim(),en:v('jen'),sl:v('jsl'),tp:v('jtp')||null,ex:v('jex'),note:$('#jnote').value.trim()};
+$('#jf').addEventListener('submit',e=>{e.preventDefault();const I=ins($('#jsym').value),v=k=>pxNum($('#'+k).value,I);const t={d:$('#jd').value,sym:$('#jsym').value,dir:+$('#jdir').value,set:$('#jset').value.trim(),en:v('jen'),sl:v('jsl'),tp:v('jtp')||null,ex:v('jex'),note:$('#jnote').value.trim()};
+ if($('#jtp').value.trim()&&!(t.tp>0)){$('#jmsg').textContent='Enter the take-profit as a number above 0, or leave it empty.';return}
  if(!(t.en>0&&t.sl>0&&t.ex>0)||t.en===t.sl){$('#jmsg').textContent='Entry, stop and exit are needed, and the stop must differ from entry.';return}$('#jmsg').textContent='';addJ(t);['jen','jsl','jtp','jex','jnote'].forEach(k=>$('#'+k).value='')});
 $('#jrows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){J=J.filter(t=>t.id!==b.dataset.del);renderJ()}});
 let clrArm=0;$('#jclear').addEventListener('click',()=>{if(!clrArm){clrArm=1;$('#jclear').textContent='Tap again to delete all';setTimeout(()=>{clrArm=0;$('#jclear').textContent='Clear journal'},4000);return}J=[];clrArm=0;$('#jclear').textContent='Clear journal';renderJ()});
