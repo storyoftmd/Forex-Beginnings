@@ -1314,10 +1314,10 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <style>
 .mg-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
 .mg-tbl th,.mg-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.mg-tbl th:first-child,.mg-tbl td:first-child{text-align:left}
-.mg-tbl td:last-child{text-align:left;font-weight:600}
+.mg-tbl td:last-child{text-align:left;font-weight:600}#mg-lvtbl td:last-child{text-align:right}
 /* keep "10 pips" and "−$125.00" on one line, so a minus sign never sits apart from its amount; very big sizes scroll inside the card (.scroll) */
-#pv-tbl td,#mg-tbl td:not(:last-child){white-space:nowrap}
-@media(max-width:480px){table:has(>#pv-tbl),table:has(>#mg-tbl){font-size:14px}table:has(>#pv-tbl) :is(th,td),table:has(>#mg-tbl) :is(th,td){padding-inline:3px}}
+#pv-tbl td,#mg-tbl td:not(:last-child),#mg-lvtbl td:nth-child(n+2):not(:last-child){white-space:nowrap}
+@media(max-width:480px){table:has(>#pv-tbl),table:has(>#mg-tbl),table:has(>#mg-lvtbl){font-size:14px}table:has(>#pv-tbl) :is(th,td),table:has(>#mg-tbl) :is(th,td),table:has(>#mg-lvtbl) :is(th,td){padding-inline:3px}}
 .mg-f{font:600 15px/1.4 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
 .mg-steps{margin:8px 0 0;padding-left:20px;font-size:15px}.mg-steps li{margin:4px 0}
 </style>
@@ -1350,6 +1350,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="mg-tbl"><caption class="tag" style="text-align:left;caption-side:top">Equity and margin level after a loss, with no other trades open</caption>
    <thead><tr><th scope="col">Pips against</th><th scope="col">Loss</th><th scope="col">Margin level</th><th scope="col">Status</th></tr></thead><tbody id="mg-tbl"></tbody></table>
  </div>
+ <div class="panel scroll" style="margin-top:18px">
+  <h3>Same trade, different leverage</h3>
+  <p class="tag">Your size stays the same here. Only the leverage setting changes. Look at the loss column: it is the same in every row. Leverage changes the deposit, and your lot size decides what each pip costs you.</p>
+  <table class="mg-tbl"><caption class="tag" style="text-align:left;caption-side:top">Margin for <span id="mg-lvcap">this trade</span>. A longer bar means a bigger deposit.</caption>
+   <thead><tr><th scope="col">Leverage</th><th scope="col">Margin</th><th scope="col">Loss if 50 pips against</th><th scope="col">Enough balance?</th></tr></thead><tbody id="mg-lvtbl"></tbody></table>
+  <p class="tag" style="margin:8px 0 0">A small deposit can make a big trade look cheap. It isn't: the position is just as large, and so are its losses.</p>
+ </div>
  <p class="rcheck"><b>Risk warning:</b> a bigger leverage setting does not make a trade safer or better. It only lets you open a bigger position, so losses arrive faster. Trading can lose you more than you expect.</p>
 </div></section>
 <script>
@@ -1372,7 +1379,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   valueUSD=p.base==='USD'?units:units*p.price*toUSD,margin=valueUSD/p.lev,
   pipUSD=pip*units*toUSD,free=p.bal-margin,
   stopPips=pipUSD>0?(p.bal-0.5*margin)/pipUSD:Infinity;
-  return{units,pip,toUSD,valueUSD,margin,pipUSD,free,level:p.bal/margin*100,stopPips}}
+  return{units,pip,toUSD,valueUSD,margin,pipUSD,free,level:p.bal/margin*100,stopPips,used:valueUSD/p.bal}}
  window.marginCalc=marginCalc;
  const sel=$('#mg-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
@@ -1381,7 +1388,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  function load(){const p=P(),c=conv(p);$('#mg-px').value=p[3];$('#mg-cvw').style.display=c?'':'none';if(c){$('#mg-cvl').textContent=c.lab;$('#mg-cv').value=c.def}run()}
  function run(){const p=P(),c=conv(p),w=$('#mg-warn'),big=$('#mg-big');
   const bal=num($('#mg-bal').value,true),lots=num($('#mg-lots').value),px=num($('#mg-px').value),cv=c?num($('#mg-cv').value):1,lev=+$('#mg-lev').value;
-  ['#mg-rows','#mg-steps','#mg-tbl'].forEach(s=>$(s).innerHTML='');$('#mg-form').textContent='';w.textContent='';
+  ['#mg-rows','#mg-steps','#mg-tbl','#mg-lvtbl'].forEach(s=>$(s).innerHTML='');$('#mg-lvcap').textContent='this trade';$('#mg-form').textContent='';w.textContent='';
   let err='';
   if(!(bal>0))err='Enter an account balance above 0, for example 5000.';
   else if(!(lots>0))err='Enter a size above 0, for example 0.1 (a mini lot) or 1 (a standard lot).';
@@ -1389,19 +1396,23 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   else if(!(px>0))err='Enter a price above 0, such as '+p[3]+'.';
   else if(c&&!(cv>0))err='Enter the '+c.lab+' as a number above 0, such as '+c.def+'.';
   if(err){big.textContent='—';w.textContent=err;return}
-  const r=marginCalc({base:p[1],quote:p[2],lots,price:px,lev,bal,conv:c?(c.inv?1/cv:cv):null}),q=p[2],jp=q==='JPY',cq=jp?0:2,cvTxt=c?(c.inv?` ÷ ${cv} (USD/JPY)`:` × ${cv} (GBP/USD)`):'';
+  const r=marginCalc({base:p[1],quote:p[2],lots,price:px,lev,bal,conv:c?(c.inv?1/cv:cv):null}),q=p[2],jp=q==='JPY',cq=jp?0:2,cvTxt=c?(c.inv?` ÷ ${cv} (USD/JPY)`:` × ${cv} (GBP/USD)`):'',size=lots.toLocaleString(undefined,{maximumFractionDigits:5}),used=fm(r.used,r.used<1?2:1);
   big.textContent='$'+fm(r.margin,2);
   $('#mg-form').textContent='Margin = position value (USD) ÷ leverage   |   Margin level = equity ÷ margin × 100';
-  $('#mg-rows').innerHTML=[['Position value','$'+fm(r.valueUSD,2)],['Used margin','$'+fm(r.margin,2)],[r.free<0?'Free margin (negative: trade too big)':'Free margin','$'+fm(r.free,2)],['Margin level',fm(r.level,1)+'%'],['One pip is worth','$'+fm(r.pipUSD,2)],['Pips against you to reach 50%',r.stopPips<=0?'Already below':fm(r.stopPips,0)+' pips']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
-  const st=[`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`];
+  $('#mg-rows').innerHTML=[['Position value','$'+fm(r.valueUSD,2)],['Leverage you are really using','1:'+used],['Used margin','$'+fm(r.margin,2)],[r.free<0?'Free margin (negative: trade too big)':'Free margin','$'+fm(r.free,2)],['Margin level',fm(r.level,1)+'%'],['One pip is worth','$'+fm(r.pipUSD,2)],['Pips against you to reach 50%',r.stopPips<=0?'Already below':fm(r.stopPips,0)+' pips']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+  const st=[`Units = ${size} ${lots===1?'lot':'lots'} × 100,000 = ${fm(r.units,0)}.`];
   st.push(p[1]==='USD'?`Position value: ${p[0]} has USD as the base, so ${fm(r.units,0)} units are already worth $${fm(r.valueUSD,2)}.`:c?`Position value = ${fm(r.units,0)} × ${px} = ${fm(r.units*px,cq)} ${q}. Cross pair, so turn it into dollars: ${fm(r.units*px,cq)}${cvTxt} = $${fm(r.valueUSD,2)}.`:`Position value = ${fm(r.units,0)} × ${px} = $${fm(r.valueUSD,2)}.`);
+  st.push(`Leverage you are really using = position value ÷ balance = $${fm(r.valueUSD,2)} ÷ $${fm(bal,2)} = ${used}, or 1:${used}. If price moves 1%, you gain or lose about ${used}% of your balance.`);
   st.push(`Used margin = $${fm(r.valueUSD,2)} ÷ ${lev} = $${fm(r.margin,2)}.`);
   st.push(`Free margin = $${fm(bal,2)} − $${fm(r.margin,2)} = $${fm(r.free,2)}.`);
   st.push(`Margin level = $${fm(bal,2)} ÷ $${fm(r.margin,2)} × 100 = ${fm(r.level,1)}%.`);
   st.push(q==='USD'?`One pip = ${r.pip} × ${fm(r.units,0)} = $${fm(r.pipUSD,2)}.`:c?`One pip = ${r.pip} × ${fm(r.units,0)} = ${fm(r.pip*r.units,cq)} ${q}, then ${fm(r.pip*r.units,cq)}${cvTxt} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`:`One pip = ${r.pip} × ${fm(r.units,0)} ÷ ${px} = $${fm(r.pipUSD,2)}${jp?' (yen pair, so pip size is 0.01)':''}.`);
   st.push(`Stop-out distance = ($${fm(bal,2)} − 50% × $${fm(r.margin,2)}) ÷ $${fm(r.pipUSD,2)} = ${fm(Math.max(r.stopPips,0),0)} pips. This is an estimate; your broker's rules and spread will differ.`);
   $('#mg-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
-  $('#mg-tbl').innerHTML=[0,25,50,100,200].map(n=>{const loss=n*r.pipUSD,eq=bal-loss,lv=eq/r.margin*100;return `<tr><td>${n} pips</td><td>−$${fm(loss,2)}</td><td>${eq>0?fm(lv,0)+'%':'0%'}</td><td>${eq>0?status(lv):'Account wiped out'}</td></tr>`}).join('')}
+  $('#mg-tbl').innerHTML=[0,25,50,100,200].map(n=>{const loss=n*r.pipUSD,eq=bal-loss,lv=eq/r.margin*100;return `<tr><td>${n} pips</td><td>−$${fm(loss,2)}</td><td>${eq>0?fm(lv,0)+'%':'0%'}</td><td>${eq>0?status(lv):'Account wiped out'}</td></tr>`}).join('');
+  $('#mg-lvcap').textContent=`${size} ${lots===1?'lot':'lots'} of ${p[0]}`;
+  const L=[...$('#mg-lev').options].map(o=>+o.value);
+  $('#mg-lvtbl').innerHTML=L.map(l=>{const m=r.valueUSD/l;return `<tr${l===lev?' style="font-weight:700"':''}><td>1:${l}${l===lev?' (yours)':''}</td><td>$${fm(m,2)}<span class="pv-bar" aria-hidden="true" style="width:${(L[0]/l*100).toFixed(1)}%"></span></td><td>−$${fm(50*r.pipUSD,2)}</td><td>${m<=bal?'Yes':'No'}</td></tr>`}).join('')}
  sel.addEventListener('change',load);['#mg-bal','#mg-lots','#mg-px','#mg-cv'].forEach(s=>$(s).addEventListener('input',run));$('#mg-lev').addEventListener('change',run);
  load();
 })();
