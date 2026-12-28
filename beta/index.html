@@ -1055,7 +1055,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </div>
  <div class="panel alg">
   <h3>Think of it like... holiday spending money in envelopes</h3>
-  <p>Careful travellers split their spending money into one envelope per day. If Tuesday goes badly, say a pricey taxi or a lost wallet, only Tuesday's envelope is gone. The rest of the trip is safe. Risking a small, fixed share of your account on each trade (many beginners use 1%) works the same way. One bad trade, or even a bad week, cannot empty the whole account.</p>
+  <p>Careful travellers split their spending money into one envelope per day. If Tuesday goes badly, say a pricey taxi or a lost wallet, only Tuesday's envelope is gone. The rest of the trip is safe. Risking a small, fixed share of your account on each trade (many beginners use 1%) works the same way. One ordinary losing trade, or even a bad week, is then much less likely to empty the whole account.</p>
   <p class="stops"><b>Where it stops working:</b> an envelope can never lose more than what is inside it, but a trade can if price jumps past your stop-loss (slippage). And small envelopes do not turn a bad plan into a good one. They only buy you time to learn.</p>
   <p class="ill">Illustration only, not a prediction</p>
   <p>You have a $1,000 account and lose 5 trades in a row, which happens even to careful traders. Risking 1% ($10) each time: 5 x $10 = <b>$50 lost</b>, and $950 is left. Risking 10% ($100) each time: 5 x $100 = <b>$500 lost</b>, half the account. (To keep the math simple, this uses the same dollar risk on every trade.)</p>
@@ -1157,6 +1157,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p>Same trade as above: a $1,000 account, 1 mini lot of EUR/USD bought at 1.1602, stop-loss at 1.1582, so the planned loss is <b>$20</b> (2%).</p>
   <p>Price drops to 1.1585, just above the stop. It feels unfair, so the trader moves the stop down to 1.1552 "to give it room". Price keeps falling and hits the new stop. The loss is now 1.1602 - 1.1552 = 50 pips x $1 = <b>$50</b>, which is 5% of the account instead of 2%.</p>
   <p>The stop was chosen while calm, at the price that proved the idea wrong. Moving it further away in the moment does not make the idea right. It only makes the loss bigger. Moving a stop to <i>reduce</i> risk is a different thing; moving it to avoid being wrong is the habit to watch for.</p>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: "I'll close it myself" (made-up numbers)</h3>
+  <p>A beginner with a <b>$1,000</b> account buys 0.04 lots of EUR/USD at 1.1600, which is about $0.40 per pip. They plan to get out at 1.1575, 25 pips lower. But they don't place a stop-loss order. They will "keep an eye on it".</p>
+  <ul>
+   <li><b>The plan:</b> 25 pips x $0.40 = <b>$10</b> at risk, or 1%.</li>
+   <li><b>What happened:</b> they fell asleep. News came out overnight, and by morning price was 1.1460.</li>
+   <li><b>The result:</b> 140 pips x $0.40 = <b>$56</b> down, or 5.6%. That is more than five times the plan.</li>
+  </ul>
+  <p>Then comes the harder part. Closing at $56 down hurts much more than closing at $10 down, so many people wait and hope, and the loss can keep growing. An exit that lives only in your head needs you to be awake, online and calm at the right second. A stop-loss order does not. It can still fill at a worse price than you set, but it does not fall asleep.</p>
  </div>
  <div class="panel alg">
   <h3>Think of it like... shopping alerts</h3>
@@ -1310,7 +1319,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </style>
 <section class="band" id="margincalc" style="padding-top:0"><div class="wrap">
  <h2>7e. Margin and leverage calculator</h2>
- <p>How much deposit does a trade lock up, and how far can price move against you before trouble? Enter a pair, a size and your leverage. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. This shows what leverage <i>allows</i>, not what is wise: for a safe size, use the position size calculator in <a href="#risk">Risk &amp; lots</a>.</p>
+ <p>How much deposit does a trade lock up, and how far can price move against you before trouble? Enter a pair, a size and your leverage. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. This shows what leverage <i>allows</i>, not what is wise: to work out a size from the amount you are willing to lose, use the position size calculator in <a href="#risk">Risk &amp; lots</a>.</p>
  <div class="panel calc">
   <div>
    <label for="mg-pair">Currency pair</label><select id="mg-pair"></select>
@@ -1930,6 +1939,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>Lose 50%:</b> $1,000 becomes $500. To get back $500 from $500: 500 ÷ 500 = <b>100% gain needed</b>.</li>
   </ul>
  </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: "I just want $50 a day" (made-up numbers)</h3>
+  <p>A beginner has a <b>$1,000</b> account and sets a goal of <b>$50 a day</b>. It sounds modest. It is 5% of the account, every single day.</p>
+  <ul>
+   <li><b>At 1% risk:</b> each trade risks $10, so they need to finish $50 &divide; $10 = <b>5R</b> up every day (R is the amount risked on one trade). Many days will not offer one good setup, never mind that.</li>
+   <li><b>So they push:</b> they are $30 up by lunch. To get the last $20, they take three more trades and risk $30 on each. All three lose, which is 3 x $30 = $90. The day ends at $30 - $90 = <b>$60 down</b>.</li>
+   <li><b>What the goal really asks for:</b> 5% a day for 20 trading days would turn $1,000 into about <b>$2,653</b>. That is the kind of growth scam adverts promise, not something to plan around.</li>
+  </ul>
+  <p>The market does not know you have a number to hit. A daily money target pushes you to trade when there is nothing to do, and to bet bigger when you are behind. You can choose how much you risk and when you stop. You can't choose what the market gives you. A better goal is one you control, such as "I followed my <a href="#plan">plan</a> today", even if that meant no trades.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> A calculator can get your size right. It cannot tell you if the trade is any good. Small risk does not turn a losing method into a winning one. It makes the losses slower, which gives you time to notice and stop.</p>
  <p class="rcheck"><b>Leverage reminder:</b> leverage lets you open a bigger position than your deposit, so losses grow as fast as gains. Your stop-loss and your lot size, not the leverage your broker allows, set how much you can lose. A stop is not a guarantee: price can gap past it.</p>
 </div></section>
 <script>
@@ -2449,6 +2468,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 <section class="band" id="glossary" style="padding-top:0"><div class="wrap">
  <h2>9. Glossary: decode any abbreviation</h2>
  <p>Heard a term in a video? Type it here, then tap a card for a fuller explanation, an example and a drawing on a chart.</p>
+ <p class="rcheck"><b>Reality check:</b> Knowing the words is not the same as knowing how to trade. Someone who fills a video with jargon may still be losing money, and a long name does not make an idea work. If a term confuses you, look it up here before you trust it.</p>
  <input id="q" type="search" placeholder="Try FVG, CHoCH, NFP, pip…" aria-label="Search the glossary">
  <div class="gl" id="gl"></div>
  <p class="tag" id="glempty" hidden>No match yet. Try a shorter word.</p>
@@ -2488,9 +2508,9 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
   <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures (see <a href="#costs">Trading costs</a> for what a trade really costs).</li>
   <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">Choosing a broker</a>).</li>
-  <li>☐ I have a daily loss limit and I will stop when I hit it.</li>
+  <li>☐ I have a daily loss limit and I will stop when I hit it. I don't have a daily profit target that pushes me to keep trading.</li>
   <li>☐ I only take trades my plan allows, not because of a tip, a signal or a social media post.</li>
-  <li>☐ I take my stop-loss when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
+  <li>☐ I place a real stop-loss order on every trade, not just a price in my head. I take it when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
   <li>☐ I know price can jump past my stop-loss, such as over a weekend, and my trades are small enough that I could cope with that bigger loss.</li>
   <li>☐ I have been through a losing streak on demo and still kept to my rules and my risk size.</li>
   <li>☐ I have had a run of wins on demo and did not raise my risk because I felt sure.</li>
@@ -2734,7 +2754,7 @@ const F={
 
 /* ---------- glossary data ---------- */
 const G=[
-["ATH","All-time high","The highest price ever traded.","An all-time high has no old sellers above it, so there's no resistance from history. Some traders treat that as strength. Others wait for a pullback rather than buy at the very top.","Bitcoin breaks its previous record. Anyone who bought at any point is now in profit.",null],
+["ATH","All-time high","The highest price ever traded.","An all-time high has no old sellers above it, so there's no resistance from history. Some traders treat that as strength. Others wait for a pullback rather than buy at the very top.","Bitcoin breaks its previous record. People who bought earlier and still hold are now in profit, but price can fall back the next day.",null],
 ["ATR","Average True Range","How far price typically moves per candle.","ATR averages the size of the last 14 candles, including gaps. It doesn't show direction, only how lively the market is. Many traders set stops at 1–2 × ATR away from entry, so normal noise doesn't knock them out.","EUR/USD's daily ATR is 70 pips. A 10-pip stop on a daily setup will probably get hit by random wiggles.",null],
 ["Base currency","First currency in a pair","The currency you are buying or selling, listed first.","In EUR/USD, EUR is the base. The price shows how much of the quote currency one unit of the base costs. Buying the pair means buying the base and selling the quote.","In EUR/USD at 1.1600, 1 euro (the base) costs 1.1600 US dollars.",null],
 ["Quote currency","Second currency in a pair","The currency the price is shown in, listed second.","In EUR/USD, USD is the quote. Profit and loss on the trade are counted in the quote currency before your broker converts them to your account currency.","In EUR/USD at 1.1600, the quote currency is the US dollar, so the price is 1.1600 dollars per euro.",null],
@@ -2742,15 +2762,15 @@ const G=[
 ["Bearish","Expecting price to fall","A view that price will go down. A 'bear' is a seller.","Bearish can describe a trader's view, a candle (a red one), or a setup. Bearish signs include lower highs, rejection wicks at resistance and breaks below support.","A big red engulfing candle at resistance is a bearish signal.","seng"],
 ["Bullish","Expecting price to rise","A view that price will go up. A 'bull' is a buyer.","Bullish signs include higher highs and higher lows, strong green candles and bounces off support.","A hammer that forms right on support is a bullish signal.","beng"],
 ["BOS","Break of structure","Price breaks the last swing high (uptrend) or swing low (downtrend), a sign the trend may be continuing.","In an uptrend, each new higher high that closes above the previous high is a BOS. It suggests buyers are still in control, but the break can fail. Many traders want a candle body to close beyond the level, not just a wick.","Price makes a high at 1.1650, pulls back, then closes at 1.1665. That's a bullish BOS.","bos"],
-["BSL","Buy-side liquidity","Buy stop orders resting above highs.","Traders who are short put their stop-losses (buy orders) above obvious highs, and breakout traders put buy stops there too. That pool of orders is buy-side liquidity. Big players can use it to fill large sell orders.","Three equal highs at 1.1700 means lots of stops sit around 1.1705.","liq"],
+["BSL","Buy-side liquidity","Buy stop orders resting above highs.","Traders who are short put their stop-losses (buy orders) above obvious highs, and breakout traders put buy stops there too. That pool of orders is buy-side liquidity. Big players can use it to fill large sell orders.","With three equal highs at 1.1700, traders often assume stops sit just above, around 1.1705. No one can see them all.","liq"],
 ["SSL","Sell-side liquidity","Sell stop orders resting below lows.","The mirror of BSL. Stop-losses from buyers sit below obvious lows and equal lows. A sweep below them, followed by a sharp reversal up, is a setup ICT traders watch for.","Gold forms equal lows at 3980. Price dips to 3972, triggering stops, then rallies.","ssl"],
 ["Breakout","Price closes beyond a level","A candle that closes clearly above resistance or below support.","Many breakouts fail and snap back (see Fakeout), so some traders wait for a candle close and a retest.","EUR/USD stalls at 1.1600 several times, then a daily candle closes at 1.1625.","sr"],
-["Breaker block","Failed order block","An order block that price broke through, now expected to act from the other side.","When price smashes through a bullish order block, that zone can flip and act as resistance on the way back up. It's the same idea as old support becoming new resistance.","A bullish OB at 1.1600 gets broken. Later price rallies back to 1.1600 and is rejected.","retest"],
+["Breaker block","Failed order block","An order block that price broke through, which some traders then expect to act from the other side.","When price smashes through a bullish order block, that zone can flip and act as resistance on the way back up, or price can go straight back through it. It's the same idea as old support becoming new resistance.","A bullish OB at 1.1600 gets broken. Later price rallies back to 1.1600 and is rejected.","retest"],
 ["Candle","Candlestick","One bar showing open, high, low and close for one timeframe.","Candles came from Japanese rice traders. The colour tells you direction, the body shows how far price travelled, and the wicks show where price was rejected.","On a 4-hour chart, each candle is 4 hours of trading squeezed into one bar.","candle"],
 ["CHoCH","Change of character","The first break of structure against the trend.","In an uptrend, the first time price breaks below the last higher low is a CHoCH. It doesn't guarantee a reversal, but it can be an early sign that sellers are stepping in. Some call it an MSS.","EUR/USD has made higher lows all week. It then closes below the last one at 1.1580.","choch"],
 ["Consolidation","Range","Price moving sideways between support and resistance.","Consolidation means buyers and sellers are balanced. Ranges end when price breaks out, but false breakouts are common, so many traders wait for a close outside and a retest.","GBP/USD stays between 1.3300 and 1.3360 for two days before news.","sr"],
 ["Broker","Your gateway to the market","The company that holds your account and carries out your trades.","It earns money from spreads and sometimes commissions. Because it holds your deposit, check that it is regulated before you send any money.","Look up a broker's licence number on the regulator's website before depositing.",null],
-["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD jumps and the S&P 500 drops.","news"],
+["CPI","Consumer Price Index","A monthly inflation report that often moves markets sharply.","CPI measures how fast prices are rising. Hotter-than-forecast inflation makes higher interest rates more likely, which usually lifts that country's currency and weighs on stocks.","US CPI comes in at 3.4% against a 3.1% forecast. USD often jumps and the S&P 500 often drops, but not every time.","news"],
 ["Correlation","How closely two prices move together","A link between two markets: they tend to rise and fall together (positive) or in opposite directions (negative).","Pairs that share a currency are often correlated. Trading two positively correlated pairs in the same direction can double your real risk. Correlation changes over time and can break down on big news.","EUR/USD and GBP/USD often move together because both are priced in US dollars.",null],
 ["Correlation coefficient","Correlation score","A number from -1 to +1 that measures how closely two prices move together.","+1 means they move together, -1 means they move opposite, and 0 means no link. Platforms often show a table of these scores. They shift over time, so check a recent period.","A score of +0.9 between two pairs means they usually move the same way.",null],
 ["Overexposure","Too much risk on one idea","Having more total risk than you planned, often by taking several trades that behave like one.","It often happens when you open correlated trades or add size after a win. Count correlated trades as one position and keep total risk within your plan.","Buying EUR/USD and GBP/USD at +0.9 correlation, risking 1% each, can be about 2% on one idea.",null],
@@ -2770,7 +2790,7 @@ const G=[
 ["EMA","Exponential moving average","A moving average that weights recent prices more.","The EMA reacts faster than a simple MA. The 20 EMA is common for short-term trend, and the 50 and 200 for bigger picture.","Price pulls back to the rising 20 EMA and bounces.","ma"],
 ["Engulfing","Engulfing pattern","A candle whose body fully covers the previous candle's body, in the opposite colour.","A bullish engulfing after a drop shows buyers outweighed sellers in that one period. Many traders give it more weight at a key level or on a higher timeframe, but it can still fail.","At daily support, a green candle swallows the prior red one.","beng"],
 ["Expectancy","Average result per trade","What a set of trades made or lost on average, per trade.","Expectancy = (win rate × average win) − (loss rate × average loss). It is often given in R. Take costs off too. It describes past trades and does not predict the next one.","40% wins of 2R and 60% losses of 1R: 0.8 − 0.6 = +0.2R per trade, before costs.",null],
-["FOMC","Federal Open Market Committee","The US Federal Reserve meeting that sets interest rates.","It usually meets 8 times a year, though not every meeting has to end in a rate decision. A decision comes out at 2:00 pm New York time with a press conference after. The tone ('hawkish' or 'dovish') can matter more than the decision itself.","Rates are unchanged as expected, but the chair hints at more hikes. USD rises.","news"],
+["FOMC","Federal Open Market Committee","The US Federal Reserve meeting that sets interest rates.","It usually meets 8 times a year, though not every meeting has to end in a rate decision. A decision comes out at 2:00 pm New York time with a press conference after. The tone ('hawkish' or 'dovish') can matter more than the decision itself.","Rates are unchanged as expected, but the chair hints at more hikes. USD often rises, though it can reverse the same day.","news"],
 ["GDP","Gross Domestic Product","The total value of what an economy produced, usually reported each quarter.","GDP shows whether an economy is growing or shrinking. It covers a period that has already ended and is often revised, so it often moves currencies less than jobs or inflation data. The US headline is usually annualised; the euro area and UK usually show growth versus the previous quarter.","US GDP grows faster than the forecast. The dollar often, but not always, rises.",null],
 ["Fakeout","False breakout","Price pokes past a level, then closes back inside it.","Fakeouts catch people who act on a wick. Waiting for a candle close does not remove them, but it helps avoid some.","Price spikes to 1.1612 above 1.1600 resistance, then closes at 1.1590.","sr"],
 ["FVG","Fair value gap","A three-candle gap where candle 1 and candle 3 wicks don't overlap.","The middle candle moved so fast that one side barely traded. The gap between candle 1's high and candle 3's low (for a bullish FVG) is the imbalance. Traders who use FVGs watch for price to return to it, often as an entry zone, but plenty never get filled.","Candle 1 high 1.1620, candle 3 low 1.1645: the FVG is 1.1620–1.1645.","fvg"],
