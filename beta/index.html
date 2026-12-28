@@ -1454,9 +1454,22 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value and a 20-pip move for <span id="pv-lpair">EUR/USD</span>, using the entry price</caption>
    <thead><tr><th scope="col">Size</th><th scope="col">Units</th><th scope="col">1 pip</th><th scope="col">20 pips</th></tr></thead><tbody id="pv-lots-tbl"></tbody></table>
  </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... leftover cash from three trips</h3>
+  <p>You come home with a 1-dollar bill, a 1-pound coin and a 100-yen coin. To add them up, you first have to turn each one into dollars. Pips work the same way. A pip is always counted in the <b>second</b> currency of the pair, so it has to be changed into dollars before you can compare one pair with another.</p>
+  <p class="stops"><b>Where it stops working:</b> spare coins can sit in a drawer, and the most you can lose is the coins. A trade is a much bigger amount of money, and a loss can keep growing while it is open. The dollar value of a pip can also shift a little as exchange rates move.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You trade 1 mini lot (10,000 units) each time, and each trade loses 30 pips. The exchange rates are made up to keep the math easy.</p>
+  <ul>
+   <li><b>EUR/USD:</b> 1 pip is 10,000 &times; 0.0001 = $1. The loss is 30 &times; $1 = <b>$30</b>.</li>
+   <li><b>USD/JPY at 150:</b> 1 pip is 10,000 &times; 0.01 = 100 yen, and 100 &divide; 150 = about $0.67. The loss is 3,000 yen &divide; 150 = <b>$20</b>.</li>
+   <li><b>EUR/GBP, with 1 pound worth $1.25:</b> 1 pip is 10,000 &times; 0.0001 = 1 pound, or $1.25. The loss is 30 &times; $1.25 = <b>$37.50</b>.</li>
+  </ul>
+  <p>Same size and same 30 pips, but three different losses. A smaller pip value does not make a pair safer, because some pairs move more pips in a day than others.</p>
+ </div>
  <div class="panel" style="margin-top:18px">
   <h3>One pip across pairs</h3>
-  <p class="tag">Same size as above (<span id="pv-xsize">0.50 lots</span>), but different pairs. A pip is not always worth $10 per lot. It depends on the quote currency (the second one) and the price. When the USD is the quote, as in EUR/USD, a 1-lot pip is exactly $10. When the USD is the base, as in USD/JPY, or for a cross like EUR/GBP, the pip is first worth an amount in the other currency, which is then converted to dollars. This table uses the example prices from the list, not live prices.</p>
+  <p class="tag">Same size as above (<span id="pv-xsize">0.50 lots</span>), but different pairs. A pip is not always worth $10 per lot. It depends on the second currency in the pair (the quote currency). If that is the US dollar, as in EUR/USD, a pip on 1 lot is exactly $10. If it is another currency, as in USD/JPY or EUR/GBP, the pip is worth an amount of that currency first. Then it is changed into dollars. This table uses the example prices from the list, not live prices.</p>
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Pip value in USD at example prices. Each bar's length matches the dollar amount.</caption>
    <thead><tr><th scope="col">Pair</th><th scope="col">How it converts</th><th scope="col">1 pip</th></tr></thead><tbody id="pv-x-tbl"></tbody></table>
  </div>
@@ -1605,6 +1618,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel myth"><p class="mm">Myth: Safe-haven currencies are safe to trade.</p><p><span class="mr">Reality:</span> "Safe haven" describes where money often goes when investors are nervous. It does not mean the price cannot fall. You can lose money on the yen, the Swiss franc or the US dollar like any other currency, and leverage makes those losses bigger. See <a href="#macro">Risk-on and risk-off</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: A pair that moves more will pay me more.</p><p><span class="mr">Reality:</span> Bigger moves make losses bigger just as easily as gains. On a mini lot at about $1 per pip, a 100-pip move against you costs $100, and a 40-pip move costs $40. Jumpy pairs often have wider spreads too. See <a href="#volatility">Volatility</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: Selling a pair is an easy way to profit when prices look too high.</p><p><span class="mr">Reality:</span> A price that looks high can keep climbing, and a short trade loses more with every pip it rises. Selling is as hard to get right as buying, and it needs a stop-loss just as much. See <a href="#pairs">Pairs &amp; quotes</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: After a few losses in a row, a win is due.</p><p><span class="mr">Reality:</span> The market does not know or care how your last trades went. If a method wins about half the time, three losses in a row do not lift the next trade above about half. Betting bigger because a win "must" be coming is how a small losing streak becomes a big loss. See <a href="#sizer">Risk lab</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A pip is worth the same on every pair.</p><p><span class="mr">Reality:</span> It depends on the second currency in the pair and on your trade size. On 1 mini lot, a EUR/USD pip is $1, but a USD/JPY pip is about $0.67 when the price is 150. Work out the pip value before you choose a size. See <a href="#pipcalc">Pip calculator</a>.</p></div>
  </div>
 </div></section>
 <script>
@@ -1866,7 +1881,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div id="sz-rw"><label for="sz-r" id="sz-rl">USD/JPY price</label><input id="sz-r" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
     <div><label for="sz-pv">Pip value per 1 standard lot (USD)</label><input id="sz-pv" type="number" min="0" step="any" inputmode="decimal" value="10"></div>
    </div>
-   <p class="tag" style="margin-top:8px">Pip value: one pip on 1 lot (100,000 units) is 10 units of the <b>second</b> currency. If that is USD, it is $10. For USD/CAD it is 10 Canadian dollars, so $10 ÷ the USD/CAD price (about $7.41 at 1.35). For JPY pairs a pip is 0.01, so it is 1,000 yen, or 1,000 ÷ the USD/JPY price (about $6.67 at 150). For a cross like EUR/GBP it is 10 pounds, so 10 × the GBP/USD price (about $12.70 at 1.27). If the second currency is usually quoted against USD the other way round, like CAD in USD/CAD, enter 1 ÷ that price (for AUD/CAD at USD/CAD 1.35, enter 0.74). Check your broker's own figure.</p>
+   <p class="tag" style="margin-top:8px">Pip value: on most pairs, one pip on 1 lot (100,000 units) is 10 units of the <b>second</b> currency. If that is USD, it is $10. For USD/CAD it is 10 Canadian dollars. To turn that into US dollars, do 10 ÷ the USD/CAD price (about $7.41 at 1.35). For JPY pairs a pip is 0.01, so it is 1,000 yen, or 1,000 ÷ the USD/JPY price (about $6.67 at 150). For a cross like EUR/GBP it is 10 pounds, so 10 × the GBP/USD price (about $12.70 at 1.27). If the second currency is usually quoted against USD the other way round, like CAD in USD/CAD, enter 1 ÷ that price (for AUD/CAD at USD/CAD 1.35, enter 0.74). Check your broker's own figure.</p>
   </div>
   <div class="res" aria-live="polite">
    <div class="tag">Lot size (rounded down)</div>
@@ -1898,6 +1913,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p>A drawdown is how far your account has fallen from its highest point. The bigger the fall, the bigger the gain you need to get back. That is because you are now growing a smaller amount. The math: gain needed = loss ÷ (100% − loss).</p>
    <table class="rg-tbl"><thead><tr><th>Loss</th><th>Gain needed to recover</th></tr></thead><tbody id="dd-rows"></tbody></table>
    <p class="tag">Ten losses in a row at 1% risk is about a 9.6% drawdown. At 10% risk it would be about 65%. This is why small risk per trade matters.</p></div>
+ </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... a baking contest with a big prize</h3>
+  <p>A baking contest costs $10 to enter. If you win, you go home $20 better off. The poster tells you what you could lose and what you could gain. It does not tell you how good the other bakers are. Risk and reward (R:R) is the same. A 1:2 trade shows the size of the prize, not your chance of winning it. A bigger prize is often harder to win, too: a target that is further away gives price more chances to turn around and hit your stop first.</p>
+  <p class="stops"><b>Where it stops working:</b> the entry fee is the most a contest can cost you. In trading, price can jump past your stop-loss, so you can lose more than you planned. And please don't treat trades like contest tickets. Entering more of them does not make a win more likely on the next one, and you pay costs every time.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You take 9 trades. Each one risks $10 to aim for $20, so the R:R is 1:2. The break-even win rate is $10 &divide; ($10 + $20) = about 33%, or 3 wins out of 9.</p>
+  <ul>
+   <li><b>3 wins, 6 losses:</b> (3 &times; $20) &minus; (6 &times; $10) = $60 &minus; $60 = <b>$0</b>.</li>
+   <li><b>2 wins, 7 losses:</b> (2 &times; $20) &minus; (7 &times; $10) = $40 &minus; $70 = <b>&minus;$30</b>.</li>
+   <li><b>Add $1 of costs per trade:</b> 9 &times; $1 = $9, so even the first result becomes <b>&minus;$9</b>.</li>
+  </ul>
  </div>
  <div class="panel calc" id="ls" style="margin-top:18px">
   <div>
@@ -2325,6 +2352,21 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <li><b>Wins less, wins bigger:</b> 40% wins of 2R and 60% losses. (0.4 &times; 2) &minus; (0.6 &times; 1) = 0.8 &minus; 0.6 = <b>+0.2R</b> per trade.</li>
  </ul>
  <p>There is a shortcut. Add up all your R results and divide by the number of trades. That is the "Average" box in the <a href="#journal">journal</a>.</p>
+ <div class="panel alg">
+  <h3>Think of it like... a pie stall at an outdoor market</h3>
+  <p>On a sunny day your stall makes $50. On a rainy day hardly anyone comes, and you lose $30 on pies you could not sell. One good Saturday tells you very little. To see how the stall is doing, you add up the good days and the bad days, then share the total across all of them. Say 10 market days had 4 sunny ones and 6 rainy ones. That is (4 &times; $50) &minus; (6 &times; $30) = $200 &minus; $180 = $20, or <b>$2 a day</b> on average. Expectancy is that same average, but per trade.</p>
+  <p class="stops"><b>Where it stops working:</b> a stall can check the weather forecast, and the mix of sunny and rainy days is much the same from year to year. Trading has no forecast you can rely on, and a method that made money before can stop working. An average from the past is not a wage you can count on.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You log 10 demo trades and plan to lose no more than $10 on each.</p>
+  <ul>
+   <li><b>5 wins of $12:</b> 5 &times; $12 = $60 gained.</li>
+   <li><b>5 losses of $10:</b> 5 &times; $10 = $50 lost.</li>
+   <li><b>Average:</b> $60 &minus; $50 = $10, and $10 &divide; 10 trades = <b>$1 per trade</b>.</li>
+   <li><b>After a $1 commission on each trade:</b> $1 &minus; $1 = <b>$0</b>. Nothing is left.</li>
+   <li><b>With just one more loss:</b> 4 wins and 6 losses is $48 &minus; $60 = <b>&minus;$12</b>, before any commission.</li>
+  </ul>
+  <p>One trade going the other way turned a gain into a loss. That is why 10 trades cannot tell you much.</p>
+ </div>
  <h3>4. Take the costs off</h3>
  <p>The journal works from your entry, stop and exit prices. It does not know about <a href="#glossary" class="gterm" data-g="Commission">commission</a> or <a href="#glossary" class="gterm" data-g="Rollover / swap">swap</a>, so you need to take those off yourself. Type in the prices you really got, so the <a href="#glossary" class="gterm" data-g="Spread">spread</a> is already counted. A small plus can turn into a minus once costs are in. See <a href="#costs">Trading costs</a>.</p>
  <h3>5. Ask if it could be luck</h3>
