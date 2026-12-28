@@ -3046,12 +3046,12 @@ function showEv(){const box=$('#evd'),e=allEv().find(x=>x.id===st.sel);if(!e){bo
  add('Source:',e.src?e.src:'Added by you. Typical timing: '+ev.w+'.');
  if(CODE[e.k]){const p=document.createElement('p'),a=document.createElement('a');a.href='event-cards.html#'+encodeURIComponent(e.k);a.textContent='What is this event, and why do traders watch it?';p.append(a);body.append(p)}
  $('#evask').textContent=past?'Ask Claude to explain what happened':'Ask Claude what to watch for';
- if($('#evdel'))$('#evdel').addEventListener('click',()=>{mine=mine.filter(x=>x!==e);store.set('lab-ev',mine);st.sel=null;renderEv();draw();focusTab()});
+ if($('#evdel'))$('#evdel').addEventListener('click',()=>{mine=mine.filter(x=>x!==e);store.set('lab-ev',mine);st.sel=null;renderEv();tick();draw();focusTab()});
  $('#evask').addEventListener('click',()=>askEvent(e,ev,I,past));
  if(had&&$('#'+had))$('#'+had).focus({preventScroll:true})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{st.tab=b.dataset.tab;renderEv()}));
 $('#evl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)selEv(b.dataset.id)});
-$('#evf').addEventListener('submit',e=>{e.preventDefault();const t=Date.parse($('#evdt').value);if(!isFinite(t))return;const ne={id:'u'+Date.now(),k:$('#evt').value,t,note:$('#evn').value.trim()};mine.push(ne);store.set('lab-ev',mine);renderEv();selEv(ne.id);$('#evn').value=''});
+$('#evf').addEventListener('submit',e=>{e.preventDefault();const t=Date.parse($('#evdt').value);if(!isFinite(t))return;const ne={id:'u'+Date.now(),k:$('#evt').value,t,note:$('#evn').value.trim()};mine.push(ne);store.set('lab-ev',mine);renderEv();tick();selEv(ne.id);$('#evn').value=''});
 setInterval(()=>{if(!document.hidden)renderEv()},60000);
 
 /* ---------- Ask Claude ---------- */
