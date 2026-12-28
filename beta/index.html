@@ -277,6 +277,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card svg{width:100%;height:auto;display:block;margin-bottom:8px}
 .card h3{margin-bottom:.2em}.card p{font-size:15px;margin:0 0 .5em}.tag{font-size:13px;color:var(--mute)}.tag a{display:inline-flex;align-items:center;min-height:44px}
+/* a link inside a sentence flows with the text; its padding keeps the 44px tap area without stretching the line */
+.tag a.gterm,.tag a:only-of-type{display:inline;position:relative;padding:14px 0}
+.tag a.gterm:not(:last-of-type){padding:28px 0 0}.tag a.gterm:not(:first-of-type){padding:0 0 28px}
 .fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
 .fig svg{width:100%;height:auto;display:block}
 @media(max-width:600px){.fig svg text{font-size:23px}#fvgsvg text{font-size:20px}}
