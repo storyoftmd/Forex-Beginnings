@@ -2497,7 +2497,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="journal" style="padding-top:0"><div class="wrap">
  <h2>8. Trade journal</h2>
- <p>Log every demo trade. After 30 or more trades the numbers start to tell you what's working. Replay trades are added here automatically. Your journal is saved in this browser only.</p>
+ <p>Log every demo trade. After 30 or more trades the numbers start to tell you what's working. Replay trades are added here automatically, without the "plan" and "felt" answers. Your journal is saved in this browser only.</p>
  <p class="rcheck"><b>Reality check:</b> A demo account has no real money at stake, so it does not test your nerves. Expect to feel more fear and greed with real money, even if your demo results look good.</p>
  <div class="panel" style="margin-bottom:18px"><h3>Chasing losses, in numbers (made-up example)</h3>
   <p>Two traders start with $1,000 and both have the same bad run: five losing trades in a row. Losing streaks happen with any strategy. The only difference is what they do after each loss.</p>
@@ -2523,6 +2523,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
     <div><label for="jsl">Stop-loss</label><input id="jsl" type="text" inputmode="decimal" required autocomplete="off"></div>
     <div><label for="jtp">Take-profit</label><input id="jtp" type="text" inputmode="decimal" autocomplete="off"></div>
     <div><label for="jex">Exit price</label><input id="jex" type="text" inputmode="decimal" required autocomplete="off"></div>
+    <div><label for="jplan">Followed my plan?</label><select id="jplan"><option value="">Choose...</option><option value="y">Yes</option><option value="n">No</option></select></div>
+    <div><label for="jfeel">How I felt</label><select id="jfeel"><option value="">Choose...</option><option>Calm</option><option>Fear</option><option>Greed</option><option>Revenge</option><option>Bored</option><option>Rushed</option></select></div>
     <div class="w2" style="grid-column:1/-1"><label for="jnote">Why I took it / what I learned</label><input id="jnote"></div>
     <div style="grid-column:1/-1"><button class="tb" type="submit" style="width:100%">Add to journal</button></div>
    </form>
@@ -2530,7 +2532,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel"><h3>Results by setup</h3><div class="bars" id="jbars"></div><p class="tag" id="jhint"></p>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="tb" id="jcopy">Copy as CSV</button><button class="tb" id="jclear">Clear journal</button></div><p class="tag" id="jmsg"></p></div>
  </div>
- <div class="panel scroll" style="margin-top:16px"><table class="jt"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Result</th><th>Notes</th><th></th></tr></thead><tbody id="jrows"></tbody></table></div>
+ <div class="panel" style="margin-top:16px"><h3>Did I follow my plan?</h3>
+  <p>Be honest here. Answer from what you did, not from how the trade ended. A win that broke your rules is still a broken rule, and a loss that followed them is a normal part of trading.</p>
+  <table class="rg-tbl"><thead><tr><th scope="col">Followed my plan?</th><th scope="col">Trades</th><th scope="col">Average</th><th scope="col">Total</th></tr></thead><tbody id="jplanrows"></tbody></table>
+  <p class="tag" id="jplanhint" style="margin-top:10px"></p></div>
+ <div class="panel scroll" style="margin-top:16px"><table class="jt"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Result</th><th>Plan?</th><th>Felt</th><th>Notes</th><th></th></tr></thead><tbody id="jrows"></tbody></table></div>
 </div></section>
 
 <section class="band" id="results" style="padding-top:0"><div class="wrap">
@@ -3508,20 +3514,25 @@ document.querySelectorAll('.quiz[data-q]').forEach(box=>{const qs=QZ[box.dataset
 let J=store.get('fx-journal',[]);$('#jsym').innerHTML=insOpts();
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};$('#jd').value=today();
 const rOf=t=>{const r=Math.abs(t.en-t.sl);return r?t.dir*(t.ex-t.en)/r:0};
+/* R with a sign; rounds first so a break-even total never shows as "-0.00R" */
+const sg=(v,d)=>{const m=10**d,q=Math.round(v*m)/m||0;return (q>=0?'+':'')+fm(q,d)+'R'};
 function renderJ(){const n=J.length,rs=J.map(rOf),w=rs.filter(r=>r>0).length,tot=rs.reduce((a,b)=>a+b,0);
- const tiles=[['Trades',n],['Win rate',n?Math.round(w/n*100)+'%':'—'],['Average',n?(tot/n>=0?'+':'')+fm(tot/n,2)+'R':'—'],['Total',n?(tot>=0?'+':'')+fm(tot,1)+'R':'—']];
+ const tiles=[['Trades',n],['Win rate',n?Math.round(w/n*100)+'%':'—'],['Average',n?sg(tot/n,2):'—'],['Total',n?sg(tot,1):'—']];
  $('#jtiles').innerHTML=tiles.map(t=>`<div><span class="tag">${t[0]}</span><b>${t[1]}</b></div>`).join('');
- $('#jrows').innerHTML=n?J.slice().reverse().map(t=>{const r=rOf(t),I=ins(t.sym);return `<tr><td>${esc(t.d)}</td><td>${esc(t.sym)}</td><td>${t.dir>0?'Buy':'Sell'}</td><td>${esc(t.set||'—')}${t.src==='replay'?' <span class="exb">replay</span>':''}</td><td class="n">${fm(t.en,I.d)}</td><td class="n">${fm(t.sl,I.d)}</td><td class="n">${fm(t.ex,I.d)}</td><td class="n" style="color:${r>0?'var(--up)':r<0?'var(--dn)':'inherit'};font-weight:700">${r>=0?'+':''}${fm(r,2)}R</td><td>${esc(t.note||'')}</td><td><button class="tb" data-del="${esc(t.id)}" aria-label="Delete">×</button></td></tr>`}).join(''):'<tr><td colspan="10" class="tag">No trades yet. Log one above or use replay mode in the chart lab.</td></tr>';
+ $('#jrows').innerHTML=n?J.slice().reverse().map(t=>{const r=rOf(t),I=ins(t.sym);return `<tr><td>${esc(t.d)}</td><td>${esc(t.sym)}</td><td>${t.dir>0?'Buy':'Sell'}</td><td>${esc(t.set||'—')}${t.src==='replay'?' <span class="exb">replay</span>':''}</td><td class="n">${fm(t.en,I.d)}</td><td class="n">${fm(t.sl,I.d)}</td><td class="n">${fm(t.ex,I.d)}</td><td class="n" style="color:${r>0?'var(--up)':r<0?'var(--dn)':'inherit'};font-weight:700">${r>=0?'+':''}${fm(r,2)}R</td><td>${t.plan==='y'?'Yes':t.plan==='n'?'No':'—'}</td><td>${esc(t.feel||'—')}</td><td>${esc(t.note||'')}</td><td><button class="tb" data-del="${esc(t.id)}" aria-label="Delete">×</button></td></tr>`}).join(''):'<tr><td colspan="12" class="tag">No trades yet. Log one above or use replay mode in the chart lab.</td></tr>';
  const by={};J.forEach(t=>{const k=t.set||'Unlabelled';(by[k]=by[k]||[]).push(rOf(t))});const ks=Object.keys(by),mx=Math.max(1,...ks.map(k=>Math.abs(by[k].reduce((a,b)=>a+b,0))));
- $('#jbars').innerHTML=ks.length?ks.map(k=>{const s=by[k].reduce((a,b)=>a+b,0);return `<div><span>${esc(k)} (${by[k].length})</span><i style="width:${Math.max(3,Math.abs(s)/mx*100)}%;background:${s>=0?'var(--up)':'var(--dn)'}"></i><span style="text-align:right;font-weight:700">${s>=0?'+':''}${fm(s,1)}R</span></div>`}).join(''):'<p class="tag">Tag each trade with a setup to see which ones make money.</p>';
+ $('#jbars').innerHTML=ks.length?ks.map(k=>{const s=by[k].reduce((a,b)=>a+b,0);return `<div><span>${esc(k)} (${by[k].length})</span><i style="width:${Math.max(3,Math.abs(s)/mx*100)}%;background:${s>=0?'var(--up)':'var(--dn)'}"></i><span style="text-align:right;font-weight:700">${sg(s,1)}</span></div>`}).join(''):'<p class="tag">Tag each trade with a setup to see which ones make money.</p>';
+ const pl=k=>J.filter(t=>t.plan===k).map(rOf),py=pl('y'),pn=pl('n'),na=n-py.length-pn.length;
+ $('#jplanrows').innerHTML=[['Yes',py],['No',pn]].map(([l,a])=>{const s=a.reduce((x,y)=>x+y,0);return `<tr><td>${l}</td><td>${a.length}</td><td>${a.length?sg(s/a.length,2):'—'}</td><td>${a.length?sg(s,1):'—'}</td></tr>`}).join('');
+ $('#jplanhint').textContent=(na?`${na} ${na===1?'trade has':'trades have'} no answer and ${na===1?'is':'are'} not counted here. `:'')+'A handful of trades proves nothing either way, because luck can make broken rules look clever for a while. Costs are not included. Educational only. Not financial advice.';
  $('#jhint').textContent=n&&n<20?`${20-n} more trades before these numbers start to mean much.`:'';store.set('fx-journal',J)}
 function addJ(t){J.push({id:'j'+Date.now()+Math.random().toString(36).slice(2,6),...t});renderJ()}
-$('#jf').addEventListener('submit',e=>{e.preventDefault();const I=ins($('#jsym').value),v=k=>pxNum($('#'+k).value,I);const t={d:$('#jd').value,sym:$('#jsym').value,dir:+$('#jdir').value,set:$('#jset').value.trim(),en:v('jen'),sl:v('jsl'),tp:v('jtp')||null,ex:v('jex'),note:$('#jnote').value.trim()};
+$('#jf').addEventListener('submit',e=>{e.preventDefault();const I=ins($('#jsym').value),v=k=>pxNum($('#'+k).value,I);const t={d:$('#jd').value,sym:$('#jsym').value,dir:+$('#jdir').value,set:$('#jset').value.trim(),en:v('jen'),sl:v('jsl'),tp:v('jtp')||null,ex:v('jex'),plan:$('#jplan').value,feel:$('#jfeel').value,note:$('#jnote').value.trim()};
  if($('#jtp').value.trim()&&!(t.tp>0)){$('#jmsg').textContent='Enter the take-profit as a number above 0, or leave it empty.';return}
- if(!(t.en>0&&t.sl>0&&t.ex>0)||t.en===t.sl){$('#jmsg').textContent='Entry, stop and exit are needed, and the stop must differ from entry.';return}$('#jmsg').textContent='';addJ(t);['jen','jsl','jtp','jex','jnote'].forEach(k=>$('#'+k).value='')});
+ if(!(t.en>0&&t.sl>0&&t.ex>0)||t.en===t.sl){$('#jmsg').textContent='Entry, stop and exit are needed, and the stop must differ from entry.';return}$('#jmsg').textContent='';addJ(t);['jen','jsl','jtp','jex','jplan','jfeel','jnote'].forEach(k=>$('#'+k).value='')});
 $('#jrows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){J=J.filter(t=>t.id!==b.dataset.del);renderJ()}});
 let clrArm=0;$('#jclear').addEventListener('click',()=>{if(!clrArm){clrArm=1;$('#jclear').textContent='Tap again to delete all';setTimeout(()=>{clrArm=0;$('#jclear').textContent='Clear journal'},4000);return}J=[];clrArm=0;$('#jclear').textContent='Clear journal';renderJ()});
-$('#jcopy').addEventListener('click',async()=>{const csv='date,market,side,setup,entry,stop,take_profit,exit,R,notes\n'+J.map(t=>[t.d,t.sym,t.dir>0?'buy':'sell',t.set,t.en,t.sl,t.tp??'',t.ex,rOf(t).toFixed(2),t.note].map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+$('#jcopy').addEventListener('click',async()=>{const csv='date,market,side,setup,entry,stop,take_profit,exit,R,notes,followed_plan,felt\n'+J.map(t=>[t.d,t.sym,t.dir>0?'buy':'sell',t.set,t.en,t.sl,t.tp??'',t.ex,rOf(t).toFixed(2),t.note,t.plan==='y'?'yes':t.plan==='n'?'no':'',t.feel].map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');
  try{await navigator.clipboard.writeText(csv);$('#jmsg').textContent='Copied. Paste into a spreadsheet.'}catch(e){$('#jmsg').textContent='Copy was blocked here. Select the table and copy it instead.'}});
 renderJ();
 
