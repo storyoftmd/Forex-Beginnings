@@ -150,6 +150,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
    <button class="tb" id="clr">Clear</button>
    <span class="sep"></span>
    <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
+   <button class="tb" id="cback" aria-label="Earlier candles">←</button><button class="tb" id="cfwd" aria-label="Later candles">→</button><span id="cmsg" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span>
    <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
    <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
   </div>
@@ -3346,6 +3347,10 @@ document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',(
 $('#undo').addEventListener('click',()=>{(draws[dkey()]||[]).pop();save();draw()});
 $('#clr').addEventListener('click',()=>{draws[dkey()]=[];save();draw()});
 $('#zi').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*.75);draw()});$('#zo').addEventListener('click',()=>{st.zoom=Math.round(st.zoom*1.33);draw()});
+/* Accessibility: dragging was the only way to move the chart through time. These buttons move it half a screen, and tell screen readers which dates show (Darryl). */
+function pan(dir){const was=st.end;st.end+=dir*Math.max(1,Math.round(st.zoom/2));draw();const d=st.data,day=k=>new Date(k.t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+ if(d.length)$('#cmsg').textContent=(st.end===was?(dir<0?'Already at the earliest candles. ':'Already at the latest candles. '):'')+'Showing '+day(d[Math.max(0,st.end-st.zoom+1)])+' to '+day(d[Math.min(d.length-1,st.end)])}
+$('#cback').addEventListener('click',()=>pan(-1));$('#cfwd').addEventListener('click',()=>pan(1));
 symSel.addEventListener('change',()=>{st.sym=symSel.value;st.custom=false;store.set('lab-sym',st.sym);load()});
 tfSel.addEventListener('change',()=>{st.tf=+tfSel.value;store.set('lab-tf',st.tf);load()});
 
