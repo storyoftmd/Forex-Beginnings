@@ -1210,7 +1210,12 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h3>4. Pick a target the chart can reach</h3>
  <p>A common take-profit is the next clear level in your direction: the next <a href="#levels">resistance</a> if you bought, or the next support if you sold. Then compare it with your stop to get the <a href="#glossary" class="gterm" data-g="R:R">risk-to-reward</a>. If the nearest level only gives you 1:1 or less, many traders skip the trade instead of pushing the target further out. A far-away target looks good on paper but is less likely to be reached.</p>
  <h3>5. Moving the stop while the trade is open</h3>
- <p>Moving a stop <i>further away</i> to avoid a loss is a bad habit (see the cautionary example in <a href="#orders">Order types</a>). Moving it <i>closer</i> to cut risk is a different thing. A <a href="#glossary" class="gterm" data-g="Break-even stop">break-even stop</a> moves the stop to your entry price once the trade is in profit. A <a href="#glossary" class="gterm" data-g="Trailing stop">trailing stop</a> follows price as it moves your way, for example below each new higher low. Both can protect gains, but both also get hit more often by normal wiggles, so some trades that would have reached the target end early. Decide in your <a href="#plan">trading plan</a> whether you will use them, before you enter.</p>
+ <p>Moving a stop <i>further away</i> to avoid a loss is a bad habit (see the cautionary example in <a href="#orders">Order types</a>). Moving it <i>closer</i> to cut risk is a different thing. There are two common ways to do it.</p>
+ <ul>
+  <li>A <a href="#glossary" class="gterm" data-g="Break-even stop">break-even stop</a> moves the stop to your entry price once the trade is in profit.</li>
+  <li>A <a href="#glossary" class="gterm" data-g="Trailing stop">trailing stop</a> follows price as it moves your way, for example below each new higher low.</li>
+ </ul>
+ <p>Both can protect gains. But a closer stop is also easier to hit, so a normal wiggle can end a trade that would have reached its target. Decide in your <a href="#plan">trading plan</a> whether you will use them, before you enter.</p>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>You have a $1,000 account and risk 1% per trade, so a hit stop should cost about $10. EUR/USD is in an uptrend. The last swing low is 1.1575, and you plan to buy at 1.1600.</p>
@@ -1234,6 +1239,21 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>What comes next:</b> nobody knows. Price could rise, or it could fall to 1.1475 and cost you the full <b>$10</b>.</li>
   </ul>
   <p>Both trades planned to risk the same $10. The wider stop did not add risk, because the size was smaller. Costs and slippage are left out here.</p>
+ </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... a safety rope on a climbing wall</h3>
+  <p>As you climb, you clip your rope to a higher hook. If you slip, you drop back to about the last hook, not all the way to the floor. Moving a stop-loss up behind a rising price is similar. A break-even stop clips in at the price where you started. A trailing stop keeps clipping in higher as price climbs. If you sold instead of bought, turn the picture upside down: the stop moves down behind a falling price.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a good rope holds. A stop-loss can slip, because price can jump past it and close your trade at a worse price. A small dip can also end your trade early, while a climber can hang on the rope and carry on. Moving a stop does not make a trade safe, and it is never a reason to trade a bigger size.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>On a demo account, you buy 1 mini lot of EUR/USD at 1.2000, where 1 pip is about $1. Your stop is at 1.1970, so you plan to lose no more than 30 &times; $1 = $30. Price rises to 1.2040, then falls back to 1.1990.</p>
+  <ul>
+   <li><b>Stop left at 1.1970:</b> the trade is still open and 10 &times; $1 = <b>$10</b> down.</li>
+   <li><b>Break-even stop at 1.2000:</b> the trade closed at about <b>$0</b>, before any commission.</li>
+   <li><b>Trailing stop, 20 pips behind the high:</b> 1.2040 &minus; 0.0020 = 1.2020. The trade closed 20 &times; $1 = <b>$20</b> up.</li>
+   <li><b>If price then climbs to 1.2060:</b> only the first trade is still open, now 60 &times; $1 = <b>$60</b> up. <b>If it falls to 1.1970 instead:</b> that trade loses the full <b>$30</b>.</li>
+   <li><b>If price had jumped straight from 1.2040 to 1.1985:</b> the break-even stop would fill near 1.1985, for a loss of about 15 &times; $1 = <b>$15</b>.</li>
+  </ul>
+  <p>No choice is best every time, and nobody knows beforehand which one will be. That is why you decide in your plan, not in the middle of a trade.</p>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Cautionary example: holding a big trade over the weekend (made-up numbers)</h3>
@@ -1668,6 +1688,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel myth"><p class="mm">Myth: Selling a pair is an easy way to profit when prices look too high.</p><p><span class="mr">Reality:</span> A price that looks high can keep climbing, and a short trade loses more with every pip it rises. Selling is as hard to get right as buying, and it needs a stop-loss just as much. See <a href="#pairs">Pairs &amp; quotes</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: After a few losses in a row, a win is due.</p><p><span class="mr">Reality:</span> The market does not know or care how your last trades went. If a method wins about half the time, three losses in a row do not lift the next trade above about half. Betting bigger because a win "must" be coming is how a small losing streak becomes a big loss. See <a href="#sizer">Risk lab</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: A pip is worth the same on every pair.</p><p><span class="mr">Reality:</span> It depends on the second currency in the pair and on your trade size. On 1 mini lot, a EUR/USD pip is $1, but a USD/JPY pip is about $0.67 when the price is 150. Work out the pip value before you choose a size. See <a href="#pipcalc">Pip calculator</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: Once my stop is at my entry price, the trade is risk-free.</p><p><span class="mr">Reality:</span> The risk is smaller, not gone. Price can jump past your stop and fill you at a worse price, and you may still owe commission or swap. Normal wiggles also hit a break-even stop often, so some good ideas end early. See <a href="#stops">Where to put a stop-loss</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: A funded account means I can't lose my own money.</p><p><span class="mr">Reality:</span> You usually pay a fee for each attempt, and you can lose every fee. Four attempts at $50 is 4 &times; $50 = $200 gone, even if you never place a trade with your own cash. Passing does not promise a payout either. See <a href="#propfirms">Prop firm challenges</a>.</p></div>
  </div>
 </div></section>
 <script>
@@ -1869,7 +1891,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </ul>
  <p>Many firms count trades that are still open, not just closed ones. A trade that dips past the limit and then recovers may still end the attempt.</p>
  <h3>3. The real size of the account</h3>
- <p>Look at the maximum loss, not the headline balance. A "$10,000" account that ends when you are $1,000 down gives you $1,000 of room. Work out your risk from that smaller number. The profit target also pushes people to trade bigger so they finish sooner, which makes it easier to hit the loss limit.</p>
+ <p>The big number in the ad is the headline balance. Look at the maximum loss instead. If a "$10,000" account ends when you are $1,000 down, you really have $1,000 of room. Work out your risk from that smaller number. Be careful with the profit target too. It tempts people to trade bigger so they finish sooner, and bigger trades hit the loss limit faster.</p>
  <h3>4. Questions to answer before paying anyone</h3>
  <ul>
   <li><b>Who is the company?</b> Find its legal name and country, then search your regulator's website for warnings. Many of these firms are not licensed the way a <a href="#glossary" class="gterm" data-g="Broker">broker</a> is, so the protections in <a href="#broker">Choosing a broker</a> may not apply.</li>
@@ -1891,6 +1913,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>The payout:</b> she later makes $400 on the funded account. An 80% split pays $400 &times; 0.80 = $320. After fees she is $320 &minus; $300 = <b>$20</b> ahead.</li>
   </ul>
   <p>That is a kind version of the story. If Ana never passes, or the firm does not pay, she is simply $300 down.</p>
+ </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... a paid cooking test in a hotel kitchen</h3>
+  <p>You pay $20 to take a cooking test in a hotel kitchen. The pantry holds $1,000 of food, and it looks like it is all yours to use. But the rules say that if you waste more than $100 of it, you are sent home and your $20 is gone. So your real room for mistakes is $100, not $1,000. Even if you pass, the pantry still belongs to the hotel. A prop firm challenge works in a similar way: the big balance is the pantry, and the maximum loss is what you are allowed to waste.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a careful cook can avoid most waste. A careful trader can still lose, because nobody controls the price. The food in a kitchen is also real, while the money in many "funded" accounts is only simulated. This picture explains the rules. It is not a reason to pay for a test.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A made-up "$5,000" challenge costs $50 to enter and has a 6% maximum loss.</p>
+  <ul>
+   <li><b>Your real room:</b> $5,000 &times; 0.06 = <b>$300</b>.</li>
+   <li><b>Risking 1% of the big number:</b> $5,000 &times; 0.01 = $50 a trade. $300 &divide; $50 = <b>6 losses in a row</b> use up all your room.</li>
+   <li><b>Risking 1% of the real room:</b> $300 &times; 0.01 = <b>$3</b> a trade. That is much smaller than the ad makes you expect.</li>
+   <li><b>Failing three times:</b> 3 &times; $50 = <b>$150</b> of your own money spent, with nothing back.</li>
+  </ul>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> buying another attempt straight after failing one, to "win back" the fee. Each new fee is another loss, and rushing is often what broke the rules the first time.</p>
  <p class="rcheck"><b>Risk warning:</b> You can lose every fee you pay, and passing a challenge does not promise a payout or show that you will make money later. Trading forex with leverage carries a high risk of losing money. Never borrow money or use rent or bill money for a challenge.</p>
@@ -2503,6 +2538,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <p>You have logged some demo trades. Now what? The <a href="#journal">journal</a> shows a win rate, an average and a total. This lesson explains what those numbers mean, how they fit together, and why a good-looking result can still be luck. Educational only. Not financial advice.</p>
  <h3>1. Count in R, not in dollars</h3>
  <p>R is the amount you planned to lose if your <a href="#glossary" class="gterm" data-g="SL">stop-loss</a> was hit. If you risk $10, then 1R is $10. An <a href="#glossary" class="gterm" data-g="R-multiple">R-multiple</a> is your result divided by that amount. Make $20 and the trade is +2R. Lose the full $10 and it is &minus;1R. Counting this way lets you compare trades fairly, even when their sizes were different.</p>
+ <div class="panel alg" style="margin-bottom:18px">
+  <h3>Think of it like... a recipe that counts in cups</h3>
+  <p>A rice recipe says "1 cup of rice, 2 cups of water". It works with a small teacup or a big mug, because it compares one amount with another. R is your cup. It is the amount you planned to lose on that trade. A result of +2R means you made two cups for the one you put at risk, whether your cup held $10 or $50.</p>
+  <p class="stops"><b>Where it stops working:</b> a cup can't hold more than a cup, but a loss can be bigger than 1R if price jumps past your stop (<a href="#glossary" class="gterm" data-g="Slippage">slippage</a>). R also hides the real money. Losing 1R hurts a lot more when 1R is $500 than when it is $5, so a good score in R is not a reason to use a bigger cup.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Here are three demo trades, each with a different amount at risk.</p>
+  <ul>
+   <li><b>Trade A:</b> risked $10, made $20. $20 &divide; $10 = <b>+2R</b>.</li>
+   <li><b>Trade B:</b> risked $50, made $25. $25 &divide; $50 = <b>+0.5R</b>.</li>
+   <li><b>Trade C:</b> risked $20, but slippage made the loss $24. &minus;$24 &divide; $20 = <b>&minus;1.2R</b>.</li>
+  </ul>
+  <p>In dollars, trade B looks like the best one. In R, trade A did better, because it made more for each dollar at risk. Three trades are far too few to tell you if a method works.</p>
+ </div>
  <h3>2. Win rate is only half the story</h3>
  <p>Your <a href="#glossary" class="gterm" data-g="Win rate">win rate</a> is the share of trades that made money. It says nothing about how much they made. So you also need your average win and your average loss, both in R. Use what really happened, not what you planned. If you aim for 2R but often close early at 0.5R, your average win is not 2R.</p>
  <h3>3. Expectancy puts them together</h3>
