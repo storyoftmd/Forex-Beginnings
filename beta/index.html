@@ -2207,6 +2207,29 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <p class="tag" style="margin-top:10px">Learning tool with made-up numbers, not a recommendation and not a prediction. Educational only. Not financial advice.</p>
   </div>
  </div>
+ <div class="panel calc" id="dl" style="margin-top:18px">
+  <div>
+   <h3>Daily loss limit checker</h3>
+   <p style="font-size:15px">A <a href="#glossary" class="gterm" data-g="Daily loss limit">daily loss limit</a> only works if you count trades that are still open. They have not lost yet, but they could all hit their stops today. The total you would lose if they did is your <a href="#glossary" class="gterm" data-g="Open risk">open risk</a>.</p>
+   <div class="pair">
+    <div><label for="dl-bal">Account at the start of today (USD)</label><input id="dl-bal" type="text" inputmode="decimal" value="1000" autocomplete="off"></div>
+    <div><label for="dl-lim">Daily loss limit (%)</label><input id="dl-lim" type="text" inputmode="decimal" value="2" autocomplete="off"></div>
+    <div><label for="dl-lost">Lost so far today (USD)</label><input id="dl-lost" type="text" inputmode="decimal" value="5" autocomplete="off"></div>
+    <div><label for="dl-open">Open risk now (USD)</label><input id="dl-open" type="text" inputmode="decimal" value="10" autocomplete="off"></div>
+    <div><label for="dl-rp">Risk on the next trade (%)</label><input id="dl-rp" type="text" inputmode="decimal" value="1" autocomplete="off"></div>
+   </div>
+   <p class="tag" style="margin-top:8px">If closed trades have you even or in profit today, enter 0 for "Lost so far". An open trade with no stop-loss has no known limit, so this checker cannot count it. Many plans set the limit at about 2% to 3%. That is a learning rule of thumb, not advice.</p>
+  </div>
+  <div class="res" aria-live="polite">
+   <div class="tag">Room left under today's limit</div>
+   <div class="big" id="dl-out">$0.00</div>
+   <p class="warn" id="dl-warn"></p>
+   <p id="dl-msg" style="margin:6px 0"></p>
+   <div class="pv-f">room left = daily limit − lost so far − open risk</div>
+   <ol class="rg-steps" id="dl-steps"></ol>
+   <p class="tag" style="margin-top:10px">Learning tool with made-up numbers, not a recommendation. Room left is not a reason to trade. It ignores spread, slippage and fees, and price can jump past a stop, so a real day can cost more. Educational only. Not financial advice.</p>
+  </div>
+ </div>
  <div class="panel alg">
   <h3>Think of it like... a jacket on sale, then back to full price</h3>
   <p>A $100 jacket goes on sale at 50% off, so it costs $50. To get back to $100, the price does not go up 50%. It has to go up 100%, because $50 more is all of $50. An account works the same way. After a loss, you are starting from a smaller amount, so you need a bigger percentage gain just to get back to where you were.</p>
@@ -2285,6 +2308,28 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  }
  ['ls-bal','ls-rp','ls-n'].forEach(i=>$('#'+i).addEventListener('input',streak));
  streak();
+ /* Daily loss limit: money is rounded to cents first, so "exactly at the limit" is judged on the numbers shown */
+ function day(){
+  const bal=fxNum($('#dl-bal').value,true),lim=fxNum($('#dl-lim').value),lost=fxNum($('#dl-lost').value,true),open=fxNum($('#dl-open').value,true),rp=fxNum($('#dl-rp').value),w=$('#dl-warn'),o=$('#dl-out'),st=$('#dl-steps'),g=$('#dl-msg');
+  let m='';
+  if(!(bal>0))m='Enter an account size above 0.';
+  else if(!(lim>0&&lim<=100))m='Enter a daily loss limit above 0 and up to 100%.';
+  else if(!(lost>=0))m='Enter what you have lost today, or 0.';
+  else if(!(open>=0))m='Enter your open risk, or 0 if no trades are open.';
+  else if(!(rp>0&&rp<=100))m='Enter a risk percent above 0 and up to 100.';
+  g.textContent='';
+  if(m){w.textContent=m;o.textContent='n/a';st.innerHTML='';return}
+  const c=x=>Math.round(x*100+1e-7)/100,L=c(bal*lim/100),A=c(lost),B=c(open),N=c(bal*rp/100),room=c(L-A-B),worst=c(A+B+N),over=c(worst-L);
+  o.textContent='$'+fm(Math.max(0,room));
+  w.textContent=(A>=L?'Daily limit reached. Under this rule, trading is over until tomorrow.':over>0?'The next trade does not fit. If every stop were hit, you would be $'+fm(over)+' over your limit.':'')+(lim>3?' This limit is above the common 2% to 3% rule of thumb.':'')+(rp>2?' The next trade is above the common 1% to 2% rule of thumb.':'');
+  if(over<=0)g.textContent='The next trade fits inside the limit. That says nothing about whether it is a good trade.';
+  st.innerHTML='<li>Daily limit = $'+fm(bal)+' × '+lim+'% = $'+fm(L)+'</li>'+
+   '<li>Room left = $'+fm(L)+' − $'+fm(A)+' − $'+fm(B)+' = '+(room<0?'−':'')+'$'+fm(Math.abs(room))+(room<0?', so there is none':'')+'</li>'+
+   '<li>Next trade risks $'+fm(bal)+' × '+rp+'% = $'+fm(N)+'</li>'+
+   '<li>If every stop is hit: $'+fm(A)+' + $'+fm(B)+' + $'+fm(N)+' = $'+fm(worst)+' lost today</li>';
+ }
+ ['dl-bal','dl-lim','dl-lost','dl-open','dl-rp'].forEach(i=>$('#'+i).addEventListener('input',day));
+ day();
  document.querySelectorAll('#sz-order [data-sl]').forEach(b=>b.addEventListener('click',()=>{$('#sz-bal').value=1000;$('#sz-rp').value=1;$('#sz-sl').value=b.dataset.sl;$('#sz-pt').value='jpy';run();$('#sz-r').value=150;run();$('#sz-out').scrollIntoView({behavior:'smooth',block:'center'})}));
  $('#rr-rows').innerHTML=[[1,'1:1'],[1.5,'1:1.5'],[2,'1:2'],[3,'1:3']].map(a=>'<tr><td>'+a[1]+'</td><td>'+fm(100/(1+a[0]),1)+'%</td></tr>').join('');
  $('#dd-rows').innerHTML=[5,10,20,30,50].map(l=>'<tr><td>'+l+'%</td><td>'+fm(l/(100-l)*100,1)+'%</td></tr>').join('');
@@ -2460,7 +2505,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <li><b>One setup.</b> Describe the exact picture you are waiting for, in words a stranger could follow. For example: "price is in an uptrend, pulls back to support, and a bullish candle closes there."</li>
   <li><b>Risk per trade.</b> Your <a href="#glossary" class="gterm" data-g="Risk per trade">risk per trade</a> is the most you will lose on one trade, as a share of your account. Many beginners use 1% or less.</li>
   <li><b>Exits.</b> Where your <a href="#glossary" class="gterm" data-g="SL">stop-loss</a> and <a href="#glossary" class="gterm" data-g="TP">take-profit</a> go, and the <a href="#glossary" class="gterm" data-g="R:R">risk-to-reward</a> you need before you take the trade.</li>
-  <li><b>A daily loss limit.</b> A <a href="#glossary" class="gterm" data-g="Daily loss limit">daily loss limit</a> is the amount that, once lost, ends your trading for the day. No exceptions.</li>
+  <li><b>A daily loss limit.</b> A <a href="#glossary" class="gterm" data-g="Daily loss limit">daily loss limit</a> is the amount that, once lost, ends your trading for the day. No exceptions. Count trades that are still open too: the <a href="#dl">daily loss limit checker</a> does the sum.</li>
   <li><b>When you do nothing.</b> For example: no new trades 15 minutes either side of red-flag news on the <a href="#glossary" class="gterm" data-g="Economic calendar">economic calendar</a>, and no trading when tired or upset.</li>
  </ul>
  <h3>3. Test it before you trust it</h3>
@@ -2759,7 +2804,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><input type="checkbox" id="pc3"><label for="pc3">My lot size came from my stop distance, not from the leverage available.</label></li>
    <li><input type="checkbox" id="pc4"><label for="pc4">I have checked the calendar for big news in the next hour or two.</label></li>
    <li><input type="checkbox" id="pc5"><label for="pc5">I am not trading to win back a loss, and I am not tired, rushed or upset.</label></li>
-   <li><input type="checkbox" id="pc6"><label for="pc6">I am under my daily trade limit and my daily loss limit.</label></li>
+   <li><input type="checkbox" id="pc6"><label for="pc6">I am under my daily trade limit, and I would still be inside my daily loss limit if every open trade and this one hit their stops.</label></li>
    <li><input type="checkbox" id="pc7"><label for="pc7">I will write this trade in my journal whatever the result.</label></li>
   </ul>
   <h3>Simple trade journal template</h3>
@@ -3121,6 +3166,7 @@ const G=[
 ["Currency pair","Two currencies, one price","Two currencies quoted together, like EUR/USD.","The first is the base and the second is the quote. The price tells you how much quote currency one unit of base currency costs. Buying a pair means buying the base and selling the quote.","GBP/USD at 1.3000 means 1 pound costs 1.3000 dollars.",null],
 ["Break-even","Covering your costs","How far price must move in your favour just to pay for all the costs of a trade.","Add the spread, commission, swap and any slippage, and turn the total into pips. Until price moves that far, the trade is losing money even if the chart looks flat.","Costs of $4 on a mini lot ($1 a pip) means a 4-pip break-even point.",null],
 ["Commission","Per-trade fee","A fixed fee some brokers charge for each trade, on top of the spread.","Accounts with very tight spreads often charge one. Check whether it is quoted per side (open or close) or per round trip (both), because per side is half the full cost.","$10 per standard lot round trip is $1 for a mini lot.",null],
+["Open risk","What open trades could still lose","The total you would lose if every trade you have open hit its stop-loss.","Add up the money at risk on each open trade. Count it toward your daily loss limit before you add another trade. A trade with no stop-loss has no known limit, and price can jump past a stop.","Two open trades each risk $10. Your open risk is $20.",null],
 ["Daily loss limit","Stop-for-the-day rule","The amount of loss in one day that ends your trading until tomorrow.","Set it in your trading plan, often 2% to 3% of the account. It stops one bad day from turning into a disaster, and it guards against revenge trading.","With a $1,000 account and a 2% limit, you stop after losing $20 in a day.",null],
 ["Drawdown","Fall from a high point","How far an account has dropped from an earlier level.","It is usually measured from the highest balance so far. Some firms measure it from the starting balance instead, so check which one is meant.","An account grows to $1,000, then drops to $900. That is a $100, or 10%, drawdown.",null],
 ["Backtesting","Testing on old charts","Checking how a set of rules would have done on past price data.","Scroll back on a chart, mark every time your setup appeared, and note the result. It is quick, but it is easy to fool yourself, and past results never guarantee future ones. Follow it with demo trading.","You find 25 past examples of your setup on EUR/USD and record each win and loss.",null],
