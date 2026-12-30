@@ -663,8 +663,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="panel"><dl class="terms">
   <dt>Order block (OB)</dt><dd>The last opposite-coloured candle before a strong move that breaks structure. For example, the last red candle before a big push up. Traders who use the idea watch for price to return to it, but it may go straight through.</dd>
   <dt>Breaker block</dt><dd>An order block that failed (price broke through it). Traders who use the idea then expect it to act from the other side, but it may not.</dd>
-  <dt>Inverse FVG (IFVG)</dt><dd>An FVG that price closed straight through. It's then treated as working in the opposite direction.</dd>
-  <dt>Premium / discount</dt><dd>Split a move from its low to its high in half. Above 50% is "premium", where sellers look. Below 50% is "discount", where buyers look.</dd>
+  <dt>Inverse FVG (IFVG)</dt><dd>An FVG that price closed straight through. It's then treated as working in the opposite direction, though it may not work.</dd>
+  <dt>Premium / discount</dt><dd>Split a move from its low to its high in half. Above 50% is "premium", where sellers look. Below 50% is "discount", where buyers look. These are only labels: a "discount" price can keep falling.</dd>
   <dt>OTE</dt><dd>"Optimal trade entry": the zone about 62–79% of the way back into a move, measured with the Fibonacci tool. "Optimal" is only a name, not a promise.</dd>
   <dt>Displacement</dt><dd>A strong, fast move with big bodies, usually leaving FVGs behind it.</dd>
   <dt>Killzone</dt><dd>ICT's name for the busiest hours of a trading session, like the London and New York opens.</dd>
@@ -1428,6 +1428,17 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="mg-tbl"><caption class="tag" style="text-align:left;caption-side:top">Margin for <span id="mg-lvcap">this trade</span>. A longer bar means a bigger deposit.</caption>
    <thead><tr><th scope="col">Leverage</th><th scope="col">Margin</th><th scope="col">Loss if 50 pips against</th><th scope="col">Enough balance?</th></tr></thead><tbody id="mg-lvtbl"></tbody></table>
   <p class="tag" style="margin:8px 0 0">A small deposit can make a big trade look cheap. It isn't: the position is just as large, and so are its losses.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> "Enough balance? Yes" only means the broker would let you open the trade. It does not mean the trade is a sensible size for you. A trade can fit your balance and still be big enough to empty it.</p>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: adding money to save a losing trade (made-up numbers)</h3>
+  <p>A beginner has a <b>$1,000</b> account at 1:30. They buy 2 mini lots of EUR/USD at 1.1600 with no stop-loss. The trade locks up about $773 of margin, and each pip is worth about $2.</p>
+  <ul>
+   <li><b>Price falls 150 pips:</b> they are down 150 x $2 = $300. Equity is $700, and the margin level is about 91%. The broker sends a margin call.</li>
+   <li><b>They deposit $500 more:</b> equity is now $1,200 and the margin level is about 155%. The warning goes away. The losing trade does not.</li>
+   <li><b>Price keeps falling:</b> about 557 pips below their entry, the margin level hits 50% and the broker closes the trade. The loss is about <b>$1,113</b>.</li>
+   <li><b>Without the extra $500:</b> the broker would have closed it about 307 pips down, for a loss of about <b>$613</b>.</li>
+  </ul>
+  <p>The new money did not rescue the trade. It gave the trade $500 more to lose. Wanting to save it is a very human reaction, but a margin call is a sign that the trade is too big, not that the account is too small. The time to decide how much you can lose is before you click, with a small size and a stop-loss.</p>
  </div>
  <p class="rcheck"><b>Risk warning:</b> a bigger leverage setting does not make a trade safer or better. It only lets you open a bigger position, so losses arrive faster. Trading can lose you more than you expect.</p>
 </div></section>
@@ -2878,6 +2889,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
   <p>Wanting to forget a bad trade is normal. But the journal is only useful if it is complete, and the trades you least want to write down often teach you the most. Log every one, and put "tired" or "broke my rules" in the notes.</p>
  </div>
+ <p class="rcheck"><b>Reality check:</b> A good month does not prove you can trade, and a bad month does not prove you can't. Both are too short to tell. The risky moment is right after the good one, when it feels like proof and a bigger size feels earned.</p>
  <p class="rcheck"><b>Risk warning:</b> A positive expectancy describes past trades. It does not promise anything about the next one, and markets change. Demo results are often better than real ones. Trading forex with leverage carries a high risk of losing money.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -3026,26 +3038,36 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
  </div>
  <div class="panel" style="margin-top:18px"><h3>Ready for real money?</h3>
  <p>There is no deadline. Tick these honestly. If any is a "no", stay on the demo account a while longer.</p>
- <ul style="list-style:none;padding-left:0">
+ <h4 style="margin:16px 0 0">Practice</h4>
+ <ul style="list-style:none;padding-left:0;margin-top:6px">
   <li>☐ I have a written <a href="#plan">trading plan</a>: setup, entry, stop-loss, take-profit, and when I do nothing.</li>
   <li>☐ I have logged 30+ demo trades, with reasons and screenshots. I logged every one, including the losses I would rather forget.</li>
   <li>☐ I practised with a demo balance close to what I would really deposit, not the $100,000 many demos start with (see <a href="#demo">Demo practice</a>).</li>
-  <li>☐ I can work out the full cost of one trade in pips, and my targets are big enough to cover it.</li>
-  <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
-  <li>☐ Before I send an order, I check the pair, buy or sell, the stop-loss and the decimal point in the size.</li>
-  <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures (see <a href="#costs">Trading costs</a> for what a trade really costs).</li>
-  <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">Choosing a broker</a>).</li>
-  <li>☐ I have a daily loss limit and I will stop when I hit it. I don't have a daily profit target that pushes me to keep trading.</li>
-  <li>☐ I only take trades my plan allows, not because of a tip, a signal or a social media post.</li>
-  <li>☐ I place a real stop-loss order on every trade, not just a price in my head. I take it when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
-  <li>☐ I know price can jump past my stop-loss, such as over a weekend, and my trades are small enough that I could cope with that bigger loss.</li>
-  <li>☐ I check the spread before I click, and I leave the trade alone if it is much wider than normal (see <a href="#when">When to trade</a>).</li>
   <li>☐ I have been through a losing streak on demo and still kept to my rules and my risk size.</li>
   <li>☐ I have had a run of wins on demo and did not raise my risk because I felt sure.</li>
+  <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
+ </ul>
+ <h4 style="margin:16px 0 0">Risk</h4>
+ <ul style="list-style:none;padding-left:0;margin-top:6px">
+  <li>☐ I risk 1% or less of the account on each trade, and I know my lot size before I click.</li>
+  <li>☐ I place a real stop-loss order on every trade, not just a price in my head. I take it when it is hit. I don't cancel it or add to a losing trade to "average down".</li>
+  <li>☐ I know price can jump past my stop-loss, such as over a weekend, and my trades are small enough that I could cope with that bigger loss.</li>
+  <li>☐ I have a daily loss limit and I will stop when I hit it. I don't have a daily profit target that pushes me to keep trading.</li>
+  <li>☐ I know what leverage, margin and a margin call mean, and I have read my broker's fee and risk disclosures (see <a href="#costs">Trading costs</a> for what a trade really costs).</li>
+ </ul>
+ <h4 style="margin:16px 0 0">Before each trade</h4>
+ <ul style="list-style:none;padding-left:0;margin-top:6px">
+  <li>☐ I only take trades my plan allows, not because of a tip, a signal or a social media post.</li>
+  <li>☐ Before I send an order, I check the pair, buy or sell, the stop-loss and the decimal point in the size.</li>
+  <li>☐ I check the spread before I click, and I leave the trade alone if it is much wider than normal (see <a href="#when">When to trade</a>).</li>
+  <li>☐ I can work out the full cost of one trade in pips, and my targets are big enough to cover it.</li>
+ </ul>
+ <h4 style="margin:16px 0 0">Money and people</h4>
+ <ul style="list-style:none;padding-left:0;margin-top:6px">
   <li>☐ The money is an amount I can afford to lose without it affecting rent, bills or savings. None of it is borrowed, including on a credit card.</li>
   <li>☐ I have income from somewhere else, and I am not counting on trading to pay my bills.</li>
-  <li>☐ If I lose the money I set aside, I will go back to demo. I won't deposit more to win it back.</li>
-  <li>☐ I know a demo account doesn't test my nerves. Real money feels different, so I'll start with a very small size.</li>
+  <li>☐ If I lose the money I set aside, I will go back to demo. I won't deposit more to win it back, or to keep a losing trade open.</li>
+  <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">Choosing a broker</a>).</li>
   <li>☐ I am not paying for signals or copying someone else's trades, and nobody is pressuring me to deposit.</li>
  </ul>
  <p class="rcheck"><b>Reality check:</b> Ticking every box does not mean you will make money. It only means you are less likely to lose it for avoidable reasons. Many people choose to stay on demo, and that is a fine choice.</p></div>
@@ -3346,7 +3368,7 @@ const G=[
 ["Fib","Fibonacci retracement","A tool marking 23.6%, 38.2%, 50%, 61.8% and 78.6% pullback levels.","Drag it from a swing low to a swing high (for an uptrend). Many traders watch for a pullback to pause around 38.2–61.8%. They pay more attention when a level lines up with support, an FVG or an order block, but price can go straight through all of them.","EUR/USD rallies 100 pips, so the 61.8% level is 61.8 pips below the high. Price may pause there, or fall straight through.","fib"],
 ["Free margin","Money still available","Equity minus used margin: what you can still use to open trades or absorb losses.","Equity is your balance plus or minus open profit or loss. Free margin shrinks as a trade moves against you, and at zero you cannot open anything new.","$5,000 equity with $3,867 used margin leaves $1,133 free. A $600 floating loss cuts equity to $4,400 and free margin to about $533.",null],
 ["Fundamental analysis","Studying the economy","Judging a currency by the economy behind it: interest rates, inflation, jobs and growth.","It asks why a currency might get stronger or weaker over weeks and months. It relies on reports from the economic calendar and on what central banks say. It does not tell you an exact price to enter or exit.","The US central bank sounds likely to raise rates, so a fundamental trader expects the dollar may strengthen, but still uses the chart to plan a stop-loss.",null],
-["Hawkish / dovish","Central bank tone","Hawkish leans toward higher rates. Dovish leans toward lower rates.","Hawkish surprises usually lift a currency and dovish ones weaken it. Markets react to the words in statements and press conferences, not just the rate.","'Inflation remains too high' is hawkish. 'We are watching for weakness' is dovish.",null],
+["Hawkish / dovish","Central bank tone","Hawkish leans toward higher rates. Dovish leans toward lower rates.","Hawkish surprises often lift a currency and dovish ones often weaken it, but not every time. Markets react to the words in statements and press conferences, not just the rate.","'Inflation remains too high' is hawkish. 'We are watching for weakness' is dovish.",null],
 ["HH / HL","Higher high / higher low","The building blocks of an uptrend.","An uptrend is a staircase: each peak is higher than the last (HH), and each dip stops higher than the one before (HL). While the higher lows hold, traders still call it an uptrend, but it can break at any time.","Lows at 1.1500, 1.1540 and 1.1580 are higher lows.","trend"],
 ["LH / LL","Lower high / lower low","The building blocks of a downtrend.","A downtrend is a staircase going down. Each bounce fails lower (LH) and each drop goes deeper (LL).","Highs at 1.1700, 1.1660 and 1.1620 are lower highs.","down"],
 ["ICT","Inner Circle Trader","A popular teaching style behind FVG, order blocks, killzones and more.","ICT concepts read price as the footprints of big institutions. They're widely taught on YouTube, but they're not scientifically proven, so test any idea on demo.","An ICT setup: sweep of a low, then displacement up, then entry at the FVG it left.",null],
@@ -3362,8 +3384,8 @@ const G=[
 ["OCO","One cancels the other","Two linked orders where filling one cancels the other.","Often used for a take-profit and stop-loss pair, so only one can close the trade. Check your platform supports it.","A TP at 1.1700 and an SL at 1.1560 are linked. When price hits 1.1700, the SL is cancelled.",null],
 ["Limit order","Order at your price","Buy below or sell above the current price.","A limit order fills only if price reaches your level. Traders use limits to enter at a zone (FVG, order block) rather than chase.","Price is 1.1650. You place a buy limit at 1.1625, inside the FVG.",null],
 ["Liquidity sweep","Stop hunt","Price spikes past a high or low, triggers the stops there, then turns back.","The spike grabs the orders sitting there, and price sometimes snaps back once they're used up. SMC traders look for a sweep followed by a CHoCH as a possible reversal, but price can also keep going.","Gold wicks above yesterday's high by $4, then closes back below and falls.","liq"],
-["Long","Buy position","You profit if price rises.","Going long means buying first and selling later. Your stop-loss goes below entry.","Long EUR/USD at 1.1600, stop at 1.1580, take-profit at 1.1640.","long"],
-["Short","Sell position","You profit if price falls.","Going short means selling first and buying back later. Your stop-loss goes above entry.","Short US500 at 6800, stop 6830, take-profit 6740.","short"],
+["Long","Buy position","You profit if price rises by more than your costs, and lose if it falls.","Going long means buying first and selling later. Your stop-loss goes below entry.","Long EUR/USD at 1.1600, stop at 1.1580, take-profit at 1.1640.","long"],
+["Short","Sell position","You profit if price falls by more than your costs, and lose if it rises.","Going short means selling first and buying back later. Your stop-loss goes above entry.","Short US500 at 6800, stop 6830, take-profit 6740.","short"],
 ["Lot","Trade size","Forex: standard 100,000 units, mini 10,000, micro 1,000.","On pairs ending in USD, 1 standard lot is about $10 per pip, a mini about $1 and a micro about $0.10. Gold, indices and crypto use other contract sizes, so check your broker's specs.","0.05 lots on EUR/USD = $0.50 per pip.",null],
 ["MA / SMA","Moving average","The average closing price over N candles, drawn as a line.","A simple moving average (SMA) treats every candle equally. Price above a rising MA suggests an uptrend. MAs are slow, though, so they describe a trend that has already started. They do not predict the next move.","Price stays above the 50-day SMA for months during a bull run.","ma"],
 ["MACD","Moving Average Convergence Divergence","Momentum: 12 EMA minus 26 EMA, with a 9-period signal line.","When the MACD line crosses above its signal line, recent momentum has turned up, but it can turn back soon after. The histogram shows the gap between them. It lags, like all indicators.","MACD crosses up just as price breaks resistance, so some traders feel more confident. Both signs come from the same past prices, so the breakout can still fail.",null],
@@ -3401,14 +3423,14 @@ const G=[
 ["Sessions","Market hours","Forex runs 24 hours, 5 days a week, through Sydney, Tokyo, London and New York.","Liquidity and moves are biggest when London and New York overlap (about 8 am–noon New York time). The Asian session is often quieter and range-bound.","EUR/USD often sits in a tight range overnight, then moves at the London open.",null],
 ["Shooting star","Rejection at the top","Small body at the bottom, long upper wick, after a rise.","Buyers pushed higher but got rejected hard, a possible top. Many traders give it more weight at resistance and wait for the next candle to close lower, but it can still fail.","At a daily high, a shooting star prints, and the next day is red.","shoot"],
 ["Hammer","Rejection at the bottom","Small body at the top, long lower wick, after a fall.","Sellers pushed down but buyers took it all back, a possible bounce. Many traders wait for the next candle to close higher, but it can still fail.","After a sell-off, a hammer forms right on weekly support.","hammer"],
-["SL","Stop-loss","An order that closes your trade at a set loss.","Place it where your idea is proven wrong, beyond a swing low/high or zone, not at a random distance. Then size the trade so that distance equals your 1% risk.","Long at 1.1600, with the stop just below the last higher low at 1.1578.","long"],
+["SL","Stop-loss","An order to close your trade once it reaches a loss you chose. In a fast market the real loss can be bigger.","Place it where your idea is proven wrong, beyond a swing low/high or zone, not at a random distance. Then size the trade so that distance equals your 1% risk.","Long at 1.1600, with the stop just below the last higher low at 1.1578.","long"],
 ["Sample size","How many trades you are judging","The number of trades behind a result.","A small sample can look good or bad by luck alone. More trades, all taken with the same rules, give a fairer picture, but they still cannot promise future results.","6 wins out of 8 trades is a 75% win rate, but 8 trades is far too few to trust it.",null],
 ["Segregated funds","Client money kept apart","Client deposits held in accounts separate from the broker's own money.","If the broker runs into trouble, separate accounts can make it easier to return client money. Rules and protection differ by country, so read the broker's terms.","Check the broker's client agreement for how deposits are held.",null],
 ["Slippage","Worse fill","Your order fills at a worse price than you set.","It's common during news and gaps, when there's no one to trade with at your price. Stops are not guaranteed unless your broker offers 'guaranteed stops'.","Your stop is at 1.1580, but NFP gaps price and you're filled at 1.1565.","slip"],
 ["SMC","Smart Money Concepts","Reading price as the footprints of banks and funds.","SMC covers order blocks, FVGs, liquidity, BOS and CHoCH. It's popular and gives you a vocabulary, but like any method it needs testing with strict risk rules.","A typical SMC idea: sweep, then CHoCH, then entry at the FVG.",null],
 ["Round number","Psychological level","A price with lots of zeros, like 1.1500 or 150.00.","Traders like to place orders at round numbers, so price sometimes stalls or bounces near them. It is a tendency, not a rule.","USD/JPY stalls near 150.00 several times.","sr"],
 ["Spread","Bid–ask gap","The built-in cost of every trade.","Spreads are tight on major pairs in busy hours and wider on exotic pairs, at night and around news. Wide spreads can trigger stops even when the chart didn't seem to reach them.","Normal EUR/USD spread 0.5 pip, during NFP 3 pips.","spread"],
-["Support / resistance","Key levels","Support is a price area where buying has shown up before. Resistance is one where selling has shown up before.","The more times a level holds, the more traders watch it. Once broken, levels often flip roles.","EUR/USD bounces off 1.1500 three times, so traders mark it as support. The next touch could still break it.","sr"],
+["Support / resistance","Key levels","Support is a price area where buying has shown up before. Resistance is one where selling has shown up before.","A level that has held a few times gets watched more, but that does not make it stronger, and any level can break. Once broken, some levels flip roles.","EUR/USD bounces off 1.1500 three times, so traders mark it as support. The next touch could still break it.","sr"],
 ["Survivorship bias","Only seeing the winners","Judging by those who are left, because the failures have dropped out of sight.","A list of top traders or funds leaves out the ones that lost and closed. That makes success look more common than it is.","100 traders start and 90 give up after losing. A list of the 10 who are left makes trading look easy.",null],
 ["Swing high / low","Turning points","Peaks and valleys in price.","A simple definition is a candle with a lower high on each side (swing high), or a higher low on each side (swing low). Structure, stops and Fibonacci are all measured from them.","The peak at 1.1650 with lower candles either side is a swing high.","trend"],
 ["Trading signal","A trade idea sent to you","A message telling people to buy or sell a market, often sold for a fee.","It is someone's opinion, not a fact about what price will do. Sellers can show the winners and hide the losers, so be very careful about paying for them.","A chat group posts 'buy EUR/USD now'. By the time you see it, price has moved 10 pips.",null],
