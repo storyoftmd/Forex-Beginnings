@@ -1499,6 +1499,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .sr-d{display:flex;align-items:flex-start;font:700 20px/1 "Red Hat Text",sans-serif;font-variant-numeric:tabular-nums}
 .sr-d span{display:grid;justify-items:center;min-width:16px;padding:6px 1px}.sr-d small{font-size:12px;line-height:14px;font-weight:600;margin-top:8px;min-height:14px}
 .sr-d .p{border:2px solid var(--acc);border-radius:8px;padding:4px 6px}.sr-d .t{border:2px dashed var(--mute);border-radius:8px;padding:4px 6px;margin-left:4px}
+.pa-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-top:3px solid var(--line);margin:14px 0 8px}
+.pa-line:empty{display:none}
+.pa-line div{text-align:center;font-size:13px;line-height:1.35}.pa-line div::before{content:"";display:block;width:3px;height:12px;margin:0 auto 4px;background:var(--mute)}
+.pa-line b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.pa-line span{display:block}
+#pa-tbl td{white-space:nowrap}
 .pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pv-seg label{display:flex;align-items:center;gap:8px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:0;cursor:pointer}
 .pv-seg input{width:22px;min-height:0;height:22px}
@@ -1514,7 +1519,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </style>
 <section class="band" id="pipcalc" style="padding-top:0"><div class="wrap">
  <h2>7d. Pip value and profit/loss calculator</h2>
- <p>How much is one pip worth, and what would a trade have made or lost? Enter a pair, a size and two prices. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. For how big a trade to take, use the position size calculator in <a href="#risk">Risk &amp; lots</a>.</p>
+ <p>How much is one pip worth, and what would a trade have made or lost? Enter a pair, a size and two prices. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. For how big a trade to take, use the position size calculator in <a href="#risk">Risk &amp; lots</a>. To find the price that sits a number of pips away, use <a href="#pipprice">Turn pips into a price</a> below.</p>
  <p class="rcheck"><b>Reality check:</b> This calculator shows what a move would be worth, not how likely it is. It is tempting to type a big size and a far target and picture the gain. Read the loss column first, because price can move against you just as far.</p>
  <div class="panel calc">
   <div>
@@ -1543,6 +1548,25 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Gain if price moves in your favour, loss if against you</caption>
    <thead><tr><th scope="col">Pips</th><th scope="col">Price change</th><th scope="col">Gain (+)</th><th scope="col">Loss (−)</th></tr></thead><tbody id="pv-tbl"></tbody></table>
   <p class="tag" id="pv-note" style="margin:8px 0 0"></p>
+ </div>
+ <div class="panel" style="margin-top:18px" id="pipprice">
+  <h3>Turn pips into a price</h3>
+  <p class="tag">Lessons talk in pips ("20 pips away"), but a trading platform often asks for a price. This uses the pair, size and entry price you typed above. Type a number of pips to see the price that far above and below.</p>
+  <div class="calc">
+   <div>
+    <label for="pa-n">Distance (pips)</label><input id="pa-n" type="text" inputmode="decimal" value="20" autocomplete="off">
+    <p class="tag" style="margin-top:8px">20 is only an example, not a suggested distance. Where a stop-loss belongs depends on the chart: see <a href="#stops">Stop &amp; target placement</a>.</p>
+   </div>
+   <div class="res" aria-live="polite">
+    <p class="warn" id="pa-warn"></p>
+    <div class="pa-line" id="pa-line"></div>
+    <div class="pv-f">New price = entry price ± (pips × pip size)</div>
+    <ol class="pv-steps" id="pa-steps"></ol>
+   </div>
+  </div>
+  <div style="overflow-x:auto;margin-top:14px"><table class="pv-tbl" style="margin-top:0"><caption class="tag" style="text-align:left;caption-side:top">Which digit moves? From 1 to 10 to 100 pips, the price step gets ten times bigger each time.</caption>
+   <thead><tr><th scope="col">Pips</th><th scope="col">Price step</th><th scope="col">Price below</th><th scope="col">Price above</th></tr></thead><tbody id="pa-tbl"></tbody></table></div>
+  <p class="tag" style="margin:12px 0 0"><b>Easy slip:</b> one digit out makes the distance ten times too big or too small. Count the pips back before you use a price, even on demo. The dollar amounts leave out the spread and other costs, and price can jump past a stop-loss, so a real loss can be bigger.</p>
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Lot sizes compared</h3>
@@ -1785,6 +1809,11 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   if(p.exit!=null){out.pips=Math.round((p.exit-p.entry)/pip*p.dir*1e6)/1e6||0;out.plQuote=out.pips*pvQuote;out.pl=out.plQuote*(p.base==='USD'?1/p.exit:toUSD)}
   return out}
  window.pipCalc=pipCalc;
+ /* Prices a number of pips below and above a start price. d = decimals needed so nothing typed is rounded away. */
+ function pipPrice(start,pips,quote){const j=quote==='JPY',pip=j?0.01:0.0001,k=n=>(String(n).split('.')[1]||'').length,d=Math.min(8,Math.max(j?2:4,k(start),pips%1?k(pips)+(j?2:4):0)),step=pips*pip;
+  return {pip,d,step:step.toFixed(d),lo:+(start-step).toFixed(d),hi:+(start+step).toFixed(d)}}
+ window.pipPrice=pipPrice;
+ const plain=(n,d=5,m=0)=>n.toLocaleString(undefined,{minimumFractionDigits:m,maximumFractionDigits:d}),lotTxt=n=>plain(n)+(n===1?' lot':' lots');
  const sel=$('#pv-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
  function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
@@ -1808,14 +1837,14 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   const rows=[['Pip size',String(pip)+(q==='JPY'?' (yen pair)':'')],['Units',fm(r.units,0)],...(q==='USD'?[]:[['Pip value in '+q,fm(r.pvQuote,q==='JPY'?0:2)+' '+q]]),['Pip value in USD','$'+fm(r.pvUSD,2)]];
   if(ex!=null){rows.push(['Pips moved (your direction)',fm(r.pips,1)]);rows.push([r.pl>0?'Profit':r.pl<0?'Loss':'No profit or loss','$'+fm(Math.abs(r.pl),2)])}
   $('#pv-rows').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
-  const st=[`Pip size for ${p[0]} is ${pip}${q==='JPY'?' because it is a yen pair':''}.`,`Units = ${fm(lots,2)} lots × 100,000 = ${fm(r.units,0)}.`,`Pip value in ${q} = ${pip} × ${fm(r.units,0)} = ${fm(r.pvQuote,q==='JPY'?0:2)} ${q}.`];
-  if(q==='USD')st.push('Quote currency is USD, so one pip is $'+fm(r.pvUSD,2)+'.');
-  else if(p[1]==='USD')st.push(`USD is the base, so convert: ${fm(r.pvQuote,q==='JPY'?0:2)} ÷ ${en} = $${fm(r.pvUSD,2)} per pip.`);
-  else st.push(`Cross pair: ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} × ${fm(r.toUSD,6)} USD per ${q} = $${fm(r.pvUSD,2)} per pip.`);
+  const st=[`Pip size for ${p[0]} is ${pip}${q==='JPY'?' because it is a yen pair':''}.`,`Units = ${lotTxt(lots)} × 100,000 = ${fm(r.units,0)}.`,`Pip value in ${q} = ${pip} × ${fm(r.units,0)} = ${fm(r.pvQuote,q==='JPY'?0:2)} ${q}.`];
+  if(q==='USD')st.push('Quote currency is USD, so one pip is $'+plain(r.pvUSD,4,2)+'.');
+  else if(p[1]==='USD')st.push(`USD is the base, so convert: ${fm(r.pvQuote,q==='JPY'?0:2)} ÷ ${en} = $${plain(r.pvUSD,4,2)} per pip.`);
+  else st.push(`Cross pair: ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} × ${fm(r.toUSD,6)} USD per ${q} = $${plain(r.pvUSD,4,2)} per pip.`);
   if(ex!=null){st.push(`Pips = (${ex} − ${en}) ÷ ${pip} × ${dir>0?'1 (buy)':'−1 (sell)'} = ${fm(r.pips,1)}.`);const m=(n,u)=>(n<0?'−':'')+(u?fm(Math.abs(n),q==='JPY'?0:2)+' '+q:'$'+fm(Math.abs(n),2));
    if(p[1]==='USD'){st.push(`P/L in ${q} = ${fm(r.pips,1)} × ${fm(r.pvQuote,q==='JPY'?0:2)} ${q} = ${m(r.plQuote,1)}.`);
     st.push(`P/L in USD = ${m(r.plQuote,1)} ÷ ${ex} = ${m(r.pl)}. Use the exit price here, not the entry price, because the profit or loss is only fixed when the trade closes.`)}
-   else st.push(`P/L = ${fm(r.pips,1)} × $${fm(r.pvUSD,2)} = ${m(r.pl)}.`);
+   else st.push(`P/L = ${fm(r.pips,1)} × $${plain(r.pvUSD,4,2)} = ${m(r.pl)}.`);
    if(c)st.push(`Note: this uses the ${c.inv?'USD/JPY':'GBP/USD'} rate you typed, so it is a close estimate. Your broker uses the rate at the moment the trade closes.`)}
   $('#pv-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
   const at=n=>{const x=en+n*pip*dir;return x>0?(n>0?'+$':'−$')+fm(Math.abs(pipCalc({base:p[1],quote:q,lots,entry:en,exit:x,dir,conv:conv_}).pl),2):'n/a'};
@@ -1825,17 +1854,32 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   $('#pv-lpair').textContent=p[0];
   if(!(en>0)||(c&&!(cv>0))){t.innerHTML='<tr><td colspan="4">Enter a valid price above to fill this table.</td></tr>';return}
   const cvU=c?(c.inv?1/cv:cv):null,L=[['Standard lot',1],['Mini lot',0.1],['Micro lot',0.01]];
-  if(mine>0&&mine<=1000&&!L.some(x=>Math.abs(x[1]-mine)<1e-9))L.push([fm(mine,2)+' lots',mine]);
+  if(mine>0&&mine<=1000&&!L.some(x=>Math.abs(x[1]-mine)<1e-9))L.push([lotTxt(mine),mine]);
   t.innerHTML=L.map(x=>{const r=pipCalc({base:p[1],quote:p[2],lots:x[1],entry:en,conv:cvU}),you=Math.abs(x[1]-mine)<1e-9;
    return `<tr${you?' style="font-weight:700"':''}><td>${x[0]}${you?' (your size)':''}</td><td>${fm(r.units,0)}</td><td>$${fm(r.pvUSD,2)}</td><td>$${fm(20*r.pvUSD,2)}</td></tr>`}).join('')}
  function pairTable(){const t=$('#pv-x-tbl'),lots=num($('#pv-lots').value),jpy=PAIRS[3][3],gbp=PAIRS[1][3],cur=+sel.value;
   if(!(lots>0&&lots<=1000)){t.innerHTML='<tr><td colspan="3">Enter a valid size above to fill this table.</td></tr>';return}
-  $('#pv-xsize').textContent=fm(lots,2)+' lots';
+  $('#pv-xsize').textContent=lotTxt(lots);
   const R=PAIRS.map((p,i)=>{const q=p[2],cv=p[1]==='USD'||q==='USD'?null:(q==='JPY'?1/jpy:gbp),r=pipCalc({base:p[1],quote:q,lots,entry:p[3],conv:cv}),
    pq=fm(r.pvQuote,q==='JPY'?0:2)+' '+q,how=q==='USD'?'Quote is USD, no conversion':p[1]==='USD'?pq+' ÷ '+fm(p[3],p[4]):pq+(q==='JPY'?' ÷ '+fm(jpy,2)+' (USD/JPY)':' × '+fm(gbp,4)+' (GBP/USD)');
    return {p,i,r,how}}),max=Math.max(...R.map(x=>x.r.pvUSD));
   t.innerHTML=R.map(x=>`<tr${x.i===cur?' style="font-weight:700"':''}><td>${x.p[0]}${x.i===cur?' (selected)':''}</td><td>${x.how}</td><td>$${fm(x.r.pvUSD,2)}<span class="pv-bar" aria-hidden="true" style="width:${(x.r.pvUSD/max*100).toFixed(1)}%"></span></td></tr>`).join('')}
- const run0=run;run=function(){run0();lotTable();pairTable()};
+ function away(){const p=P(),c=conv(p),q=p[2],n=num($('#pa-n').value),lots=num($('#pv-lots').value),en=num($('#pv-en').value),cv=c?num($('#pv-cv').value):1,w=$('#pa-warn');
+  ['#pa-line','#pa-steps','#pa-tbl'].forEach(s=>$(s).innerHTML='');w.textContent='';
+  const r=pipPrice(en,n,q);let err='';
+  if(!(lots>0&&lots<=1000&&en>0&&cv>0))err='Fix the box in the calculator above first, then this will fill in.';
+  else if(!(n>0))err='Enter a distance above 0 pips, for example 20.';
+  else if(n>5000)err='That distance looks too large. Type it in pips, so 20 means 20 pips.';
+  else if(!(r.lo>0))err='That is further than the whole price. Check the entry price above and the number of pips.';
+  if(err){w.textContent=err;return}
+  const x=v=>v.toFixed(r.d),t=plain(n)+(n===1?' pip':' pips'),
+   pl=(ex,dir)=>{const v=pipCalc({base:p[1],quote:q,lots,entry:en,exit:ex,dir,conv:c?(c.inv?1/cv:cv):null}).pl;return (v<0?'−$':'+$')+fm(Math.abs(v))};
+  $('#pa-line').innerHTML=[[t+' below',r.lo],['Entry price',en],[t+' above',r.hi]].map(a=>`<div><span>${a[0]}</span><b>${x(a[1])}</b></div>`).join('');
+  $('#pa-steps').innerHTML=[`Pip size for ${p[0]} is ${r.pip}${q==='JPY'?' because it is a yen pair':''}.`,`Price step = ${plain(n)} × ${r.pip} = ${r.step}.`,`Below: ${x(en)} − ${r.step} = ${x(r.lo)}. With ${lotTxt(lots)}, a buy shows ${pl(r.lo,1)} there and a sell shows ${pl(r.lo,-1)}.`,`Above: ${x(en)} + ${r.step} = ${x(r.hi)}. There, a buy shows ${pl(r.hi,1)} and a sell shows ${pl(r.hi,-1)}.`].map(s=>`<li>${s}</li>`).join('');
+  const L=[1,10,100];if(!L.includes(n))L.push(n);L.sort((a,b)=>a-b);
+  $('#pa-tbl').innerHTML=L.map(k=>{const a=pipPrice(en,k,q);return `<tr${k===n?' style="font-weight:700"':''}><td>${plain(k)}${k===n?' (yours)':''}</td><td>${a.step}</td><td>${a.lo>0?a.lo.toFixed(a.d):'n/a'}</td><td>${a.hi.toFixed(a.d)}</td></tr>`}).join('')}
+ $('#pa-n').addEventListener('input',away);
+ const run0=run;run=function(){run0();lotTable();pairTable();away()};
  sel.addEventListener('change',load);['#pv-lots','#pv-en','#pv-ex','#pv-cv'].forEach(s=>$(s).addEventListener('input',run));
  document.querySelectorAll('input[name=pv-dir]').forEach(e=>e.addEventListener('change',run));
  load();
