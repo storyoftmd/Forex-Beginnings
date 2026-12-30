@@ -391,6 +391,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li>The Sunday reopening (about 5 pm New York): the first hours are often thin, and price can jump from Friday's close (a weekend gap)</li>
    <li>Wide spreads, which often appear around rollover and major news</li>
    <li>Bank holidays in the US, UK or Europe, when volume can be thin</li>
+   <li>Around 4 pm London time (usually 11 am New York) on the last working day of the month. Big funds swap a lot of currency then, so price can jump and turn back for reasons that are not on any news calendar</li>
+   <li>The hours before a long weekend. You usually cannot close a trade while your broker is shut, and price can reopen past your stop-loss</li>
    <li>Sudden volatility spikes, when fills can slip away from the price you expected</li>
    <li>No clear setup. No setup means no trade</li>
    <li>After a losing streak, when emotions run high</li></ul></div>
@@ -3745,8 +3747,10 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(['12/25','12/26','1/1'].includes(md))return['wait','Holiday: many big banks and markets are closed today, so liquidity is very thin and spreads can be wide'];
  if(p.weekday==='Sun')return['care','Sunday reopening: the first hours of the week are often thin, spreads can be wide, and price can jump from Friday\'s close'];
  if(hm>=16.75&&hm<17.25)return['wait','Daily rollover (about 5 pm New York): liquidity is thin and spreads can widen'];
+ const lh=cityTime('Europe/London',d).h+ +p.minute/60;
+ if(lh>=15.75&&lh<16.25&&monthEnd(d))return['care','Month-end rush: around 4 pm London on the last working day of the month, big funds swap a lot of currency, so price can jump and turn back without any news'+(md==='12/31'?'. It is also a holiday eve, so liquidity can thin out quickly afterwards':'')];
  if(['12/24','12/31'].includes(md)&&hm>=17)return['wait','Holiday evening: London and New York have finished for the day and both have a holiday tomorrow. Some brokers close too, so liquidity is very thin and spreads can be wide'];
- if(['12/24','12/31'].includes(md))return['care','Holiday eve: many markets close early, so liquidity thins out, especially later in the day'];
+ if(['12/24','12/31'].includes(md))return['care','Holiday eve: many markets close early, so liquidity thins out, especially later in the day'+(p.weekday==='Thu'?'. Tomorrow is a Friday holiday, so many brokers stay shut until Sunday evening New York time':'')];
  const sub=ukSub(d).find(x=>x[0]===md);if(sub)return['care',`UK bank holiday (${sub[1]} moved to a weekday): London is closed, so liquidity is thinner than usual even though other markets are open`];
  const bh=bankHol(d);if(bh)return['care',`${bh[0]} bank holiday (${bh[1]}): many banks there are closed, so liquidity is often thinner than usual even though the forex market is open`];
  if(/^12\/(2[7-9]|30)$/.test(md))return['care','Holiday week between Christmas and New Year: many traders are away, so liquidity is often thin and moves can be jumpy or very slow'];
@@ -3756,6 +3760,11 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(lon&&ny)return[newsOld()?'care':'ok','London/New York overlap: liquidity is usually at its highest'+(nx?` (next major news ${until(nx.t)})`:'')];
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
+/* Is d the last working day of its month in London? Skips weekends and the bank holidays this page knows about. */
+function monthEnd(d){const day=x=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/London',weekday:'short',month:'numeric',day:'numeric'}).formatToParts(x).reduce((o,q)=>(o[q.type]=q.value,o),{}),
+  work=x=>!/S/.test(day(x).weekday[0])&&!cityHol(SES[2],x);
+ if(!work(d))return false;
+ for(let i=1;i<8;i++){const x=new Date(d.getTime()+i*864e5);if(day(x).month!==day(d).month)return true;if(work(x))return false}return false}
 /* UK moves Christmas, Boxing Day and New Year's Day to a weekday when they fall on a weekend. Returns [['m/d',name],...] for the year around d. */
 function ukSub(d){const y=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(d),w=new Date(Date.UTC(y,11,25)).getUTCDay(),j=new Date(Date.UTC(y,0,1)).getUTCDay(),r=[];
  if(w===6)r.push(['12/27','Christmas Day'],['12/28','Boxing Day']);if(w===0)r.push(['12/27','Christmas Day']);if(w===5)r.push(['12/28','Boxing Day']);
@@ -3793,7 +3802,10 @@ function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),b
  const hol=[...Array(10)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
  /* Only name the dates still ahead. n is the day in December, New York time; New Year's Day counts as 32. */
  if(hol){const [nm,nd]=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(new Date(now)).split('/').map(Number),n=nm===1?32:nd,eves=[24,31].filter(x=>x>=n).map(x=>'Dec '+x).join(' and ');
-  const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. '+(eves?eves+': many markets close early. ':'')+(n<=25?'Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1':n===26?'Dec 26 (Boxing Day in the UK) and Jan 1':'Jan 1')+': most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.'+(()=>{const u=ukSub(new Date(now-10*864e5)).filter(x=>x[0].startsWith('12/')&&+x[0].slice(3)>=n);return u.length?` This year ${u.map(x=>x[1]).join(' and ')} ${u.length>1?'fall':'falls'} on a weekend, so the UK holiday moves to ${u.map(x=>'Dec '+x[0].slice(3)).join(' and ')}: London is closed that day, so liquidity is thinner even though other markets are open.`:''})();ul.append(li)}
+  const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. '+(eves?eves+': many markets close early. ':'')+(n<=25?'Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1':n===26?'Dec 26 (Boxing Day in the UK) and Jan 1':'Jan 1')+': most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.'+(()=>{const u=ukSub(new Date(now-10*864e5)).filter(x=>x[0].startsWith('12/')&&+x[0].slice(3)>=n);return u.length?` This year ${u.map(x=>x[1]).join(' and ')} ${u.length>1?'fall':'falls'} on a weekend, so the UK holiday moves to ${u.map(x=>'Dec '+x[0].slice(3)).join(' and ')}: London is closed that day, so liquidity is thinner even though other markets are open.`:''})();
+  if(new Date(Date.UTC(+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(new Date(now))+(nm===1?0:1),0,1)).getUTCDay()===5)li.textContent+=` ${n<=25?'Dec 25 and Jan 1 both fall':'Jan 1 falls'} on a Friday, so many brokers shut from Thursday evening until Sunday evening, New York time. You usually cannot close a trade while your broker is shut, and price can reopen past your stop-loss. Check your broker's holiday hours.`;ul.append(li)}
+ for(let i=0;i<7;i++){const x=new Date(now+i*864e5);if(!monthEnd(x)||!i&&cityTime('Europe/London',x).h>=17)continue;
+  const li=document.createElement('li');li.textContent=`Month end on ${x.toLocaleDateString(undefined,{timeZone:'Europe/London',weekday:'short',month:'short',day:'numeric'})}: around 4 pm London time, big funds swap a lot of currency, so price can jump and turn back even with no news out.`;ul.append(li)}
  for(let i=0;i<7;i++){const x=new Date(now+i*864e5),b=bankHol(x);if(b){const li=document.createElement('li');li.textContent=`${b[0]} bank holiday on ${x.toLocaleDateString(undefined,{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})} (${b[1]}): liquidity is often thinner than usual that day, so spreads can be wider.`;ul.append(li)}}
  const past=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t<=now&&e.t>now-3*864e5}).sort((x,y)=>x.t-y.t);
  if(past.length){const li=document.createElement('li');li.textContent=`Recently released: ${past.map(e=>evT(e.k).n+' ('+fmtT(e.t)+')').join(', ')}. After big releases, especially central bank decisions, price can stay more jumpy than usual for a day or so while traders digest the news. Check that spreads look normal again.`;ul.append(li)}
