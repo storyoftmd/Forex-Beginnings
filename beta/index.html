@@ -109,6 +109,14 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
 </head>
 <body>
 <!-- a11y: lets keyboard users jump past the hero builder and the long section menu; hidden until focused -->
+<style>
+/* menu layout sits above the menu itself, so it never paints as a tall wrapped list and then jumps (Darryl) */
+.nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--zone);color:var(--acc)}
+@media(max-width:900px){.nav{position:static}}
+</style>
 <style>.skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--tv-blue);color:#fff;font-weight:700;padding:10px 14px;border-radius:8px;text-decoration:none}.skip:focus{top:8px}#main:focus{outline:none}</style>
 <a class="skip" href="#main">Skip to lessons</a>
 
@@ -138,7 +146,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
  <p class="rcheck"><b>Reality check:</b> Practice on a chart is easier than the real thing. When you look back at a move, it always looks obvious, but nobody knew it at the time. Claude's read of the chart can be wrong too. Treat it as a second opinion to learn from, never as a reason to place a trade.</p>
  <div class="lab tvgrid"><div class="labcol">
   <div class="tools">
-   <select id="sym" aria-label="Market"></select>
+   <select id="sym" aria-label="Market"><optgroup label="Forex"><option>EUR/USD</option><option>NAS100 · Nasdaq 100</option></optgroup></select><!-- first and widest names hold the space until the full list loads -->
    <select id="tf" aria-label="Timeframe"><option value="1">1 hour</option><option value="4" selected>4 hours</option><option value="24">Daily</option></select>
    <span class="sep"></span>
    <button class="tb" data-tool="move" aria-pressed="true">Move</button>
@@ -152,7 +160,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
    <button class="tb" id="zo" aria-label="Zoom out">−</button><button class="tb" id="zi" aria-label="Zoom in">+</button>
    <button class="tb" id="cback" aria-label="Earlier candles">←</button><button class="tb" id="cfwd" aria-label="Later candles">→</button><span id="cmsg" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span>
    <label class="tb" for="csv" style="display:inline-flex;align-items:center">Load CSV</label><input id="csv" type="file" accept=".csv,text/csv" hidden>
-   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open live in TradingView ↗</a>
+   <a class="tvlink" id="tvl" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener">Open EUR/USD live in TradingView ↗</a>
   </div>
   <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
   <div class="rp" id="rpbox">
@@ -222,13 +230,6 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
  </div>
 </header>
 
-<style>
-.nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-.nav .scroll{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:6px max(5vw,16px);overflow-x:auto}
-.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
-.nav a:hover{background:var(--zone);color:var(--acc)}
-@media(max-width:900px){.nav{position:static}}
-</style>
 
 <style>
 /* Polish pass (Pam): rhythm, nav, tap targets, contrast */
@@ -342,12 +343,13 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .slist div{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .slist b{display:block}.open{color:var(--up);font-weight:700}.shut{color:var(--mute)}
 .nextev{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;background:var(--zone)}
-@media(max-width:760px){.today{grid-template-columns:1fr}}
+/* hold room for the briefing on phones while events.json loads, so the clock below it does not jump (Darryl) */
+@media(max-width:760px){.today{grid-template-columns:1fr}.brief.wait{min-height:560px}}
 </style>
 <section class="band" id="today" style="padding-bottom:0"><div class="wrap">
  <h2>Today</h2>
  <div class="today">
-  <div class="panel brief"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd" role="status"></div><ul id="blist"></ul></div>
+  <div class="panel brief wait"><h3 id="btitle">Daily briefing</h3><div class="upd" id="bupd" role="status"></div><ul id="blist"></ul></div>
   <div class="panel">
    <div class="tag">Your time</div><div class="clk" id="clk">--:--</div><div class="upd" id="clkd"></div>
    <div class="sbar" id="sbar"></div>
@@ -3455,7 +3457,7 @@ let BRIEF=null,UPDATED=null,LOADNOTE='';
 function applyData(j){if(!j||!Array.isArray(j.events)||!j.events.length)return false;
  const ev=j.events.map(e=>({...e,t:Date.parse(e.t),real:1})).filter(e=>isFinite(e.t)&&evT(e.k));if(!ev.length)return false;
  BUILT=ev;BRIEF=j.brief||null;UPDATED=j.updated||null;return true}
-function refreshData(){renderEv();draw();renderBrief();tick()}
+function refreshData(){renderEv();draw();renderBrief();$('.brief').classList.remove('wait');tick()}
 /* Give up after 8s on a slow or stalled connection, so the saved copy shows instead of waiting minutes. */
 const evAbort=typeof AbortController==='function'?new AbortController():null,evTimer=evAbort&&setTimeout(()=>evAbort.abort(),8000);
 fetch('../events.json',{cache:'no-store',signal:evAbort?evAbort.signal:undefined}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{clearTimeout(evTimer);
