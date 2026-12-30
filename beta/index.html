@@ -239,6 +239,8 @@ html body h2,html body h3{line-height:1.25}
 html body h3{font-size:clamp(18px,2.2vw,21px)}
 html body .panel,html body .fig,html body .lab{border-radius:14px}
 html body .panel{padding:clamp(16px,2.5vw,24px)}
+/* one reading column: text-only cards, quizzes and Reality checks end where their text ends (68ch plus padding); anything with a chart, table or calculator stays full width */
+.wrap>.panel:has(>h3):not(:has(table,.calc,.scroll,svg,dl)),.wrap>.quiz,.wrap>.rcheck{max-width:720px}
 html body .nav{position:sticky;top:0;box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(0,0,0,.35)}
 html body .nav .scroll{scrollbar-width:none}
 html body .nav .scroll::-webkit-scrollbar{display:none}
