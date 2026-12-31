@@ -1401,7 +1401,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 </style>
 <section class="band" id="margincalc" style="padding-top:0"><div class="wrap">
  <h2>7e. Margin and leverage calculator</h2>
- <p>How much deposit does a trade lock up, and how far can price move against you before trouble? Enter a pair, a size and your leverage. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. This shows what leverage <i>allows</i>, not what is wise: to work out a size from the amount you are willing to lose, use the position size calculator in <a href="#risk">Risk &amp; lots</a>.</p>
+ <p>How much deposit does a trade lock up, and how far can price move against you before trouble? Enter a pair, a size and your leverage. The working is shown step by step. Educational only. Not financial advice. Account currency is USD. This shows what leverage <i>allows</i>, not what is wise. To choose a size, start from the amount you are willing to lose. The position size calculator in <a href="#risk">Risk &amp; lots</a> does that.</p>
  <div class="panel calc">
   <div>
    <label for="mg-pair">Currency pair</label><select id="mg-pair"></select>
@@ -1434,6 +1434,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <table class="mg-tbl"><caption class="tag" style="text-align:left;caption-side:top">Margin for <span id="mg-lvcap">this trade</span>. A longer bar means a bigger deposit.</caption>
    <thead><tr><th scope="col">Leverage</th><th scope="col">Margin</th><th scope="col">Loss if 50 pips against</th><th scope="col">Enough balance?</th></tr></thead><tbody id="mg-lvtbl"></tbody></table>
   <p class="tag" style="margin:8px 0 0">A small deposit can make a big trade look cheap. It isn't: the position is just as large, and so are its losses.</p>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... the hottest setting on your oven</h3>
+  <p>Your oven dial may go up to 500&deg;F. That doesn't mean you bake a cake at 500&deg;F. The top of the dial is what the oven <i>can</i> do. The heat you choose is what the cake <i>feels</i>. The leverage your broker offers, such as 1:30, is the top of the dial. The leverage you are really using is the size of your trade divided by your balance, and that is the heat your account feels.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> a recipe tells you the right heat, but no leverage number is "right" or safe. Even on a low setting, a trade can lose money. And a burnt cake costs you one cake. Too much leverage can cost you the whole account.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>Your account has $1,000 and the broker allows up to 1:30. EUR/USD is at 1.2000 and moves 100 pips against you.</p>
+  <ul>
+   <li><b>1 micro lot:</b> 1,000 x 1.2 = $1,200. You are using $1,200 / $1,000 = 1.2, or 1:1.2. Loss: 100 x $0.10 = <b>$10</b>, or 1% of the account.</li>
+   <li><b>1 mini lot:</b> 10,000 x 1.2 = $12,000. You are using 1:12. Loss: 100 x $1 = <b>$100</b>, or 10%.</li>
+   <li><b>2 mini lots:</b> 20,000 x 1.2 = $24,000. You are using 1:24. Loss: 100 x $2 = <b>$200</b>, or 20%.</li>
+  </ul>
+  <p>The broker's limit was 1:30 all three times. Only the trade size changed.</p>
  </div>
  <p class="rcheck"><b>Reality check:</b> "Enough balance? Yes" only means the broker would let you open the trade. It does not mean the trade is a sensible size for you. A trade can fit your balance and still be big enough to empty it.</p>
  <div class="panel" style="margin-top:18px"><h3>Cautionary example: adding money to save a losing trade (made-up numbers)</h3>
@@ -1594,7 +1607,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </div>
  <div class="panel alg" style="margin-top:18px">
   <h3>Think of it like... leftover cash from three trips</h3>
-  <p>You come home with a 1-dollar bill, a 1-pound coin and a 100-yen coin. To add them up, you first have to turn the pound and the yen into dollars. Pips work the same way. A pip is always counted in the <b>second</b> currency of the pair, so unless that is already the dollar, it has to be changed into dollars before you can compare one pair with another.</p>
+  <p>You come home with a 1-dollar bill, a 1-pound coin and a 100-yen coin. To add them up, you first have to turn the pound and the yen into dollars. Pips work the same way. A pip is always counted in the <b>second</b> currency of the pair. If that is not the dollar, change it into dollars first. Then you can compare one pair with another.</p>
   <p class="stops"><b>Where it stops working:</b> spare coins can sit in a drawer, and the most you can lose is the coins. A trade is a much bigger amount of money, and a loss can keep growing while it is open. The dollar value of a pip can also shift a little as exchange rates move.</p>
   <p class="ill">Illustration only, not a prediction</p>
   <p>You trade 1 mini lot (10,000 units) each time, and each trade loses 30 pips. The exchange rates are made up to keep the math easy.</p>
@@ -1809,6 +1822,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <div class="panel myth"><p class="mm">Myth: A funded account means I can't lose my own money.</p><p><span class="mr">Reality:</span> You usually pay a fee for each attempt, and you can lose every fee. Four attempts at $50 is 4 &times; $50 = $200 gone, even if you never place a trade with your own cash. Passing does not promise a payout either. See <a href="#propfirms">Prop firm challenges</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: Once price breaks a level, it will keep going.</p><p><span class="mr">Reality:</span> Many breakouts fail, and price turns straight back. Waiting for a candle to close beyond the level helps you avoid some of these, not all. You still need a stop-loss and a small size. See <a href="#levels">Support &amp; resistance</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: If I copy a winning trader, I will win too.</p><p><span class="mr">Reality:</span> Past wins may be luck, and they can stop the day you join. Late fills and fees usually make your result worse than theirs, too. If they lose 30%, a matching copy loses about 30% of your money too. See <a href="#copytrading">Copy trading</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: If the broker lets me open a trade, the size must be fine.</p><p><span class="mr">Reality:</span> The broker only checks that you have enough margin. It does not check that you can afford the loss. With $1,000 at 1:30, you could open 2 mini lots of EUR/USD at 1.2000. A 100-pip move against you would cost 100 &times; $2 = $200, or 20% of the account. See <a href="#margincalc">Margin calculator</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: When I buy EUR/USD, I own euros.</p><p><span class="mr">Reality:</span> In most beginner accounts, you only have a deal about the price. No euros are yours to keep or spend. Holding the trade can cost money each night, and the broker can close it if your account runs low. See <a href="#product">CFD, spot or futures</a>.</p></div>
  </div>
 </div></section>
 <script>
@@ -1954,6 +1969,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
   <p>They saw the same chart and the same prices, but got different results. Ben never owned a euro. He had a bigger deal, with a running cost.</p>
  </div>
+ <div class="panel alg">
+  <h3>Think of it like... a deal with a neighbour about the price of pumpkins</h3>
+  <p>Pumpkins cost $5.00 each today. You think the price will rise, and your neighbour agrees to take the other side. You make a deal on 100 pumpkins. If the price goes up, your neighbour pays you the difference. If it goes down, you pay your neighbour. Nobody hands over a single pumpkin. A CFD works in a similar way: you settle the <b>difference</b> in price, and you never own the thing itself.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> this makes a CFD sound like a friendly wager between equals, and it is not. A broker is a business. It charges you a spread, and often a fee for each night. It also holds your deposit and can close your trade if your account runs low.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <ul>
+   <li><b>Pumpkins:</b> the price falls from $5.00 to $4.60. You owe 100 x $0.40 = <b>$40</b>, and you have no pumpkins to show for it.</li>
+   <li><b>EUR/USD:</b> you buy 1 micro lot at 1.1000 and the price falls to 1.0960. That is 40 pips x $0.10 = <b>$4</b> lost. A made-up swap of $0.06 a night for 5 nights adds 5 x $0.06 = $0.30. The total is $4 + $0.30 = <b>$4.30</b> lost, before the spread.</li>
+  </ul>
+ </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> thinking "I'll just hold until it comes back", as if the trade were cash in a drawer. A leveraged trade can cost money every night, and the broker can close it if your account runs low (see <a href="#leverage">Leverage &amp; margin</a>).</p>
  <p class="rcheck"><b>Risk warning:</b> CFDs, rolling spot and futures are all high-risk products. Most beginners lose money, and some accounts can lose more than was deposited. Rules differ by country, so read your own regulator's website. Not trading any of them is always a fine choice.</p>
  <h3>Key takeaways</h3>
@@ -2021,7 +2046,14 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <li>Trading robots or "AI bots" sold with a backtest chart and a promise of steady returns. A backtest can be tuned to fit the past.</li>
   <li>A stranger offering to "recover" money you already lost, for an upfront fee. This is usually a second scam. See <a href="#scam-steps">what to do if you already sent money</a>.</li>
  </ul>
- <p class="tag"><b>Quick safety habits:</b> never share your password or let anyone trade your account; never send money by crypto or bank transfer to a person; find the broker's website yourself through the regulator's register, not through a link in a message; and if it feels rushed, stop. This lesson does not recommend any broker. Always do your own checks.</p>
+ <p class="tag" style="margin-bottom:0"><b>Quick safety habits:</b></p>
+ <ul class="tag">
+  <li>Never share your password or let anyone trade your account.</li>
+  <li>Never send money by crypto or bank transfer to a person.</li>
+  <li>Find the broker's website yourself through the regulator's register, not through a link in a message.</li>
+  <li>If it feels rushed, stop.</li>
+ </ul>
+ <p class="tag">This lesson does not recommend any broker. Always do your own checks.</p>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>A website says: "Deposit $1,000 and earn a guaranteed 20% every month." Let's test the claim with simple maths.</p>
@@ -2385,6 +2417,19 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <ol class="rg-steps" id="dl-steps"></ol>
    <p class="tag" style="margin-top:10px">Learning tool with made-up numbers, not a recommendation. Room left is not a reason to trade. It ignores spread, slippage and fees, and price can jump past a stop, so a real day can cost more. Educational only. Not financial advice.</p>
   </div>
+ </div>
+ <div class="panel alg">
+  <h3>Think of it like... a lunch you have ordered but not paid for</h3>
+  <p>You allow yourself $20 for a day out. You spend $5 on coffee, then order a $10 lunch. Your purse still has $15 in it, but you don't really have $15 to spend. The lunch bill is on its way, so only $5 is free. Open risk is that unpaid bill. Your open trades haven't cost you anything yet, but you need to count what they could cost.</p>
+  <p class="stops"><b>Where it stops working:</b> a lunch bill always comes, and you know the price. An open trade may not lose at all, or it may lose <i>more</i> than you planned if price jumps past your stop. Also, spare lunch money is yours to enjoy. Room left under a loss limit is not a reason to open another trade.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>These are the numbers the checker above starts with.</p>
+  <ul>
+   <li><b>Limit for the day:</b> 2% of $1,000 = $20.</li>
+   <li><b>Already lost:</b> $5. <b>Open risk:</b> $10.</li>
+   <li><b>Room left:</b> $20 - $5 - $10 = <b>$5</b>.</li>
+   <li><b>One more trade risking 1% ($10):</b> if everything lost, the day would cost $5 + $10 + $10 = <b>$25</b>. That is past the $20 limit, so the trade does not fit.</li>
+  </ul>
  </div>
  <div class="panel alg">
   <h3>Think of it like... a jacket on sale, then back to full price</h3>
@@ -3029,7 +3074,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li><b>Week 1: candles and timeframes.</b> Read <a href="#candles">Candles</a> first, then <a href="#timeframes">Timeframes</a>. After that, open a free chart (TradingView works) and, at the end of each day, describe the last 10 daily candles in words.</li>
   <li><b>Week 2: structure.</b> Mark swing highs and lows on one pair, like EUR/USD, and label each <a href="#glossary" class="gterm" data-g="HH / HL">HH, HL</a>, <a href="#glossary" class="gterm" data-g="LH / LL">LH or LL</a>. Find one <a href="#glossary" class="gterm" data-g="BOS">BOS</a> and one <a href="#glossary" class="gterm" data-g="CHoCH">CHoCH</a>. The <a href="#trend">Trend</a> lesson shows how.</li>
   <li><b>Week 3: levels.</b> Draw 2–3 <a href="#glossary" class="gterm" data-g="Support / resistance">support and resistance</a> lines (see <a href="#levels">Support &amp; resistance</a>), then watch how candles behave when they get there.</li>
-  <li><b>Week 4: one setup.</b> Pick one idea, such as "buy a pullback into a bullish FVG in an uptrend", and write down exact rules for entry (and whether it is a market, limit or stop order, see <a href="#orders">Order types</a>), stop-loss and take-profit (<a href="#stops">Stop &amp; target placement</a> shows where to put them).</li>
+  <li><b>Week 4: one setup.</b> Pick one idea to practise on a demo account, such as "a pullback into a bullish FVG in an uptrend". Write down exact rules for your entry, your stop-loss and your take-profit. <a href="#orders">Order types</a> helps with the entry, and <a href="#stops">Stop &amp; target placement</a> helps with the other two.</li>
   <li><b>Weeks 5–8: demo only.</b> Take that one setup on a <a href="#glossary" class="gterm" data-g="Demo account">demo account</a>, and log every trade in the <a href="#journal">journal</a> with a screenshot, the reason, and the result.</li>
   <li><b>Then review.</b> After 30+ demo trades, check your <a href="#glossary" class="gterm" data-g="Win rate">win rate</a> and average <a href="#glossary" class="gterm" data-g="R:R">R:R</a> (<a href="#results">Reading your results</a> shows how). Only consider real money, a small amount you can afford to lose, if the numbers hold up.</li>
  </ol>
