@@ -166,7 +166,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
   <div class="chartbox"><svg id="chartsvg" role="img" aria-label="Candlestick chart"></svg><div id="readout"></div></div>
   <div class="rp" id="rpbox">
    <div class="rprow">
-    <button class="tb" id="rpgo">Replay mode</button>
+    <button class="tb" id="rpgo">Replay mode</button><button class="tb" id="rpmid" hidden>Start from the middle candle</button>
     <span id="rpctl" style="display:none">
      <button class="tb" id="rpnext">Next candle ▶</button><button class="tb" id="rpplay">Play</button>
      <select id="rpspd" aria-label="Replay speed" class="tb"><option value="900">Slow</option><option value="450" selected>Normal</option><option value="150">Fast</option></select>
@@ -177,7 +177,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
      <button class="tb" id="rpexit">Exit replay</button>
     </span>
    </div>
-   <div class="rpstat" id="rpstat">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
+   <div class="rpstat" id="rpstat" role="status">Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.</div>
   </div>
   <p class="labnote" id="dnote">Practice data, generated to behave like this market. It is not live prices. For real prices, export a chart from TradingView as CSV and load it with <b>Load CSV</b>, or open the live chart.</p>
   </div>
@@ -4044,26 +4044,28 @@ $('#jcopy').addEventListener('click',async()=>{const csv='date,market,side,setup
 renderJ();
 
 /* ---------- replay mode ---------- */
+/* Accessibility: tapping a candle was the only way to start. "Start from the middle candle" does it from the keyboard, focus moves on when a button hides, and #rpstat is read out except while Play runs (Darryl). */
 let rep=null,rpTimer=null;
-function repReset(){if(rpTimer){clearInterval(rpTimer);rpTimer=null}if(rep&&rep.full)st.data=rep.full;rep=null;const c=$('#rpctl');if(c)c.style.display='none';const g=$('#rpgo');if(g){g.style.display='';g.textContent='Replay mode'}repStat()}
+function repReset(){if(rpTimer){clearInterval(rpTimer);rpTimer=null}if(rep&&rep.full)st.data=rep.full;rep=null;const c=$('#rpctl');if(c)c.style.display='none';const g=$('#rpgo');if(g){g.style.display='';g.textContent='Replay mode';$('#rpmid').hidden=true;$('#rpplay').textContent='Play';$('#rpstat').setAttribute('aria-live','polite')}repStat()}
 function repStat(msg){const el=$('#rpstat');if(!el)return;if(msg){el.textContent=msg;return}if(!rep){el.textContent='Replay hides the future: pick a start candle, then reveal one candle at a time and practise trading it. Trades are scored in R (1R = the amount you risked) and saved to your journal.';return}
- const ts=rep.trades||[],w=ts.filter(r=>r>0).length,tot=ts.reduce((a,b)=>a+b,0);el.textContent=`${rep.pick?'Tap the candle to start from.':`Candle ${rep.k+1} of ${rep.full.length}.`} Trades ${ts.length} · wins ${w} · total ${tot>=0?'+':''}${fm(tot,2)}R${rep.open?` · open ${rep.open.dir>0?'buy':'sell'} from ${fm(rep.open.en,geo?geo.dec:4)}`:''}`}
+ const ts=rep.trades||[],w=ts.filter(r=>r>0).length,tot=ts.reduce((a,b)=>a+b,0);el.textContent=`${rep.pick?'Tap the candle to start from. Or move the chart with ← and →, then press "Start from the middle candle".':`Candle ${rep.k+1} of ${rep.full.length}.`} Trades ${ts.length} · wins ${w} · total ${tot>=0?'+':''}${fm(tot,2)}R${rep.open?` · open ${rep.open.dir>0?'buy':'sell'} from ${fm(rep.open.en,geo?geo.dec:4)}`:''}`}
 function atr(){const d=st.data,n=Math.min(14,d.length-1);let s=0;for(let i=d.length-n;i<d.length;i++)s+=Math.max(d[i].h-d[i].l,Math.abs(d[i].h-d[i-1].c),Math.abs(d[i].l-d[i-1].c));return s/n}
 function repSVG(X,Y,pw){if(!rep||!rep.open)return '';const o=rep.open,x=X(o.i)-4;return `<rect x="${x}" y="${Math.min(Y(o.en),Y(o.tp))}" width="${pw-x}" height="${Math.abs(Y(o.tp)-Y(o.en))}" fill="var(--up)" opacity=".12"/><rect x="${x}" y="${Math.min(Y(o.en),Y(o.sl))}" width="${pw-x}" height="${Math.abs(Y(o.sl)-Y(o.en))}" fill="var(--dn)" opacity=".12"/><line x1="${x}" y1="${Y(o.en)}" x2="${pw}" y2="${Y(o.en)}" stroke="currentColor" stroke-width="1.5"/>`}
-function repStart(k){k=Math.max(30,Math.min(st.data.length-2,Math.round(k)));rep={full:st.data,k,trades:[],open:null};st.data=rep.full.slice(0,k+1);st.end=k+12;$('#rpctl').style.display='contents';$('#rpgo').style.display='none';repStat();draw()}
+function repStart(k){k=Math.max(30,Math.min(st.data.length-2,Math.round(k)));rep={full:st.data,k,trades:[],open:null};st.data=rep.full.slice(0,k+1);st.end=k+12;$('#rpctl').style.display='contents';$('#rpgo').style.display='none';$('#rpmid').hidden=true;repStat();draw()}
 function closeTrade(px,why){const o=rep.open,r=o.dir*(px-o.en)/Math.abs(o.en-o.sl);rep.trades.push(r);const I=ins(st.sym),d=new Date(st.data[st.data.length-1].t);
  addJ({d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,sym:st.custom?'EUR/USD':st.sym,dir:o.dir,set:'Replay',en:o.en,sl:o.sl,tp:o.tp,ex:px,note:why+(st.custom?' (uploaded data)':` (${st.tf>=24?'daily':st.tf+'h'} practice chart)`),src:'replay'});rep.open=null;repStat()}
-function repNext(){if(!rep||rep.pick)return;if(rep.k>=rep.full.length-1){repStat('End of data. Exit replay or start again.');if(rpTimer){clearInterval(rpTimer);rpTimer=null;$('#rpplay').textContent='Play'}return}
+function repNext(){if(!rep||rep.pick)return;if(rep.k>=rep.full.length-1){$('#rpstat').setAttribute('aria-live','polite');repStat('End of data. Exit replay or start again.');if(rpTimer){clearInterval(rpTimer);rpTimer=null;$('#rpplay').textContent='Play'}return}
  rep.k++;const c=rep.full[rep.k];st.data.push(c);if(rep.k>st.end-4)st.end=rep.k+12;
  const o=rep.open;if(o){if(o.dir>0?c.l<=o.sl:c.h>=o.sl)closeTrade(o.sl,'Stopped out');else if(o.dir>0?c.h>=o.tp:c.l<=o.tp)closeTrade(o.tp,'Take-profit hit')}repStat();draw()}
 function repOpen(dir){if(!rep||rep.pick||rep.open)return;const c=st.data[st.data.length-1],dist=atr()*(parseFloat($('#rpatr').value)||1.5),rr=parseFloat($('#rprr').value)||2;rep.open={dir,en:c.c,sl:c.c-dir*dist,tp:c.c+dir*dist*rr,i:st.data.length-1};repStat();draw()}
-$('#rpgo').addEventListener('click',()=>{if(st.data.length<60)return;rep={pick:1};$('#rpgo').textContent='Tap a candle on the chart…';repStat()});
+$('#rpgo').addEventListener('click',()=>{if(rep){repReset();return}if(st.data.length<60)return;rep={pick:1};$('#rpgo').textContent='Cancel replay';$('#rpmid').hidden=false;repStat()});
+$('#rpmid').addEventListener('click',()=>{if(!rep||!rep.pick)return;repStart((Math.max(0,st.end-st.zoom+1)+Math.min(st.data.length-1,st.end))/2);$('#rpnext').focus({preventScroll:true})});
 $('#rpnext').addEventListener('click',repNext);
-$('#rpplay').addEventListener('click',()=>{if(rpTimer){clearInterval(rpTimer);rpTimer=null;$('#rpplay').textContent='Play'}else{rpTimer=setInterval(repNext,+$('#rpspd').value);$('#rpplay').textContent='Pause'}});
+$('#rpplay').addEventListener('click',()=>{if(rpTimer){clearInterval(rpTimer);rpTimer=null;$('#rpplay').textContent='Play';$('#rpstat').setAttribute('aria-live','polite')}else{$('#rpstat').setAttribute('aria-live','off');rpTimer=setInterval(repNext,+$('#rpspd').value);$('#rpplay').textContent='Pause'}});
 $('#rpspd').addEventListener('change',()=>{if(rpTimer){clearInterval(rpTimer);rpTimer=setInterval(repNext,+$('#rpspd').value)}});
 $('#rpbuy').addEventListener('click',()=>repOpen(1));$('#rpsell').addEventListener('click',()=>repOpen(-1));
 $('#rpclose').addEventListener('click',()=>{if(rep&&rep.open)closeTrade(st.data[st.data.length-1].c,'Closed manually')});
-$('#rpexit').addEventListener('click',()=>{repReset();st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));draw()});
+$('#rpexit').addEventListener('click',()=>{repReset();$('#rpgo').focus({preventScroll:true});st.end=st.data.length-1+Math.min(fut(),Math.round(st.zoom*.3));draw()});
 document.addEventListener('keydown',e=>{if(rep&&!rep.pick&&e.key==='ArrowRight'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();repNext()}});
 
 wlInit();
