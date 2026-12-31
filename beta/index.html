@@ -1395,6 +1395,9 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .mg-tbl td:last-child{text-align:left;font-weight:600}#mg-lvtbl td:last-child{text-align:right}
 /* keep "10 pips" and "−$125.00" on one line, so a minus sign never sits apart from its amount; very big sizes scroll inside the card (.scroll) */
 #pv-tbl td,#mg-tbl td:not(:last-child),#mg-lvtbl td:nth-child(n+2):not(:last-child){white-space:nowrap}
+/* the Status heading starts where its text starts, with a clear gap after the margin level */
+table:has(>#mg-tbl) :is(th,td):last-child{text-align:left;padding-left:20px}
+@media(max-width:480px){table:has(>#mg-tbl) :is(th,td):last-child{padding-left:10px}}
 @media(max-width:480px){table:has(>#pv-tbl),table:has(>#mg-tbl),table:has(>#mg-lvtbl){font-size:14px}table:has(>#pv-tbl) :is(th,td),table:has(>#mg-tbl) :is(th,td),table:has(>#mg-lvtbl) :is(th,td){padding-inline:3px}}
 .mg-f{font:600 15px/1.4 "Red Hat Text",sans-serif;background:var(--zone);border-radius:10px;padding:8px 12px;margin:8px 0}
 .mg-steps{margin:8px 0 0;padding-left:20px;font-size:15px}.mg-steps li{margin:4px 0}
@@ -1553,6 +1556,9 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 .pv-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
 .pv-tbl th,.pv-tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.pv-tbl th:first-child,.pv-tbl td:first-child{text-align:left}
 .pv-bar{display:block;height:8px;border-radius:4px;background:var(--acc);margin:4px 0 0 auto;min-width:2px}
+/* spread comparison: the shared blue bar in its own column, drawn from the left under its heading */
+table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left:20px}#sc-tbl .pv-bar{margin:0}
+@media(max-width:480px){table:has(>#sc-tbl) :is(th,td):last-child{width:30%;padding-left:10px}}
 .sr-q{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 10px;margin:8px 0}.sr-q>b{width:7.5em;font-size:14px;padding-bottom:20px}
 .sr-d{display:flex;align-items:flex-start;font:700 20px/1 "Red Hat Text",sans-serif;font-variant-numeric:tabular-nums}
 .sr-d span{display:grid;justify-items:center;min-width:16px;padding:6px 1px}.sr-d small{font-size:12px;line-height:14px;font-weight:600;margin-top:8px;min-height:14px}
@@ -1811,7 +1817,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   st.push(`In pips: $${f(r.total)} ÷ $${f(r.pipUSD)} per pip = ${f(r.total/r.pipUSD,1)} pips. That is how far price must move your way before this trade breaks even, before any swap or slippage.`);
   $('#sc-steps').innerHTML=st.map(s=>`<li>${s}</li>`).join('');
   const L=[0.5,1,2,3,5];if(!L.some(n=>Math.abs(n-sp)<1e-9))L.push(sp);L.sort((a,b)=>a-b);
-  $('#sc-tbl').innerHTML=L.map(n=>{const len=Math.min(20,Math.max(1,Math.round(n*2))),you=Math.abs(n-sp)<1e-9;return `<tr${you?' style="font-weight:700"':''}><td>${you?pips(n):f(n,1)+' pips'}${you?' (yours)':''}</td><td>$${f(n*r.pipUSD)}</td><td style="text-align:left;font-family:monospace" aria-hidden="true">${'█'.repeat(len)}</td></tr>`}).join('');
+  $('#sc-tbl').innerHTML=L.map(n=>{const you=Math.abs(n-sp)<1e-9;return `<tr${you?' style="font-weight:700"':''}><td>${you?pips(n):f(n,1)+' pips'}${you?' (yours)':''}</td><td>$${f(n*r.pipUSD)}</td><td><span class="pv-bar" aria-hidden="true" style="width:${(n/L[L.length-1]*100).toFixed(1)}%"></span></td></tr>`}).join('');
  }
  sel.addEventListener('change',load);['#sc-lots','#sc-sp','#sc-px','#sc-co','#sc-cv'].forEach(s=>$(s).addEventListener('input',run));
  load();
