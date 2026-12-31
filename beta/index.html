@@ -2500,7 +2500,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   const dd=r=>1-Math.pow(1-r/100,n),gn=d=>d/(1-d)*100,keep=Math.pow(1-rp/100,n),left=bal*keep,d=1-keep;
   o.textContent='$'+fm(left);
   w.textContent=d>=0.5?'Half or more of the account is gone. Recovering needs a gain of 100% or more, which is never certain.':(rp>2?'Above the common 1% to 2% rule of thumb. Be very careful.':'');
-  st.innerHTML='<li>Each loss keeps 100% − '+rp+'% = '+fm(100-rp,1)+'% of the account</li>'+
+  st.innerHTML='<li>Each loss keeps 100% − '+rp+'% = '+Number((100-rp).toFixed(4))+'% of the account</li>'+
    '<li>After '+n+' losses: '+fm(1-rp/100,4)+'<sup>'+n+'</sup> = '+fm(keep,4)+'</li>'+
    '<li>Account left = $'+fm(bal)+' × '+fm(keep,4)+' = $'+fm(left)+'</li>'+
    '<li>Drawdown = 1 − '+fm(keep,4)+' = '+fm(d*100,1)+'%, so you would need a '+fm(gn(d),1)+'% gain to get back</li>';
@@ -2902,6 +2902,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <p>Be honest here. Answer from what you did, not from how the trade ended. A win that broke your rules is still a broken rule, and a loss that followed them is a normal part of trading.</p>
   <table class="rg-tbl"><thead><tr><th scope="col">Followed my plan?</th><th scope="col">Trades</th><th scope="col">Average</th><th scope="col">Total</th></tr></thead><tbody id="jplanrows"></tbody></table>
   <p class="tag" id="jplanhint" style="margin-top:10px"></p></div>
+ <div class="two" style="margin-top:16px">
+  <div class="panel" id="jworst"><h3>My roughest patch</h3>
+   <p>The average hides the bad weeks. This shows the worst stretch in your journal so far. R is the amount you planned to risk on a trade.</p>
+   <table class="rg-tbl"><tbody id="jddrows"></tbody></table>
+   <p id="jddmsg" style="margin:12px 0 0"></p>
+   <table class="rg-tbl" id="jddt"><thead><tr><th scope="col">If 1R had been...</th><th scope="col">That fall would have cost</th></tr></thead><tbody id="jddrisk"></tbody></table>
+   <p class="tag" style="margin-top:10px">Percentages are of your starting account, with the same dollar risk on every trade. Trades are counted in date order. Trades with the same date are counted in the order you added them. Costs are not included. Your worst stretch so far is not a limit: a longer one can still come. Educational only. Not financial advice.</p></div>
+  <div class="panel" id="jfeelp"><h3>How did I feel?</h3>
+   <p>Your "How I felt" answers, side by side. Look for a feeling that keeps turning up when you break your rules. "Broke my plan" counts the trades where you answered No.</p>
+   <table class="rg-tbl"><thead><tr><th scope="col">Felt</th><th scope="col">Trades</th><th scope="col">Broke my plan</th><th scope="col">Average</th></tr></thead><tbody id="jfeelrows"></tbody></table>
+   <p class="tag" id="jfeelhint" style="margin-top:10px"></p></div>
+ </div>
  <div class="panel scroll" style="margin-top:16px"><table class="jt"><thead><tr><th>Date</th><th>Market</th><th>Side</th><th>Setup</th><th>Entry</th><th>Stop</th><th>Exit</th><th>Result</th><th>Plan?</th><th>Felt</th><th>Notes</th><th></th></tr></thead><tbody id="jrows"></tbody></table></div>
  <div class="panel alg" style="margin-top:16px">
   <h3>Think of it like... notes in the margin of a cookbook</h3>
@@ -3011,7 +3023,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <dt>Overtrading</dt><dd>Taking trades out of boredom or the urge to be "in the market". Waiting is a valid choice. Fix: set a daily trade limit and a daily loss limit.</dd>
   </dl></div>
   <div class="panel"><h3>Why keep a journal?</h3>
-   <p>It is easy to remember your wins and forget your losses. A journal records what you planned, what you did and how you felt, so patterns show up after 20 to 30 trades. Use the <a href="#journal">trade journal</a> above, or print the template below.</p>
+   <p>It is easy to remember your wins and forget your losses. A journal records what you planned, what you did and how you felt, so patterns may start to show after 20 to 30 trades. Use the <a href="#journal">trade journal</a> above, which also shows your <a href="#jworst">roughest patch</a> and <a href="#jfeelp">how you felt</a>, or print the template below.</p>
    <p class="tag">Educational only. Not financial advice. Practise on a demo account first.</p></div>
  </div>
  <p class="rcheck"><b>Reality check:</b> Knowing the names of these feelings does not switch them off. Everyone who trades feels fear and greed, including people who have done it for years. The aim is not to feel nothing. It is to keep your risk small and your rules written down, so you can follow them even when you feel the pull.</p>
@@ -3953,6 +3965,15 @@ function renderJ(){const n=J.length,rs=J.map(rOf),w=rs.filter(r=>r>0).length,tot
  const pl=k=>J.filter(t=>t.plan===k).map(rOf),py=pl('y'),pn=pl('n'),na=n-py.length-pn.length;
  $('#jplanrows').innerHTML=[['Yes',py],['No',pn]].map(([l,a])=>{const s=a.reduce((x,y)=>x+y,0);return `<tr><td>${l}</td><td>${a.length}</td><td>${a.length?sg(s/a.length,2):'—'}</td><td>${a.length?sg(s,1):'—'}</td></tr>`}).join('');
  $('#jplanhint').textContent=(na?`${na} ${na===1?'trade has':'trades have'} no answer and ${na===1?'is':'are'} not counted here. `:'')+'A handful of trades proves nothing either way, because luck can make broken rules look clever for a while. Costs are not included. Educational only. Not financial advice.';
+ /* biggest fall = furthest the running total dropped below its best level so far (the start counts as 0) */
+ let cum=0,top=0,dd=0,run=0,worst=0;J.slice().sort((a,b)=>String(a.d||'').localeCompare(String(b.d||''))).forEach(t=>{const x=rOf(t);cum+=x;top=Math.max(top,cum);dd=Math.max(dd,top-cum);run=x<0?run+1:0;worst=Math.max(worst,run)});dd=Math.round(dd*10+1e-7)/10;
+ $('#jddrows').innerHTML=[['Most losses in a row',n?worst:'—'],['Biggest fall from a high point',n?fm(dd,1)+'R':'—']].map(a=>`<tr><td>${a[0]}</td><td><b>${a[1]}</b></td></tr>`).join('');
+ $('#jddt').style.display=dd>0?'':'none';
+ $('#jddmsg').textContent=!n?'Log a trade and your worst stretch will show here.':dd>0?'The same trades feel very different at different sizes:':'No fall logged yet. Losing trades are normal, so expect one.';
+ $('#jddrisk').innerHTML=[1,2,5].map(p=>`<tr><td>${p}% of the account</td><td>${dd*p>=100?'the whole account':fm(dd*p,1)+'%'}</td></tr>`).join('');
+ const fl=['Calm','Fear','Greed','Revenge','Bored','Rushed'].map(k=>[k,J.filter(t=>t.feel===k)]).filter(a=>a[1].length),nf=n-fl.reduce((a,b)=>a+b[1].length,0);
+ $('#jfeelrows').innerHTML=fl.length?fl.map(([k,a])=>`<tr><td>${k}</td><td>${a.length}</td><td>${a.filter(t=>t.plan==='n').length}</td><td>${sg(a.reduce((x,t)=>x+rOf(t),0)/a.length,2)}</td></tr>`).join(''):'<tr><td colspan="4" class="tag">No answers yet. Pick one under "How I felt" when you log a trade.</td></tr>';
+ $('#jfeelhint').textContent=(nf?`${nf} ${nf===1?'trade has':'trades have'} no answer and ${nf===1?'is':'are'} not counted here. `:'')+'A feeling with a good average is not a signal to trade on. With only a few trades, it is mostly luck. Educational only. Not financial advice.';
  $('#jhint').textContent=n&&n<20?`${20-n} more trades before these numbers start to mean much.`:'';store.set('fx-journal',J)}
 function addJ(t){J.push({id:'j'+Date.now()+Math.random().toString(36).slice(2,6),...t});renderJ()}
 $('#jf').addEventListener('submit',e=>{e.preventDefault();const I=ins($('#jsym').value),v=k=>pxNum($('#'+k).value,I);const t={d:$('#jd').value,sym:$('#jsym').value,dir:+$('#jdir').value,set:$('#jset').value.trim(),en:v('jen'),sl:v('jsl'),tp:v('jtp')||null,ex:v('jex'),plan:$('#jplan').value,feel:$('#jfeel').value,note:$('#jnote').value.trim()};
