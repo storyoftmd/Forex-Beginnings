@@ -1479,7 +1479,8 @@ table:has(>#mg-tbl) :is(th,td):last-child{text-align:left;padding-left:20px}
 </div></section>
 <script>
 (function(){
- const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
+ /* One pair list for the calculators in 7d, 7e, 7g and 7i: name, base, quote, example price, decimals. Cross prices match the others (GBP/JPY 199.50 = 1.33 × 150). */
+ const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['NZD/USD','NZD','USD',0.5800,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['GBP/JPY','GBP','JPY',199.50,2],['EUR/GBP','EUR','GBP',0.8700,4]];
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  /* Reads a typed number, shared by 7, 7d, 7e, 7g, 7h, 7i and the journal. Many phone keypads only offer a comma, so 0,5 means 0.5.
     Money boxes pass money=true, where 5,000 means five thousand. If both marks are used, the last one is the decimal. */
@@ -1508,6 +1509,7 @@ table:has(>#mg-tbl) :is(th,td):last-child{text-align:left;padding-left:20px}
  const P=()=>PAIRS[+sel.value];
  function status(l,so){return l<=so?'Stop-out zone: broker may close the trade':l<100?'Margin call zone: no free margin left':'Open, still has free margin'}
  function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
+ window.fxPairs=PAIRS;window.fxConv=conv;
  function load(){const p=P(),c=conv(p);$('#mg-px').value=p[3];$('#mg-cvw').style.display=c?'':'none';if(c){$('#mg-cvl').textContent=c.lab;$('#mg-cv').value=c.def}run()}
  function run(){const p=P(),c=conv(p),w=$('#mg-warn'),big=$('#mg-big');
   const bal=num($('#mg-bal').value,true),lots=num($('#mg-lots').value),px=num($('#mg-px').value),cv=c?num($('#mg-cv').value):1,lev=+$('#mg-lev').value,so=+$('#mg-so').value,dir=+document.querySelector('input[name=mg-dir]:checked').value;
@@ -1742,7 +1744,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
 </div></section>
 <script>
 (function(){
- const PAIRS=[['EUR/USD','EUR','USD',1.1600],['GBP/USD','GBP','USD',1.3300],['AUD/USD','AUD','USD',0.6600],['USD/JPY','USD','JPY',150.00],['USD/CHF','USD','CHF',0.8000],['USD/CAD','USD','CAD',1.3800],['EUR/JPY','EUR','JPY',174.00],['EUR/GBP','EUR','GBP',0.8700]];
+ const PAIRS=window.fxPairs,conv=window.fxConv;
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=window.fxNum;
  /* Pure maths, checked by hand. conv = USD value of 1 quote-currency unit (crosses only). */
@@ -1757,8 +1759,6 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
  window.costMove=costMove;
  const sel=$('#sc-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
- function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
- window.fxPairs=PAIRS;window.fxConv=conv; /* shared with the swap calculator in 7i */
  function load(){const p=P(),c=conv(p);$('#sc-px').value=p[3];$('#sc-pxw').style.display=p[1]==='USD'?'':'none';$('#sc-cvw').style.display=c?'':'none';if(c){$('#sc-cvl').textContent=c.lab;$('#sc-cv').value=c.def}run();loadRead()}
  function digits(name,x,d){const t=x.toFixed(d+1),n=t.length;return `<div class="sr-q" role="img" aria-label="${name} ${t}. The pip digit is ${t[n-2]}. The last digit, ${t[n-1]}, is tenths of a pip."><b>${name}</b><div class="sr-d">${[...t].map((ch,i)=>i===n-2?`<span class="p">${ch}<small>pip</small></span>`:i===n-1?`<span class="t">${ch}<small>tenth</small></span>`:`<span>${ch}<small></small></span>`).join('')}</div></div>`}
  function loadRead(){const p=P(),d=p[2]==='JPY'?2:4,u=10**-(d+1);$('#sr-pair').textContent=p[0];$('#sr-bid').value=(p[3]+3*u).toFixed(d+1);$('#sr-ask').value=(p[3]+15*u).toFixed(d+1);read()}
@@ -1861,7 +1861,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
 </div></section>
 <script>
 (function(){
- const PAIRS=[['EUR/USD','EUR','USD',1.1600,4],['GBP/USD','GBP','USD',1.3300,4],['AUD/USD','AUD','USD',0.6600,4],['USD/JPY','USD','JPY',150.00,2],['USD/CHF','USD','CHF',0.8000,4],['USD/CAD','USD','CAD',1.3800,4],['EUR/JPY','EUR','JPY',174.00,2],['EUR/GBP','EUR','GBP',0.8700,4]];
+ const PAIRS=window.fxPairs,conv=window.fxConv;
  const $=s=>document.querySelector(s),NF={},fm=(n,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}))).format(Number(n));
  const num=window.fxNum;
  /* Pure maths, tested by hand. conv = USD value of 1 quote-currency unit (only needed for crosses).
@@ -1882,7 +1882,6 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
  const plain=(n,d=5,m=0)=>n.toLocaleString(undefined,{minimumFractionDigits:m,maximumFractionDigits:d}),lotTxt=n=>plain(n)+(n===1?' lot':' lots');
  const sel=$('#pv-pair');sel.innerHTML=PAIRS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
  const P=()=>PAIRS[+sel.value];
- function conv(p){if(p[2]==='USD'||p[1]==='USD')return null;return p[2]==='JPY'?{lab:'USD/JPY rate (yen per dollar)',inv:true,def:150}:{lab:'GBP/USD rate (dollars per pound)',inv:false,def:1.33}}
  function load(){const p=P(),c=conv(p);$('#pv-en').value=p[3];$('#pv-ex').value=(p[3]+(p[2]==='JPY'?0.5:0.0050)).toFixed(p[4]);
   $('#pv-cvw').style.display=c?'':'none';if(c){$('#pv-cvl').textContent=c.lab;$('#pv-cv').value=c.def}run()}
  function run(){const p=P(),c=conv(p),w=$('#pv-warn'),set=(b)=>{$('#pv-big').textContent=b;};
@@ -1923,7 +1922,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   if(mine>0&&mine<=1000&&!L.some(x=>Math.abs(x[1]-mine)<1e-9))L.push([lotTxt(mine),mine]);
   t.innerHTML=L.map(x=>{const r=pipCalc({base:p[1],quote:p[2],lots:x[1],entry:en,conv:cvU}),you=Math.abs(x[1]-mine)<1e-9;
    return `<tr${you?' style="font-weight:700"':''}><td>${x[0]}${you?' (your size)':''}</td><td>${fm(r.units,0)}</td><td>$${fm(r.pvUSD,2)}</td><td>$${fm(20*r.pvUSD,2)}</td></tr>`}).join('')}
- function pairTable(){const t=$('#pv-x-tbl'),lots=num($('#pv-lots').value),jpy=PAIRS[3][3],gbp=PAIRS[1][3],cur=+sel.value;
+ function pairTable(){const t=$('#pv-x-tbl'),lots=num($('#pv-lots').value),rate=n=>PAIRS.find(p=>p[0]===n)[3],jpy=rate('USD/JPY'),gbp=rate('GBP/USD'),cur=+sel.value;
   if(!(lots>0&&lots<=1000)){t.innerHTML='<tr><td colspan="3">Enter a valid size above to fill this table.</td></tr>';return}
   $('#pv-xsize').textContent=lotTxt(lots);
   const R=PAIRS.map((p,i)=>{const q=p[2],cv=p[1]==='USD'||q==='USD'?null:(q==='JPY'?1/jpy:gbp),r=pipCalc({base:p[1],quote:q,lots,entry:p[3],conv:cv}),
