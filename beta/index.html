@@ -3874,6 +3874,8 @@ function renderBrief(){const b=BRIEF;$('#btitle').textContent=b&&b.title?(newsOl
 renderBrief();
 
 /* ---------- session clock ---------- */
+/* Performance: the clock and holiday checks ask for the same few date formats dozens of times a refresh, and building one is slow on a phone. Build each once and keep it (Darryl). */
+const ZF={},zfmt=(z,o)=>{const k=z+JSON.stringify(o);return ZF[k]||(ZF[k]=new Intl.DateTimeFormat('en-US',{timeZone:z,...o}))};
 /* Hours are in each city's own local time, so summer and winter clock changes are handled by the browser. */
 const SES=[['Sydney',8,17,'#6b7bd6','Australia/Sydney'],['Tokyo',9,18,'#9b6bd6','Asia/Tokyo'],['London',8,17,'#2f8f6b','Europe/London'],['New York',8,17,'#c0702a','America/New_York']];
 /* Weekday and hour in a time zone. Cached per hour because nextFlip looks minute by minute; these zones are whole hours from UTC and change on the hour. */
@@ -3908,8 +3910,8 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(nx&&nx.t-now<=60*M){const m=Math.round((nx.t-now)/M);return['wait',`Major news in ${m} minutes (${evT(nx.k).n}): wait`]}
  if(pv&&now-pv.t<15*M)return['wait',`${evT(pv.k).n} was just released: wait 15-30 minutes for spreads to settle`];
  if(pv&&now-pv.t<=30*M)return['care',`${evT(pv.k).n} came out ${Math.round((now-pv.t)/M)} minutes ago: conditions are settling, check the spread`];
- const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
- const hm=+p.hour+ +p.minute/60,md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
+ const p={};zfmt('America/New_York',{weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+ const hm=+p.hour+ +p.minute/60,md=zfmt('America/New_York',{month:'numeric',day:'numeric'}).format(d);
  if(['12/25','12/26','1/1'].includes(md))return['wait','Holiday: many big banks and markets are closed today, so liquidity is very thin and spreads can be wide'];
  if(p.weekday==='Sun')return['care','Sunday reopening: the first hours of the week are often thin, spreads can be wide, and price can jump from Friday\'s close'];
  if(hm>=16.75&&hm<17.25)return['wait','Daily rollover (about 5 pm New York): liquidity is thin and spreads can widen'];
@@ -3929,16 +3931,16 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
  return['care','Asian session or between sessions: often quieter and range-bound, so a clear setup is rarer']}
 /* Is d the last working day of its month in London? Skips weekends and the bank holidays this page knows about. */
-function monthEnd(d){const day=x=>new Intl.DateTimeFormat('en-US',{timeZone:'Europe/London',weekday:'short',month:'numeric',day:'numeric'}).formatToParts(x).reduce((o,q)=>(o[q.type]=q.value,o),{}),
+function monthEnd(d){const day=x=>zfmt('Europe/London',{weekday:'short',month:'numeric',day:'numeric'}).formatToParts(x).reduce((o,q)=>(o[q.type]=q.value,o),{}),
   work=x=>!/S/.test(day(x).weekday[0])&&!cityHol(SES[2],x);
  if(!work(d))return false;
  for(let i=1;i<8;i++){const x=new Date(d.getTime()+i*864e5);if(day(x).month!==day(d).month)return true;if(work(x))return false}return false}
 /* UK moves Christmas, Boxing Day and New Year's Day to a weekday when they fall on a weekend. Returns [['m/d',name],...] for the year around d. */
-function ukSub(d){const y=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(d),w=new Date(Date.UTC(y,11,25)).getUTCDay(),j=new Date(Date.UTC(y,0,1)).getUTCDay(),r=[];
+function ukSub(d){const y=+zfmt('America/New_York',{year:'numeric'}).format(d),w=new Date(Date.UTC(y,11,25)).getUTCDay(),j=new Date(Date.UTC(y,0,1)).getUTCDay(),r=[];
  if(w===6)r.push(['12/27','Christmas Day'],['12/28','Boxing Day']);if(w===0)r.push(['12/27','Christmas Day']);if(w===5)r.push(['12/28','Boxing Day']);
  if(j===6)r.push(['1/3',"New Year's Day"]);if(j===0)r.push(['1/2',"New Year's Day"]);return r}
 /* Other US (Federal Reserve) and UK (England and Wales) bank holidays, worked out by rule. Returns [where,name] or null. */
-function bankHol(d){const [m,dd,y]=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).format(d).split('/').map(Number),wd=new Date(Date.UTC(y,m-1,dd)).getUTCDay();
+function bankHol(d){const [m,dd,y]=zfmt('America/New_York',{year:'numeric',month:'numeric',day:'numeric'}).format(d).split('/').map(Number),wd=new Date(Date.UTC(y,m-1,dd)).getUTCDay();
  const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,q=(a+11*h+22*l)/451|0,z=h+l-7*q+114,east=Date.UTC(y,(z/31|0)-1,z%31+1),off=(Date.UTC(y,m-1,dd)-east)/864e5;
  if(off===-2)return['UK and European','Good Friday'];if(off===1)return['UK and European','Easter Monday'];
  if(wd===1){const n=Math.ceil(dd/7),last=dd>24;
@@ -3951,7 +3953,7 @@ function bankHol(d){const [m,dd,y]=new Intl.DateTimeFormat('en-US',{timeZone:'Am
  return fix(6,19,'Juneteenth')||fix(7,4,'Independence Day')||fix(11,11,'Veterans Day')}
 const newsOld=()=>{const up=UPDATED?Date.parse(UPDATED):NaN;return isFinite(up)&&Date.now()-up>7*864e5};
 /* Is it a bank holiday in this city, on its own local date? Covers the holidays this page knows about, not every local one. */
-function cityHol(s,d){const [m,dd,y]=new Intl.DateTimeFormat('en-US',{timeZone:s[4],year:'numeric',month:'numeric',day:'numeric'}).format(d).split('/').map(Number),md=m+'/'+dd,mon=new Date(Date.UTC(y,m-1,dd)).getUTCDay()===1;
+function cityHol(s,d){const [m,dd,y]=zfmt(s[4],{year:'numeric',month:'numeric',day:'numeric'}).format(d).split('/').map(Number),md=m+'/'+dd,mon=new Date(Date.UTC(y,m-1,dd)).getUTCDay()===1;
  if(s[0]==='Tokyo')return m===1&&dd<=3||md==='12/31';
  if(md==='12/25'||md==='1/1')return true;
  /* Sydney moves Christmas, Boxing Day and New Year's Day off a weekend the same way the UK does, and also has Good Friday and Easter Monday. Midday New York on Sydney's date, so the rules below see the right day. */
@@ -3960,7 +3962,7 @@ function cityHol(s,d){const [m,dd,y]=new Intl.DateTimeFormat('en-US',{timeZone:s
  if(s[0]==='London')return md==='12/26'||ukSub(d).some(x=>x[0]===md)||!!b&&b[0].includes('UK');
  return mon&&(md==='12/26'||md==='1/2')||!!b&&b[0].includes('US')}
 /* Holiday note for the session clock, which only knows the usual hours. */
-function holNote(d){const md=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(d);
+function holNote(d){const md=zfmt('America/New_York',{month:'numeric',day:'numeric'}).format(d);
  return ['12/25','12/26','1/1'].includes(md)?' · holiday: many markets are closed, so the usual hours below may not apply':ukSub(d).some(x=>x[0]===md)?' · UK bank holiday: London is closed':(b=>b?` · ${b[0]} bank holiday (${b[1]}): trading there may be thinner than the hours below suggest`:'')(bankHol(d))}
 function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),big=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t>now&&e.t<=now+7*864e5}).sort((a,b)=>a.t-b.t);ul.textContent='';
  const up=UPDATED?Date.parse(UPDATED):NaN,old=isFinite(up)&&now-up>7*864e5;
@@ -3969,9 +3971,9 @@ function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),b
  if((cityTime('Europe/London',new Date(now)).h-cityTime('America/New_York',new Date(now)).h+24)%24===4){const li=document.createElement('li');li.textContent='Clock-change weeks: the US and UK change their clocks on different dates, so right now London is 4 hours ahead of New York instead of the usual 5. The London/New York overlap runs until about 1 pm New York time instead of noon.';ul.append(li)}
  const hol=[...Array(10)].some((_,i)=>{const x=new Date(now+i*864e5),m=x.getMonth(),dd=x.getDate();return (m===11&&dd>=24)||(m===0&&dd<=1)});
  /* Only name the dates still ahead. n is the day in December, New York time; New Year's Day counts as 32. */
- if(hol){const [nm,nd]=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'numeric',day:'numeric'}).format(new Date(now)).split('/').map(Number),n=nm===1?32:nd,eves=[24,31].filter(x=>x>=n).map(x=>'Dec '+x).join(' and ');
+ if(hol){const [nm,nd]=zfmt('America/New_York',{month:'numeric',day:'numeric'}).format(new Date(now)).split('/').map(Number),n=nm===1?32:nd,eves=[24,31].filter(x=>x>=n).map(x=>'Dec '+x).join(' and ');
   const li=document.createElement('li');li.textContent='Holiday season: around Christmas and New Year many banks and traders are away, so liquidity is often thin. '+(eves?eves+': many markets close early. ':'')+(n<=25?'Dec 25, Dec 26 (Boxing Day in the UK) and Jan 1':n===26?'Dec 26 (Boxing Day in the UK) and Jan 1':'Jan 1')+': most big financial centres are closed. Spreads can be wider and moves can be jumpy or very slow, and the "Right now" box above will say so on those days. Many beginners simply take this time off.'+(()=>{const u=ukSub(new Date(now-10*864e5)).filter(x=>x[0].startsWith('12/')&&+x[0].slice(3)>=n);return u.length?` This year ${u.map(x=>x[1]).join(' and ')} ${u.length>1?'fall':'falls'} on a weekend, so the UK holiday moves to ${u.map(x=>'Dec '+x[0].slice(3)).join(' and ')}: London is closed that day, so liquidity is thinner even though other markets are open.`:''})();
-  if(new Date(Date.UTC(+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric'}).format(new Date(now))+(nm===1?0:1),0,1)).getUTCDay()===5)li.textContent+=` ${n<=25?'Dec 25 and Jan 1 both fall':'Jan 1 falls'} on a Friday, so many brokers shut from Thursday evening until Sunday evening, New York time. You usually cannot close a trade while your broker is shut, and price can reopen past your stop-loss. Check your broker's holiday hours.`;ul.append(li)}
+  if(new Date(Date.UTC(+zfmt('America/New_York',{year:'numeric'}).format(new Date(now))+(nm===1?0:1),0,1)).getUTCDay()===5)li.textContent+=` ${n<=25?'Dec 25 and Jan 1 both fall':'Jan 1 falls'} on a Friday, so many brokers shut from Thursday evening until Sunday evening, New York time. You usually cannot close a trade while your broker is shut, and price can reopen past your stop-loss. Check your broker's holiday hours.`;ul.append(li)}
  for(let i=0;i<7;i++){const x=new Date(now+i*864e5);if(!monthEnd(x)||!i&&cityTime('Europe/London',x).h>=17)continue;
   const li=document.createElement('li');li.textContent=`Month end on ${x.toLocaleDateString(undefined,{timeZone:'Europe/London',weekday:'short',month:'short',day:'numeric'})}: around 4 pm London time, big funds swap a lot of currency, so price can jump and turn back even with no news out.`;ul.append(li)}
  for(let i=0;i<7;i++){const x=new Date(now+i*864e5),b=bankHol(x);if(b){const li=document.createElement('li');li.textContent=`${b[0]} bank holiday on ${x.toLocaleDateString(undefined,{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})} (${b[1]}): liquidity is often thinner than usual that day, so spreads can be wider.`;ul.append(li)}}
