@@ -201,7 +201,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
   </div>
   <div class="panel">
    <h3>Ask Claude about this chart</h3>
-   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would confirm a buy or sell idea. It's for learning, not a signal to trade.</p>
+   <p style="font-size:15px">Claude reads the candles, your drawn levels and the upcoming flags, then explains the trend, key levels and what would support or weaken a buy or sell idea. It's for learning, not a signal to trade.</p>
    <button class="tb" id="ask" style="width:100%">Read this chart</button>
    <div class="ai" id="aiout" aria-live="polite">Your read will appear here.</div>
   </div>
@@ -212,7 +212,7 @@ html body .chartbox{height:clamp(380px,66vh,700px)}
  <div class="wrap">
   <div>
    <h1>Forex for beginners</h1>
-   <p>Every term the YouTube videos skip, explained the first time it shows up. Start with a single candle (build one on the right), then work down the page: patterns, trend, the "smart money" jargon like <b>fair value gaps</b>, indicators, how news moves markets, and the risk maths that keeps you in the game.</p>
+   <p>Every term the YouTube videos skip, explained the first time it shows up. Start with a single candle (build one on the right), then work down the page: patterns, trend, the "smart money" jargon like <b>fair value gaps</b>, indicators, how news moves markets, and the risk maths that helps you limit losses.</p>
    <p class="note">Educational only, not financial advice. No pattern or indicator works every time, so practise on a demo account first.</p>
   </div>
   <div class="builder" id="builder" aria-label="Candle builder">
@@ -487,7 +487,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="patterns" style="padding-top:0"><div class="wrap">
  <h2>2. Common candle patterns</h2>
- <p>Patterns are hints, not signals. They matter most at a key level (see <a href="#levels">Support &amp; resistance</a>) and after a clear move. A hammer in the middle of nowhere means very little.</p>
+ <p>Patterns are hints, not signals. Many traders give them more weight at a key level (see <a href="#levels">Support &amp; resistance</a>) and after a clear move, but they can fail there too. A hammer in the middle of nowhere means very little.</p>
  <p class="rcheck"><b>Reality check:</b> The cards below are clean textbook drawings. Real charts are messier, and the same pattern that "worked" last week can fail today. No pattern wins every time, so treat one as a reason to look closer, not a reason to click.</p>
  <div class="cards" id="pcards"></div>
  <div class="panel alg" style="margin-top:18px">
@@ -647,7 +647,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
 
 <section class="band" id="smc" style="padding-top:0"><div class="wrap">
  <h2>4. The "smart money" jargon (SMC / ICT)</h2>
- <p>Many YouTube traders use terms from <b>SMC (Smart Money Concepts)</b> and <b>ICT</b> (the "Inner Circle Trader" teaching style). The idea is that big banks and funds leave footprints in price. These are popular ideas, not proven laws, but you need to know them to follow the videos.</p>
+ <p>Many YouTube traders use terms from <b>SMC (Smart Money Concepts)</b> and <b>ICT</b> (the "Inner Circle Trader" teaching style). The idea is that big banks and funds leave footprints in price. These are popular ideas, not proven laws, but it helps to know the words if you watch those videos.</p>
  <p class="rcheck"><b>Reality check:</b> A tidy pattern on a past chart is easy to find after the fact. No setup wins every time, and a video that shows only the winners is not evidence. Test an idea on a demo account before you trust it.</p>
  <div class="fig"><svg id="fvgsvg" viewBox="0 0 520 280" role="img" aria-label="Three candles with a fair value gap shaded between candle 1 high and candle 3 low"></svg>
   <p class="cap"><span class="k">Fair value gap (FVG)</span> is a three-candle pattern. Candle 2 moves so fast that the wicks of candle 1 and candle 3 don't overlap. The shaded space between candle 1's high and candle 3's low is the gap. Price rushed through it, so one side (buyers or sellers) had little chance to trade there. That is why fans of the idea call it "unfair" or "imbalanced". They think price may come back to <b>fill</b> the gap (trade through that space again) before moving on. It does not always happen. This one is <span class="up">bullish</span>, made by a move up. A <span class="dn">bearish</span> FVG is the mirror image: candle 1's low sits above candle 3's high.</p></div>
@@ -687,6 +687,15 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   <dt>Displacement</dt><dd>A strong, fast move with big bodies, usually leaving FVGs behind it.</dd>
   <dt>Killzone</dt><dd>ICT's name for the busiest hours of a trading session, like the London and New York opens.</dd>
  </dl></div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: spending the savings on a course (made-up numbers)</h3>
+  <p>A beginner has saved <b>$1,500</b> that they can afford to lose. A video says the "real" method is only taught in a private course. It costs <b>$1,200</b>, and the price "goes up tonight". They pay.</p>
+  <ul>
+   <li><b>What is left to trade with:</b> $1,500 - $1,200 = <b>$300</b>. At 1% risk, that is $3 a trade instead of $15.</li>
+   <li><b>What it takes to earn the fee back:</b> $1,200 ÷ $300 = 4, so the account would have to grow by <b>400%</b>. Trying to do that quickly means taking huge risks.</li>
+   <li><b>What the course cannot give them:</b> proof that the method will make money. Most of the words in it, like the ones above, are explained for free in many places.</li>
+  </ul>
+  <p>Some courses do explain things well, and wanting a teacher is normal. But a high price is not proof that a method works, and a countdown clock is there to stop you thinking. Learn the free basics and practise on a demo account first. If an offer can't wait a month, let it go.</p>
+ </div>
 <div class="quiz" data-q="smc"></div>
 </div></section>
 
@@ -708,7 +717,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
  </div>
  <div class="cards">
-  <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA usually means an uptrend.</p></div>
+  <div class="panel"><h3>Moving average (MA)</h3><p>The average closing price over the last N candles, drawn as a line. <b>SMA</b> is simple and treats every candle equally. <b>EMA</b> is exponential and leans on recent candles, so it reacts faster. Price above a rising 50 or 200 MA is often read as an uptrend, but the line is slow, so the trend may already be ending.</p></div>
   <div class="panel"><h3>RSI</h3><p>"Relative Strength Index", scored 0–100, usually over 14 candles. Above 70 is called <i>overbought</i> and below 30 <i>oversold</i>. In a strong trend it can stay there a long time, so it isn't a sell or buy button by itself.</p></div>
   <div class="panel"><h3>MACD</h3><p>It compares a fast average (12 candles) with a slow one (26 candles) and draws the gap as a line. A second, smoother "signal" line follows it. When the MACD line crosses above the signal line, recent momentum has turned upward: prices are rising faster, or falling more slowly. A cross below means the opposite. Either one can reverse soon after. It lags behind price, like any average.</p></div>
   <div class="panel"><h3>Volume</h3><p>How much was traded in each candle. Many traders trust a breakout more when volume is high, but it can still fail. Forex has no single central exchange, so no one sees the full volume. Charts show "tick volume" instead, which counts how many times the price changed.</p></div>
@@ -2039,6 +2048,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   </ul>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> thinking "I'll just hold until it comes back", as if the trade were cash in a drawer. A leveraged trade can cost money every night, and the broker can close it if your account runs low (see <a href="#leverage">Leverage &amp; margin</a>).</p>
+ <p class="rcheck"><b>Reality check:</b> Switching to a different product will not fix a losing method. The name on the contract changes your costs and the rules. It does not make the price easier to predict.</p>
  <p class="rcheck"><b>Risk warning:</b> CFDs, rolling spot and futures are all high-risk products. Most beginners lose money, and some accounts can lose more than was deposited. Rules differ by country, so read your own regulator's website. Not trading any of them is always a fine choice.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -2132,6 +2142,17 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
    <li><b>Your copy is worse still:</b> you see the call a few seconds or minutes late, so your entry and spread differ from theirs.</li>
    <li><b>What this tells you:</b> a pile of winning screenshots says nothing about the losses. Without a full, checkable record of every trade, you cannot know if a seller makes money at all.</li>
   </ul>
+ </div>
+ <div class="panel" style="margin-top:12px">
+  <h3>Cautionary example: giving someone your login (made-up numbers)</h3>
+  <p>Someone in a chat group offers to trade your account for you. You keep the money in your own name, so it feels safe. They want 30% of any profit, paid each week. You have <b>$2,000</b> in the account and send them your password.</p>
+  <ul>
+   <li><b>Week 1:</b> they make $200. You pay them $200 x 0.30 = <b>$60</b> from your bank account. The balance is $2,200.</li>
+   <li><b>Week 2:</b> they trade much bigger and lose $1,500. The balance is $2,200 - $1,500 = <b>$700</b>. They stop replying.</li>
+   <li><b>The result:</b> you lost $1,300 in the account and paid $60, so you are <b>$1,360</b> down. They are $60 up.</li>
+   <li><b>What this tells you:</b> they shared your wins but none of your losses, so betting big cost them nothing. Your name on the account did not protect you.</li>
+  </ul>
+  <p>In many countries, a person needs a licence to manage other people's money. Sharing your password may also break your broker's rules, which can make a complaint harder. If you have already shared it, change it now and check for open trades.</p>
  </div>
  <div class="panel" style="margin-top:12px">
   <h3>Cautionary example: buying a trading robot (made-up numbers)</h3>
@@ -2949,6 +2970,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   <p>The first result looked great because the rules were shaped to fit it. Twenty trades is a small test, so bad luck may play a part too. Either way, it is no reason to use real money.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> scrolling back, spotting three perfect examples of a setup and deciding that it works. Your eye goes to the winners. Go candle by candle and count every time the setup appeared.</p>
+ <p class="rcheck"><b>Reality check:</b> Ten losses in a row take a minute to scroll past on an old chart. Live, the same ten could take weeks, and you would feel every one. A backtest can show you that a losing streak happened. It cannot show you whether you would have kept to your rules.</p>
  <p class="rcheck"><b>Risk warning:</b> A good backtest is not a promise. Real trades can fill at worse prices, spreads can widen, and nerves get in the way. Most beginners lose money trading forex. Never risk money you cannot afford to lose.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -3338,6 +3360,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li>☐ If I lose the money I set aside, I will go back to demo. I won't deposit more to win it back, or to keep a losing trade open.</li>
   <li>☐ I found my broker's licence on the regulator's own website myself, not through a link they sent me (see <a href="#broker">Choosing a broker</a>).</li>
   <li>☐ I am not paying for signals or copying someone else's trades, and nobody is pressuring me to deposit.</li>
+  <li>☐ Nobody else has my account password, and nobody is trading my account for me.</li>
  </ul>
  <p class="rcheck"><b>Reality check:</b> Ticking every box does not mean you will make money. It only means you are less likely to lose it for avoidable reasons. Many people choose to stay on demo, and that is a fine choice.</p></div>
 
@@ -3721,7 +3744,7 @@ const G=[
 ["Trading plan","Your rule book","A short written set of rules for what, when and how you trade, made before you trade.","It covers your pairs and hours, one setup, risk per trade, stop-loss and take-profit, a daily loss limit, and when you do nothing. Test it on a demo account before using real money.","Trade EUR/USD in the London session only, risk 1%, and stop after losing 2% in a day.",null],
 ["Technical analysis","Studying the chart","Judging where price might go next by studying past price on a chart.","It uses candles, trends, support and resistance and indicators. It does not ask why price moved, only where buyers and sellers have shown up before. Patterns often fail, so it is a way to plan, not a way to predict.","EUR/USD has bounced near 1.1550 three times, so a technical trader marks it as support and plans a stop-loss just below it.",null],
 ["Ticker","Symbol","The short code for a market.","Forex uses six letters (EURUSD), metals XAUUSD and XAGUSD, and indices names like US500 or SPX. Brokers sometimes add suffixes.","AAPL is Apple, US500 is the S&P 500.",null],
-["Timeframe","Candle duration","1m, 5m, 15m, 1H, 4H, D (daily), W (weekly).","Higher timeframes show the main trend, and lower ones show entries. A common habit is to set direction on the daily or 4H, then enter on the 15m or 1H.","Daily uptrend, 1H pullback into an FVG, then the entry.",null],
+["Timeframe","Candle duration","1m, 5m, 15m, 1H, 4H, D (daily), W (weekly).","Many traders use higher timeframes to see the main trend and lower ones to look for an entry. Neither shows what comes next. A common habit is to set direction on the daily or 4H, then enter on the 15m or 1H.","Daily uptrend, 1H pullback into an FVG, then the entry.",null],
 ["Top-down analysis","Reading charts from big to small","Start on a higher timeframe for direction and levels, then use lower ones for detail.","A common set is daily, 4-hour and 1-hour. The higher chart shows the main trend and key levels. The lower chart shows what price is doing when it reaches them. It is a way to organise your view, not a prediction.","Daily uptrend with support at 1.1500, 4H pulls back to it, 1H shows a green candle closing back above it.",null],
 ["HTF / LTF","Higher and lower timeframe","HTF is the bigger-picture chart, LTF the more detailed one.","The words are relative. If you use the daily and 1-hour charts, the daily is your HTF and the 1-hour is your LTF. Lower timeframes show more detail but also more noise.","You check direction on the 4H (HTF) and watch the 15m (LTF) at your level.",null],
 ["Market noise","Small random-looking moves","Short-term ups and downs that do not change the bigger trend.","Noise is strongest on very short timeframes. Reacting to every small wiggle leads to overtrading and to stops that sit too close.","On a 5-minute chart price drops 8 pips, but the daily uptrend is unchanged.",null],
