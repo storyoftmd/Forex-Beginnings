@@ -386,7 +386,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li>A target at least twice as far away as your stop-loss (1:2 risk:reward)</li>
    <li>Risk of 1% of your account or less</li></ul></div>
   <div class="panel poor"><h3>Poor conditions to look for</h3><ul>
-   <li>The minutes around high-impact news. Many big US reports, such as jobs and inflation, come out at 8:30 am New York time, which is inside the busy London/New York hours, so check a calendar first</li>
+   <li>The minutes around high-impact news. Many big US reports, such as jobs and inflation, come out at 8:30 am New York time, and some others, such as the ISM business surveys, at 10 am. Both times are inside the busy London/New York hours, so check a calendar first</li>
    <li>Thin liquidity (few people trading): late Friday, holidays, and the daily rollover (about 5 pm New York)</li>
    <li>The Sunday reopening (about 5 pm New York): the first hours are often thin, and price can jump from Friday's close (a weekend gap)</li>
    <li>Wide spreads, which often appear around rollover and major news</li>
@@ -3922,8 +3922,9 @@ function wttStatus(d){d=d||new Date();const now=d.getTime(),M=6e4;
  if(/^12\/(2[7-9]|30)$/.test(md))return['care','Holiday week between Christmas and New Year: many traders are away, so liquidity is often thin and moves can be jumpy or very slow'];
  if(p.weekday==='Fri'&&hm>=15)return['care','Late Friday: liquidity thins out, so poor conditions are more likely'];
  const lon=sesOpen(SES[2],d),ny=sesOpen(SES[3],d);
- /* With an old calendar we cannot tell whether a report is due, so be careful at the usual time for US reports. */
+ /* With an old calendar we cannot tell whether a report is due, so be careful at the usual times for US reports. */
  if(newsOld()&&hm>=8.25&&hm<9)return['care','Usual time for big US reports (8:30 am New York): this page cannot tell whether one is due today, so check an official economic calendar. If one is, spreads can widen and price can jump both ways for a few minutes'];
+ if(newsOld()&&hm>=9.75&&hm<10.5)return['care','Usual time for some US reports (10 am New York), such as the ISM business surveys: this page cannot tell whether one is due today, so check an official economic calendar. If one is, spreads can widen and price can jump both ways for a few minutes'];
  if(md==='12/23')return['care','Two days before Christmas: many traders are already away, so liquidity can be thinner than usual, even in the London/New York overlap'];
  if(lon&&ny)return[newsOld()?'care':'ok','London/New York overlap: liquidity is usually at its highest'+(nx?` (next major news ${until(nx.t)})`:'')];
  if(lon||ny)return['care',`${lon?'London':'New York'} session only: decent liquidity, but the overlap is the busiest time`];
@@ -3977,7 +3978,7 @@ function renderWeek(){const ul=$('#wweekl');if(!ul)return;const now=Date.now(),b
  for(let i=0;i<7;i++){const x=new Date(now+i*864e5),b=bankHol(x);if(b){const li=document.createElement('li');li.textContent=`${b[0]} bank holiday on ${x.toLocaleDateString(undefined,{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'})} (${b[1]}): liquidity is often thinner than usual that day, so spreads can be wider.`;ul.append(li)}}
  const past=allEv().filter(e=>{const v=evT(e.k);return v&&v.i>=3&&e.t<=now&&e.t>now-3*864e5}).sort((x,y)=>x.t-y.t);
  if(past.length){const li=document.createElement('li');li.textContent=`Recently released: ${past.map(e=>evT(e.k).n+' ('+fmtT(e.t)+')').join(', ')}. After big releases, especially central bank decisions, price can stay more jumpy than usual for a day or so while traders digest the news. Check that spreads look normal again.`;ul.append(li)}
- if(old){const li=document.createElement('li');li.textContent=`This calendar was last updated on ${new Date(up).toLocaleDateString(undefined,{month:'short',day:'numeric'})}, so it may be missing some of this week's releases (for example other US data). Check an official economic calendar too before deciding conditions are calm.`;ul.append(li)}}
+ if(old){const li=document.createElement('li');li.textContent=`This calendar was last updated on ${new Date(up).toLocaleDateString(undefined,{month:'short',day:'numeric'})}, so it may be missing some of this week's releases (for example other US data). Check an official economic calendar too before deciding conditions are calm. As a rough guide, the US jobs report usually comes out on the first Friday of the month (often a week later if that Friday is a holiday) and US inflation (CPI) around the middle of the month, both at 8:30 am New York time.`;ul.append(li)}}
 function renderWTT(){renderWeek();const el=$('#wnow');if(!el)return;const r=wttStatus();el.dataset.s=r[0];el.textContent='Right now: '+r[1]+'.'+(newsOld()&&r[0]!=='wait'?' The news calendar is out of date, so scheduled news may be missing here.':'')+' Conditions only, not a signal.'}
 buildBar();tick();setInterval(()=>{if(!document.hidden)tick()},30000);
 /* Skip the 30s/60s refreshes while the tab is hidden (saves phone battery), then catch up at once when it comes back. */
