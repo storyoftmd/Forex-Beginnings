@@ -652,7 +652,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <div class="fig"><svg id="fvgsvg" viewBox="0 0 520 280" role="img" aria-label="Three candles with a fair value gap shaded between candle 1 high and candle 3 low"></svg>
   <p class="cap"><span class="k">Fair value gap (FVG)</span> is a three-candle pattern. Candle 2 moves so fast that the wicks of candle 1 and candle 3 don't overlap. The shaded space between candle 1's high and candle 3's low is the gap. Price rushed through it, so one side (buyers or sellers) had little chance to trade there. That is why fans of the idea call it "unfair" or "imbalanced". They think price may come back to <b>fill</b> the gap (trade through that space again) before moving on. It does not always happen. This one is <span class="up">bullish</span>, made by a move up. A <span class="dn">bearish</span> FVG is the mirror image: candle 1's low sits above candle 3's high.</p></div>
  <div class="fig"><svg id="liqsvg" viewBox="0 0 600 230" role="img" aria-label="Equal highs swept by a wick then price reverses"></svg>
-  <p class="cap"><b>Liquidity</b> is where lots of orders sit, usually stop-losses just above obvious highs (<b>buy-side liquidity, BSL</b>) or just below obvious lows (<b>sell-side liquidity, SSL</b>). Many traders think equal highs like these pull price toward them, but price does not have to go there. A <b>liquidity sweep</b>, or stop hunt, is when price spikes past the level and triggers those stops, then snaps back the other way.</p></div>
+  <p class="cap"><b>Liquidity</b> is where lots of orders sit, usually stop-losses just above obvious highs (<b>buy-side liquidity, BSL</b>) or just below obvious lows (<b>sell-side liquidity, SSL</b>). Many traders think equal highs like these pull price toward them, but price does not have to go there. Sometimes price spikes past the level, sets off those stops, then snaps back the other way. That is called a <b>liquidity sweep</b>, or stop hunt.</p></div>
  <div class="panel alg" style="margin-top:18px">
   <h3>Think of it like... a rushed coat of paint</h3>
   <p>You roll paint onto a wall in a hurry. Most of it looks fine, but one strip is thin because you moved too fast. Later, you might go back and fill it in. A fair value gap is that thin strip: price moved so fast that little trading happened there. Some traders watch to see if price comes back to it.</p>
@@ -665,6 +665,18 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li><b>It falls straight through.</b> Price drops to 1.1490. A demo trade of 1 mini lot bought at 1.1535 would be down 1.1535 - 1.1490 = 45 pips. At about $1 per pip, that is <b>$45</b> if there was no stop-loss.</li>
   </ul>
   <p>You cannot know ahead of time which one you will get.</p>
+ </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... a spare key under the doormat</h3>
+  <p>Many people on a street hide a spare key under the doormat. It feels like a clever spot, but it is the first place anyone would look. Stop-losses can bunch up in the same way. Many traders put theirs just above the same clear high, or just below the same clear low. When price pokes past that level, a lot of stops can go off together. If price then snaps back, traders call it a liquidity sweep.</p>
+  <p class="stops"><b>Where it stops working, and a warning:</b> someone lifting doormats is looking for a key. Price is not looking for you. A quick spike may be normal trading, and a chart cannot show you who caused it. Please don't read this as a reason to trade without a stop-loss. With no stop, one bad move can cost far more.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>EUR/USD has turned back from 1.1650 twice. On a demo account, you sell 1 mini lot at 1.1630, with a stop-loss at 1.1655. One pip is worth about $1.</p>
+  <ul>
+   <li><b>A sweep:</b> price spikes to 1.1660, then falls to 1.1620. Your stop closed the trade on the way up. 1.1655 - 1.1630 = 25 pips, so you lost about 25 x $1 = <b>$25</b>, even though price fell later.</li>
+   <li><b>Not a sweep:</b> price passes 1.1655 and keeps climbing to 1.1710. Your stop still cost you about <b>$25</b>. With no stop, you would be 1.1710 - 1.1630 = 80 pips down, or 80 x $1 = <b>$80</b>.</li>
+  </ul>
+  <p>When your stop is hit, both look the same. You only find out which one it was later. Costs and slippage are left out here.</p>
  </div>
  <div class="panel"><dl class="terms">
   <dt>Order block (OB)</dt><dd>The last opposite-coloured candle before a strong move that breaks structure. For example, the last red candle before a big push up. Traders who use the idea watch for price to return to it, but it may go straight through.</dd>
@@ -1038,7 +1050,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <h3>4. GDP: a look back at the whole economy</h3>
  <p><a href="#glossary" class="gterm" data-g="GDP">GDP</a> (Gross Domestic Product) is the total value of what an economy produced. In the US it comes from the Bureau of Economic Analysis (BEA) each quarter, as an "advance" estimate followed by a second and a third estimate, so it is often revised. Because GDP covers a quarter that has already ended, and many pieces of it are already known from earlier reports, it often moves currencies less than jobs or inflation data. A big surprise can still matter.</p>
  <h3>5. Watch out: growth rates are not always shown the same way</h3>
- <p>The US headline is usually an <b>annualised</b> rate: the growth for one quarter, scaled up to show what it would be over a full year at that pace. The euro area (from Eurostat) and the UK (from the Office for National Statistics) usually headline growth compared with the <b>previous quarter</b>, not annualised. So the same pace of growth can look about four times bigger in a US-style figure. Always compare a number with its own forecast, in the same format.</p>
+ <p>The US headline is usually an <b>annualised</b> rate. It takes the growth for one quarter and shows what a full year at that pace would look like. The euro area (from Eurostat) and the UK (from the Office for National Statistics) usually headline growth compared with the <b>previous quarter</b>, not annualised. So the same pace of growth can look about four times bigger in a US-style figure. Always compare a number with its own forecast, in the same format.</p>
  <div class="panel">
   <h3>Worked example (made-up numbers)</h3>
   <p>Economists forecast that the US added 150,000 jobs last month. The report shows:</p>
@@ -1375,7 +1387,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  </div>
  <div class="panel" style="margin-top:18px">
   <h3>Rollover (swap)</h3>
-  <p style="margin:0">If you hold a trade past the daily cut-off (about 5 pm New York), the broker adds or subtracts a small <b>swap</b> fee based on the interest-rate gap between the two currencies. It can be a credit or a charge. Example: a swap of -$6 per lot per night costs $6 on a normal night, but about $18 on Wednesday, which usually counts triple to cover the weekend. Check your broker's swap table.</p>
+  <p style="margin:0">Each trading day has a cut-off, at about 5 pm New York time. If you hold a trade past it, the broker adds or takes away a small amount called a <b>swap</b>. It is based on the gap between the two currencies' interest rates, plus the broker's own markup. It can be a credit or a charge. Example: a swap of -$6 per lot per night costs $6 on a normal night, but about $18 on Wednesday, which usually counts triple to cover the weekend. Check your broker's swap table.</p>
  </div>
  <div class="panel alg">
   <h3>Think of it like... paying for each extra night at a hotel</h3>
@@ -1719,6 +1731,19 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   <table class="pv-tbl"><caption class="tag" style="text-align:left;caption-side:top">Cost grows in a straight line with the spread. Wider means more expensive.</caption>
    <thead><tr><th scope="col">Spread</th><th scope="col">Cost</th><th scope="col"><span aria-hidden="true">Bar</span></th></tr></thead><tbody id="sc-tbl"></tbody></table>
  </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... booking a ride home when it starts to rain</h3>
+  <p>On a dry afternoon, a ride home costs $10. Then it pours, everyone wants a car, and few drivers are free. The same trip now costs $30. The road did not get longer. You just asked at a busy moment. A spread can change like that too. It is often small when many people are trading calmly, and it can jump around big news or late in the day.</p>
+  <p class="stops"><b>Where it stops working:</b> a ride app usually shows you the fare before you get in. A spread can also widen <i>while your trade is open</i>, which makes it cost more to close. And a small spread only means a lower cost. It does not make a trade a good idea.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>You practise with 1 mini lot of EUR/USD, where one pip is worth $1. Price then moves 20 pips, which is 20 x $1 = $20.</p>
+  <ul>
+   <li><b>Calm moment, 1-pip spread:</b> 1 x $1 = <b>$1</b>. That is $1 / $20 = 5% of the move.</li>
+   <li><b>Just after big news, 6-pip spread:</b> 6 x $1 = <b>$6</b>. That is $6 / $20 = 30% of the move.</li>
+   <li><b>If price goes your way:</b> you keep $20 - $1 = $19, or $20 - $6 = $14.</li>
+   <li><b>If price goes against you:</b> you lose $20 + $1 = $21, or $20 + $6 = $26.</li>
+  </ul>
+ </div>
  <div class="panel" style="margin-top:18px" id="costmove">
   <h3>How much of a price move do costs take?</h3>
   <p class="tag">This uses the pair, size, spread and commission you typed above. Type how far the price on your chart might move. The same costs come out whether it moves your way or against you.</p>
@@ -1857,6 +1882,8 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   <div class="panel myth"><p class="mm">Myth: If I copy a winning trader, I will win too.</p><p><span class="mr">Reality:</span> Past wins may be luck, and they can stop the day you join. Late fills and fees usually make your result worse than theirs, too. If they lose 30%, a matching copy loses about 30% of your money too. See <a href="#copytrading">Copy trading</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: If the broker lets me open a trade, the size must be fine.</p><p><span class="mr">Reality:</span> The broker only checks that you have enough margin. It does not check that you can afford the loss. With $1,000 at 1:30, you could open 2 mini lots of EUR/USD at 1.2000. A 100-pip move against you would cost 100 &times; $2 = $200, or 20% of the account. See <a href="#margincalc">Margin calculator</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: When I buy EUR/USD, I own euros.</p><p><span class="mr">Reality:</span> In most beginner accounts, you only have a deal about the price. No euros are yours to keep or spend. Holding the trade can cost money each night, and the broker can close it if your account runs low. See <a href="#product">CFD, spot or futures</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: Price hit my stop and turned back, so someone was hunting me.</p><p><span class="mr">Reality:</span> Many traders pick the same clear spots for their stops, so a normal spike can hit lots of them at once. A chart cannot prove that anyone aimed at yours. Trading without a stop-loss is not the fix, because one big move could then cost far more. If you think your broker is being unfair, check that it is regulated. See <a href="#stops">Stop &amp; target placement</a> and <a href="#broker">Choosing a broker</a>.</p></div>
+  <div class="panel myth"><p class="mm">Myth: My rules made money on old charts, so they will work now.</p><p><span class="mr">Reality:</span> Old prices can show that a rule is weak. They cannot prove that it is good. If you keep changing a rule until it fits the past, it may fail on new prices. Good results on old charts are a reason to keep testing on a demo, not to use real money. See <a href="#backtest">Backtesting by hand</a>.</p></div>
  </div>
 </div></section>
 <script>
@@ -2145,7 +2172,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   <p class="tag"><b>Official places to report:</b> UK: <a href="https://www.reportfraud.police.uk/" rel="noopener">Report Fraud</a> (in Scotland, call the police on 101), then the <a href="https://www.fca.org.uk/consumers/report-scam" rel="noopener">FCA</a>. US: <a href="https://www.cftc.gov/complaint" rel="noopener">CFTC tip or complaint page</a> and the <a href="https://reportfraud.ftc.gov/" rel="noopener">FTC</a>. Australia: <a href="https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed" rel="noopener">Scamwatch, what to do if you've been scammed</a>. Living somewhere else? Contact your local police and your country's financial regulator.</p>
   <p class="tag">A normal trading loss is not a scam by itself. Prices can move against you with an honest, licensed broker too. General safety information only, not legal or financial advice.</p>
  </div>
- <p class="rcheck"><b>Reality check:</b> If someone from a broker calls or messages you as your "account manager" and urges you to deposit more, trade bigger, or "win back" a loss, treat them as a salesperson, not a coach. Their job is usually sales, not protecting your money. A good broker does not need to pressure you, and you can always say no and hang up.</p>
+ <p class="rcheck"><b>Reality check:</b> Someone from a broker may call or message you as your "account manager". If they urge you to deposit more, trade bigger or "win back" a loss, treat them as a salesperson, not a coach. Their job is usually sales, not protecting your money. A good broker does not need to pressure you, and you can always say no and hang up.</p>
  <h3>Key takeaways</h3>
  <ul>
   <li>A broker holds your money and carries out your trades, so choose with care.</li>
@@ -2889,6 +2916,18 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
    <li><b>After honest logging:</b> she remembers 4 losing setups she left out because they "looked bad". They fit her rules, so they count. Each one costs 1R + 0.1R = 1.1R, and 4 &times; 1.1R = 4.4R. Now it is <b>+0.6R</b> over 54 trades.</li>
   </ul>
   <p>If she risked $10 a trade, the "$100 profit" was really about $6. That is close to nothing, and luck alone could explain it. The backtest still did its job. It showed her that before any money was at risk.</p>
+ </div>
+ <div class="panel alg" style="margin-top:18px">
+  <h3>Think of it like... a dress pinned to fit one person</h3>
+  <p>A dressmaker pins a dress on one person, a tuck here and a tuck there, until it fits like a glove. Then a friend tries it on, and it pulls in all the wrong places. Nothing is wrong with the friend. The dress was shaped for someone else. Trading rules can be over-pinned too. Change them enough times and they fit last year's prices beautifully, then fit new prices badly. That is overfitting.</p>
+  <p class="stops"><b>Where it stops working:</b> a dressmaker can measure the next person. Nobody can measure next month's market. So even rules that pass a test on fresh prices can fail later.</p>
+  <p class="ill">Illustration only, not a prediction</p>
+  <p>A tester changes the rules 15 times on 8 months of old prices. Then the final rules are tried once on the next 4 months. A win is +2R and a loss is &minus;1R, before costs.</p>
+  <ul>
+   <li><b>The 8 months used for changes:</b> 40 trades, 20 wins and 20 losses. (20 &times; 2R) &minus; (20 &times; 1R) = 40R &minus; 20R = <b>+20R</b>.</li>
+   <li><b>The 4 fresh months:</b> 20 trades, 5 wins and 15 losses. (5 &times; 2R) &minus; (15 &times; 1R) = 10R &minus; 15R = <b>&minus;5R</b>.</li>
+  </ul>
+  <p>The first result looked great because the rules were shaped to fit it. Twenty trades is a small test, so bad luck may play a part too. Either way, it is no reason to use real money.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> scrolling back, spotting three perfect examples of a setup and deciding that it works. Your eye goes to the winners. Go candle by candle and count every time the setup appeared.</p>
  <p class="rcheck"><b>Risk warning:</b> A good backtest is not a promise. Real trades can fill at worse prices, spreads can widen, and nerves get in the way. Most beginners lose money trading forex. Never risk money you cannot afford to lose.</p>
