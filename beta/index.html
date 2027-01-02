@@ -383,7 +383,7 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
    <li>A clear trend, or a price that keeps turning at the same high and low (a range)</li>
    <li>Spread looks normal for that market</li>
    <li>Volatility that is moderate: price moves, but not in wild spikes</li>
-   <li>15-30 minutes after a major release, once price settles</li>
+   <li>15-30 minutes after a major release, if price has settled by then (sometimes it takes longer)</li>
    <li>A defined stop-loss before you enter</li>
    <li>A target at least twice as far away as your stop-loss (1:2 risk:reward)</li>
    <li>Risk of 1% of your account or less</li></ul></div>
@@ -591,8 +591,8 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
  <ul>
   <li>Support is a floor where buyers showed up before. Resistance is a ceiling where sellers showed up before.</li>
   <li>Levels are zones, and the clearest ones have been touched two or three times.</li>
-  <li>Wait for a candle close to tell a breakout from a fakeout.</li>
-  <li>Broken levels often flip roles and get retested.</li>
+  <li>Waiting for a candle to close helps you avoid some fakeouts, not all of them.</li>
+  <li>Broken levels sometimes flip roles and get retested, but not every time.</li>
   <li>A level is a place to pay attention, not a promise. Always use a stop-loss.</li>
  </ul>
 <div class="quiz" data-q="levels"></div>
@@ -1251,6 +1251,16 @@ dl.terms dt{font-weight:700}dl.terms dd{margin:0}
   </ul>
   <p>Then comes the harder part. Closing at $56 down hurts much more than closing at $10 down, so many people wait and hope, and the loss can keep growing. An exit that lives only in your head needs you to be awake, online and calm at the right second. A stop-loss order does not. It can still fill at a worse price than you set, but it does not fall asleep.</p>
  </div>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: opening the opposite trade to dodge a loss (made-up numbers)</h3>
+  <p>A beginner buys 1 mini lot of EUR/USD at 1.1600, about $1 per pip. They plan to get out at 1.1580, a loss of <b>$20</b>. When price gets there, they can't bring themselves to take it. They open a sell trade of the same size at 1.1580 instead. This is often called hedging, and some brokers do not allow it.</p>
+  <ul>
+   <li><b>What they have now:</b> if price falls, the sell gains what the buy loses. If it rises, the buy gains what the sell loses. The $20 loss is frozen, not gone.</li>
+   <li><b>It can still cost money:</b> say the two <a href="#glossary" class="gterm" data-g="Rollover / swap">swaps</a> together cost $0.50 a night. After 14 nights, that is 14 x $0.50 = <b>$7</b>.</li>
+   <li><b>Then they have to guess again:</b> they close the sell at 1.1560 for a $20 gain and wait for a bounce. It never comes, and they close the buy at 1.1530. That is 70 pips down, or $70.</li>
+   <li><b>The result:</b> $70 - $20 + $7 = <b>$57 lost</b>, instead of $20.</li>
+  </ul>
+  <p>It could have gone better with a luckier guess. But nothing was fixed by freezing the loss. It only put off the decision and made it harder, with two trades to manage instead of one. Not wanting to take a loss is completely human. That is why the exit belongs in a stop-loss order you place before you feel it.</p>
+ </div>
  <div class="panel alg">
   <h3>Think of it like... shopping alerts</h3>
   <p>A <b>limit order</b> is like telling a shop, "Sell me this jacket if the price drops to $50 or less." You will never pay more than $50, but if the price never drops, you go home without the jacket. A <b>stop order</b> is like saying, "If concert tickets climb past $60, buy me one at whatever the price is then." It makes sure you act once the level is crossed, but not at an exact price.</p>
@@ -1896,6 +1906,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   <div class="panel myth"><p class="mm">Myth: Price hit my stop and turned back, so someone was hunting me.</p><p><span class="mr">Reality:</span> Many traders pick the same clear spots for their stops, so a normal spike can hit lots of them at once. A chart cannot prove that anyone aimed at yours. Trading without a stop-loss is not the fix, because one big move could then cost far more. If you think your broker is being unfair, check that it is regulated. See <a href="#stops">Stop &amp; target placement</a> and <a href="#broker">Choosing a broker</a>.</p></div>
   <div class="panel myth"><p class="mm">Myth: My rules made money on old charts, so they will work now.</p><p><span class="mr">Reality:</span> Old prices can show that a rule is weak. They cannot prove that it is good. If you keep changing a rule until it fits the past, it may fail on new prices. Good results on old charts are a reason to keep testing on a demo, not to use real money. See <a href="#backtest">Backtesting by hand</a>.</p></div>
  </div>
+ <p class="rcheck"><b>Reality check:</b> You can read every card here, nod along, and still fall for one when money is moving. That is normal. Knowing better is a start. Written rules and a small trade size are what help you on a bad day.</p>
 </div></section>
 <script>
 (function(){
@@ -2853,6 +2864,17 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
   <p><b>Now count a whole week.</b> Ten scalps a day for 5 days is 50 trades, and 50 &times; $2 = <b>$100</b> in spread. That is 10% of the account, win or lose. One day trade a day is 5 &times; $0.50 = <b>$2.50</b>. Low costs do not make a trade a winner, but high costs make it harder to come out ahead.</p>
  </div>
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> letting a losing day trade turn into a "swing trade" because closing it would hurt. That is not a change of style. It is a broken plan, now with overnight costs and gap risk added. Decide how long you will hold before you enter.</p>
+ <div class="panel" style="margin-top:18px"><h3>Cautionary example: the day trade that became a "swing trade" (made-up numbers)</h3>
+  <p>On Friday, a beginner with a $1,000 demo account buys 0.05 lots of EUR/USD at 1.1600, about $0.50 per pip. The stop-loss is at 1.1580, so $10 is at risk. The plan says to close by the end of the day.</p>
+  <ul>
+   <li><b>Friday afternoon:</b> price is 1.1585. Closing now would cost 15 x $0.50 = <b>$7.50</b>. They cancel the stop and decide it is a swing trade after all.</li>
+   <li><b>After the weekend:</b> the market reopens at 1.1540. They are now 60 pips, or $30, down, and even harder to talk into closing.</li>
+   <li><b>Wednesday:</b> they give up at 1.1480. That is 120 x $0.50 = $60, plus 3 nights of swap at $0.30 = $0.90. The total is <b>$60.90</b>, about eight times the loss they refused on Friday.</li>
+   <li><b>The size was wrong too:</b> 0.05 lots was chosen for a 20-pip stop. A swing trade with a 100-pip stop and the same $10 at risk would be 0.01 lots, one fifth of that.</li>
+  </ul>
+  <p>Price might have bounced, and that would have been worse in one way: it would have taught them that breaking the plan works. Write down how long you will hold before you open the trade, then close it on time, even when it stings.</p>
+ </div>
+ <p class="rcheck"><b>Reality check:</b> If you keep losing with one style, a slower or faster one probably won't rescue you. The same habits come along: trading too big, moving the stop, skipping the plan. Fix those on a demo account first.</p>
  <p class="rcheck"><b>Risk warning:</b> Changing your style does not remove the risk. Most beginners lose money trading forex, and <a href="#glossary" class="gterm" data-g="Leverage">leverage</a> makes losses bigger. Never risk money you cannot afford to lose.</p>
  <h3>Key takeaways</h3>
  <ul>
@@ -3034,7 +3056,7 @@ table:has(>#sc-tbl) :is(th,td):last-child{width:42%;text-align:left;padding-left
  <p class="tag" style="margin-top:12px"><b>Common beginner mistake:</b> treating the demo like a video game, with huge sizes and random trades, then expecting the same results with real money. Another is rushing to a live account after a few lucky demo wins. A short winning streak proves very little. Judge yourself on 30 or more trades and on whether you followed your rules.</p>
  <h3>Key takeaways</h3>
  <ul>
-  <li>A demo account uses live prices and fake money, so you can practise without risk.</li>
+  <li>A demo account uses live prices and fake money, so you can practise without risking real money.</li>
   <li>Set the balance and lot size to match what you would really use.</li>
   <li>Trade only your plan, and log every trade in a journal.</li>
   <li>A demo does not test your emotions, and live fills can be worse.</li>
@@ -3354,6 +3376,7 @@ footer{background:var(--band);color:#cfd8f0;font-size:14px}
   <li>☐ I check the spread before I click, and I leave the trade alone if it is much wider than normal (see <a href="#when">When to trade</a>).</li>
   <li>☐ I can work out the full cost of one trade in pips, and my targets are big enough to cover it.</li>
   <li>☐ I know what my trade costs or pays each night, and I don't keep it open just to collect a swap credit or because I hope it will come back.</li>
+  <li>☐ I decide how long I will hold before I open a trade. I close it on time, even at a loss, and I don't open an opposite trade to avoid taking that loss.</li>
  </ul>
  <h4 style="margin:16px 0 0">Money and people</h4>
  <ul style="list-style:none;padding-left:0;margin-top:6px">
@@ -3689,7 +3712,7 @@ const G=[
 ["Long","Buy position","You profit if price rises by more than your costs, and lose if it falls.","Going long means buying first and selling later. Your stop-loss goes below entry.","Long EUR/USD at 1.1600, stop at 1.1580, take-profit at 1.1640.","long"],
 ["Short","Sell position","You profit if price falls by more than your costs, and lose if it rises.","Going short means selling first and buying back later. Your stop-loss goes above entry.","Short US500 at 6800, stop 6830, take-profit 6740.","short"],
 ["Lot","Trade size","Forex: standard 100,000 units, mini 10,000, micro 1,000.","On pairs ending in USD, 1 standard lot is about $10 per pip, a mini about $1 and a micro about $0.10. Gold, indices and crypto use other contract sizes, so check your broker's specs.","0.05 lots on EUR/USD = $0.50 per pip.",null],
-["MA / SMA","Moving average","The average closing price over N candles, drawn as a line.","A simple moving average (SMA) treats every candle equally. Price above a rising MA suggests an uptrend. MAs are slow, though, so they describe a trend that has already started. They do not predict the next move.","Price stays above the 50-day SMA for months during a bull run.","ma"],
+["MA / SMA","Moving average","The average closing price over N candles, drawn as a line.","A simple moving average (SMA) treats every candle equally. Price above a rising MA is often read as an uptrend. MAs are slow, though, so they describe a trend that has already started. They do not predict the next move.","Price stays above the 50-day SMA for months during a bull run.","ma"],
 ["MACD","Moving Average Convergence Divergence","Momentum: 12 EMA minus 26 EMA, with a 9-period signal line.","When the MACD line crosses above its signal line, recent momentum has turned up, but it can turn back soon after. The histogram shows the gap between them. It lags, like all indicators.","MACD crosses up just as price breaks resistance, so some traders feel more confident. Both signs come from the same past prices, so the breakout can still fail.",null],
 ["Margin","Deposit for a leveraged trade","Money set aside to keep a trade open.","Margin isn't a fee. It's locked while the trade is open. If losses eat into it too far, the broker issues a margin call or closes trades automatically.","1 lot of EUR/USD at 1:30 needs about $3,870 in margin.",null],
 ["Margin call","Broker warning on low margin","A warning or forced closing when your equity falls too low compared with the margin your trades need.","It is triggered by margin level (equity / used margin). Below the broker's limit you may be told to add funds, and further down the broker closes trades (stop-out), often near 50%. Levels vary by broker. Losing trades, high leverage and oversized lots make it likely.","Used margin $3,867 and equity $3,850 gives a margin level of 99.6%, which can trigger a call.",null],
@@ -3760,7 +3783,7 @@ const G=[
 ["Break-even stop","Stop moved to entry","Moving the stop-loss to your entry price once a trade is in profit.","It lowers the risk on that trade but does not remove it. Price can jump past the stop, costs like the spread mean a hit still loses a little, and normal wiggles hit it often.","Long at 1.1600, price reaches 1.1630, so you move the stop to 1.1600.",null],
 ["Underlying asset","What the deal is based on","The real thing whose price a contract follows.","With a CFD, you trade its price without owning it. It can be a currency pair, a stock, gold or an index.","For a gold CFD, the underlying asset is gold. You never receive any gold.",null],
 ["Volatility","How much price moves","The size of price moves over a period of time, in either direction.","High volatility means big swings, and low volatility means small ones. It does not tell you which way price will go. The ATR is a common way to measure it.","A pair that covers 100 pips a day is more volatile than one that covers 40.",null],
-["Wick","Shadow / tail","The thin line showing where price went but didn't close.","Long wicks are rejection. A long upper wick means sellers pushed price back down, and a long lower wick means buyers pushed it back up.","A daily candle wicks to 1.1700 but closes at 1.1640, so 1.1700 was rejected.","wick"]];
+["Wick","Shadow / tail","The thin line showing where price went but didn't close.","Long wicks are often read as rejection, but they do not tell you what comes next. A long upper wick means sellers pushed price back down, and a long lower wick means buyers pushed it back up.","A daily candle wicks to 1.1700 but closes at 1.1640, so 1.1700 was rejected.","wick"]];
 const gq=$('#q');let gList=[],gIdx=0,gFrom=null;
 function gl(){const q=gq.value.trim().toLowerCase();gList=G.filter(g=>!q||(g[0]+' '+g[1]+' '+g[2]).toLowerCase().includes(q));if(q){const sc=g=>g[0].toLowerCase()===q?0:g[0].toLowerCase().includes(q)?1:g[1].toLowerCase().includes(q)?2:3;gList.sort((a,b)=>sc(a)-sc(b))}
  $('#gl').innerHTML=gList.map((g,i)=>`<button data-i="${i}"><b>${esc(g[0])}</b><i>${esc(g[1])}</i>${esc(g[2])}<span class="more">Explain + example${g[5]?' + chart':''} →</span></button>`).join('');$('#glempty').hidden=gList.length>0}
